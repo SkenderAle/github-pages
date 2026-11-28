@@ -2,9 +2,15 @@ name: Atlantis Flaminio audit
 on:
   push:
     branches: [audit-flaminio-ci]
+    paths:
+      - 'musurgia-atlantis/audit-integrazione/**'
+      - '.github/workflows/atlantis-flaminio-audit.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: atlantis-audit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -15,9 +21,21 @@ jobs:
           persist-credentials: false
       - name: Node version
         run: node --version
+      - name: Offline source and taxonomy preflight
+        run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_PREFLIGHT.mjs PIPELINE_LOT03_MANIFEST.json audit-output
       - name: Baseline regression
         run: node musurgia-atlantis/audit-integrazione/TEST_COLLAUDO_Q5_HEAD_2026-11-28.mjs
       - name: Full payload integration
         run: node musurgia-atlantis/audit-integrazione/fase2/TEST_COLLAUDO_FLAMINIO.mjs
-      - name: A610 residual guide tranche 60
-        run: node musurgia-atlantis/audit-integrazione/fase2/AUDIT_GUIDE_DIRETTE_A610.mjs 60
+      - name: Explicit technical gates (no automatic closure)
+        run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_GATE.mjs
+      - name: Preserve reports even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlantis-audit-${{ github.run_id }}
+          path: |
+            audit-output/
+            flaminio-*-report.json
+          retention-days: 30
+          if-no-files-found: warn

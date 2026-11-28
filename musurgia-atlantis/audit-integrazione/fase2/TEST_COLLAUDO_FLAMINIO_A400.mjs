@@ -151,6 +151,12 @@ check("A650 counts",()=>{assert.equal(g650.nodes.length,a400.nodes.length+14);as
 for(const n of overlay650.nodes)check("A650 reachability "+n.id,()=>{const reached=new Set(projectForViewer(g650,{rootId:n.id,depth:1}).nodes.map(x=>x.id));assert.ok(overlay650.edges.filter(e=>e.target===n.id).every(e=>reached.has(e.source)));});
 for(const c of overlay650.collections)check("A650 collection "+c.id,()=>{const reached=new Set(projectForViewer(g650,{rootId:c.id,depth:1}).nodes.map(x=>x.id));assert.ok(c.members.every(x=>reached.has(x)));});
 report.a650={nodes:g650.nodes.length,links:g650.links.length,facets:overlay650.nodes.length,collections:overlay650.collections.length,status:"ISOLATED_PREVIEW"};
+const p650={...preview03,taxonomy_node_proposals:[...preview03.taxonomy_node_proposals,...overlay650.nodes]};
+try{report.a650_q7b=auditQ7B(g650,p650,"A440");}catch(e){report.a650_q7b={status:"BLOCKED",error:String(e.stack||e)};}
+try{report.a650_browser=await auditBrowserLot03(g650,ledger03);}catch(e){report.a650_browser={status:"BLOCKED",error:String(e.stack||e)};}
+writeFileSync("flaminio-a650-q7b-report.json",JSON.stringify(report.a650_q7b,null,2)+"\n");
+writeFileSync("flaminio-a650-browser-report.json",JSON.stringify(report.a650_browser,null,2)+"\n");
+
 
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
