@@ -4,3 +4,6 @@ Run on audit-flaminio-ci only. Ordinary pushes perform no external guide request
 
 ## V8 source screening
 The runner uses preflight's exact remaining URL queue; offline dry-run and synthetic tests execute on every CI run. Network is disabled. A real run requires a reviewed terms/access policy, manifest mode approved, explicit --execute, and a new checkpoint path. It stops on first failure, respects robots and request delay, rejects redirects, and stores only metadata/matches, never guide prose. After a run, archive the JSON checkpoint with its Git blob pin in the manifest before planning the next tranche. No historical identity certification or automatic production writes.
+
+## V9 orchestration and lot dossier
+Every run creates an aggregate JSON/Markdown dossier, including a per-source review queue that preserves multiple signals without counting them as distinct records. The technical gate is separate from historical certification, persistent graph binding, manual visual acceptance and explicit editorial closure. The current implementation deliberately cannot close a lot or trigger another. On failure, the dossier reports missing evidence rather than substituting success. Reports are downloadable as Actions artifacts; no graph publication.

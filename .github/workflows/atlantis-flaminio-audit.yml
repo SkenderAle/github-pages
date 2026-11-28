@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
+    if: github.ref == 'refs/heads/audit-flaminio-ci'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,6 +36,9 @@ jobs:
         run: node musurgia-atlantis/audit-integrazione/fase2/TEST_COLLAUDO_FLAMINIO.mjs
       - name: Explicit technical gates (no automatic closure)
         run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_GATE.mjs
+      - name: Consolidated lot dossier and unresolved review queue
+        if: always()
+        run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT_DOSSIER.mjs PIPELINE_LOT03_MANIFEST.json
       - name: Preserve reports even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
