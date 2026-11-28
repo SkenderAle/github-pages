@@ -1,3 +1,4 @@
+import {auditHoldout} from "./PIPELINE_HOLDOUT.mjs";
 import {proposeOverlay,testProposalEngine} from "./PIPELINE_OVERLAY_PROPOSALS.mjs";
 import {screenLot} from "./PIPELINE_RULE_ENGINE.mjs";
 import {applyA650} from "./APPLICA_A650_TASSONOMIA.mjs";
@@ -182,6 +183,15 @@ report.pipeline_v3=proposedV3.summary;
 console.log("OVERLAY_ENGINE_RESULT "+JSON.stringify(proposedV3.summary));
 check("V3 proposal safety",()=>{assert.equal(proposedV3.summary.excluded,11);assert.equal(proposedV3.summary.created_nodes,0);assert.equal(proposedV3.summary.activated_edges,0);assert.equal(proposedV3.summary.merged_identities,0);assert.equal(new Set(proposedV3.proposals.map(e=>e.id)).size,proposedV3.proposals.length);assert.ok(proposedV3.proposals.every(e=>e.active===false&&e.status==="REVIEW_REQUIRED"));});
 check("V3 deterministic replay",()=>assert.deepEqual(proposeOverlay({graph:g650,screen:rulesResult,ledger:ledger03,lot:3}),proposedV3));
+const a3Holdout=JSON.parse(read(resolve(here,"LOTTO02_AUDIT_A3_TASSONOMIA_ORGANICI_2026-11-28.json"),"5ef91653957831c54bad1fbe1973895e6fc47e63"));
+const holdout=auditHoldout({raw:prevV2,a3:a3Holdout,graph:l25,registry:rulesV2});
+writeFileSync("flaminio-holdout-lot02-report.json",JSON.stringify(holdout,null,2)+"\n");
+report.pipeline_holdout=holdout.summary;
+console.log("HOLDOUT_RESULT "+JSON.stringify(holdout.summary));
+console.log("HOLDOUT_SAMPLE "+JSON.stringify(holdout.sample));
+console.log("RULE_GAPS "+JSON.stringify(rulesResult.gaps));
+check("V5 independent lot safety",()=>{assert.equal(holdout.summary.records,500);assert.equal(holdout.summary.prior_holds,16);assert.equal(holdout.summary.auto_activations,0);assert.equal(holdout.summary.auto_merges,0);assert.ok(holdout.summary.predicted_facets>0);});
+check("V5 holdout deterministic replay",()=>assert.deepEqual(auditHoldout({raw:prevV2,a3:a3Holdout,graph:l25,registry:rulesV2}),holdout));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
