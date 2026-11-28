@@ -16,7 +16,7 @@ export async function auditBrowserLot03(db,ledger){
  const start=html.indexOf("const $=id=>document.getElementById(id);"),end=html.indexOf('$("searchEntity").addEventListener("input",showEntityResults);');
  if(start<0||end<=start)throw Error("Q7B boundaries");
  html=html.slice(0,start)+candidateQ7BSource(html.slice(start,end))+"\n"+html.slice(end);
- html=html.replace('<script type="module">','<script type="module">\\nimport {buildSourceIndexA510,mountSourcePanelA510,appendSourceLinksA510} from "./LOTTO03_FONTI_A510.mjs";');
+ html=html.replace('<script type="module">','<script type="module">\nimport {buildSourceIndexA510,mountSourcePanelA510,appendSourceLinksA510} from "./LOTTO03_FONTI_A510.mjs";');
  const load="const db=await loadFederatedDatabase();state.db=db;";
  if(!html.includes(load))throw Error("load anchor");
  html=html.replace(load,'const db=await (await fetch("/audit-graph.json")).json();state.db=db;const sourceLedger=await (await fetch("/audit-ledger.json")).json();sourceDataA510=buildSourceIndexA510(db,sourceLedger);sourcePanelA510=mountSourcePanelA510(document.querySelector("main aside"),sourceDataA510,selectRoot);');
