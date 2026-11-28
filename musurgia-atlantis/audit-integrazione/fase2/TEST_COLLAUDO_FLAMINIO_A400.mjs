@@ -1,3 +1,4 @@
+import {runPinnedManifest,testManifestRunner} from "./PIPELINE_RUN_LOT.mjs";
 import {shareTaxonomy} from "./PIPELINE_SHARED_TAXONOMY.mjs";
 import {applyReviewedOverlay,emptyReview,testReviewedOverlay} from "./PIPELINE_APPLY_REVIEWED.mjs";
 import {inspectGlobalEndpoints} from "./PIPELINE_GLOBAL_ENDPOINTS.mjs";
@@ -208,6 +209,17 @@ writeFileSync("flaminio-shared-taxonomy-v7-report.json",JSON.stringify(holdoutV7
 report.pipeline_v7={...holdoutV7.summary,added_concepts:sharedV7.nodes.length-l25.nodes.length,added_hierarchy:sharedV7.links.length-l25.links.length};
 console.log("SHARED_TAXONOMY_V7 "+JSON.stringify(report.pipeline_v7));
 check("V7 shared taxonomy no work import",()=>{assert.equal(report.pipeline_v7.added_concepts,12);assert.equal(report.pipeline_v7.added_hierarchy,9);assert.equal(holdoutV7.summary.eligible,holdout.summary.eligible);assert.ok(holdoutV7.summary.unresolved<=holdout.summary.unresolved);assert.equal(sharedV7.nodes.filter(n=>n.category==="opere").length,l25.nodes.filter(n=>n.category==="opere").length);});
+check("V11 final 412 lot synthetic",()=>assert.ok(testManifestRunner()));
+const runnerTiming=[];
+for(const [lot,g] of [[2,sharedV7],[3,g650]]){
+ const start=performance.now(),manifest="PIPELINE_RUN_LOT0"+lot+".json",run=runPinnedManifest(here,manifest,g);
+ runnerTiming.push({lot,ms:Math.round(performance.now()-start)});
+ writeFileSync("flaminio-manifest-lot0"+lot+"-report.json",JSON.stringify(run,null,2)+"\n");
+ check("V11 lot "+lot+" deterministic",()=>assert.deepEqual(runPinnedManifest(here,manifest,g),run));
+ check("V11 lot "+lot+" safety",()=>{assert.equal(run.records,500);assert.equal(run.summary.auto_merges,0);assert.equal(run.summary.auto_activations,0);assert.equal(run.summary.automatic_promotion,false);if(lot===3){assert.deepEqual(run.screen,rulesResult);assert.deepEqual(run.overlay,proposedV3);}});
+ console.log("MANIFEST_V11 "+JSON.stringify({lot,summary:run.summary}));
+}
+report.pipeline_v11={lots:[2,3],last_lot_synthetic:412,timing_ms:runnerTiming,production_promotion:false};
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";

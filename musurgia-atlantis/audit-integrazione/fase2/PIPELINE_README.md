@@ -10,3 +10,6 @@ Every run creates an aggregate JSON/Markdown dossier, including a per-source rev
 
 ## V10 closure evidence validation
 Validates an optional versioned closure packet against an immutable graph commit accessible in the current branch history, per-record reviewed identity/HOLD and RAW provenance, source-to-work bindings, author/taxonomy relations, final runtime/visual and cumulative regression witnesses, and editorial request. Test fixtures only are approved automatically within unit tests. A successful evidence validation is not a closure, promotion or authorization to open another lot. No real closure packet is supplied for Lot03. The v9 dossier remains a conservative report of unresolved requirements. No production changes.
+
+## V11 manifest-driven offline lot engine
+PIPELINE_RUN_LOT.mjs accepts pinned raw/ledger/registry inputs and a graph object. Lot02 and Lot03 are integration fixtures, plus a synthetic last lot of 412. Future RAW without reviewed identity ledger is marked REVIEW_PENDING: no fabricated identity. Priority queue separates identity/HOLD conflicts, missing endpoints/bindings, and proposed edges; these are review signals, not proven errors. Generic runner is reusable; cumulative graph construction, browser fixtures and closure orchestration are still lot-specific and must be adapted. No new lot extracted.
