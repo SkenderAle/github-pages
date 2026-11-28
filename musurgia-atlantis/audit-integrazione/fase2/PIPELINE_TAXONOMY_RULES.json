@@ -1,5 +1,5 @@
 {
-  "schema": "atlantis-taxonomy-rules-v1",
+  "schema": "atlantis-taxonomy-rules-v2",
   "status": "REVIEW_CANDIDATES_ONLY",
   "rules": [
     {
@@ -40,7 +40,7 @@
     {
       "key": "coro-orchestra",
       "field": "organico",
-      "pattern": "coro.*(?:orchestra|archi)",
+      "pattern": "\\bcoro\\b.*(?:\\borchestra\\b|(?:flauti|oboi|fagotti|corni|trombe|tromboni).*\\barchi\\b)",
       "target": "flaminio_lot03::preview:tax:a650:coro-orchestra",
       "dimension": "organico"
     },
@@ -55,7 +55,7 @@
       "key": "quartetto-pianoforte",
       "field": "organico",
       "pattern": "^pianoforte, violino, viola, violoncello$",
-      "target": "flaminio_lot02::tax:a10:quartetto-con-pianoforte",
+      "target": null,
       "dimension": "organico"
     },
     {
@@ -83,7 +83,7 @@
       "key": "sonatina",
       "field": "title",
       "pattern": "^sonatina\\b",
-      "target": "flaminio_lot02::tax:a15:sonatina",
+      "target": null,
       "dimension": "forma"
     },
     {
@@ -120,12 +120,209 @@
       "pattern": "^sinfonietta\\b",
       "target": null,
       "dimension": "forma"
+    },
+    {
+      "key": "elaborazione-canto-popolare",
+      "field": "role",
+      "pattern": "^elabora_melodia_tradizionale$",
+      "target": "flaminio_lot03::preview:tax:a650:elaborazione-canto-popolare",
+      "dimension": "procedimento"
+    },
+    {
+      "key": "elaborazione-canto-popolare",
+      "field": "heading",
+      "pattern": "^arrangiamenti di canzoni popolari$",
+      "target": "flaminio_lot03::preview:tax:a650:elaborazione-canto-popolare",
+      "dimension": "procedimento"
+    },
+    {
+      "key": "coro-strumenti",
+      "field": "organico",
+      "pattern": "^coro[^,]*, (?:2 corni, arpa|arpa|organo)$",
+      "target": "flaminio_lot03::preview:tax:a650:coro-strumenti",
+      "dimension": "organico"
+    },
+    {
+      "key": "concerto-solista",
+      "field": "title",
+      "pattern": "^concerto\\b",
+      "target": "flaminio::audit:fl01:jsb03:genre:concerto-solista",
+      "dimension": "genere",
+      "require": {
+        "field": "organico",
+        "pattern": "^(?:pianoforte|violino|violoncello|organo|clarinetto|contrabbasso)(?: solista)?,\\s*(?:\\d+ |coro maschile, ).*\\barchi\\b"
+      },
+      "exclude": {
+        "field": "title",
+        "pattern": "\\b(?:due|doppio|triplo)\\b"
+      }
+    },
+    {
+      "key": "concerto-piu-solisti",
+      "field": "title",
+      "pattern": "^(?:doppio concerto|concerto per due pianoforti)\\b",
+      "target": "flaminio::audit:fl01:jsb03:genre:concerto-piu-solisti",
+      "dimension": "genere",
+      "require": {
+        "field": "heading",
+        "pattern": "orchestra"
+      }
+    },
+    {
+      "key": "sonata-clarinetto-pianoforte",
+      "field": "organico",
+      "pattern": "^clarinetto(?: \\(o viola\\))?, pianoforte$",
+      "target": null,
+      "dimension": "organico",
+      "require": {
+        "field": "title",
+        "pattern": "^sonata\\b"
+      }
+    },
+    {
+      "key": "sonata-viola-pianoforte-alternativa",
+      "field": "organico",
+      "pattern": "^clarinetto \\(o viola\\), pianoforte$",
+      "target": null,
+      "dimension": "organico_alternativo",
+      "require": {
+        "field": "title",
+        "pattern": "^sonata\\b"
+      }
+    },
+    {
+      "key": "sonata-violoncello-pianoforte",
+      "field": "organico",
+      "pattern": "^violoncello, pianoforte$",
+      "target": null,
+      "dimension": "organico",
+      "require": {
+        "field": "title",
+        "pattern": "^sonata\\b"
+      }
+    },
+    {
+      "key": "concerto-con-coro",
+      "field": "title",
+      "pattern": "^concerto\\b",
+      "target": null,
+      "dimension": "organico",
+      "require": {
+        "field": "organico",
+        "pattern": "\\bcoro\\b.*\\barchi\\b"
+      }
+    },
+    {
+      "key": "concertante-un-solista",
+      "field": "organico",
+      "pattern": "^(?:violoncello|contrabbasso|violino|pianoforte|organo) solista,.*\\barchi\\b",
+      "target": null,
+      "dimension": "organico",
+      "exclude": {
+        "field": "title",
+        "pattern": "^(?:concerto|doppio concerto)\\b"
+      }
+    },
+    {
+      "key": "concertante-un-solista",
+      "field": "organico",
+      "pattern": "^organo, orchestra$",
+      "target": null,
+      "dimension": "organico",
+      "require": {
+        "field": "title",
+        "pattern": "^fantasia sinfonica\\b"
+      }
+    },
+    {
+      "key": "fantasia",
+      "field": "title",
+      "pattern": "^fantasia\\b",
+      "target": "mundi::forma-fantasia",
+      "dimension": "forma"
+    },
+    {
+      "key": "violino-pianoforte",
+      "field": "organico",
+      "pattern": "^violino, pianoforte$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "camera-contrabbasso-quartetto-archi",
+      "field": "organico",
+      "pattern": "^contrabbasso, 2 violini, viola, violoncello$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "contrabbasso-pianoforte",
+      "field": "organico",
+      "pattern": "^contrabbasso, pianoforte$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "trio-violino-contrabbasso-pianoforte",
+      "field": "organico",
+      "pattern": "^violino, contrabbasso, pianoforte$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "orchestra-archi",
+      "field": "organico",
+      "pattern": "^archi$",
+      "target": null,
+      "dimension": "organico",
+      "require": {
+        "field": "heading",
+        "pattern": "orchestra"
+      }
+    },
+    {
+      "key": "concertante-due-solisti",
+      "field": "organico",
+      "pattern": "^(?:violino e contrabbasso|clarinetto e contrabbasso) solisti,",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "raccolta-fantasie",
+      "field": "title",
+      "pattern": "^(?:\\d+|sette|sei|quattro|tre|due|otto) fantasie\\b",
+      "target": null,
+      "dimension": "raccolta"
+    },
+    {
+      "key": "raccolta-intermezzi",
+      "field": "title",
+      "pattern": "^(?:\\d+|sette|sei|quattro|tre|due|otto) intermezzi\\b",
+      "target": null,
+      "dimension": "raccolta"
+    },
+    {
+      "key": "fuga-componente",
+      "field": "title",
+      "pattern": "\\bvariazioni e fuga\\b",
+      "target": null,
+      "dimension": "componente_non_genere"
+    },
+    {
+      "key": "concertante-pianoforte-quartetto-archi",
+      "field": "organico",
+      "pattern": "^pianoforte, 2 violini, viola, violoncello, archi$",
+      "target": null,
+      "dimension": "organico"
     }
   ],
   "guardrails": [
     "Never auto-merge, never assert attribution or infer sacred/profane from title alone.",
     "HOLD and reuse rows excluded from proposed musical changes.",
     "Rule candidates require a checked canonical endpoint and review before activation.",
-    "Four hands suppresses solo performer facet; a title is not an orchestral scoring witness."
+    "Four hands suppresses solo performer facet; a title is not an orchestral scoring witness.",
+    "Role-based folk-song classification inherits previously reviewed attribution edges; it is not independent RAW inference.",
+    "Composition component does not automatically imply whole-work genre.",
+    "Benchmark fitted to existing Lot03 is training replay, not independent validation."
   ]
 }

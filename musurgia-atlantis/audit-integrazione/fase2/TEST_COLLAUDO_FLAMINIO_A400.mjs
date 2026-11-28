@@ -172,6 +172,9 @@ check("V2 rule coverage and no activation",()=>{assert.equal(rulesResult.rows.le
 check("V2 four hands not solo",()=>{const x=rulesResult.rows.find(r=>r.source_id==="flaminio:excel:7815");assert.ok(x.facets.some(f=>f.key==="pianoforte-quattro-mani"));assert.ok(!x.facets.some(f=>f.key==="pianoforte-solo"));});
 check("V2 HOLD and reuse excluded",()=>{assert.equal(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").length,11);assert.ok(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").every(r=>r.facets.length===0));});
 check("V2 deterministic replay",()=>assert.deepEqual(screenLot({raw:rawV2,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2,curated:[vocal630,instV2]}),rulesResult));
+check("V4 benchmark no coverage regression",()=>assert.ok(rulesResult.summary.matchedCuratedFacets>=193));
+check("V4 concerto not concertante conflation",()=>{const x=rulesResult.rows.find(r=>r.source_id==="flaminio:excel:7542");assert.ok(x.facets.some(f=>f.key==="concertante-due-solisti"));assert.ok(!x.facets.some(f=>f.key.startsWith("concerto-")));});
+check("V4 inherited traditional melody facet",()=>{const x=rulesResult.rows.find(r=>r.source_id==="flaminio:excel:8112");assert.ok(x.facets.some(f=>f.key==="elaborazione-canto-popolare"));});
 check("V3 proposal unit tests",()=>assert.ok(testProposalEngine()));
 const proposedV3=proposeOverlay({graph:g650,screen:rulesResult,ledger:ledger03,lot:3});
 writeFileSync("flaminio-overlay-v3-report.json",JSON.stringify(proposedV3,null,2)+"\n");
