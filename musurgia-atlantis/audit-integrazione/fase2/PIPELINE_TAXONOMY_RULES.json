@@ -1,0 +1,131 @@
+{
+  "schema": "atlantis-taxonomy-rules-v1",
+  "status": "REVIEW_CANDIDATES_ONLY",
+  "rules": [
+    {
+      "key": "coro-a-cappella",
+      "field": "organico",
+      "pattern": "^coro.*(?:senza accompagnamento|a cappella)",
+      "target": "flaminio_lot03::preview:tax:a650:coro-a-cappella",
+      "dimension": "organico"
+    },
+    {
+      "key": "quartetto-vocale-pianoforte",
+      "field": "organico",
+      "pattern": "^soprano, contralto, tenore, basso.*pianoforte",
+      "target": "flaminio_lot03::preview:tax:a650:quartetto-vocale-pianoforte",
+      "dimension": "organico"
+    },
+    {
+      "key": "coro-con-pianoforte-alternativo",
+      "field": "organico",
+      "pattern": "\\(o coro misto\\).*pianoforte",
+      "target": "flaminio_lot03::preview:tax:a650:coro-con-pianoforte-alternativo",
+      "dimension": "organico_alternativo"
+    },
+    {
+      "key": "voce-pianoforte",
+      "field": "organico",
+      "pattern": "^(?:voce|soprano|contralto|tenore|baritono|basso), pianoforte$",
+      "target": "flaminio_lot03::preview:tax:a650:voce-pianoforte",
+      "dimension": "organico"
+    },
+    {
+      "key": "voce-strumento-obbligato-pianoforte",
+      "field": "organico",
+      "pattern": "^(?:voce|soprano|contralto|tenore|baritono|basso), viola, pianoforte$",
+      "target": "flaminio_lot03::preview:tax:a650:voce-strumento-obbligato-pianoforte",
+      "dimension": "organico"
+    },
+    {
+      "key": "coro-orchestra",
+      "field": "organico",
+      "pattern": "coro.*(?:orchestra|archi)",
+      "target": "flaminio_lot03::preview:tax:a650:coro-orchestra",
+      "dimension": "organico"
+    },
+    {
+      "key": "quartetto-archi",
+      "field": "organico",
+      "pattern": "^2 violini, viola, violoncello$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "quartetto-pianoforte",
+      "field": "organico",
+      "pattern": "^pianoforte, violino, viola, violoncello$",
+      "target": "flaminio_lot02::tax:a10:quartetto-con-pianoforte",
+      "dimension": "organico"
+    },
+    {
+      "key": "pianoforte-quattro-mani",
+      "field": "headingTitle",
+      "pattern": "quattro mani",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "pianoforte-solo",
+      "field": "organico",
+      "pattern": "^pianoforte$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "organo-solo",
+      "field": "organico",
+      "pattern": "^organo$",
+      "target": null,
+      "dimension": "organico"
+    },
+    {
+      "key": "sonatina",
+      "field": "title",
+      "pattern": "^sonatina\\b",
+      "target": "flaminio_lot02::tax:a15:sonatina",
+      "dimension": "forma"
+    },
+    {
+      "key": "tema-variazioni",
+      "field": "title",
+      "pattern": "^(?:(?:\\d+|sedici|tredici|undici|venticinque|dodici|otto|sei|sette|quattro|trentadue|ventotto)\\s+)?variazioni\\b",
+      "target": "mundi::forma-variazioni",
+      "dimension": "forma"
+    },
+    {
+      "key": "te-deum",
+      "field": "title",
+      "pattern": "^te deum\\b",
+      "target": "flaminio_lot03::preview:tax:a650:te-deum",
+      "dimension": "forma"
+    },
+    {
+      "key": "serenata-orchestrale",
+      "field": "title",
+      "pattern": "^serenata\\b",
+      "target": null,
+      "dimension": "forma_condizionata"
+    },
+    {
+      "key": "concertino",
+      "field": "title",
+      "pattern": "^concertino\\b",
+      "target": null,
+      "dimension": "forma"
+    },
+    {
+      "key": "sinfonietta",
+      "field": "title",
+      "pattern": "^sinfonietta\\b",
+      "target": null,
+      "dimension": "forma"
+    }
+  ],
+  "guardrails": [
+    "Never auto-merge, never assert attribution or infer sacred/profane from title alone.",
+    "HOLD and reuse rows excluded from proposed musical changes.",
+    "Rule candidates require a checked canonical endpoint and review before activation.",
+    "Four hands suppresses solo performer facet; a title is not an orchestral scoring witness."
+  ]
+}

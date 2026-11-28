@@ -1,3 +1,4 @@
+import {screenLot} from "./PIPELINE_RULE_ENGINE.mjs";
 import {applyA650} from "./APPLICA_A650_TASSONOMIA.mjs";
 import {auditDirectGuidesA560} from "./AUDIT_GUIDE_DIRETTE_A560.mjs";
 import {auditGuideIndexesA530} from "./AUDIT_GUIDE_LOTTO03_A530.mjs";
@@ -158,6 +159,18 @@ writeFileSync("flaminio-a650-q7b-report.json",JSON.stringify(report.a650_q7b,nul
 writeFileSync("flaminio-a650-browser-report.json",JSON.stringify(report.a650_browser,null,2)+"\n");
 
 
+const rulesV2=JSON.parse(readFileSync(resolve(here,"PIPELINE_TAXONOMY_RULES.json"),"utf8"));
+const rawV2=JSON.parse(read(resolve(here,"FLAMINIO_LOTTO03_500_RAW_2026-11-28.json"),"e69c79560cefe1ff936fc4d82214c360addfd824"));
+const prevV2=JSON.parse(read(resolve(here,"FLAMINIO_LOTTO02_500_RAW_2026-11-28.json"),"522e4fd5fa7ce9d64fa9920527b6e50f64171df3"));
+const instV2=JSON.parse(read(resolve(here,"LOTTO03_A660_TASSONOMIA_STRUMENTALE_66_2026-11-28.json"),"bf043a0af59620f07c59aff65014d9b7259355c2"));
+const rulesResult=screenLot({raw:rawV2,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2,curated:[vocal630,instV2]});
+writeFileSync("flaminio-rules-v2-report.json",JSON.stringify(rulesResult,null,2)+"\n");
+report.pipeline_v2=rulesResult.summary;
+console.log("RULE_ENGINE_RESULT "+JSON.stringify(rulesResult.summary));
+check("V2 rule coverage and no activation",()=>{assert.equal(rulesResult.rows.length,500);assert.equal(rulesResult.summary.auto_merges,0);assert.equal(rulesResult.summary.auto_activations,0);assert.ok(rulesResult.summary.with_candidates>0);});
+check("V2 four hands not solo",()=>{const x=rulesResult.rows.find(r=>r.source_id==="flaminio:excel:7815");assert.ok(x.facets.some(f=>f.key==="pianoforte-quattro-mani"));assert.ok(!x.facets.some(f=>f.key==="pianoforte-solo"));});
+check("V2 HOLD and reuse excluded",()=>{assert.equal(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").length,11);assert.ok(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").every(r=>r.facets.length===0));});
+check("V2 deterministic replay",()=>assert.deepEqual(screenLot({raw:rawV2,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2,curated:[vocal630,instV2]}),rulesResult));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
