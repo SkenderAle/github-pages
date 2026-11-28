@@ -7,3 +7,6 @@ The runner uses preflight's exact remaining URL queue; offline dry-run and synth
 
 ## V9 orchestration and lot dossier
 Every run creates an aggregate JSON/Markdown dossier, including a per-source review queue that preserves multiple signals without counting them as distinct records. The technical gate is separate from historical certification, persistent graph binding, manual visual acceptance and explicit editorial closure. The current implementation deliberately cannot close a lot or trigger another. On failure, the dossier reports missing evidence rather than substituting success. Reports are downloadable as Actions artifacts; no graph publication.
+
+## V10 closure evidence validation
+Validates an optional versioned closure packet against an immutable graph commit accessible in the current branch history, per-record reviewed identity/HOLD and RAW provenance, source-to-work bindings, author/taxonomy relations, final runtime/visual and cumulative regression witnesses, and editorial request. Test fixtures only are approved automatically within unit tests. A successful evidence validation is not a closure, promotion or authorization to open another lot. No real closure packet is supplied for Lot03. The v9 dossier remains a conservative report of unresolved requirements. No production changes.

@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Node version
         run: node --version
       - name: Offline source and taxonomy preflight
@@ -39,6 +40,9 @@ jobs:
       - name: Consolidated lot dossier and unresolved review queue
         if: always()
         run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT_DOSSIER.mjs PIPELINE_LOT03_MANIFEST.json
+      - name: Final evidence validation (never auto-close)
+        if: always()
+        run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_CLOSURE_VALIDATE.mjs musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT03_MANIFEST.json
       - name: Preserve reports even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
