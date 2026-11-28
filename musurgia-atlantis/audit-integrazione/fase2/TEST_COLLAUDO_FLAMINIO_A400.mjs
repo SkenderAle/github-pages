@@ -1,3 +1,4 @@
+import {runBatch,writeBatch,testBatch} from "./PIPELINE_BATCH.mjs";
 import {deriveAppendPatch,applyAppendPatch,testAppendPatch} from "./PIPELINE_CUMULATIVE_PATCH.mjs";
 import {buildBrowserContract} from "./PIPELINE_BROWSER_CONTRACT.mjs";
 import {auditBrowserContract} from "./PIPELINE_BROWSER_RUNNER.mjs";
@@ -235,6 +236,14 @@ writeFileSync("flaminio-cumulative-browser-v12-report.json",JSON.stringify(brows
 report.pipeline_v12={sources:contract12.rows.length,patch_nodes:patch12.nodes.length,patch_links:patch12.links.length,browser_status:browser12.status,browser_counts:browser12.reports?.map(x=>({pass:x.pass,fail:x.fail,requested_size:x.requested_size})),production_promotion:false};
 console.log("CUMULATIVE_V12 "+JSON.stringify(report.pipeline_v12));
 check("V12 cumulative browser contract",()=>{assert.equal(browser12.status,"PASS_BROWSER_SMOKE_NOT_MANUAL_ACCEPTANCE");assert.equal(browser12.reports.length,2);assert.ok(browser12.reports.every(x=>x.fail===0&&x.pass>=1000));});
+check("V13 batch unit tests",()=>assert.ok(testBatch()));
+const plan13=JSON.parse(readFileSync(resolve(here,"PIPELINE_BATCH_FIXTURE.json"),"utf8")),graphs13={lot02_shared_taxonomy:sharedV7,lot03_cumulative_preview:g650};
+const batch13=runBatch(here,plan13,key=>graphs13[key]);
+check("V13 cross-lot replay and group conservation",()=>{assert.equal(batch13.records,1000);assert.deepEqual(batch13.lots,[2,3]);for(const run of batch13.runs)assert.deepEqual(run,JSON.parse(readFileSync("flaminio-manifest-lot0"+run.lot+"-report.json","utf8")));assert.ok(batch13.groups.length>0);assert.ok(batch13.groups.every(g=>g.automatic_approval===false));assert.equal(batch13.summary.next_lot_allowed,false);});
+check("V13 determinism",()=>assert.deepEqual(runBatch(here,plan13,key=>graphs13[key]),batch13));
+writeBatch("audit-output/batch-v13",batch13);
+report.pipeline_v13=batch13.summary;
+console.log("BATCH_V13 "+JSON.stringify(report.pipeline_v13));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
