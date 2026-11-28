@@ -13,3 +13,6 @@ Validates an optional versioned closure packet against an immutable graph commit
 
 ## V11 manifest-driven offline lot engine
 PIPELINE_RUN_LOT.mjs accepts pinned raw/ledger/registry inputs and a graph object. Lot02 and Lot03 are integration fixtures, plus a synthetic last lot of 412. Future RAW without reviewed identity ledger is marked REVIEW_PENDING: no fabricated identity. Priority queue separates identity/HOLD conflicts, missing endpoints/bindings, and proposed edges; these are review signals, not proven errors. Generic runner is reusable; cumulative graph construction, browser fixtures and closure orchestration are still lot-specific and must be adapted. No new lot extracted.
+
+## V12 cumulative append patch and browser contract
+Generic append-only patch validates base digest, preservation and typed candidate additions. Replays A650 exactly (nodes and edges only); does not automate semantic approvals or existing-node corrections. The browser contract checks documentary access on Lot02 and Lot03 in the actual isolated Q7B candidate view using explicit binding/status, without changing public GUI. Existing specialized regressions remain mandatory. This is not proof that future lots' graph construction or browser acceptance is fully generic.

@@ -1,3 +1,7 @@
+import {deriveAppendPatch,applyAppendPatch,testAppendPatch} from "./PIPELINE_CUMULATIVE_PATCH.mjs";
+import {buildBrowserContract} from "./PIPELINE_BROWSER_CONTRACT.mjs";
+import {auditBrowserContract} from "./PIPELINE_BROWSER_RUNNER.mjs";
+import {adaptArchivedLedger} from "./PIPELINE_RUN_LOT.mjs";
 import {runPinnedManifest,testManifestRunner} from "./PIPELINE_RUN_LOT.mjs";
 import {shareTaxonomy} from "./PIPELINE_SHARED_TAXONOMY.mjs";
 import {applyReviewedOverlay,emptyReview,testReviewedOverlay} from "./PIPELINE_APPLY_REVIEWED.mjs";
@@ -220,6 +224,17 @@ for(const [lot,g] of [[2,sharedV7],[3,g650]]){
  console.log("MANIFEST_V11 "+JSON.stringify({lot,summary:run.summary}));
 }
 report.pipeline_v11={lots:[2,3],last_lot_synthetic:412,timing_ms:runnerTiming,production_promotion:false};
+check("V12 patch negative fixtures",()=>assert.ok(testAppendPatch()));
+const patch12=deriveAppendPatch(a400,g650),replayed12=applyAppendPatch(a400,patch12,"isolated-audit-preview");
+check("V12 A650 append replay exact nodes and edges",()=>{assert.deepEqual(replayed12.nodes,g650.nodes);assert.deepEqual(replayed12.links,g650.links);assert.equal(applyAppendPatch(a400,patch12),a400);});
+const ledger2V12=adaptArchivedLedger(prevV2,a3Holdout,sharedV7);
+const contract12=buildBrowserContract(g650,[{lot:2,ledger:ledger2V12},{lot:3,ledger:ledger03,bindings:bindingsA560.rows}]);
+check("V12 cumulative source coverage",()=>{assert.equal(contract12.rows.length,1000);assert.equal(new Set(contract12.rows.map(r=>r.id)).size,1000);assert.ok(contract12.rows.filter(r=>r.disposition==="HOLD").every(r=>r.target===null));});
+let browser12;try{browser12=await auditBrowserContract(g650,contract12);}catch(e){browser12={status:"BLOCKED",error:String(e.stack||e)};}
+writeFileSync("flaminio-cumulative-browser-v12-report.json",JSON.stringify(browser12,null,2)+"\n");
+report.pipeline_v12={sources:contract12.rows.length,patch_nodes:patch12.nodes.length,patch_links:patch12.links.length,browser_status:browser12.status,browser_counts:browser12.reports?.map(x=>({pass:x.pass,fail:x.fail,requested_size:x.requested_size})),production_promotion:false};
+console.log("CUMULATIVE_V12 "+JSON.stringify(report.pipeline_v12));
+check("V12 cumulative browser contract",()=>{assert.equal(browser12.status,"PASS_BROWSER_SMOKE_NOT_MANUAL_ACCEPTANCE");assert.equal(browser12.reports.length,2);assert.ok(browser12.reports.every(x=>x.fail===0&&x.pass>=1000));});
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
