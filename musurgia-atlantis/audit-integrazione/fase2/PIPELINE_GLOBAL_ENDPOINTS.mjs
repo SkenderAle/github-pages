@@ -1,0 +1,7 @@
+// Search global taxonomy for candidate endpoint aliases. No automatic equivalence.
+const normalize=x=>String(x??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const searches={"quartetto-archi":/quartett.*archi/,"quartetto-pianoforte":/quartett.*pianoforte/,"sonata-violoncello-pianoforte":/sonat.*violoncello/,"sonata-clarinetto-pianoforte":/sonat.*clarinetto/,"sonata-viola-pianoforte-alternativa":/sonat.*viola/,"sonatina":/sonatin/,"pianoforte-solo":/pianoforte.*solo|solo.*pianoforte/,"pianoforte-quattro-mani":/quattro mani/,"organo-solo":/organo.*solo|solo.*organo/,"orchestra-archi":/orchestra.*archi/,"violino-pianoforte":/violino.*pianoforte/,"contrabbasso-pianoforte":/contrabbasso.*pianoforte/,"concertino":/concertino/,"sinfonietta":/sinfonietta/,"serenata-orchestrale":/serenata.*orchestr/};
+export function inspectGlobalEndpoints(graph,registry){
+ const keys=[...new Set(registry.rules.map(r=>r.key))].sort(),index=new Map(graph.nodes.map(n=>[n.id,n]));
+ return keys.map(key=>{const rules=registry.rules.filter(r=>r.key===key),declared=[...new Set(rules.map(r=>r.target).filter(Boolean))],matches=graph.nodes.filter(n=>["generi_forme","organici","strumenti"].includes(n.category)&&searches[key]?.test(normalize([n.name,...(n.aliases||[])].join(" ")))).map(n=>({id:n.id,name:n.name,category:n.category,subtype:n.subtype}));return {key,declared:declared.map(id=>({id,exists:index.has(id),category:index.get(id)?.category})),matches,status:"REVIEW_ONLY"};});
+}

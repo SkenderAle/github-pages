@@ -5,5 +5,6 @@ const gates=[{name:"A25 cumulative",pass:base.fail===0&&base.pass>0},{name:"A400
 gates.push({name:"V2 taxonomy and collision screening",pass:r.pipeline_v2?.records===500&&r.pipeline_v2?.auto_merges===0&&r.pipeline_v2?.auto_activations===0});
 gates.push({name:"V3 proposal safety",pass:r.pipeline_v3?.records===500&&r.pipeline_v3?.excluded===11&&r.pipeline_v3?.activated_edges===0&&r.pipeline_v3?.merged_identities===0});
 gates.push({name:"V5 holdout lot02 safety",pass:r.pipeline_holdout?.records===500&&r.pipeline_holdout?.prior_holds===16&&r.pipeline_holdout?.auto_activations===0&&r.pipeline_holdout?.auto_merges===0&&r.pipeline_holdout?.predicted_facets>0});
+gates.push({name:"V6 reviewed overlay fail-closed",pass:r.pipeline_v6?.approved===0&&r.pipeline_v6?.unchanged===true&&r.pipeline_v6?.production_promotion===false});
 const result={schema:"atlantis-gate-v1",gates,technical_pass:gates.every(g=>g.pass),source_coverage:s,lot_status:"OPEN",manual_acceptance_required:true,production_promotion:false};
 mkdirSync("audit-output",{recursive:true});writeFileSync("audit-output/gate.json",JSON.stringify(result,null,2)+"\n");console.log("GATE_RESULT "+JSON.stringify(result));if(!result.technical_pass)process.exitCode=1;
