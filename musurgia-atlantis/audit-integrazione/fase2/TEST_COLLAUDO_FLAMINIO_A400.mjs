@@ -1,3 +1,4 @@
+import {proposeOverlay,testProposalEngine} from "./PIPELINE_OVERLAY_PROPOSALS.mjs";
 import {screenLot} from "./PIPELINE_RULE_ENGINE.mjs";
 import {applyA650} from "./APPLICA_A650_TASSONOMIA.mjs";
 import {auditDirectGuidesA560} from "./AUDIT_GUIDE_DIRETTE_A560.mjs";
@@ -171,6 +172,13 @@ check("V2 rule coverage and no activation",()=>{assert.equal(rulesResult.rows.le
 check("V2 four hands not solo",()=>{const x=rulesResult.rows.find(r=>r.source_id==="flaminio:excel:7815");assert.ok(x.facets.some(f=>f.key==="pianoforte-quattro-mani"));assert.ok(!x.facets.some(f=>f.key==="pianoforte-solo"));});
 check("V2 HOLD and reuse excluded",()=>{assert.equal(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").length,11);assert.ok(rulesResult.rows.filter(r=>r.disposition!=="IDENTITY_CANDIDATE").every(r=>r.facets.length===0));});
 check("V2 deterministic replay",()=>assert.deepEqual(screenLot({raw:rawV2,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2,curated:[vocal630,instV2]}),rulesResult));
+check("V3 proposal unit tests",()=>assert.ok(testProposalEngine()));
+const proposedV3=proposeOverlay({graph:g650,screen:rulesResult,ledger:ledger03,lot:3});
+writeFileSync("flaminio-overlay-v3-report.json",JSON.stringify(proposedV3,null,2)+"\n");
+report.pipeline_v3=proposedV3.summary;
+console.log("OVERLAY_ENGINE_RESULT "+JSON.stringify(proposedV3.summary));
+check("V3 proposal safety",()=>{assert.equal(proposedV3.summary.excluded,11);assert.equal(proposedV3.summary.created_nodes,0);assert.equal(proposedV3.summary.activated_edges,0);assert.equal(proposedV3.summary.merged_identities,0);assert.equal(new Set(proposedV3.proposals.map(e=>e.id)).size,proposedV3.proposals.length);assert.ok(proposedV3.proposals.every(e=>e.active===false&&e.status==="REVIEW_REQUIRED"));});
+check("V3 deterministic replay",()=>assert.deepEqual(proposeOverlay({graph:g650,screen:rulesResult,ledger:ledger03,lot:3}),proposedV3));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
