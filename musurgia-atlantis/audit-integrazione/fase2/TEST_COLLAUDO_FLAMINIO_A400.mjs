@@ -1,3 +1,4 @@
+import {shareTaxonomy} from "./PIPELINE_SHARED_TAXONOMY.mjs";
 import {applyReviewedOverlay,emptyReview,testReviewedOverlay} from "./PIPELINE_APPLY_REVIEWED.mjs";
 import {inspectGlobalEndpoints} from "./PIPELINE_GLOBAL_ENDPOINTS.mjs";
 import {auditHoldout} from "./PIPELINE_HOLDOUT.mjs";
@@ -202,6 +203,11 @@ writeFileSync("flaminio-global-endpoints-v6-report.json",JSON.stringify(endpoint
 console.log("ENDPOINTS_V6 "+JSON.stringify(endpointsV6));
 report.pipeline_v6={approved:reviewedV6.pipeline_review.approved,unreviewed:reviewedV6.pipeline_review.unreviewed,unchanged:reviewedV6.links.length===g650.links.length,production_promotion:false};
 check("V6 no fabricated real approvals",()=>{assert.equal(report.pipeline_v6.approved,0);assert.equal(report.pipeline_v6.unreviewed,proposedV3.proposals.length);assert.ok(report.pipeline_v6.unchanged);assert.equal(applyReviewedOverlay(g650,proposedV3,reviewV6),g650);});
+const sharedV7=shareTaxonomy(l25,g650,overlay650),holdoutV7=auditHoldout({raw:prevV2,a3:a3Holdout,graph:sharedV7,registry:rulesV2});
+writeFileSync("flaminio-shared-taxonomy-v7-report.json",JSON.stringify(holdoutV7,null,2)+"\n");
+report.pipeline_v7={...holdoutV7.summary,added_concepts:sharedV7.nodes.length-l25.nodes.length,added_hierarchy:sharedV7.links.length-l25.links.length};
+console.log("SHARED_TAXONOMY_V7 "+JSON.stringify(report.pipeline_v7));
+check("V7 shared taxonomy no work import",()=>{assert.equal(report.pipeline_v7.added_concepts,12);assert.equal(report.pipeline_v7.added_hierarchy,9);assert.equal(holdoutV7.summary.eligible,holdout.summary.eligible);assert.ok(holdoutV7.summary.unresolved<=holdout.summary.unresolved);assert.equal(sharedV7.nodes.filter(n=>n.category==="opere").length,l25.nodes.filter(n=>n.category==="opere").length);});
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";

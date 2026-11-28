@@ -23,6 +23,8 @@ jobs:
         run: node --version
       - name: Offline source and taxonomy preflight
         run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_PREFLIGHT.mjs PIPELINE_LOT03_MANIFEST.json audit-output
+      - name: Offline source extractor synthetic tests
+        run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_EXTRACT_SOURCE.py --selftest
       - name: Baseline regression
         run: node musurgia-atlantis/audit-integrazione/TEST_COLLAUDO_Q5_HEAD_2026-11-28.mjs
       - name: Full payload integration
