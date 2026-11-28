@@ -10,7 +10,7 @@ export function auditQ7B(db,preview,variant='original'){
  const html=raw.toString("utf8"),start=html.indexOf("const $=id=>document.getElementById(id);"),end=html.indexOf('$("searchEntity").addEventListener("input",showEntityResults);');
  if(start<0||end<=start)throw Error("Q7B boundaries");
  const sandbox={db,preview,console,URL};
- const project=runInNewContext((variant==='A440'?candidateQ7BSource(html.slice(start,end)):html.slice(start,end))+`\n(root,depth,focus=null,trail=[],trailEdges=[],lenses=true)=>{state.db=db;state.root=root;state.depth=depth;state.focus=focus;state.trail=trail;state.trailEdges=trailEdges;state.comparison=null;state.cats=new Set(catList.filter(c=>c[0]!=="documentazione").map(c=>c[0]));state.lenses=new Set(lenses?["musica","trasmissioni","genealogie","collaborazioni"]:[]);return rootedProjection(db);}`,sandbox,{timeout:15000});
+ const project=runInNewContext((variant==='A440'?candidateQ7BSource(html.slice(start,end)):html.slice(start,end))+`\n(root,depth,focus=null,trail=[],trailEdges=[],lenses=true,excludeWorks=false)=>{state.db=db;state.root=root;state.depth=depth;state.focus=focus;state.trail=trail;state.trailEdges=trailEdges;state.comparison=null;state.cats=new Set(catList.filter(c=>c[0]!=="documentazione").map(c=>c[0]));if(excludeWorks)state.cats.delete("opere");state.lenses=new Set(lenses?["musica","trasmissioni","genealogie","collaborazioni"]:[]);return rootedProjection(db);}`,sandbox,{timeout:15000});
  const checks=[],nodes=new Map(db.nodes.map(n=>[n.id,n])),edges=db.links.filter(e=>e.id.startsWith("flaminio_lot03::"));
  const check=(name,fn)=>{try{const detail=fn();checks.push({name,pass:true,detail});}catch(e){checks.push({name,pass:false,detail:String(e.message||e)});}};
  const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -35,5 +35,10 @@ export function auditQ7B(db,preview,variant='original'){
  for(const a of chains)check("author collection recursion "+a.id,()=>{const i=ids(project(a.source,2)),expected=collections.filter(e=>e.target===a.target);assert(expected.every(e=>i.has(e.source)),"missing recursive members "+expected.filter(e=>!i.has(e.source)).length);return expected.length;});
  const tax=edges.filter(e=>e.relation==="appartiene_al_genere_o_forma");
  for(const root of new Set(tax.map(e=>e.target)))check("canonical taxonomy direct "+root,()=>{const i=ids(project(root,1)),expected=tax.filter(e=>e.target===root),missing=expected.filter(e=>!i.has(e.source));assert(!missing.length,"missing "+missing.length+"/"+expected.length);return expected.length;});
+ for(const root of new Set(tax.map(e=>e.target))){
+ check("taxonomy lenses off "+root,()=>{const v=project(root,5,null,[],[],false);assert(v.nodes.length===1&&v.links.length===0,"lenses off leaks");});
+ check("taxonomy works hidden "+root,()=>{const v=project(root,1,null,[],[],true,true);const i=ids(v);assert(tax.filter(e=>e.target===root).every(e=>!i.has(e.source)),"excluded candidate works visible");});
+ }
+ for(const root of new Set(roles.map(e=>e.source)))check("author works hidden "+root,()=>{const v=project(root,2,null,[],[],true,true);const i=ids(v);assert(roles.filter(e=>e.source===root).every(e=>!i.has(e.target)),"excluded candidate works visible");});
  return {schema:"lot03-q7b-audit-v1",source_blob:sha,scope:"real Q7B logic in VM; no DOM, no GUI deployment",variant,checks,pass:checks.filter(c=>c.pass).length,fail:checks.filter(c=>!c.pass).length};
 }
