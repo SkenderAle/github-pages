@@ -129,7 +129,9 @@ writeFileSync("flaminio-a490-browser-report.json",JSON.stringify(report.a490,nul
 report.a530=JSON.parse(read(resolve(here,"LOTTO03_A530_GUIDE_INDICI_RISULTATI_2026-11-28.json"),"73575b3c03d8de2d49b0de2ce27754591ddffc9c"));
 const bindingsA560=JSON.parse(read(resolve(here,"LOTTO03_A540_BINDINGS_FONTI_500_2026-11-28.json"),"7cbf1832a202ed72eff5a609a964414e501c232e"));
 const homonymsA560=JSON.parse(read(resolve(here,"LOTTO03_A545_OMONIMIE_CONCORDANZE_2026-11-28.json"),"00649e08bf02b9a04c813c78bcddc17575dc1dcb"));
-try{report.a560=await auditDirectGuidesA560(bindingsA560,ledger03,homonymsA560);}catch(e){report.a560={status:"BLOCKED_DIRECT_GUIDE_AUDIT",error:String(e.stack||e)};}
+// Explicit manual invocation only for a fresh network audit; ordinary pushes reuse archived evidence.
+report.a560=process.env.FLAMINIO_A560_REFRESH==="1"?await auditDirectGuidesA560(bindingsA560,ledger03,homonymsA560):JSON.parse(read(resolve(here,"LOTTO03_A560_GUIDE_DIRETTE_RISULTATI_2026-11-28.json")));
+check("A560 archived evidence coverage",()=>{assert.equal(report.a560.records,156);assert.equal(report.a560.selected_urls,102);assert.equal(report.a560.successful_urls,102);assert.equal(report.a560.counts.HOLD_PRESERVED,5);});
 writeFileSync("flaminio-a560-direct-guide-report.json",JSON.stringify(report.a560,null,2)+"\n");
 writeFileSync("flaminio-a530-index-report.json",JSON.stringify(report.a530,null,2)+"\n");
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
