@@ -122,7 +122,7 @@ writeFileSync("flaminio-q7b-a440-report.json",JSON.stringify(report.q7b_a440,nul
 try{report.a470=auditLot03Closure(l25,a400,preview03,ledger03,doc03);}catch(e){report.a470={status:"FAIL",error:String(e.stack||e)};}
 writeFileSync("flaminio-a470-closure-report.json",JSON.stringify(report.a470,null,2)+"\n");
 check("A470 conservative closure screening",()=>assert.equal(report.a470.status,"PASS_SCREENING_NOT_SEMANTIC_CERTIFICATION"));
-try{report.a490=await auditBrowserLot03(a400);}catch(e){report.a490={status:"BLOCKED_BROWSER_EXECUTION",error:String(e.stack||e)};}
+try{report.a490=await auditBrowserLot03(a400,ledger03);}catch(e){report.a490={status:"BLOCKED_BROWSER_EXECUTION",error:String(e.stack||e)};}
 writeFileSync("flaminio-a490-browser-report.json",JSON.stringify(report.a490,null,2)+"\n");
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
