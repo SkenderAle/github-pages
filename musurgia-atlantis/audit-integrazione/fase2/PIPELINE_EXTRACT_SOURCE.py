@@ -10,6 +10,12 @@ REL="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 HEAD=["Compositore","Genere/Forma","Opus/Numero","Anno","Brano","Parte","Dettagli","Link spiegazione"]
 KEYS=["compositore","genere_forma_flaminio","numero_originale","anno","brano_originale","parte","dettagli_originali","link_spiegazione"]
 PIN="10dce565f52d94518ed4ae2df4f1b1707245e1592e1bac6f4a4b6d5e5374fba0"
+RECOVERED_PIN="b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3"
+RECOVERED_LINKED_DIGEST="63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca"
+META_KEYS=["id_sorgente","riga_excel","posizione_linkati","lotto","stato"]
+def linked_digest(rows):
+    payload=[[r["original_csv"][k] for k in KEYS+META_KEYS] for r in rows]
+    return hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def parse(path,pin,expected_rows,expected_linked):
@@ -58,6 +64,7 @@ def parse(path,pin,expected_rows,expected_linked):
     require(len(selected)==expected_linked,"Linked row count mismatch")
     return selected
 def verify_previous(rows,files):
+    covered=set()
     for path in files:
         if path.suffix==".csv":
             with path.open(encoding="utf-8-sig",newline="") as f: old=[{"original_csv":r,"position":int(r["posizione_linkati"])} for r in csv.DictReader(f)]
@@ -66,6 +73,8 @@ def verify_previous(rows,files):
             pos=r["position"]
             require(1<=pos<=len(rows),"Archived position out of range")
             require(rows[pos-1]["original_csv"]==r["original_csv"],"Archived RAW differs at rank "+str(pos))
+            covered.add(pos)
+    return covered
 def write_lot(rows,lot,out,source_digest):
     require(1<=lot<=(len(rows)+499)//500,"Invalid lot")
     start=(lot-1)*500;batch=rows[start:start+500]
@@ -91,10 +100,21 @@ def selftest():
         else: raise AssertionError("Overwrite not blocked")
     print("EXTRACTOR_SELFTEST PASS; synthetic fixture, not original source")
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--selftest",action="store_true");p.add_argument("--source",type=Path);p.add_argument("--lot",type=int);p.add_argument("--output",type=Path);p.add_argument("--previous",type=Path,nargs="+");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--selftest",action="store_true");p.add_argument("--source",type=Path);p.add_argument("--lot",type=int);p.add_argument("--output",type=Path);p.add_argument("--previous",type=Path,nargs="+");p.add_argument("--verify-only",action="store_true");a=p.parse_args()
     if a.selftest: selftest();return
-    require(a.source and a.lot and a.output and a.previous,"Source, lot, output and archived comparisons are required")
-    r=parse(a.source,PIN,52150,7412)
-    verify_previous(r,a.previous)
-    write_lot(r,a.lot,a.output,PIN)
+    require(a.source and a.previous,"Source and archived comparisons are required")
+    source_pin=hashlib.sha256(a.source.read_bytes()).hexdigest()
+    require(source_pin in (PIN,RECOVERED_PIN),"Unknown source binary; reconcile separately")
+    r=parse(a.source,source_pin,52150,7412)
+    if source_pin==RECOVERED_PIN:
+        require(linked_digest(r)==RECOVERED_LINKED_DIGEST,"Recovered source linked payload differs")
+    covered=verify_previous(r,a.previous)
+    require(set(range(1,1501))<=covered if source_pin==RECOVERED_PIN else bool(covered),"Recovered source requires all three archived lots")
+    if a.verify_only:
+        require(not a.lot and not a.output,"Verification cannot extract a lot")
+        print(json.dumps({"status":"VERIFIED_SOURCE_NOT_IMPORTED","source_sha256":source_pin,"linked_payload_sha256":linked_digest(r),"linked_rows":len(r),"archived_positions_verified":len(covered),"new_lot_extracted":False}))
+        return
+    require(a.lot and a.output,"Lot and output required")
+    require(set(range(1,(a.lot-1)*500+1))<=covered,"All prior RAW positions required")
+    write_lot(r,a.lot,a.output,source_pin)
 if __name__=="__main__": main()
