@@ -1,3 +1,4 @@
+import {applyA650} from "./APPLICA_A650_TASSONOMIA.mjs";
 import {auditDirectGuidesA560} from "./AUDIT_GUIDE_DIRETTE_A560.mjs";
 import {auditGuideIndexesA530} from "./AUDIT_GUIDE_LOTTO03_A530.mjs";
 import {auditBrowserLot03} from "./TEST_BROWSER_LOTTO03_A490.mjs";
@@ -142,6 +143,14 @@ const queries640={"coro-a-cappella":/cappella|coro senza accompagnamento/,"quart
 report.a640={status:"CANONICAL_NODE_CANDIDATE_SEARCH_NOT_ACTIVATED",facets:Object.entries(queries640).map(([key,re])=>({key,matches:concepts640.filter(n=>re.test(norm640(n.name))).map(n=>({id:n.id,name:n.name,category:n.category,subtype:n.subtype}))})),britten:a400.nodes.filter(n=>n.category==="opere"&&/folk\s*song|folk song|canzoni popolari/i.test(n.name??"")).map(n=>({id:n.id,name:n.name,authors:a400.links.filter(e=>e.target===n.id&&["compone","elabora_melodia_tradizionale"].includes(e.relation)).map(e=>e.source)}))};
 check("A640 vocal coverage and endpoints",()=>{assert.equal(vocal630.rows.length,149);assert.equal(new Set(vocal630.rows.map(r=>r.id)).size,149);assert.ok(vocal630.rows.every(r=>a400nodes.has(r.id)&&r.active===false));assert.ok(vocal630.rows.every(r=>r.facets.every(f=>Object.hasOwn(queries640,f))));});
 console.log("A640_RESULT "+JSON.stringify(report.a640));
+
+const overlay650=JSON.parse(readFileSync(resolve(here,"LOTTO03_A650_OVERLAY_TASSONOMICO_2026-11-28.json"),"utf8"));
+const before650=JSON.stringify(a400),g650=applyA650(a400,overlay650,"isolated-audit-preview");
+check("A650 reversible",()=>{assert.equal(applyA650(a400,overlay650,"off"),a400);assert.equal(JSON.stringify(a400),before650);});
+check("A650 counts",()=>{assert.equal(g650.nodes.length,a400.nodes.length+14);assert.equal(g650.links.length,a400.links.length+225);});
+for(const n of overlay650.nodes)check("A650 reachability "+n.id,()=>{const reached=new Set(projectForViewer(g650,{rootId:n.id,depth:1}).nodes.map(x=>x.id));assert.ok(overlay650.edges.filter(e=>e.target===n.id).every(e=>reached.has(e.source)));});
+for(const c of overlay650.collections)check("A650 collection "+c.id,()=>{const reached=new Set(projectForViewer(g650,{rootId:c.id,depth:1}).nodes.map(x=>x.id));assert.ok(c.members.every(x=>reached.has(x)));});
+report.a650={nodes:g650.nodes.length,links:g650.links.length,facets:overlay650.nodes.length,collections:overlay650.collections.length,status:"ISOLATED_PREVIEW"};
 
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
