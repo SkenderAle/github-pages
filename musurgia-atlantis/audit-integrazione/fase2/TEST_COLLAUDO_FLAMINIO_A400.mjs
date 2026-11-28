@@ -1,3 +1,4 @@
+import {auditLot03Closure} from "./AUDIT_CHIUSURA_LOTTO03_A470.mjs";
 import {auditQ7B} from "./TEST_Q7B_LOTTO03_A420.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
@@ -117,6 +118,9 @@ try{report.q7b=auditQ7B(a400,preview03);report.q7b.status=report.q7b.fail?"BLOCK
 writeFileSync("flaminio-q7b-a420-report.json",JSON.stringify(report.q7b,null,2)+"\n");
 try{const q=auditQ7B(a400,preview03,"A440");report.q7b_a440={...q,status:q.fail?"BLOCKED_Q7B_CANDIDATE":"PASS_LOGIC_ONLY_NOT_DEPLOYED"};const prior=new Map((report.q7b.checks||[]).map(c=>[c.name,c]));report.q7b_a440.regressions=q.checks.filter(c=>!c.pass&&prior.get(c.name)?.pass).map(c=>c.name);}catch(e){report.q7b_a440={status:"BLOCKED_Q7B_EXECUTION",error:String(e.stack||e)};}
 writeFileSync("flaminio-q7b-a440-report.json",JSON.stringify(report.q7b_a440,null,2)+"\n");
+try{report.a470=auditLot03Closure(l25,a400,preview03,ledger03,doc03);}catch(e){report.a470={status:"FAIL",error:String(e.stack||e)};}
+writeFileSync("flaminio-a470-closure-report.json",JSON.stringify(report.a470,null,2)+"\n");
+check("A470 conservative closure screening",()=>assert.equal(report.a470.status,"PASS_SCREENING_NOT_SEMANTIC_CERTIFICATION"));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
