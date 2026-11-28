@@ -8,7 +8,15 @@ export function candidateQ7BSource(src){
  const wrapper=`
 function rootedProjection(db){
  const view=rootedProjectionLegacyA440(db);
- if(state.comparison||!state.root||!state.lenses.size||Number(state.depth)<1||!state.cats.has("opere"))return view;
+ if(state.comparison||!state.root||!state.lenses.size||Number(state.depth)<1)return view;
+ // Preserve preexisting behavior and active trail, but do not display new Lot03 works
+ // as intermediate nodes under an explicit works-off filter in an unfocused view.
+ if(!state.cats.has("opere")){
+  if(state.focus&&state.focus!==state.root)return view;
+  const nodes=view.nodes.filter(n=>n.id===state.root||!(n.category==="opere"&&n.id.startsWith("flaminio_lot03::preview:"))),ids=new Set(nodes.map(n=>n.id));
+  const links=view.links.filter(e=>ids.has(e.source)&&ids.has(e.target)),parents=new Map([...view.parents||[]].filter(([id,p])=>ids.has(id)&&ids.has(p.from))),distance=new Map([...view.distance||[]].filter(([id])=>ids.has(id)));
+  return {...view,nodes,links,parents,distance};
+ }
  const person=db.nodes.find(n=>n.id===state.root&&n.category==="persone");
  if(person){
   const focused=state.focus&&state.focus!==person.id;
