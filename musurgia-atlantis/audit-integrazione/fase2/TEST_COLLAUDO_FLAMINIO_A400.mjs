@@ -134,6 +134,15 @@ report.a560=process.env.FLAMINIO_A560_REFRESH==="1"?await auditDirectGuidesA560(
 check("A560 archived evidence coverage",()=>{assert.equal(report.a560.records,156);assert.equal(report.a560.selected_urls,102);assert.equal(report.a560.successful_urls,102);assert.equal(report.a560.counts.HOLD_PRESERVED,5);});
 writeFileSync("flaminio-a560-direct-guide-report.json",JSON.stringify(report.a560,null,2)+"\n");
 writeFileSync("flaminio-a530-index-report.json",JSON.stringify(report.a530,null,2)+"\n");
+
+const vocal630=JSON.parse(read(resolve(here,"LOTTO03_A630_TASSONOMIA_VOCALE_149_2026-11-28.json"),"5b87f45ce2fb59cd0d97feabfacb27f2d45aa849"));
+const concepts640=a400.nodes.filter(n=>["generi_forme","strumenti","organici"].includes(n.category));
+const norm640=s=>String(s??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const queries640={"coro-a-cappella":/cappella|coro senza accompagnamento/,"quartetto-vocale-pianoforte":/quartetto vocal/,"coro-con-pianoforte-alternativo":/coro.*pianoforte|coral.*pianoforte/,"coro-orchestra":/coro.*orchestra|coral.*orchestra/,"coro-strumenti":/coro.*strument|coral.*accompagn/,"voce-pianoforte":/voce.*pianoforte|lied|lirica da camera/,"voce-strumento-obbligato-pianoforte":/voce.*obbligat|voce.*strument/,"elaborazione-canto-popolare":/popolar|folksong|volkslied/,"ciclo-vocale-pianoforte":/ciclo.*vocal|ciclo.*lied/,"te-deum":/te deum/,"requiem-non-liturgico":/requiem/,"ciclo-corale-natalizio":/natal|carol/};
+report.a640={status:"CANONICAL_NODE_CANDIDATE_SEARCH_NOT_ACTIVATED",facets:Object.entries(queries640).map(([key,re])=>({key,matches:concepts640.filter(n=>re.test(norm640(n.name))).map(n=>({id:n.id,name:n.name,category:n.category,subtype:n.subtype}))})),britten:a400.nodes.filter(n=>n.category==="opere"&&/folk\s*song|folk song|canzoni popolari/i.test(n.name??"")).map(n=>({id:n.id,name:n.name,authors:a400.links.filter(e=>e.target===n.id&&["compone","elabora_melodia_tradizionale"].includes(e.relation)).map(e=>e.source)}))};
+check("A640 vocal coverage and endpoints",()=>{assert.equal(vocal630.rows.length,149);assert.equal(new Set(vocal630.rows.map(r=>r.id)).size,149);assert.ok(vocal630.rows.every(r=>a400nodes.has(r.id)&&r.active===false));assert.ok(vocal630.rows.every(r=>r.facets.every(f=>Object.hasOwn(queries640,f))));});
+console.log("A640_RESULT "+JSON.stringify(report.a640));
+
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
