@@ -1,0 +1,98 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T05",
+  "family": "Suite, partita, danze, variazioni, ciaccona e passacaglia",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 410,
+  "candidates_with_prior_proposals": 258,
+  "routing_counts": {
+    "RELATED_STAGE_EXTRACT": 3,
+    "SUITE_CANDIDATE": 120,
+    "DANCE_CANDIDATE": 76,
+    "VARIATION": 81,
+    "CHORALE_VARIATION": 5,
+    "PARTITA_SUITE": 10,
+    "OTHER_GENRE": 77,
+    "PASSACAGLIA": 4,
+    "REVIEW_HEADING": 2,
+    "RELATED_COMPOSITE": 9,
+    "RELATED_THEME": 1,
+    "RELATED_MOVEMENT": 7,
+    "RELATED_DERIVATION": 8,
+    "RELATED_ALIAS": 3,
+    "CIACCONA": 3,
+    "REVIEW_SCOPE": 1
+  },
+  "manual_overrides": 138,
+  "hold_candidates": 6,
+  "overlap_T01_T04": 212,
+  "unique_new_routed_positions": 198,
+  "local_file": {
+    "name": "ATLANTIS_T05_AUDIT_SUITE_VARIAZIONI_410.json",
+    "sha256": "759e437800e2cc5ab728c0667f9709f34b4b8476b5c63a8532c1b24da1c346ee",
+    "bytes": 349668
+  },
+  "rules": [
+    "Suite and partita are not universal synonyms.",
+    "Dance as historical genre, stylistic character, title or movement must be distinguished.",
+    "Variation can be formal principle or independent genre; distinguish complete work and movement.",
+    "Ciaccona and passacaglia retain distinct historic names, not rigid universal bass-versus-harmony rule.",
+    "Do not assign from mixed headings alone; preserve derivations and prior holds."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 294,
+      "model": "BWV1004 partita, ciaccona finale as movement"
+    },
+    {
+      "positions": [
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "model": "chorale variations, not dance suite"
+    },
+    {
+      "position": 2502,
+      "model": "Cento partite sopra passacagli; variations on bass with ciaccona and corrente sections",
+      "sources": [
+        "https://www.flaminioonline.it/Guide/Frescobaldi/Frescobaldi-Partite229.html",
+        "https://www.sscm-jscm.org/jscm/v2/no1/silbiger.html"
+      ]
+    },
+    {
+      "position": 7151,
+      "model": "RV63 trio sonata and variation structure on Follia",
+      "source": "https://dspace.library.uvic.ca/bitstreams/37f47f5b-3312-44cf-be51-d2acc9c3e0d7/download"
+    },
+    {
+      "position": 4723,
+      "model": "K361 Gran Partita, serenade; not automatic suite classification"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 2677,
+    "denominator": 7412,
+    "percent": 21.81,
+    "measurement": "Weighted milestones; no double counting, not elapsed time or deployment coverage."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Lexical and prior-genre routing with targeted overrides and selected public sources, not exhaustive score analysis or source certification. Receipt only committed; local dossier supplied separately."
+}
