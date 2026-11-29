@@ -54,6 +54,8 @@ jobs:
       - name: Crosscheck T148 against 1500 archived RAW records (six literal fields)
         if: always()
         run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_T148_RAW_CROSSWALK.py
+      - name: Reuse pinned Bach and Beethoven cataloguing witnesses (advisory only)
+        run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_T148_ARCHIVED_EVIDENCE.py
       - name: Preserve reports even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
