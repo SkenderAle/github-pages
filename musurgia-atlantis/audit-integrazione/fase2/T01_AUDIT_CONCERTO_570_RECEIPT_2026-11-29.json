@@ -1,0 +1,91 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T01",
+  "family": "Concerto",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 570,
+  "candidates_with_prior_proposals": 476,
+  "routing_counts": {
+    "CONCERTO_CANDIDATE": 432,
+    "RELATED_CONCERTANTE": 113,
+    "OTHER_GENRE_OR_PRACTICE": 24,
+    "REVIEW_SCOPE": 1
+  },
+  "manual_scope_overrides": 12,
+  "local_file": {
+    "name": "ATLANTIS_T01_AUDIT_CONCERTO_570.json",
+    "sha256": "aafa93ef8ca5b0ab92ddeaa1f1d87c594985c6c42882db2a9fd5dfd9eeb147c3",
+    "bytes": 419229
+  },
+  "precedents": [
+    "AUDIT_ONTOLOGICO_CONCERTO_CROSSDB_2026-11-15.md",
+    "OVERLAY_FAMIGLIA_CONCERTO_CHECKPOINT25_2026-11-10.json"
+  ],
+  "rules": [
+    "One Concerto root; preserve historical models separately from soloist count, scoring, function, collection, arrangement and preservation.",
+    "Concerto grosso requires evidence of concertino-ripieno model, not soloist count alone; allow movement-scoped exception.",
+    "Concerto ripieno distinct from ripieno section; concerto da camera without separate ripieno; concerto per orchestra not automatically baroque ripieno.",
+    "Concerto di gruppo is contextual broad label, never automatic synonym.",
+    "Non-concerto concertante works and keyboard transcriptions use distinct typed relationships.",
+    "No automatic canonical merges or active edges."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 7271,
+      "author": "Vivaldi",
+      "catalogue": "RV 565",
+      "model": "concerto_grosso",
+      "scoring_facet": "due violini e violoncello",
+      "source": "https://imslp.org/wiki/Concerto_in_D_minor%2C_RV_565_(Vivaldi,_Antonio)"
+    },
+    {
+      "position": 7164,
+      "author": "Vivaldi",
+      "catalogue": "RV 159",
+      "model": "concerto_ripieno",
+      "local_facet": "concertino_locale",
+      "source": "https://www.flaminioonline.it/Guide/Vivaldi/Vivaldi-Concerto159.html"
+    },
+    {
+      "position": 7229,
+      "author": "Vivaldi",
+      "catalogue": "RV 534",
+      "facet": "due_solisti; concertino-ripieno attestato nella guida, modello storico da precisare",
+      "source": "https://www.flaminioonline.it/Guide/Vivaldi/Vivaldi-Concerto534.html"
+    },
+    {
+      "position": 7272,
+      "author": "Vivaldi",
+      "catalogue": "RV 580",
+      "facet": "quattro violini e violoncello; modello grosso da verificare"
+    },
+    {
+      "author": "Vivaldi",
+      "catalogue": "RV 578",
+      "status": "NOT_IN_SELECTED_CORPUS_BY_EXACT_CATALOGUE; check existing graph separately"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 570,
+    "denominator": 7412,
+    "percent": 20.38,
+    "measurement": "Weighted editorial milestone, no credit for prior partial stages beyond preaudit; not time or production coverage."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Keyword screening not exhaustive. Routing and targeted proposals not final certifications. Only audit receipt and rules committed; full per-record dossier attached separately."
+}
