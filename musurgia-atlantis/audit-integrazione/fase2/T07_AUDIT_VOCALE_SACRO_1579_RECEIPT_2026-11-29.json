@@ -1,0 +1,109 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T07",
+  "family": "Musica vocale sacra",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 1579,
+  "candidates_with_prior_proposals": 1330,
+  "routing_counts": {
+    "PROFANE_OR_SECULAR": 372,
+    "CANTICLE": 11,
+    "PSALM": 40,
+    "SACRED_CANTATA": 98,
+    "ORATORIO": 34,
+    "INSTRUMENTAL_CHORALE": 62,
+    "MASS": 47,
+    "MOTET": 264,
+    "PASSION": 2,
+    "CHORAL_SCOPE_REVIEW": 110,
+    "CANTATA_SCOPE_REVIEW": 140,
+    "REQUIEM": 18,
+    "SEQUENCE": 13,
+    "OTHER_GENRE": 9,
+    "SACRED_OTHER": 90,
+    "REQUIEM_NON_LITURGICAL": 1,
+    "HYMN": 80,
+    "REQUIEM_COMPOSITE": 1,
+    "ANTIPHON": 34,
+    "RESPONSORY": 3,
+    "MASS_SECTION": 5,
+    "RELATED_INSTRUMENTAL": 8,
+    "GRADUAL": 62,
+    "OFFERTORY": 48,
+    "VESPERS": 3,
+    "SPIRITUAL_MADRIGAL": 22,
+    "RELATED_COMPOSITE": 1,
+    "LITANY": 1
+  },
+  "manual_overrides": 50,
+  "hold_candidates": 82,
+  "overlap_T01_T06": 129,
+  "unique_new_routed_positions": 1450,
+  "local_file": {
+    "name": "ATLANTIS_T07_AUDIT_VOCALE_SACRO_1579.json",
+    "sha256": "833812a88e7a45a23ad83ab5429f07aaecf53572690cf2b303ce6df2b934bfe3",
+    "bytes": 1331281
+  },
+  "precedent": "AUDIT_FORME_VOCALI_SACRE_PROFANE_CROSSDB_2026-11-15.md",
+  "rules": [
+    "Separate genre, text, liturgical function and performing destination.",
+    "Mass, independent sections, nonliturgical memorial works and composite Requiem distinct.",
+    "Cantata and oratorio can be sacred or secular; no automatic inference from heading.",
+    "Chorale-derived instrumental pieces are not vocal works.",
+    "Preserve original records and prior HOLD; no automatic activation."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 1188,
+      "model": "Nonliturgical German Requiem",
+      "source": "https://www.henle.de/Ein-deutsches-Requiem-op.-45/HN-9029"
+    },
+    {
+      "position": 1405,
+      "model": "War Requiem Latin Mass with Owen poems",
+      "source": "https://www.brittenpearsarts.org/news/in-loving-memory-of-the-story-of-war-requiem-dedicatee-david-gill"
+    },
+    {
+      "positions": [
+        5213,
+        5214
+      ],
+      "model": "Offertories with Benedictus incipit, not Mass sections"
+    },
+    {
+      "position": 7228,
+      "model": "Independent Gloria setting"
+    },
+    {
+      "position": 275,
+      "model": "Christmas Oratorio composite, six cantatas"
+    },
+    {
+      "position": 6972,
+      "model": "Symphonic and psalm-text facets"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 4224,
+    "denominator": 7412,
+    "percent": 22.85,
+    "measurement": "Weighted milestones, not time or deployment; no double counting."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Broad lexical routing includes secular exclusions and ambiguous records, not exhaustive independent certification. Receipt only committed; local dossier supplied separately."
+}
