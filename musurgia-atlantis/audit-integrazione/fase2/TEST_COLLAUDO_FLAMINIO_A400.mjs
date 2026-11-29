@@ -1,3 +1,4 @@
+import {assembleLot,makeDocumentary,identitySuggestions,syntheticCatalogTest} from "./PIPELINE_GRAPH_ASSEMBLY.mjs";
 import {familyWorklist,compileReview,testReviewHistory} from "./PIPELINE_DECISION_HISTORY.mjs";
 import {testHandoff} from "./PIPELINE_HANDOFF.mjs";
 import {runBatch,writeBatch,testBatch} from "./PIPELINE_BATCH.mjs";
@@ -256,6 +257,21 @@ writeFileSync("audit-output/taxonomy-worklist-v16.json",JSON.stringify(work16,nu
 report.pipeline_v16_v17=work16.summary;
 report.pipeline_v18_selftest=testHandoff();
 console.log("WORKLIST_V16_V17 "+JSON.stringify(work16.summary));
+const raw19=rawV2,pack19={works:preview03.nodes.filter(n=>n.id.includes(":work:")),collections:preview03.nodes.filter(n=>n.id.includes(":collection:")),taxonomy:preview03.taxonomy_node_proposals,authorities:preview03.authority_proposals,edges:[...preview03.links,...preview03.external_edge_proposals,...preview03.taxonomy_hierarchy_proposals],reuses:preview03.documentary_reuse_proposals};
+const generic19=assembleLot({base:l25,lot:3,raw:raw19,ledger:ledger03,package:pack19,mode:"isolated-audit-preview"});
+check("V19 documentary reconstruction exact",()=>assert.deepEqual(makeDocumentary(3,raw19).nodes,doc03.nodes));
+check("V19 real lot equivalence",()=>{assert.deepEqual(generic19.graph.nodes,a400.nodes);assert.deepEqual(generic19.graph.links,a400.links);assert.equal(generic19.summary.records,500);assert.equal(generic19.summary.work_candidates,489);assert.equal(generic19.summary.holds,5);assert.equal(generic19.summary.reuses,6);assert.equal(assembleLot({base:l25,lot:3,raw:raw19}),l25);});
+const pending19=assembleLot({base:l25,lot:3,raw:raw19,mode:"isolated-audit-preview"});
+check("V19 RAW only mode never invents works",()=>{assert.equal(pending19.summary.pending,500);assert.equal(pending19.summary.added_nodes,500);assert.equal(pending19.summary.added_edges,0);assert.ok(pending19.contract.rows.every(r=>r.target===null));});
+check("V19 no unreviewed work import",()=>assert.throws(()=>assembleLot({base:l25,lot:3,raw:raw19,package:pack19,mode:"isolated-audit-preview"})));
+const hints20=identitySuggestions(l25,raw19),scale20=syntheticCatalogTest();
+check("V20 identity screening advisory",()=>{assert.equal(hints20.rows.length,500);assert.ok(hints20.rows.every(r=>r.automatic_merge===false));assert.equal(scale20.records,7412);assert.equal(scale20.links,0);});
+writeFileSync("audit-output/identity-suggestions-v20.json",JSON.stringify(hints20,null,2)+"\n");
+writeFileSync("audit-output/synthetic-catalog-v20.json",JSON.stringify(scale20,null,2)+"\n");
+report.pipeline_v19={...generic19.summary,raw_only:pending19.summary.pending,exact_replay:true};
+report.pipeline_v20={...hints20.summary,scale:scale20};
+console.log("GRAPH_V19 "+JSON.stringify(report.pipeline_v19));
+console.log("SCALE_V20 "+JSON.stringify(report.pipeline_v20));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
