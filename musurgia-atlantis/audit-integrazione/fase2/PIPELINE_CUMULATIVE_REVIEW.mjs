@@ -65,7 +65,7 @@ function fixture(lot){
  return {records:Array.from({length:n},(_,i)=>{const position=start+i,source_id="flaminio:excel:"+position;
  return {position,source_id,original_csv:{compositore:"Synthetic author",brano_originale:"Synthetic work "+position,genere_forma_flaminio:"Synthetic genre",numero_originale:"Op. "+Math.ceil(position/600)+" n. "+((position-1)%600+1),link_spiegazione:"https://www.flaminioonline.it/Guide/fixture-"+position+".html",id_sorgente:source_id,riga_excel:String(position),posizione_linkati:String(position),lotto:String(lot)}};})};
 }
-export function fullMusicalScale(){
+export function fullMusicalScale(withPayload=false){
  let graph={nodes:[],links:[],counts:{nodes:0,links:0}},lots=[],raws=[],known=new Set();
  const author="synthetic:author",genre="synthetic:genre";
  for(let lot=1;lot<=15;lot++){
@@ -88,7 +88,8 @@ export function fullMusicalScale(){
  assert.equal(new Set(graph.links.map(e=>JSON.stringify([e.source,e.target,e.relation]))).size,graph.links.length);
  assert.ok(graph.links.every(e=>e.active===false&&e.status==="PROPOSED_NOT_ACTIVE"));
  assert.equal(collections.summary.groups,13);assert.ok(collections.summary.cross_lot_groups>0);
- return {synthetic:true,lots:15,records:contract.rows.length,nodes:graph.nodes.length,links:graph.links.length,works:7412,collections:known.size,cross_lot_groups:collections.summary.cross_lot_groups,automatic_approvals:0,production_promotion:false};
+ const summary={synthetic:true,lots:15,records:contract.rows.length,nodes:graph.nodes.length,links:graph.links.length,works:7412,collections:known.size,cross_lot_groups:collections.summary.cross_lot_groups,automatic_approvals:0,production_promotion:false};
+ return withPayload?{summary,graph,contract}:summary;
 }
 export function testCumulative(){
  const raw=fixture(15),graph={nodes:[],links:[]},registry={rules:[{key:"test",dimension:"genere",field:"heading",pattern:"synthetic genre",target:"missing"}]};

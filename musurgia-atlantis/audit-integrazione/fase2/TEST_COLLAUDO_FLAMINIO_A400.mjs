@@ -1,3 +1,4 @@
+import {semanticAudit,collisionAudit,emptyRecordRegistry,recordDecisionCoverage,catalogPlan,testGuardedCatalog} from "./PIPELINE_GUARDED_CATALOG.mjs";
 import {draftLot,collectionCandidates,cumulativeTaxonomy,groupReview,fullMusicalScale,testCumulative} from "./PIPELINE_CUMULATIVE_REVIEW.mjs";
 import {inspectStructures,reconcileTaxonomy,makeReviewPackets,testStructuralReview} from "./PIPELINE_REVIEW_PACKETS.mjs";
 import {assembleLot,makeDocumentary,identitySuggestions,syntheticCatalogTest} from "./PIPELINE_GRAPH_ASSEMBLY.mjs";
@@ -288,13 +289,28 @@ console.log("STRUCTURE_V21 "+JSON.stringify(report.pipeline_v21));console.log("C
 check("V24 pending RAW rule hints remain unbound",()=>assert.ok(testCumulative()));
 const draft24=draftLot({spec:{lot:3,start:1001,end:1500,records:500},raw:raw19,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2});
 check("V24 real proposal replay",()=>assert.deepEqual(draft24.run.overlay,proposedV3));
-const collections25=collectionCandidates([{lot:2,raw:prevV2},{lot:3,raw:raw19}]),taxonomy26=cumulativeTaxonomy(batch13.runs,tax22),groups27=groupReview(batch13.runs),scale28=fullMusicalScale();
+const collections25=collectionCandidates([{lot:2,raw:prevV2},{lot:3,raw:raw19}]),taxonomy26=cumulativeTaxonomy(batch13.runs,tax22),groups27=groupReview(batch13.runs),payload28=fullMusicalScale(true),scale28=payload28.summary;
 check("V25 cross-lot collection evidence",()=>{assert.equal(collections25.summary.records,1000);assert.equal(collections25.summary.automatic_relations,0);});
 check("V26 exact facet conservation",()=>assert.equal(taxonomy26.summary.facets,work16.summary.facets));
 check("V27 signal conservation",()=>assert.equal(groups27.summary.signals,batch13.runs.reduce((n,r)=>n+r.reviewQueue.reduce((m,q)=>m+q.signals.length,0),0)));
 check("V28 full musical scale",()=>{assert.equal(scale28.records,7412);assert.equal(scale28.links,22236);assert.equal(scale28.production_promotion,false);});
 for(const [version,value] of [[24,draft24],[25,collections25],[26,taxonomy26],[27,groups27],[28,{summary:scale28}]]){
  report["pipeline_v"+version]=value.summary;writeFileSync("audit-output/cumulative-v"+version+".json",JSON.stringify(value,null,2)+"\n");console.log("CUMULATIVE_V"+version+" "+JSON.stringify(value.summary));
+}
+const semantics29=semanticAudit(g650),synthetic29=semanticAudit(payload28.graph);
+check("V29 full scale semantic audit",()=>{assert.equal(synthetic29.summary.issues,0);assert.equal(synthetic29.summary.cycle_blocked,0);assert.equal(synthetic29.summary.edges,22236);});
+const collisions30=collisionAudit(g650,[{lot:2,raw:prevV2},{lot:3,raw:raw19}]);
+check("V30 cumulative collision evidence",()=>{assert.equal(collisions30.summary.records,1000);assert.equal(collisions30.summary.automatic_merges,0);});
+const recordRegistry31=JSON.parse(readFileSync(resolve(here,"PIPELINE_RECORD_DECISIONS.json"),"utf8")),decisions31=recordDecisionCoverage(recordRegistry31,packets23);
+check("V31 record decisions fail closed",()=>{assert.ok(testGuardedCatalog(packets23.rows[0]));assert.equal(decisions31.summary.records,500);assert.equal(decisions31.summary.exact_decisions,0);assert.equal(decisions31.summary.registry_entries,0);});
+const plan33=catalogPlan({closedPrefix:2});
+check("V33 catalog stops at open lot",()=>{assert.equal(plan33.summary.blocked_lot,3);assert.equal(plan33.summary.locked_lots,12);assert.equal(plan33.summary.extraction_performed,false);});
+let browser32;try{browser32=await auditBrowserContract(payload28.graph,payload28.contract,{syntheticScale:true});}catch(e){browser32={status:"BLOCKED",error:String(e.stack||e)};}
+writeFileSync("audit-output/full-browser-v32.json",JSON.stringify(browser32,null,2)+"\n");
+const browserSummary32={synthetic:true,records:7412,status:browser32.status,reports:browser32.reports?.map(x=>({pass:x.pass,fail:x.fail,requested_size:x.requested_size,error:x.error})),production_promotion:false};
+check("V32 full synthetic Chromium source contract",()=>{assert.equal(browser32.status,"PASS_BROWSER_SMOKE_NOT_MANUAL_ACCEPTANCE");assert.equal(browser32.reports.length,2);assert.ok(browser32.reports.every(x=>x.fail===0&&x.pass>=7412));});
+for(const [v,value] of [[29,{summary:{...semantics29.summary,synthetic_issues:synthetic29.summary.issues,synthetic_cycle_blocked:synthetic29.summary.cycle_blocked},real:semantics29,synthetic:synthetic29}],[30,collisions30],[31,decisions31],[32,{summary:browserSummary32}],[33,plan33]]){
+ report["pipeline_v"+v]=value.summary;writeFileSync("audit-output/guarded-v"+v+".json",JSON.stringify(value,null,2)+"\n");console.log("GUARDED_V"+v+" "+JSON.stringify(value.summary));
 }
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}

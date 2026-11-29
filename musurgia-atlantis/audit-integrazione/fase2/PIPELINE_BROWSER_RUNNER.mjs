@@ -7,7 +7,7 @@ import {execFile} from "node:child_process";
 import {promisify} from "node:util";
 import {candidateQ7BSource} from "./Q7B_CORRETTIVO_TASSONOMIA_A440.mjs";
 const exec=promisify(execFile);
-export async function auditBrowserContract(db,ledger){
+export async function auditBrowserContract(db,ledger,{syntheticScale=false}={}){
  const dir=new URL("../",import.meta.url);
  const file="VISTA_DB_FEDERATO_Q7B_CANDIDATO_2026-11-28.html";
  const raw=readFileSync(new URL(file,dir)),sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
@@ -22,6 +22,13 @@ export async function auditBrowserContract(db,ledger){
  html=html.replace(load,'const db=await (await fetch("/audit-graph.json")).json();state.db=db;const sourceLedger=await (await fetch("/audit-ledger.json")).json();sourceDataA510=buildSourceIndexA510(db,sourceLedger);sourcePanelA510=mountSourcePanelA510(document.querySelector("main aside"),sourceDataA510,selectRoot);');
  html=html.replace("function showNode(n){","let sourceDataA510,sourcePanelA510;\nfunction showNode(n){");
  html=html.replace('const h=$("detail");h.replaceChildren();\n h.append(make("p",workDisplay(n)','const h=$("detail");h.replaceChildren();if(sourceDataA510)appendSourceLinksA510(h,n,sourceDataA510,id=>sourcePanelA510.showById(id));\n h.append(make("p",workDisplay(n)');
+ if(syntheticScale){
+  if(ledger.rows.length!==7412||db.nodes.length!==14839||db.links.length!==22236)throw Error("Synthetic scale input mismatch");
+  const check='if(db.flaminio_records.length!==500||db.counts.orphan_links!==0)throw Error("Integrità non confermata: lotto o archi incompleti");';
+  if(!html.includes(check))throw Error("synthetic integrity anchor");
+  html=html.replace(check,'if(sourceLedger.rows.length!==7412||db.nodes.length!==14839||db.links.length!==22236)throw Error("Synthetic scale integrity");');
+  html=html.replace('status("500/500 schede · "+db.counts.integrated_people+" identità Mundi–Atlantis · "+db.counts.nodes+" nodi · "+db.counts.links+" archi");','status("SYNTHETIC AUDIT ONLY · "+sourceLedger.rows.length+" schede · "+db.nodes.length+" nodi · "+db.links.length+" archi");');
+ }
  const anchor=" showNebula();\n}catch(e){";
  if(!html.includes(anchor))throw Error("startup anchor");
  html=html.replace(anchor,` showNebula();
@@ -58,7 +65,7 @@ export async function auditBrowserContract(db,ledger){
  const url="http://127.0.0.1:"+server.address().port+"/",reports=[];
  for(const size of ["1280,800","390,844"]){
   try{
-   const {stdout}=await exec(bin,["--headless","--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--window-size="+size,"--virtual-time-budget=20000","--dump-dom",url],{timeout:90000,maxBuffer:16*1024*1024});
+   const {stdout}=await exec(bin,["--headless","--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--window-size="+size,"--virtual-time-budget="+(syntheticScale?30000:20000),"--dump-dom",url],{timeout:syntheticScale?150000:90000,maxBuffer:32*1024*1024});
    const m=stdout.match(/<pre id="audit-browser-a490">([\s\S]*?)<\/pre>/);
    if(!m)throw Error("Browser report absent: "+(stdout.match(/id="loadStatus"[^>]*>([^<]*)/)?.[1]||"unknown"));
    const decode=x=>x.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
