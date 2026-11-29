@@ -1,0 +1,101 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T03",
+  "family": "Musica da camera",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 1366,
+  "candidates_with_prior_proposals": 969,
+  "routing_counts": {
+    "INSTRUMENTAL_CHAMBER_CANDIDATE": 871,
+    "RELATED_ORCHESTRAL": 68,
+    "RELATED_TEXTURE": 1,
+    "VOCAL_SCOPE_REVIEW": 238,
+    "RELATED_SOLO": 82,
+    "KEYBOARD_DUET_CANDIDATE": 50,
+    "REVIEW_SCOPE": 3,
+    "RELATED_CHORAL": 43,
+    "RELATED_CONCERTANTE": 7,
+    "RELATED_LARGE_ENSEMBLE": 2,
+    "REVIEW_VERSION": 1
+  },
+  "hold_candidates": 15,
+  "overlap_T01_T02": 408,
+  "unique_new_routed_positions": 958,
+  "local_file": {
+    "name": "ATLANTIS_T03_AUDIT_CAMERA_1366.json",
+    "sha256": "70b41d1ca5babb5f9faa3af7f7e06804c1ba8f1ba27a23864976c67b81c2eac9",
+    "bytes": 1221264
+  },
+  "precedents": [
+    "AUDIT_SONATA_MUSICA_CAMERA_CROSSDB_2026-11-15.md",
+    "AUDIT_SONATA_RACCORDI_OPERATIVI_2026-11-16.md",
+    "AUDIT_SONATA_GABRIELI_CORREZIONE_2026-11-24.md"
+  ],
+  "rules": [
+    "Chamber music is a repertoire/practice family, not a single form.",
+    "Ensemble labels, number of independent parts, instruments and performers are distinct; continuo does not fix number of performers.",
+    "Keyboard four hands: one instrument, two performers; distinguish two pianos and solo keyboard.",
+    "Distinguish solo voices, chamber vocal music, chorus and instrumental chamber music.",
+    "Distinguish chamber orchestra, concertante ensemble, mixed and variable versions; retain original genre and sources.",
+    "No automatic canonical merge or active edges."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 1081,
+      "model": "Bottesini Gran Duo Concertante; violin, double bass and piano as documented, no automatic inference of two players"
+    },
+    {
+      "position": 4256,
+      "model": "Messiaen mixed quartet",
+      "source": "https://resources.ircam.fr/en/work/quatuor-pour-la-fin-du-temps"
+    },
+    {
+      "position": 6312,
+      "model": "Schubert Grand Duo four hands"
+    },
+    {
+      "positions": [
+        3027,
+        3028,
+        3029,
+        3030,
+        3031,
+        3032,
+        3033
+      ],
+      "model": "Hindemith Kammermusik concertante; preserve concertistic identity"
+    },
+    {
+      "position": 6624,
+      "model": "Shostakovich string octet or string orchestra; version review"
+    },
+    {
+      "position": 6801,
+      "model": "Strauss 23 solo strings; separate septet realization by Rudolf Leopold",
+      "source": "https://www.boosey.com/teaching/sheet-music/Metamorphosen-String-Ensemble/101616"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 1982,
+    "denominator": 7412,
+    "percent": 21.34,
+    "measurement": "Weighted editorial milestones, not time or deployed coverage; no double counting across families."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Lexical and heuristic scoring routing with selected targeted checks; not exhaustive or individually certified. Receipt only committed; local dossier supplied separately."
+}
