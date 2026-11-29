@@ -1,0 +1,108 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T06",
+  "family": "Contrappunto, fuga, canone, ricercare, fantasia, toccata, preludio e invenzione",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 264,
+  "candidates_with_prior_proposals": 161,
+  "routing_counts": {
+    "FANTASIA": 43,
+    "CHORALE_COUNTERPOINT": 4,
+    "COMPOSITE_CONTRAPUNTAL": 49,
+    "RELATED_COMPOSITE": 4,
+    "CHORALE_PRELUDE": 30,
+    "FUGUE": 7,
+    "PRELUDE": 44,
+    "TOCCATA": 11,
+    "CANON": 16,
+    "RELATED_ALIAS": 6,
+    "RICERCARE": 2,
+    "RELATED_PROCEDURE": 3,
+    "RELATED_DERIVATION": 6,
+    "OTHER_GENRE": 39
+  },
+  "manual_overrides": 39,
+  "hold_candidates": 13,
+  "hold_positions": [
+    230,
+    308,
+    309,
+    342,
+    344,
+    348,
+    351,
+    352,
+    353,
+    354,
+    369,
+    370,
+    4739
+  ],
+  "overlap_T01_T05": 167,
+  "unique_new_routed_positions": 97,
+  "local_file": {
+    "name": "ATLANTIS_T06_AUDIT_CONTRAPPUNTO_264.json",
+    "sha256": "d49597bbf27a606128b3c8b907cd733cd27a36fec6f24bceb37e0c5849a17858",
+    "bytes": 229612
+  },
+  "rules": [
+    "Contrappunto as cross-cutting technique; not a single genre.",
+    "Fugue, canon and ricercar: distinguish work, movement, procedure and collection.",
+    "Fantasia, toccata, prelude and invention do not automatically imply counterpoint.",
+    "Preserve versions, derivations, attribution and membership; no automatic approval."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 249,
+      "model": "Musical Offering: ricercars, canons and trio sonata",
+      "source": "https://www.barenreiter.us/products/bach-musical-offering-bwv-1079-barenreiter"
+    },
+    {
+      "positions": [
+        351,
+        352,
+        353,
+        354
+      ],
+      "model": "Four represented members of BWV 553–560, disputed attribution",
+      "source": "https://imslp.org/wiki/8_Short_Preludes_and_Fugues%2C_BWV_553-560_%28Bach%2C_Johann_Sebastian%29"
+    },
+    {
+      "position": 4739,
+      "model": "K404a Bach-based arrangements and preludes, disputed attribution",
+      "source": "https://sllmf.org/archive/notes_for_486.html"
+    },
+    {
+      "positions": [
+        2014,
+        2015,
+        2034
+      ],
+      "model": "Dallapiccola contrapuntal and canonic procedures distinguished from genres",
+      "source": "https://centrostudidallapiccola.it/composizioni/"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 2774,
+    "denominator": 7412,
+    "percent": 21.87,
+    "measurement": "Weighted milestones, no double counting; not time or deployment coverage."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Lexical and prior-genre routing with targeted overrides; not exhaustive score analysis or source certification. No explicit invention candidate in selected corpus. Receipt only committed; full dossier local."
+}
