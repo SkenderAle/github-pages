@@ -1,3 +1,5 @@
+import {taxonomyExchange,importTaxonomy,reviewRegression,progressReport,renderReviewHTML,testReviewBrowser,testTaxExchange} from "./PIPELINE_REVIEW_CONSOLE.mjs";
+import {mkdirSync as mkdirConsole} from "node:fs";
 import {composerDossiers,taxonomyPrecedents,exceptionQueue,exportExchange,importExchange,testExchange,benchmarkWorkbench} from "./PIPELINE_EDITORIAL_WORKBENCH.mjs";
 import {semanticAudit,collisionAudit,emptyRecordRegistry,recordDecisionCoverage,catalogPlan,testGuardedCatalog} from "./PIPELINE_GUARDED_CATALOG.mjs";
 import {draftLot,collectionCandidates,cumulativeTaxonomy,groupReview,fullMusicalScale,testCumulative} from "./PIPELINE_CUMULATIVE_REVIEW.mjs";
@@ -324,6 +326,21 @@ check("V38 deterministic editorial benchmarks",()=>{assert.equal(bench38.summary
 for(const [v,value] of [[34,dossiers34],[35,precedents35],[36,exceptions36],[37,{summary:import37.summary,template:exchange37}],[38,bench38]]){
  report["pipeline_v"+v]=value.summary;writeFileSync("audit-output/editorial-v"+v+".json",JSON.stringify(value,null,2)+"\n");console.log("EDITORIAL_V"+v+" "+JSON.stringify(value.summary));
 }
+const set40=batch13.runs.find(r=>r.lot===3).overlay,tax40=taxonomyExchange(set40,registry17),import40=importTaxonomy(set40,registry17,tax40,tax40);
+check("V40 individual taxonomy exchange",()=>{assert.ok(testTaxExchange(set40,registry17,g650));assert.equal(import40.summary.imported,0);});
+const regression41=reviewRegression(g650,structuredClone(g650));
+check("V41 review regression baseline",()=>{assert.equal(regression41.new_issues,0);assert.equal(regression41.preserved_nodes,g650.nodes.length);});
+const resume42=JSON.parse(readFileSync("audit-output/source-resume-v15.json","utf8")),progress42=progressReport({packets:packets23,recordTemplate:exchange37,taxTemplate:tax40,source:resume42,dossiers:dossiers34,exceptions:exceptions36,plan:plan33});
+check("V42 honest progress",()=>{assert.equal(progress42.summary.records,500);assert.equal(progress42.summary.proposal_pending,118);assert.equal(progress42.summary.record_pending,500);assert.equal(progress42.summary.source_urls_pending,219);assert.equal(progress42.next_lot_allowed,false);});
+const bundle43="audit-output/review-console-v43";mkdirConsole(bundle43,{recursive:true});
+for(const [name,value] of Object.entries({"packets":packets23,"proposal-set":set40,"record-template":exchange37,"taxonomy-template":tax40,"progress":progress42}))writeFileSync(bundle43+"/"+name+".json",JSON.stringify(value,null,2)+"\n");
+writeFileSync(bundle43+"/index.html",renderReviewHTML({packets:packets23,recordTemplate:exchange37,taxTemplate:tax40,progress:progress42}));
+const reports39=await testReviewBrowser(bundle43+"/index.html");
+report.pipeline_v39={records:packets23.rows.length,proposals:tax40.rows.length,browser:reports39,production_promotion:false};
+report.pipeline_v40=import40.summary;report.pipeline_v41=regression41;report.pipeline_v42=progress42.summary;
+report.pipeline_v43={bundle_files:6,blocked_lot:plan33.summary.blocked_lot,next_lot_allowed:false,production_promotion:false};
+for(let v=39;v<=43;v++)console.log("CONSOLE_V"+v+" "+JSON.stringify(report["pipeline_v"+v]));
+check("V39 browser review interface",()=>assert.ok(reports39.length===2&&reports39.every(r=>r.pass)));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";

@@ -35,5 +35,10 @@ gates.push({name:"V35 advisory taxonomy precedents",pass:r.pipeline_v35?.proposa
 gates.push({name:"V36 exception and HOLD preservation",pass:r.pipeline_v36?.records===500&&r.pipeline_v36?.holds===5&&r.pipeline_v36?.automatic_resolutions===0});
 gates.push({name:"V37 bound review exchange",pass:r.pipeline_v37?.records===500&&r.pipeline_v37?.imported===0&&r.pipeline_v37?.automatic_approvals===0});
 gates.push({name:"V38 deterministic workbench benchmark",pass:r.pipeline_v38?.records===500&&r.pipeline_v38?.stages===4&&r.pipeline_v38?.deterministic===true&&r.pipeline_v38?.production_promotion===false});
+gates.push({name:"V39 offline review console Chromium",pass:r.pipeline_v39?.records===500&&r.pipeline_v39?.proposals===118&&r.pipeline_v39?.browser?.length===2&&r.pipeline_v39.browser.every(x=>x.pass)});
+gates.push({name:"V40 individual taxonomy review exchange",pass:r.pipeline_v40?.proposals===118&&r.pipeline_v40?.imported===0&&r.pipeline_v40?.automatic_approvals===0});
+gates.push({name:"V41 semantic regression check",pass:r.pipeline_v41?.preserved_nodes===4905&&r.pipeline_v41?.preserved_edges===11159&&r.pipeline_v41?.new_issues===0});
+gates.push({name:"V42 factual editorial progress",pass:r.pipeline_v42?.record_pending===500&&r.pipeline_v42?.proposal_pending===118&&r.pipeline_v42?.source_urls_pending===219});
+gates.push({name:"V43 isolated review bundle",pass:r.pipeline_v43?.bundle_files===6&&r.pipeline_v43?.blocked_lot===3&&r.pipeline_v43?.next_lot_allowed===false&&r.pipeline_v43?.production_promotion===false});
 const result={schema:"atlantis-gate-v1",gates,technical_pass:gates.every(g=>g.pass),source_coverage:s,lot_status:"OPEN",manual_acceptance_required:true,production_promotion:false};
 mkdirSync("audit-output",{recursive:true});writeFileSync("audit-output/gate.json",JSON.stringify(result,null,2)+"\n");console.log("GATE_RESULT "+JSON.stringify(result));if(!result.technical_pass)process.exitCode=1;
