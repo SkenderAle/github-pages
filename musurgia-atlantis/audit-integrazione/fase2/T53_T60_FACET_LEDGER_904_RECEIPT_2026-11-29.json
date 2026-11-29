@@ -1,0 +1,119 @@
+{
+  "schema": "atlantis-taxonomy-facet-ledger-receipt-v1",
+  "audits": [
+    "T53",
+    "T54",
+    "T55",
+    "T56",
+    "T57",
+    "T58",
+    "T59",
+    "T60"
+  ],
+  "scope": "AUDIT_ONLY",
+  "base_sha256": "1b7c4b1c3a5c89909c879ae3393ed8ea19f41d172f5f5745cf71550e006000c0",
+  "prior_review_sha256": [
+    "06e41fee2806951c1f485578447b5de5dd7543692ca3e410b8aa48e8c8153f23",
+    "bbb7c5d27f8b9ab80334329db5e9c610e389dd77e8b3fc372602179285505f73"
+  ],
+  "records": 7412,
+  "new_records_with_reviewed_facets": 904,
+  "groups": [
+    {
+      "audit": "T53",
+      "author": "Domenico Scarlatti",
+      "count": 64,
+      "positions": "5866-5929",
+      "source": "https://github.com/scarlatti/sonatas-catalog/blob/main/catalog.csv",
+      "method": "Exact K and key concordance"
+    },
+    {
+      "audit": "T54",
+      "author": "Mozart",
+      "count": 117,
+      "positions": "4619-4620,4622-4636,4638-4644,4670-4677,4680-4681,4683-4684,4689,4691-4711,4742-4770,4779-4782,4784,4786-4796,4809-4813,4815-4823",
+      "source": "https://www.wolfgang-amadeus.at/en/musical_works_of_Mozart",
+      "method": "Historical K number, title genre and general scoring; not updated KV 2024 or complete orchestration"
+    },
+    {
+      "audit": "T55",
+      "author": "Haydn",
+      "count": 91,
+      "positions": "2680-2689,2691-2735,2740-2761,2772-2774,2776-2786",
+      "source": "https://imslp.org/wiki/List_of_works_by_Joseph_Haydn",
+      "method": "Hoboken group and general scoring only"
+    },
+    {
+      "audit": "T56",
+      "author": "Marenzio",
+      "count": 361,
+      "positions": "3667-3671,3673-3739,3741-3742,3744-3748,3750,3752,3755-3761,3764,3767-3771,3774-3778,3780-3788,3790-3808,3810-3824,3826-3842,3844-3858,3860-3915,3927-3959,3961,3963-3969,3979-3985,3987-3989,3991-3993,3995-3997,3999-4001,4003-4073",
+      "source": "https://www.flaminioonline.it/Guide/Marenzio-Guide.html",
+      "method": "Same-provider index book/member/genre/voice count; not independent incipit identity or guide certification"
+    },
+    {
+      "audit": "T57",
+      "author": "Monteverdi",
+      "count": 271,
+      "positions": "4298-4307,4309-4383,4385-4389,4391-4405,4407-4433,4435-4445,4447-4501,4515-4519,4521-4529,4531-4559,4562-4565,4567-4592",
+      "source": "https://imslp.org/wiki/List_of_compositions_by_Claudio_Monteverdi",
+      "method": "SV range collection membership, selected homogeneous genre and nominal voicing only"
+    }
+  ],
+  "T58_exclusions": [
+    2690,
+    2739,
+    2771,
+    3960,
+    3962,
+    4682
+  ],
+  "T59_new_facet_counts": {
+    "genre": 761,
+    "organico_generale": 748,
+    "raccolta_versione": 632,
+    "identita_catalografica": 181
+  },
+  "new_full_core": 181,
+  "cumulative_core": 292,
+  "old_core": 111,
+  "cumulative_facet_checks": 2655,
+  "holds_preserved": 699,
+  "holds_released": 0,
+  "full_record_acceptances": 0,
+  "canonical_approvals": 0,
+  "active_records": 0,
+  "production_promotion": false,
+  "lot03_closed": false,
+  "T60_files": [
+    {
+      "name": "ATLANTIS_T53-T60_LEDGER.json",
+      "bytes": 910913,
+      "sha256": "9917974649b460fe9484c2f406ce430f5f09b5041382419cac76ae2f183c6dc0"
+    },
+    {
+      "name": "ATLANTIS_T53-T60_MACROBLOCCO.zip",
+      "bytes": 48503,
+      "sha256": "855ea2bcae141c584326fe3f8c217b442c141c9e6bee2f03a537a12394249884"
+    }
+  ],
+  "progress": {
+    "policy": "Granular refinement within unchanged 25-point validation phase. Five equal subweights; same denominator 7412 each; no double counting. Distinct facet-level concordances, not full validation.",
+    "preaudit": 20,
+    "routing": 5,
+    "facet_weights": {
+      "genre": 5,
+      "organico_generale": 5,
+      "identita_catalografica": 5,
+      "raccolta_versione": 5,
+      "individual_guide_and_editorial_acceptance": 5
+    },
+    "identity": 20,
+    "staging": 20,
+    "gui": 10,
+    "prior_reexpressed": 25.22463572584997,
+    "current": 26.791014570966002,
+    "increment_new_work": 1.566378845116028
+  },
+  "limitations": "Receipt only in repository; reproducible script and full ledger in local archive. Facet reviews use group concordance and preserve holds; no individual guide screening or formal approvals."
+}
