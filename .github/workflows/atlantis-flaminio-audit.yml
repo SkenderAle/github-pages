@@ -46,6 +46,11 @@ jobs:
       - name: Reconcile T148 historical index and generate guarded cohort queue
         if: always()
         run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_T148_HANDOFF.py audit-output/t148-handoff
+      - name: Optional private T148 evidence reconciliation (no publication)
+        if: always()
+        env:
+          ATLANTIS_PRIVATE_INPUT_URL: ${{ secrets.ATLANTIS_PRIVATE_INPUT_URL }}
+        run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_T148_PRIVATE_INPUT.py
       - name: Preserve reports even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
