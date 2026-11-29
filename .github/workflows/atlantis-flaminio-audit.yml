@@ -30,7 +30,7 @@ jobs:
       - name: Incremental source screening offline tests and dry run
         run: |
           python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_SOURCE_CHECKPOINT.py --selftest
-          python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_SOURCE_CHECKPOINT.py --manifest musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT03_MANIFEST.json --plan audit-output/plan.json --tranche 1
+          python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_SOURCE_CHECKPOINT.py --manifest musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT03_MANIFEST.json --plan audit-output/plan.json --tranche 1 --output audit-output/source-resume-v15.json
       - name: Baseline regression
         run: node musurgia-atlantis/audit-integrazione/TEST_COLLAUDO_Q5_HEAD_2026-11-28.mjs
       - name: Full payload integration

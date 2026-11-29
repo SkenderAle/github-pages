@@ -30,6 +30,76 @@ def plan_remaining(bindings,prior):
     seen={p["url"] for report in prior for p in report["pages"] if p.get("http")==200}
     require(seen<=urls,"Unknown archived URL")
     return sorted(urls-seen)
+# V15: verified archival accounting and resumable, offline-only planning.
+# Each successful URL is accountable for every associated source row.
+def verified_coverage(bindings,prior):
+    expected={}
+    ids={}
+    for r in bindings["rows"]:
+        sid=r["source_id"];u=r["url"]
+        require(sid not in ids,"Duplicate binding "+sid)
+        ids[sid]=r;expected.setdefault(u,set()).add(sid)
+    successful=set();covered=set();failed=set()
+    valid_status={"TITLE_PRESENT_IN_GUIDE_REVIEW_SCOPE","GUIDE_CONTENT_SCOPE_REVIEW","HOLD_PRESERVED"}
+    for report in prior:
+        require(report["status"]=="DIRECT_GUIDE_SCREENING_NOT_IDENTITY_CERTIFICATION","Invalid report status")
+        require(report["records"]==len(report["rows"]) and report["selected_urls"]==len(report["pages"]),"Report count mismatch")
+        pages={p["url"]:p for p in report["pages"]}
+        require(len(pages)==len(report["pages"]),"Duplicate page in report")
+        require(report["successful_urls"]==sum(p.get("http")==200 for p in pages.values()),"Success count mismatch")
+        rows={}
+        for row in report["rows"]:
+            sid=row["source_id"];u=row["url"]
+            require(sid in ids and ids[sid]["url"]==u and u in pages,"Unexpected source row")
+            require(row["disposition"]==ids[sid]["disposition"] and row["guide_scope"]==ids[sid]["guide_scope"],"Changed source disposition or scope")
+            require(row.get("manual_identity") is False,"Screening is not identity acceptance")
+            per=rows.setdefault(u,{})
+            require(sid not in per,"Duplicate source row in checkpoint")
+            per[sid]=row
+        for u,page in pages.items():
+            require(u in expected and set(rows.get(u,{}))==expected[u],"Incomplete or unknown guide coverage "+u)
+            require(page["rows"]==len(expected[u]),"Page row count mismatch")
+            if page.get("http")==200:
+                require(page.get("final_url")==u,"Unexpected final URL")
+                require(u not in successful,"Duplicate successful URL "+u)
+                for sid,row in rows[u].items():
+                    require(row["status"] in valid_status,"Invalid successful screening state")
+                    require((row["status"]=="HOLD_PRESERVED")== (ids[sid]["disposition"]=="HOLD"),"HOLD status mismatch")
+                successful.add(u);covered.update(expected[u]);failed.discard(u)
+            else:
+                require(u not in successful,"Failed attempt after archived success")
+                require(all(row["status"]=="FETCH_FAILED_NOT_VERIFIED" for row in rows[u].values()),"Failed request claimed verified")
+                failed.add(u)
+    return {"total_urls":len(expected),"total_records":len(ids),"checked_urls":len(successful),"checked_records":len(covered),"pending_urls":sorted(set(expected)-successful),"pending_records":len(ids)-len(covered),"failed_pending_urls":sorted(failed),"covered_source_ids":sorted(covered)}
+def resume_report(manifest,bindings,ledger,prior,plan):
+    coverage=verified_coverage(bindings,prior)
+    require(coverage["total_urls"]==manifest["urls"] and coverage["total_records"]==manifest["records"],"Manifest totals differ")
+    lm={r["source_id"]:r for r in ledger["rows"]}
+    require(len(lm)==len(ledger["rows"])==manifest["records"],"Ledger size")
+    require(all(lm.get(r["source_id"],{}).get("provenance",{}).get("link_spiegazione")==r["url"] and lm[r["source_id"]]["disposition"]==r["disposition"] for r in bindings["rows"]),"Ledger mismatch")
+    limit=manifest["network"]["maxPerTranche"]
+    require(type(limit) is int and 1<=limit<=60,"Invalid tranche limit")
+    pending=coverage["pending_urls"]
+    tranches=[{"number":i//limit+1,"urls":pending[i:i+limit]} for i in range(0,len(pending),limit)]
+    require(plan=={"lot":manifest["lot"],"tranches":tranches},"Stale or altered preflight plan")
+    return {"schema":"atlantis-source-resume-v1","lot":manifest["lot"],"manifest_digest":digest(manifest),"plan_digest":digest(plan),"archive_digests":[digest(p) for p in prior],**coverage,"tranches":[{"number":t["number"],"count":len(t["urls"]),"digest":digest(t["urls"])} for t in tranches],"network":"OFFLINE_ONLY","identity_certification":False,"next_lot_allowed":False}
+def test_resume():
+    u="https://"+HOST+"/Guide/Test.html";v="https://"+HOST+"/Guide/Other.html"
+    b={"rows":[{"source_id":s,"url":x,"disposition":"HOLD" if s=="a" else "IDENTITY_CANDIDATE","guide_scope":"fixture"} for s,x in [("a",u),("b",u),("c",v)]]}
+    def report(url,success):
+        rows=[{**r,"manual_identity":False,"status":("HOLD_PRESERVED" if r["disposition"]=="HOLD" else "TITLE_PRESENT_IN_GUIDE_REVIEW_SCOPE") if success else "FETCH_FAILED_NOT_VERIFIED"} for r in b["rows"] if r["url"]==url]
+        page={"url":url,"rows":len(rows),**({"http":200,"final_url":url} if success else {"error":"fixture"})}
+        return {"status":"DIRECT_GUIDE_SCREENING_NOT_IDENTITY_CERTIFICATION","records":len(rows),"selected_urls":1,"successful_urls":int(success),"pages":[page],"rows":rows}
+    f=report(u,False);s=report(u,True);t=report(v,True)
+    require(verified_coverage(b,[f])["pending_records"]==3,"Failure must stay pending")
+    require(verified_coverage(b,[f,s])["pending_urls"]==[v],"Successful retry covers shared rows")
+    require(verified_coverage(b,[f,s,t])["pending_records"]==0,"Complete coverage")
+    broken={**s,"rows":s["rows"][:1],"records":1}
+    for reports in ([s,s],[broken],[s,f],[{**s,"rows":[{**s["rows"][0],"manual_identity":True},s["rows"][1]]}]):
+        try: verified_coverage(b,reports)
+        except ValueError: pass
+        else: raise AssertionError("Invalid checkpoint accepted")
+    print("SOURCE_RESUME_SELFTEST PASS")
 class Text(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True);self.skip=0;self.title=False;self.head=[];self.body=[]
@@ -84,11 +154,16 @@ def robots(urls):
     return "checked",max([0]+[v for v in delays if v]+[r.seconds/r.requests for r in rates if r and r.requests])
 def run(directory,manifest,plan,policy,out,tranche,execute=False):
     b=pinned(directory,manifest["bindings"]);l=pinned(directory,manifest["ledger"]);prior=[pinned(directory,p) for p in manifest["prior"]]
-    remaining=plan_remaining(b,prior);require(plan["lot"]==manifest["lot"],"Lot mismatch")
+    resume=resume_report(manifest,b,l,prior,plan)
+    remaining=resume["pending_urls"];require(plan["lot"]==manifest["lot"],"Lot mismatch")
     flat=[u for t in plan["tranches"] for u in t["urls"]];require(flat==remaining,"Stale or altered plan")
     require(1<=tranche<=len(plan["tranches"]),"Invalid tranche");urls=plan["tranches"][tranche-1]["urls"]
     info=dict(lot=manifest["lot"],tranche=tranche,selected_urls=len(urls),plan_digest=digest(plan))
-    if not execute: print("SOURCE_PLAN "+json.dumps({**info,"network":"OFF","pending_urls":len(remaining)}));return
+    if not execute:
+        if out:
+            out.parent.mkdir(parents=True,exist_ok=True)
+            with out.open("x",encoding="utf-8") as f: json.dump(resume,f,ensure_ascii=False,indent=2);f.write("\n")
+        print("SOURCE_RESUME "+json.dumps({k:v for k,v in resume.items() if k not in ("pending_urls","covered_source_ids","failed_pending_urls")}));return
     require(manifest["network"]["mode"]=="approved","Manifest network mode not approved")
     validate_policy(policy,urls)
     require(not out.exists(),"Checkpoint already exists")
@@ -123,7 +198,7 @@ def selftest():
     print("SOURCE_SELFTEST PASS; no network")
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--selftest",action="store_true");p.add_argument("--manifest",type=Path);p.add_argument("--plan",type=Path);p.add_argument("--policy",type=Path);p.add_argument("--output",type=Path);p.add_argument("--tranche",type=int,default=1);p.add_argument("--execute",action="store_true");a=p.parse_args()
-    if a.selftest: selftest();return
+    if a.selftest: selftest();test_resume();return
     require(a.manifest and a.plan,"Manifest and plan required")
     require(not a.execute or (a.policy and a.output),"Policy and output required for execution")
     run(a.manifest.parent,read(a.manifest),read(a.plan),read(a.policy) if a.policy else {},a.output,a.tranche,a.execute)
