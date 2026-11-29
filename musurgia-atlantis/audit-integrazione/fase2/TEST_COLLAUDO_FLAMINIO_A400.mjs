@@ -1,3 +1,4 @@
+import {inspectStructures,reconcileTaxonomy,makeReviewPackets,testStructuralReview} from "./PIPELINE_REVIEW_PACKETS.mjs";
 import {assembleLot,makeDocumentary,identitySuggestions,syntheticCatalogTest} from "./PIPELINE_GRAPH_ASSEMBLY.mjs";
 import {familyWorklist,compileReview,testReviewHistory} from "./PIPELINE_DECISION_HISTORY.mjs";
 import {testHandoff} from "./PIPELINE_HANDOFF.mjs";
@@ -257,7 +258,7 @@ writeFileSync("audit-output/taxonomy-worklist-v16.json",JSON.stringify(work16,nu
 report.pipeline_v16_v17=work16.summary;
 report.pipeline_v18_selftest=testHandoff();
 console.log("WORKLIST_V16_V17 "+JSON.stringify(work16.summary));
-const raw19=rawV2,pack19={works:preview03.nodes.filter(n=>n.id.includes(":work:")),collections:preview03.nodes.filter(n=>n.id.includes(":collection:")),taxonomy:preview03.taxonomy_node_proposals,authorities:preview03.authority_proposals,edges:[...preview03.links,...preview03.external_edge_proposals,...preview03.taxonomy_hierarchy_proposals],reuses:preview03.documentary_reuse_proposals};
+const raw19=rawV2,pack19={node_order:[...preview03.nodes,...preview03.taxonomy_node_proposals,...preview03.authority_proposals].map(n=>n.id),works:preview03.nodes.filter(n=>n.id.includes(":work:")),collections:preview03.nodes.filter(n=>n.id.includes(":collection:")),taxonomy:preview03.taxonomy_node_proposals,authorities:preview03.authority_proposals,edges:[...preview03.links,...preview03.external_edge_proposals,...preview03.taxonomy_hierarchy_proposals],reuses:preview03.documentary_reuse_proposals};
 const generic19=assembleLot({base:l25,lot:3,raw:raw19,ledger:ledger03,package:pack19,mode:"isolated-audit-preview"});
 check("V19 documentary reconstruction exact",()=>assert.deepEqual(makeDocumentary(3,raw19).nodes,doc03.nodes));
 check("V19 real lot equivalence",()=>{assert.deepEqual(generic19.graph.nodes,a400.nodes);assert.deepEqual(generic19.graph.links,a400.links);assert.equal(generic19.summary.records,500);assert.equal(generic19.summary.work_candidates,489);assert.equal(generic19.summary.holds,5);assert.equal(generic19.summary.reuses,6);assert.equal(assembleLot({base:l25,lot:3,raw:raw19}),l25);});
@@ -268,10 +269,21 @@ const hints20=identitySuggestions(l25,raw19),scale20=syntheticCatalogTest();
 check("V20 identity screening advisory",()=>{assert.equal(hints20.rows.length,500);assert.ok(hints20.rows.every(r=>r.automatic_merge===false));assert.equal(scale20.records,7412);assert.equal(scale20.links,0);});
 writeFileSync("audit-output/identity-suggestions-v20.json",JSON.stringify(hints20,null,2)+"\n");
 writeFileSync("audit-output/synthetic-catalog-v20.json",JSON.stringify(scale20,null,2)+"\n");
-report.pipeline_v19={...generic19.summary,raw_only:pending19.summary.pending,exact_replay:true};
+report.pipeline_v19={...generic19.summary,raw_only:pending19.summary.pending,exact_replay:JSON.stringify(generic19.graph.nodes)===JSON.stringify(a400.nodes)&&JSON.stringify(generic19.graph.links)===JSON.stringify(a400.links)};
 report.pipeline_v20={...hints20.summary,scale:scale20};
 console.log("GRAPH_V19 "+JSON.stringify(report.pipeline_v19));
 console.log("SCALE_V20 "+JSON.stringify(report.pipeline_v20));
+check("V21 structural fixtures",()=>assert.ok(testStructuralReview()));
+const structures21=inspectStructures(generic19.graph,raw19,pack19.collections);
+check("V21 real collections and membership accounting",()=>{assert.equal(structures21.summary.collections,52);assert.equal(structures21.summary.memberships,227);assert.equal(structures21.summary.automatic_relations,0);});
+const cw22=JSON.parse(read(resolve(here,"CROSSWALK_TASSONOMICO_GLOBALE_A7_2026-11-28.json"),"725c6889cb4dcc3cf6f08b376b5b8ac54e882f51"));
+const tax22=reconcileTaxonomy(g650,cw22,rulesV2);
+check("V22 archived crosswalk and scope HOLD preserved",()=>{assert.equal(tax22.summary.groups,cw22.groups.length);assert.equal(tax22.summary.held_groups,2);assert.equal(tax22.summary.automatic_equivalences,0);});
+const packets23=makeReviewPackets({run:batch13.runs.find(r=>r.lot===3),raw:raw19,identity:hints20,structure:structures21,crosswalk:tax22});
+check("V23 complete individually addressable review packets",()=>{assert.equal(packets23.rows.length,500);assert.equal(new Set(packets23.rows.map(r=>r.packet_digest)).size,500);assert.equal(packets23.summary.proposals,118);assert.ok(packets23.rows.every(r=>r.decision===null&&r.reviewer===null&&r.evidence.length===0));});
+for(const [name,value] of Object.entries({"structure-review-v21":structures21,"taxonomy-crosswalk-v22":tax22,"review-packets-v23":packets23}))writeFileSync("audit-output/"+name+".json",JSON.stringify(value,null,2)+"\n");
+report.pipeline_v21=structures21.summary;report.pipeline_v22=tax22.summary;report.pipeline_v23=packets23.summary;
+console.log("STRUCTURE_V21 "+JSON.stringify(report.pipeline_v21));console.log("CROSSWALK_V22 "+JSON.stringify(report.pipeline_v22));console.log("PACKETS_V23 "+JSON.stringify(report.pipeline_v23));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";

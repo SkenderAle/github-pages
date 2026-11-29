@@ -53,6 +53,11 @@ export function assembleLot({base,lot,raw,ledger=pendingLedger(raw),package:pkg=
   assert.equal(works.has(l.source_id),l.disposition==="IDENTITY_CANDIDATE");
   assert.equal(reuses.has(l.source_id),l.disposition==="REUSE_CANDIDATE");
  }
+ if(pkg.node_order){
+  const ordered=new Map(newNodes.map(n=>[n.id,n]));assert.equal(pkg.node_order.length,newNodes.length-doc.nodes.length);assert.equal(new Set(pkg.node_order).size,pkg.node_order.length);
+  assert.ok(pkg.node_order.every(id=>ordered.get(id)?.visibility==="musical"));
+  newNodes.splice(doc.nodes.length,newNodes.length-doc.nodes.length,...pkg.node_order.map(id=>ordered.get(id)));
+ }
  const candidate={...base,nodes:[...base.nodes,...newNodes],links:[...base.links,...newLinks]};
  const patch=deriveAppendPatch(base,candidate),graph=applyAppendPatch(base,patch,mode);assert.equal(hash(base),before);
  const bindings=[...(pkg.reuses||[])].map(r=>({source_id:r.source_id,target:redirect(r.target_id)}));
