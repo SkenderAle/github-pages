@@ -1,0 +1,137 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T02",
+  "family": "Sonata",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 474,
+  "candidates_with_prior_proposals": 337,
+  "routing_counts": {
+    "OTHER_GENRE": 25,
+    "SONATINA_CANDIDATE": 13,
+    "SONATA_CANDIDATE": 393,
+    "RELATED_MOVEMENT": 9,
+    "RELATED_DERIVATION": 13,
+    "RELATED_ALIAS": 20,
+    "RELATED_COLLECTION": 1
+  },
+  "hold_candidates": 12,
+  "overlap_T01": 20,
+  "unique_new_routed_positions": 454,
+  "local_file": {
+    "name": "ATLANTIS_T02_AUDIT_SONATA_474.json",
+    "sha256": "f5539966439ecf57f50754560e07fa98633f87ca74047f7704748d6b5b73fd27",
+    "bytes": 390223
+  },
+  "precedents": [
+    "AUDIT_SONATA_MUSICA_CAMERA_CROSSDB_2026-11-15.md",
+    "AUDIT_SONATA_RACCORDI_OPERATIVI_2026-11-16.md",
+    "AUDIT_SONATA_GABRIELI_CORREZIONE_2026-11-24.md"
+  ],
+  "rules": [
+    "Sonata genus distinct from sonata form; movement-level analytical evidence required.",
+    "Historical da chiesa and da camera models distinct from liturgical epistle sonata.",
+    "Trio-sonata texture independent of performer count; differentiate organ and modern piano trio.",
+    "Sonatina separate candidate type; keyboard solo not automatically chamber music.",
+    "Preserve aliases, collections, derivations and holds; never merge by title or key."
+  ],
+  "targeted_proposals": [
+    {
+      "positions": [
+        282,
+        284,
+        286,
+        288,
+        289,
+        290
+      ],
+      "model": "trio-sonata texture, violin and obbligato harpsichord, two players",
+      "source": "https://www.henle.de/en/Six-Sonatas-for-Violin-and-Piano-Harpsichord-BWV-1014-1019/HN-223"
+    },
+    {
+      "positions": [
+        381,
+        382,
+        383,
+        384,
+        385,
+        386
+      ],
+      "model": "organ solo trio texture"
+    },
+    {
+      "positions": [
+        4713,
+        4714,
+        4715
+      ],
+      "model": "Mozart epistle sonatas, one movement",
+      "source": "https://kv.mozarteum.at/en/work/church-sonata-in-f-3521"
+    },
+    {
+      "positions": [
+        2771,
+        2772,
+        2773,
+        2774,
+        2775,
+        2776,
+        2777,
+        2778,
+        2779,
+        2780,
+        2781,
+        2782,
+        2783,
+        2784,
+        2785,
+        2786
+      ],
+      "model": "Haydn Hob XV trios with keyboard; Sonata historical alias"
+    },
+    {
+      "positions": [
+        5716,
+        5717
+      ],
+      "model": "Rossini sonate a quattro; original 2 violins cello double bass; RAW viola discrepancy position 5717 held",
+      "source": "https://www.ricordi.com/en-US/Critical-Editions/Rossini-Gioachino-Critical-Editions/Rossini-Sei-sonate-a-quattro.aspx"
+    },
+    {
+      "positions": [
+        4984,
+        4987
+      ],
+      "model": "Paganini concertante variations; sonata historical designation"
+    },
+    {
+      "positions": [
+        5934,
+        6302
+      ],
+      "model": "D157 identity candidate; preserve both source records"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 1024,
+    "denominator": 7412,
+    "percent": 20.69,
+    "measurement": "Weighted milestones, not elapsed time or deployed coverage; no double counting across families."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Lexical routing with targeted overrides and selected source checks; not exhaustive analysis or individual source certification. Receipt only committed; local dossier supplied separately."
+}
