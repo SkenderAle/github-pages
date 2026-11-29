@@ -1,0 +1,106 @@
+{
+  "schema": "atlantis-taxonomy-audit-receipt-v1",
+  "audit": "T04",
+  "family": "Sinfonia e repertorio sinfonico",
+  "scope": "AUDIT_ONLY",
+  "source_sha256": "b62dd47aaa58d9b6c11c5aeff92f30fd545e93e01ef53d4585733330a30b4ce3",
+  "linked_payload_sha256": "63af39a5167be57c42806d00d57e76bd0cd25ab519dbdc183cebe4bb2cb37aca",
+  "records_screened": 7412,
+  "preaudit_replayed": 5912,
+  "candidates_routed": 592,
+  "candidates_with_prior_proposals": 486,
+  "routing_counts": {
+    "SYMPHONY": 266,
+    "SUITE_ORCHESTRAL": 78,
+    "SUITE_NON_ORCHESTRAL": 41,
+    "OUVERTURE_UNSPECIFIED": 34,
+    "RHAPSODY_NON_ORCHESTRAL": 11,
+    "OUVERTURE_THEATRE": 8,
+    "SYMPHONY_CONCERTANTE": 8,
+    "RHAPSODY_CONCERTANTE": 6,
+    "RELATED_OTHER": 68,
+    "RHAPSODY_VOCAL_ORCHESTRAL": 1,
+    "SINFONIETTA": 6,
+    "OUVERTURE_CONCERT": 10,
+    "RHAPSODY_ORCHESTRAL": 5,
+    "SYMPHONY_CHAMBER": 4,
+    "TONE_POEM": 37,
+    "RELATED_DERIVATION": 8,
+    "RELATED_COLLECTION": 1
+  },
+  "manual_overrides": 84,
+  "hold_candidates": 17,
+  "hold_positions": [
+    260,
+    2690,
+    3453,
+    4617,
+    4618,
+    4621,
+    4637,
+    4645,
+    4690,
+    5354,
+    5355,
+    5479,
+    6650,
+    6799,
+    6800,
+    6805,
+    6806
+  ],
+  "overlap_T01_T03": 95,
+  "unique_new_routed_positions": 497,
+  "local_file": {
+    "name": "ATLANTIS_T04_AUDIT_SINFONICO_592.json",
+    "sha256": "5477c984c8b900495cfd3498b1971ed14a477b3b9ec449452ccbf28b3e104243",
+    "bytes": 476041
+  },
+  "precedents": [
+    "AUDIT_PREFLIGHT_SUITE_SINFONICO_OPERA_2026-11-16.md",
+    "GATE_SECONDA_PASSATA_SUITE_BALLETTO_2026-11-28.md"
+  ],
+  "rules": [
+    "Repertorio sinfonico distinct from Sinfonia.",
+    "Sinfonia concertante dual repertoire affiliation; no automatic concerto identity.",
+    "Suite and rhapsody independent scoring and derivation facets.",
+    "Distinguish theatrical overture, concert overture and suite historically called ouverture.",
+    "Preserve original versions, collections, incomplete states and attribution holds."
+  ],
+  "targeted_proposals": [
+    {
+      "position": 260,
+      "model": "BWV 1070 doubtful authorship",
+      "source": "https://imslp.org/wiki/List_of_works_by_Johann_Sebastian_Bach"
+    },
+    {
+      "position": 5687,
+      "model": "Antar symphonic suite; historical second symphony label",
+      "source": "https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemVersionId=16152"
+    },
+    {
+      "position": 6344,
+      "model": "Overture Scherzo Finale op.52 multi-movement orchestral composition",
+      "source": "https://www.schott-music.com/en/overture-scherzo-and-finale-no88042.html"
+    }
+  ],
+  "progress": {
+    "weights": {
+      "preaudit": 20,
+      "taxonomy_routing": 5,
+      "taxonomy_validation": 25,
+      "identity": 20,
+      "staging": 20,
+      "gui": 10
+    },
+    "preaudit_coverage": 7412,
+    "unique_routed_positions": 2479,
+    "denominator": 7412,
+    "percent": 21.67,
+    "measurement": "Weighted editorial milestones, not time or deployment coverage; no double counting."
+  },
+  "lot03_closed": false,
+  "canonical_approvals": 0,
+  "production_promotion": false,
+  "limitations": "Lexical scan with individual overrides and selected references, not exhaustive; untitled or differently titled symphonic works may be missed. No individually certified records or staging/GUI changes. Receipt only committed; dossier local."
+}
