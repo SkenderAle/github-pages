@@ -30,5 +30,10 @@ gates.push({name:"V30 cumulative identity collision screening",pass:r.pipeline_v
 gates.push({name:"V31 persistent individual record decision registry",pass:r.pipeline_v31?.records===500&&r.pipeline_v31?.exact_decisions===0&&r.pipeline_v31?.automatic_approvals===0});
 gates.push({name:"V32 full synthetic Chromium source contract",pass:r.pipeline_v32?.synthetic===true&&r.pipeline_v32?.records===7412&&r.pipeline_v32?.status==="PASS_BROWSER_SMOKE_NOT_MANUAL_ACCEPTANCE"&&r.pipeline_v32?.reports?.length===2&&r.pipeline_v32.reports.every(x=>x.fail===0&&x.pass>=7412)});
 gates.push({name:"V33 guarded catalog plan",pass:r.pipeline_v33?.lots===15&&r.pipeline_v33?.records===7412&&r.pipeline_v33?.blocked_lot===3&&r.pipeline_v33?.locked_lots===12&&r.pipeline_v33?.extraction_performed===false&&r.pipeline_v33?.production_promotion===false});
+gates.push({name:"V34 composer dossier conservation",pass:r.pipeline_v34?.records===500&&r.pipeline_v34?.proposals===118&&r.pipeline_v34?.automatic_merges===0});
+gates.push({name:"V35 advisory taxonomy precedents",pass:r.pipeline_v35?.proposals===118&&r.pipeline_v35?.automatic_approvals===0});
+gates.push({name:"V36 exception and HOLD preservation",pass:r.pipeline_v36?.records===500&&r.pipeline_v36?.holds===5&&r.pipeline_v36?.automatic_resolutions===0});
+gates.push({name:"V37 bound review exchange",pass:r.pipeline_v37?.records===500&&r.pipeline_v37?.imported===0&&r.pipeline_v37?.automatic_approvals===0});
+gates.push({name:"V38 deterministic workbench benchmark",pass:r.pipeline_v38?.records===500&&r.pipeline_v38?.stages===4&&r.pipeline_v38?.deterministic===true&&r.pipeline_v38?.production_promotion===false});
 const result={schema:"atlantis-gate-v1",gates,technical_pass:gates.every(g=>g.pass),source_coverage:s,lot_status:"OPEN",manual_acceptance_required:true,production_promotion:false};
 mkdirSync("audit-output",{recursive:true});writeFileSync("audit-output/gate.json",JSON.stringify(result,null,2)+"\n");console.log("GATE_RESULT "+JSON.stringify(result));if(!result.technical_pass)process.exitCode=1;

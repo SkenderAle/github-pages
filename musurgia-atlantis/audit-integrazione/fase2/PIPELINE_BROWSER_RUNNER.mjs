@@ -37,7 +37,7 @@ export async function auditBrowserContract(db,ledger,{syntheticScale=false}={}){
  check("real Canvas",()=>{const c=document.querySelector("#graph canvas");assert(c&&c.width>0&&c.height>0&&c.getContext("2d"),"Canvas missing");return [c.width,c.height]});
  check("source contract coverage",()=>{assert(sourceDataA510.index.size===sourceLedger.rows.length,"source count");return sourceLedger.rows.length});
  check("no documentary node rendered",()=>{showNebula();assert(state.rendered.every(n=>n.visibility!=="documentary"),"documentary leak");});
- const sourceCounts={};
+ const sourceCounts={},auditNodeIndex=new Map(db.nodes.map(n=>[n.id,n]));
  for(const item of sourceDataA510.index.values())check("source DOM "+item.id,()=>{
   sourcePanelA510.input.value=item.id;sourcePanelA510.input.dispatchEvent(new Event("input"));
   const buttons=sourcePanelA510.list.querySelectorAll("button");assert(buttons.length===1&&buttons[0].dataset.sourceId===item.id,"exact source search");
@@ -45,7 +45,7 @@ export async function auditBrowserContract(db,ledger,{syntheticScale=false}={}){
   assert(d.querySelector("a")?.getAttribute("href")===item.url,"URL mismatch");
   assert(JSON.stringify(JSON.parse(d.querySelector("[data-raw]").textContent))===JSON.stringify(item.payload),"RAW mismatch");
   assert((d.querySelector("[data-target]")?.dataset.target||null)===item.target,"target mismatch");
-  if(item.target){const scratch=document.createElement("div");appendSourceLinksA510(scratch,db.nodes.find(n=>n.id===item.target),sourceDataA510,id=>sourcePanelA510.showById(id));const b=[...scratch.querySelectorAll("button")].find(b=>b.dataset.sourceId===item.id);assert(b,"reverse source access");b.click();assert(sourcePanelA510.detail.dataset.sourceId===item.id,"reverse click");}
+  if(item.target){const scratch=document.createElement("div");appendSourceLinksA510(scratch,auditNodeIndex.get(item.target),sourceDataA510,id=>sourcePanelA510.showById(id));const b=[...scratch.querySelectorAll("button")].find(b=>b.dataset.sourceId===item.id);assert(b,"reverse source access");b.click();assert(sourcePanelA510.detail.dataset.sourceId===item.id,"reverse click");}
   sourceCounts[item.disposition]=(sourceCounts[item.disposition]||0)+1;return item.disposition;
  });
  check("source status totals",()=>{const expected={};for(const r of sourceLedger.rows)expected[r.disposition]=(expected[r.disposition]||0)+1;assert(Object.keys(expected).every(k=>sourceCounts[k]===expected[k]),"source totals");return sourceCounts;});

@@ -1,3 +1,4 @@
+import {composerDossiers,taxonomyPrecedents,exceptionQueue,exportExchange,importExchange,testExchange,benchmarkWorkbench} from "./PIPELINE_EDITORIAL_WORKBENCH.mjs";
 import {semanticAudit,collisionAudit,emptyRecordRegistry,recordDecisionCoverage,catalogPlan,testGuardedCatalog} from "./PIPELINE_GUARDED_CATALOG.mjs";
 import {draftLot,collectionCandidates,cumulativeTaxonomy,groupReview,fullMusicalScale,testCumulative} from "./PIPELINE_CUMULATIVE_REVIEW.mjs";
 import {inspectStructures,reconcileTaxonomy,makeReviewPackets,testStructuralReview} from "./PIPELINE_REVIEW_PACKETS.mjs";
@@ -311,6 +312,17 @@ const browserSummary32={synthetic:true,records:7412,status:browser32.status,repo
 check("V32 full synthetic Chromium source contract",()=>{assert.equal(browser32.status,"PASS_BROWSER_SMOKE_NOT_MANUAL_ACCEPTANCE");assert.equal(browser32.reports.length,2);assert.ok(browser32.reports.every(x=>x.fail===0&&x.pass>=7412));});
 for(const [v,value] of [[29,{summary:{...semantics29.summary,synthetic_issues:synthetic29.summary.issues,synthetic_cycle_blocked:synthetic29.summary.cycle_blocked},real:semantics29,synthetic:synthetic29}],[30,collisions30],[31,decisions31],[32,{summary:browserSummary32}],[33,plan33]]){
  report["pipeline_v"+v]=value.summary;writeFileSync("audit-output/guarded-v"+v+".json",JSON.stringify(value,null,2)+"\n");console.log("GUARDED_V"+v+" "+JSON.stringify(value.summary));
+}
+const dossiers34=composerDossiers(packets23),precedents35=taxonomyPrecedents(packets23,registry17),exceptions36=exceptionQueue(packets23),exchange37=exportExchange(packets23,recordRegistry31);
+check("V34 composer dossier conservation",()=>{assert.equal(dossiers34.summary.records,500);assert.equal(dossiers34.summary.facets,packets23.summary.facets);assert.equal(dossiers34.summary.proposals,118);});
+check("V35 taxonomy precedent isolation",()=>{assert.equal(precedents35.summary.proposals,118);assert.equal(precedents35.summary.automatic_approvals,0);});
+check("V36 archived HOLD preserved",()=>{assert.equal(exceptions36.summary.holds,5);assert.equal(exceptions36.summary.automatic_resolutions,0);});
+check("V37 review exchange roundtrip and tamper rejection",()=>assert.ok(testExchange(packets23)));
+const import37=importExchange(packets23,recordRegistry31,exchange37,exchange37),bench38=benchmarkWorkbench(packets23,recordRegistry31,registry17);
+check("V37 no fabricated decisions",()=>assert.equal(import37.summary.imported,0));
+check("V38 deterministic editorial benchmarks",()=>{assert.equal(bench38.summary.stages,4);assert.equal(bench38.summary.deterministic,true);});
+for(const [v,value] of [[34,dossiers34],[35,precedents35],[36,exceptions36],[37,{summary:import37.summary,template:exchange37}],[38,bench38]]){
+ report["pipeline_v"+v]=value.summary;writeFileSync("audit-output/editorial-v"+v+".json",JSON.stringify(value,null,2)+"\n");console.log("EDITORIAL_V"+v+" "+JSON.stringify(value.summary));
 }
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
