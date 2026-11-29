@@ -1,3 +1,4 @@
+import {handoff,testHandoff} from "./PIPELINE_HANDOFF.mjs";
 // Validate a reviewed closure packet against the exact final graph, not a staging smoke test.
 // Produces a closure recommendation only. No file promotion or next-lot execution.
 import assert from "node:assert/strict";
@@ -30,7 +31,7 @@ export function validateClosure({lot,ledger,dossier,packet,graph,persistenceVeri
  check("FINAL_CUMULATIVE_REGRESSION",()=>reg?.graph_digest===digest&&reg.graph_commit===packet.graph_commit&&reg.pass===true&&reviewed(reg)&&reg.previous_records_preserved===true&&reg.previous_relations_preserved===true&&reg.previous_notes_sources_preserved===true);
  check("EDITORIAL_AUTHORIZATION",()=>ed?.decision==="REQUEST_CLOSURE"&&ed.graph_commit===packet.graph_commit&&ed.graph_digest===digest&&reviewed(ed));
  const ready=checks.every(c=>c.pass);
- return {schema:"atlantis-closure-validation-v1",lot,status:ready?"EVIDENCE_VALIDATED_CLOSURE_REVIEW_REQUIRED":"OPEN",ready_for_editorial_closure_review:ready,automatic_promotion:false,next_lot_allowed:false,checks,blockers:checks.filter(c=>!c.pass).map(c=>c.id),limitation:"Evidence format and graph consistency checked; human witness authenticity and musicological correctness require editorial review."};
+ return {schema:"atlantis-closure-validation-v1",lot,records:n,graph_commit:packet?.graph_commit??null,graph_digest:digest,packet_digest:packet?hash(packet):null,status:ready?"EVIDENCE_VALIDATED_CLOSURE_REVIEW_REQUIRED":"OPEN",ready_for_editorial_closure_review:ready,automatic_promotion:false,next_lot_allowed:false,checks,blockers:checks.filter(c=>!c.pass).map(c=>c.id),limitation:"Evidence format and graph consistency checked; human witness authenticity and musicological correctness require editorial review."};
 }
 function selftest(){
  const row={source_id:"s",disposition:"IDENTITY_CANDIDATE",provenance:{link_spiegazione:"https://example.org"}},ledger={rows:[row]},graph={nodes:[{id:"d",category:"documentazione",provenance:[{original_id:"s",payload:row.provenance}]},{id:"w",category:"opere"},{id:"a",category:"persone"},{id:"t",category:"generi_forme"}],links:[{id:"e1",source:"d",target:"w",relation:"documenta"},{id:"e2",source:"a",target:"w",relation:"compone"},{id:"e3",source:"w",target:"t",relation:"appartiene_al_genere_o_forma"}]},gd=hash(graph),gc="a".repeat(40),att={reviewer:"fixture",reason:"synthetic only",evidence:["fixture"]},dossier={lot:0,records:1,checks:["RAW_ACCOUNTING","TECHNICAL_REGRESSION","SOURCE_SCREENING","RULE_AND_OVERLAY_SAFETY","OVERLAY_DECISION_COVERAGE"].map(id=>({id,pass:true}))};
@@ -52,3 +53,7 @@ if(existsSync(packetPath)){
  }
 }
 const result=validateClosure({lot:manifest.lot,ledger,dossier,packet,graph,persistenceVerified});writeFileSync("audit-output/closure-validation.json",JSON.stringify(result,null,2)+"\n");console.log("CLOSURE_RESULT "+JSON.stringify(result));
+assert.ok(testHandoff());
+const receiptPath=directory+"PIPELINE_HANDOFF_LOT"+String(manifest.lot).padStart(2,"0")+".json";
+const receipt=existsSync(receiptPath)?JSON.parse(readFileSync(receiptPath,"utf8")):null;
+const next=handoff({lot:manifest.lot,closure:result,receipt});writeFileSync("audit-output/handoff-v18.json",JSON.stringify(next,null,2)+"\n");console.log("HANDOFF_V18 "+JSON.stringify(next));

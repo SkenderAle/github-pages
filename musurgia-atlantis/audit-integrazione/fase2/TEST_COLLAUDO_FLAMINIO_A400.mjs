@@ -1,3 +1,5 @@
+import {familyWorklist,compileReview,testReviewHistory} from "./PIPELINE_DECISION_HISTORY.mjs";
+import {testHandoff} from "./PIPELINE_HANDOFF.mjs";
 import {runBatch,writeBatch,testBatch} from "./PIPELINE_BATCH.mjs";
 import {deriveAppendPatch,applyAppendPatch,testAppendPatch} from "./PIPELINE_CUMULATIVE_PATCH.mjs";
 import {buildBrowserContract} from "./PIPELINE_BROWSER_CONTRACT.mjs";
@@ -244,6 +246,16 @@ check("V13 determinism",()=>assert.deepEqual(runBatch(here,plan13,key=>graphs13[
 writeBatch("audit-output/batch-v13",batch13);
 report.pipeline_v13=batch13.summary;
 console.log("BATCH_V13 "+JSON.stringify(report.pipeline_v13));
+check("V16 V17 decision registry selftest",()=>assert.ok(testReviewHistory()));
+check("V18 handoff selftest",()=>assert.ok(testHandoff()));
+const registry17=JSON.parse(readFileSync(resolve(here,"PIPELINE_DECISION_REGISTRY.json"),"utf8"));
+const work16=familyWorklist(batch13.runs,registry17);
+check("V16 every candidate accounted",()=>{assert.equal(work16.summary.facets,batch13.runs.reduce((n,r)=>n+r.screen.summary.candidate_facets,0));assert.ok(work16.summary.families>0);});
+check("V17 actual decisions not invented",()=>{assert.equal(work16.summary.registry_entries,0);assert.equal(work16.summary.exact_decisions,0);assert.equal(work16.summary.automatic_approvals,0);assert.ok(batch13.runs.every(r=>compileReview(r.overlay,registry17).rows.length===0));});
+writeFileSync("audit-output/taxonomy-worklist-v16.json",JSON.stringify(work16,null,2)+"\n");
+report.pipeline_v16_v17=work16.summary;
+report.pipeline_v18_selftest=testHandoff();
+console.log("WORKLIST_V16_V17 "+JSON.stringify(work16.summary));
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
