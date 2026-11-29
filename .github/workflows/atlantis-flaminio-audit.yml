@@ -43,6 +43,9 @@ jobs:
       - name: Final evidence validation (never auto-close)
         if: always()
         run: node musurgia-atlantis/audit-integrazione/fase2/PIPELINE_CLOSURE_VALIDATE.mjs musurgia-atlantis/audit-integrazione/fase2/PIPELINE_LOT03_MANIFEST.json
+      - name: Reconcile T148 historical index and generate guarded cohort queue
+        if: always()
+        run: python3 musurgia-atlantis/audit-integrazione/fase2/PIPELINE_T148_HANDOFF.py audit-output/t148-handoff
       - name: Preserve reports even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
