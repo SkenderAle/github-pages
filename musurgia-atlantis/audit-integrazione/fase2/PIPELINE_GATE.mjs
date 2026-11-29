@@ -20,5 +20,10 @@ gates.push({name:"V20 identity suggestions and full synthetic documentary scale"
 gates.push({name:"V21 collection and structural review",pass:r.pipeline_v21?.collections===52&&r.pipeline_v21?.memberships===227&&r.pipeline_v21?.automatic_relations===0});
 gates.push({name:"V22 staged taxonomy crosswalk review",pass:r.pipeline_v22?.groups===11&&r.pipeline_v22?.held_groups===2&&r.pipeline_v22?.automatic_equivalences===0});
 gates.push({name:"V23 per-record review packets",pass:r.pipeline_v23?.records===500&&r.pipeline_v23?.proposals===118&&r.pipeline_v23?.decisions===0&&r.pipeline_v23?.automatic_approvals===0&&r.pipeline_v23?.production_promotion===false});
+gates.push({name:"V24 generic proposal replay and pending hint isolation",pass:r.pipeline_v24?.records===500&&r.pipeline_v24?.proposals===118&&r.pipeline_v24?.automatic_approvals===0});
+gates.push({name:"V25 cross-lot collection review",pass:r.pipeline_v25?.records===1000&&r.pipeline_v25?.automatic_relations===0});
+gates.push({name:"V26 cumulative taxonomy evidence",pass:r.pipeline_v26?.lots===2&&r.pipeline_v26?.facets===r.pipeline_v16_v17?.facets&&r.pipeline_v26?.automatic_equivalences===0});
+gates.push({name:"V27 grouped signal conservation",pass:r.pipeline_v27?.lots===2&&r.pipeline_v27?.groups>0&&r.pipeline_v27?.automatic_approvals===0});
+gates.push({name:"V28 full synthetic musical scale",pass:r.pipeline_v28?.synthetic===true&&r.pipeline_v28?.lots===15&&r.pipeline_v28?.records===7412&&r.pipeline_v28?.nodes===14839&&r.pipeline_v28?.links===22236&&r.pipeline_v28?.cross_lot_groups>0&&r.pipeline_v28?.automatic_approvals===0&&r.pipeline_v28?.production_promotion===false});
 const result={schema:"atlantis-gate-v1",gates,technical_pass:gates.every(g=>g.pass),source_coverage:s,lot_status:"OPEN",manual_acceptance_required:true,production_promotion:false};
 mkdirSync("audit-output",{recursive:true});writeFileSync("audit-output/gate.json",JSON.stringify(result,null,2)+"\n");console.log("GATE_RESULT "+JSON.stringify(result));if(!result.technical_pass)process.exitCode=1;

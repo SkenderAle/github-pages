@@ -1,3 +1,4 @@
+import {draftLot,collectionCandidates,cumulativeTaxonomy,groupReview,fullMusicalScale,testCumulative} from "./PIPELINE_CUMULATIVE_REVIEW.mjs";
 import {inspectStructures,reconcileTaxonomy,makeReviewPackets,testStructuralReview} from "./PIPELINE_REVIEW_PACKETS.mjs";
 import {assembleLot,makeDocumentary,identitySuggestions,syntheticCatalogTest} from "./PIPELINE_GRAPH_ASSEMBLY.mjs";
 import {familyWorklist,compileReview,testReviewHistory} from "./PIPELINE_DECISION_HISTORY.mjs";
@@ -284,6 +285,17 @@ check("V23 complete individually addressable review packets",()=>{assert.equal(p
 for(const [name,value] of Object.entries({"structure-review-v21":structures21,"taxonomy-crosswalk-v22":tax22,"review-packets-v23":packets23}))writeFileSync("audit-output/"+name+".json",JSON.stringify(value,null,2)+"\n");
 report.pipeline_v21=structures21.summary;report.pipeline_v22=tax22.summary;report.pipeline_v23=packets23.summary;
 console.log("STRUCTURE_V21 "+JSON.stringify(report.pipeline_v21));console.log("CROSSWALK_V22 "+JSON.stringify(report.pipeline_v22));console.log("PACKETS_V23 "+JSON.stringify(report.pipeline_v23));
+check("V24 pending RAW rule hints remain unbound",()=>assert.ok(testCumulative()));
+const draft24=draftLot({spec:{lot:3,start:1001,end:1500,records:500},raw:raw19,previous:[prevV2],ledger:ledger03,graph:g650,registry:rulesV2});
+check("V24 real proposal replay",()=>assert.deepEqual(draft24.run.overlay,proposedV3));
+const collections25=collectionCandidates([{lot:2,raw:prevV2},{lot:3,raw:raw19}]),taxonomy26=cumulativeTaxonomy(batch13.runs,tax22),groups27=groupReview(batch13.runs),scale28=fullMusicalScale();
+check("V25 cross-lot collection evidence",()=>{assert.equal(collections25.summary.records,1000);assert.equal(collections25.summary.automatic_relations,0);});
+check("V26 exact facet conservation",()=>assert.equal(taxonomy26.summary.facets,work16.summary.facets));
+check("V27 signal conservation",()=>assert.equal(groups27.summary.signals,batch13.runs.reduce((n,r)=>n+r.reviewQueue.reduce((m,q)=>m+q.signals.length,0),0)));
+check("V28 full musical scale",()=>{assert.equal(scale28.records,7412);assert.equal(scale28.links,22236);assert.equal(scale28.production_promotion,false);});
+for(const [version,value] of [[24,draft24],[25,collections25],[26,taxonomy26],[27,groups27],[28,{summary:scale28}]]){
+ report["pipeline_v"+version]=value.summary;writeFileSync("audit-output/cumulative-v"+version+".json",JSON.stringify(value,null,2)+"\n");console.log("CUMULATIVE_V"+version+" "+JSON.stringify(value.summary));
+}
 check("base unchanged",()=>assert.equal(JSON.stringify(base),before));
 }catch(e){report.checks.push({name:"execution",pass:false,detail:String(e.stack||e)});}
 report.pass=report.checks.filter(c=>c.pass).length;report.fail=report.checks.length-report.pass;report.status=report.fail?"FAIL":"PASS_STRUCTURAL_PREVIEW_NOT_GUI_CERTIFIED";
