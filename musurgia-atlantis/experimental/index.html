@@ -608,16 +608,43 @@
       }
       return [...out.values()].sort((a,b)=>a.label.localeCompare(b.label,'it'));
     }
+    // M024: catalogue-first author navigation, preserving source rows and existing works.
+    const m24Cache=new Map(),m24Official=window.atlasPrivateCatalogue||null;
+    function m24AuthorIndex(id){
+      if(m24Cache.has(id))return m24Cache.get(id);
+      const n=N.get(id),rows=D.records.filter(r=>!r.hold&&(sourceAuthorProof(r,id)||(r.targets||[]).some(w=>workNode(w)&&authorEdges(w,id).length)));
+      const buckets=new Map(),covered=new Set();
+      function insert(heading,leaf){if(!buckets.has(heading))buckets.set(heading,new Map());buckets.get(heading).set(leaf.id,leaf)}
+      for(const r of rows){
+        const heading=(r.heading||'Rubrica non classificata').replace(/^Gruppo\s+\d+\s*:\s*/i,'');
+        const w=r.targets?.length===1&&workNode(r.targets[0])&&authorEdges(r.targets[0],id).length?r.targets[0]:null;
+        if(w)covered.add(w);
+        insert(heading,m16Node('catalogue:'+r.id,[r.number,r.title].filter(Boolean).join(' — ')||N.get(r.id)?.name||r.id,'catalogue_entry',{graphId:w||r.id,sourceRecord:r.id,relation:'Scheda di fonte Flaminio; identità da riconciliare',sourceLabel:r.author}));
+      }
+      for(const e of A.get(id)||[]){
+        const w=counterpart(e,id);if(!workNode(w)||covered.has(w)||!authorEdges(w,id).length)continue;
+        const forms=(A.get(w)||[]).filter(f=>formRelation.test(f.relation)&&browseGroup(counterpart(f,w))==='forms').map(f=>N.get(counterpart(f,w)).name);
+        for(const heading of new Set(forms.length?forms:['Opere Mundi senza forma classificata']))insert(heading,m16Node(w,N.get(w).name,'works',{graphId:w,relation:'Opera presente nel patrimonio Mundi/Atlantis'}));
+      }
+      const result=[...buckets].map(([label,leaves])=>m16Node('catalogueheading:'+id+':'+label,label+' ('+leaves.size+')','taxonomy',{items:[...leaves.values()].sort((a,b)=>a.label.localeCompare(b.label,'it',{numeric:true})),sourceHeading:label}));
+      const official=m24Official&&n&&norm(n.name)==='wolfgang amadeus mozart'?m24Official:null;
+      function project(i){const x=official.nodes[i];return m16Node('official:'+i,(x.kv?'KV '+x.kv+' — ':'')+x.label+(x.entry_count===undefined?'':' ('+x.entry_count+')'),x.kind==='catalogue_entry'?'catalogue_entry':'taxonomy',{officialId:i,relation:'Catalogo Köchel; granularità da verificare'})}
+      const output=official?[...official.nodes[official.root].children.map(project),m16Node('catalogueother:'+id,'Patrimonio Flaminio e Mundi (concordanze da verificare)','taxonomy',{items:result})]:result;
+      m24Cache.set(id,output);return output;
+    }
     function m16Children(node){
       if(!node)return [];
+      if(node.items)return node.items;
+      if(node.officialId&&m24Official){const x=m24Official.nodes[node.officialId];return (x.children||[]).map(i=>{const c=m24Official.nodes[i];return m16Node('official:'+i,(c.kv?'KV '+c.kv+' — ':'')+c.label+(c.entry_count===undefined?'':' ('+c.entry_count+')'),c.kind==='catalogue_entry'?'catalogue_entry':'taxonomy',{officialId:i,relation:'Catalogo Köchel; granularità da verificare'})});}
       if(node.children)return node.children.map(id=>m16Maps.get(id)).filter(Boolean);
       if(node.kind==='relation_family'){return [...(m22Relations(node.parent).get(node.family)||new Map()).values()].sort((a,b)=>a.label.localeCompare(b.label,'it'));}
       if(node.kind==='filter'){
+        if((node.group==='forms'||node.group==='works')&&personNode(node.parent.graphId)){const catalog=m24AuthorIndex(node.parent.graphId);if(catalog.length)return catalog;}
         if(node.group==='forms'&&node.parent.catalogue)return node.parent.catalogue.map(id=>m16Maps.get(id)).filter(Boolean);
         return m16GraphOptions(node.parent,node.group);
       }
       if(!node.graphId)return [];
-      return Object.entries(groups).filter(([g])=>(g==='forms'&&node.catalogue?.length)||m16GraphOptions(node,g).length).map(([g,label])=>m16Node('filter:'+node.id+':'+g,label,'filter',{group:g,parent:node}));
+      return Object.entries(groups).filter(([g])=>((g==='forms'||g==='works')&&personNode(node.graphId)&&m24AuthorIndex(node.graphId).length)||(g==='forms'&&node.catalogue?.length)||m16GraphOptions(node,g).length).map(([g,label])=>m16Node('filter:'+node.id+':'+g,label,'filter',{group:g,parent:node}));
     }
     function m16Next(){const q=norm($('m16Within').value.trim());return m16Children(m16Trail.at(-1)).filter(n=>!q||norm(n.label).includes(q))}
     function m16Go(n){const k=m16Trail.findIndex(x=>x.id===n.id);if(k>=0)m16Trail=m16Trail.slice(0,k+1);else m16Trail.push(n);m16Expanded.clear();m16Selected=null;m16Draw()}
@@ -774,6 +801,7 @@
     $('m21Live').onclick=()=>{m21Live=!m21Live;$('m21Live').setAttribute('aria-pressed',String(m21Live));if(m21Live){m21Last=0;requestAnimationFrame(m21Animate)}else m16Draw()};
     function m21Animate(t){if(!m21Live)return;if(!document.hidden&&t-m21Last>100){m21Time=t;m21Last=t;m16Paint($('m16Cloud'),false)}requestAnimationFrame(m21Animate)}
     window.atlasM022RelationAudit=()=>{const n=m16Trail[0];return n?[...m22Relations(n)].map(([family,items])=>({family,items:[...items.values()].map(x=>({id:x.graphId,label:x.label,evidence:x.evidence}))})):[]};
+    window.atlasM024Audit=()=>({privateOfficial:!!m24Official,sourceRecords:D.records.length,root:m16Trail[0]?.label,groups:m16Trail[0]?.graphId&&personNode(m16Trail[0].graphId)?m24AuthorIndex(m16Trail[0].graphId).map(n=>({label:n.label,count:n.items?.length??m24Official?.nodes[n.officialId]?.entry_count??null})):[]});
     window.atlasM023Audit=()=>({backgroundNodes:m23Galaxy.size,backgroundEdges:m23Edges.length,renderedEdges:m23VisibleEdges,groups:[...m23Buckets].map(([key,ns])=>({key,count:ns.length})),rootHome:m16Trail[0]?m23Galaxy.get(m16Trail[0].graphId)||null:null,foreground:m16Trail.map(n=>n.id),focus:m23FocusCache?.context.size||0});
     window.atlasM021Audit=()=>({live:m21Live,clusters:m21Scene,trail:m16Trail.map(n=>n.id)});
     m16Draw();requestAnimationFrame(m21Animate);
