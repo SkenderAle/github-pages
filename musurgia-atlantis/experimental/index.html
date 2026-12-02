@@ -755,6 +755,44 @@
       if(authors.size)out.push(m27Branch(path+':authors','Autori documentati ('+authors.size+')',[...authors.values()],'Repertorio e pratica documentati in Mundi'));
       return out;
     }
+    // M028: unified catalogue projection; retain source rubric and its entries.
+    const m28Cache=new Map();
+    function m28Path(label){
+      const raw=String(label||'').replace(/\s*\(\d+\)\s*$/,'').trim(),k=m27Key(raw);
+      if(/\b(?:opera buffa|opere buffe|drammi giocosi|dramma giocoso|opera seria|opere serie|singspiel|farsa|farse|melodramm[ai]|opere liriche|opera lirica|opere teatrali)\b/.test(k)){
+        const sub=/\b(?:opera buffa|opere buffe)\b/.test(k)?'Opera buffa':/\b(?:drammi giocosi|dramma giocoso)\b/.test(k)?'Dramma giocoso':/\b(?:opera seria|opere serie)\b/.test(k)?'Opera seria':/\bsingspiel\b/.test(k)?'Singspiel':null;
+        return ['Opera',...(sub?[sub]:[])];
+      }
+      if(/^(?:opera|opere)(?: |$)/.test(k)&&!/senza forma/.test(k))return ['Opera'];
+      if(/\b(?:sinfonia|sinfonie)\b/.test(k))return ['Sinfonia',...(/concertant/.test(k)?['Sinfonia concertante']:[])];
+      if(/\b(?:concerto|concerti|concertino|concertini)\b/.test(k))return ['Concerto'];
+      if(/\b(?:quartetto|quartetti|quintetto|quintetti|trio|trii)\b/.test(k)&&!/vocal|canto|coro/.test(k))return ['Musica da camera'];
+      if(/\bmusica da camera\b/.test(k))return ['Musica da camera'];
+      const parts=raw.split(/\s*>\s*/).filter(Boolean);
+      return parts.length>1?parts.slice(0,-1):[];
+    }
+    function m28AuthorCatalogue(id){
+      if(m28Cache.has(id))return m28Cache.get(id);
+      const root={children:new Map(),leaves:new Map()};
+      function branch(parent,label){const key=m27Key(label);if(!parent.children.has(key))parent.children.set(key,{label,children:new Map(),leaves:new Map()});return parent.children.get(key)}
+      for(const entry of m24AuthorIndex(id)){
+        const label=entry.sourceHeading||entry.label.replace(/\s*\(\d+\)\s*$/,'');
+        const path=m28Path(label);
+        let at=root;for(const p of path)at=branch(at,p);
+        const tail=label.split(/\s*>\s*/).at(-1),last=path.at(-1);
+        const equivalent=last&&(m27Key(last)===m27Key(tail)||(/^(?:opera|opere)(?: buffa| buffe)?$/.test(m27Key(tail))&&['Opera','Opera buffa'].includes(last))||(/^(?:dramma giocoso|drammi giocosi)$/.test(m27Key(tail))&&last==='Dramma giocoso')||(/^(?:sinfonia|sinfonie)$/.test(m27Key(tail))&&last==='Sinfonia')||(/^(?:concerto|concerti)$/.test(m27Key(tail))&&last==='Concerto'));
+        if(!equivalent)at=branch(at,tail);
+        if(entry.items){for(const leaf of entry.items)at.leaves.set(leaf.id,leaf);}
+        else at.leaves.set(entry.id,entry);
+      }
+      function project(tree,path){
+        return [...tree.children.values()].sort((a,b)=>a.label.localeCompare(b.label,'it')).map(t=>{
+          const p=path+':'+m27Key(t.label),items=project(t,p).concat([...t.leaves.values()]);
+          return m16Node('m28:'+id+':'+p,t.label,'taxonomy',{items,relation:'Percorso catalografico; rubriche e identità originali conservate'});
+        });
+      }
+      const result=project(root,'root');m28Cache.set(id,result);return result;
+    }
     function m16Children(node){
       if(!node)return [];
       if(node.items)return node.items;
@@ -766,12 +804,12 @@
       if(node.children)return node.children.map(id=>m16Maps.get(id)).filter(Boolean);
       if(node.kind==='relation_family'){return [...(m22Relations(node.parent).get(node.family)||new Map()).values()].sort((a,b)=>a.label.localeCompare(b.label,'it'));}
       if(node.kind==='filter'){
-        if((node.group==='forms'||node.group==='works')&&personNode(node.parent.graphId)){const catalog=m24AuthorIndex(node.parent.graphId);if(catalog.length){if(node.group==='forms'){const conc=catalog.filter(n=>n.sourceHeading&&m27Matches('Concerto',n.sourceHeading));if(conc.length)return [m16Node('m27author:'+node.parent.graphId+':concerto','Concerto','taxonomy',{genreLabel:'Concerto',authorId:node.parent.graphId,relation:'Rubriche concertistiche nel perimetro dell’autore'}),...catalog.filter(n=>!conc.includes(n))];}return catalog;}}
+        if((node.group==='forms'||node.group==='works')&&personNode(node.parent.graphId)){const catalog=m28AuthorCatalogue(node.parent.graphId);if(catalog.length)return catalog;}
         if(node.group==='forms'&&node.parent.catalogue)return node.parent.catalogue.map(id=>m16Maps.get(id)).filter(Boolean);
         return m16GraphOptions(node.parent,node.group);
       }
       if(!node.graphId)return [];
-      return Object.entries(groups).filter(([g])=>((g==='forms'||g==='works')&&personNode(node.graphId)&&m24AuthorIndex(node.graphId).length)||(g==='forms'&&node.catalogue?.length)||m16GraphOptions(node,g).length).map(([g,label])=>m16Node('filter:'+node.id+':'+g,label,'filter',{group:g,parent:node}));
+      return Object.entries(groups).filter(([g])=>!(g==='works'&&personNode(node.graphId))&&((g==='forms'&&personNode(node.graphId)&&m28AuthorCatalogue(node.graphId).length)||(g==='forms'&&node.catalogue?.length)||m16GraphOptions(node,g).length)).map(([g,label])=>m16Node('filter:'+node.id+':'+g,label,'filter',{group:g,parent:node}));
     }
     function m16Next(){const q=norm($('m16Within').value.trim());return m16Children(m16Trail.at(-1)).filter(n=>!q||norm(n.label).includes(q))}
     function m16Go(n){const k=m16Trail.findIndex(x=>x.id===n.id);if(k>=0)m16Trail=m16Trail.slice(0,k+1);else m16Trail.push(n);m16Expanded.clear();m16Selected=null;if(n.graphId){m25Inspect=n.graphId;m25RelatedCache=null}m16Draw()}
@@ -1008,6 +1046,7 @@
     $('m21Live').onclick=()=>{m21Live=!m21Live;$('m21Live').setAttribute('aria-pressed',String(m21Live));if(m21Live){m21Last=0;requestAnimationFrame(m21Animate)}else m16Draw()};
     function m21Animate(t){if(!m21Live)return;if(!document.hidden&&t-m21Last>100){m21Time=t;m21Last=t;m16Paint($('m16Cloud'),false)}requestAnimationFrame(m21Animate)}
     window.atlasM022RelationAudit=()=>{const n=m16Trail[0];return n?[...m22Relations(n)].map(([family,items])=>({family,items:[...items.values()].map(x=>({id:x.graphId,label:x.label,evidence:x.evidence}))})):[]};
+    window.atlasM028Audit=()=>({root:m16Trail[0]?.label,choices:m16Next().map(n=>({label:n.label,count:n.items?.length??null})),trail:m16Trail.map(n=>n.label)});
     window.atlasM027Audit=()=>({root:m16Trail[0]?.label,genres:m27GenreNames.size,choices:m16Next().map(n=>({label:n.label,count:n.items?.length??null,relation:n.relation})),concertoRows:m27RowsFor('Concerto',null).length});
     window.atlasM026Audit=()=>({root:m16Trail[0]?.label,facets:m16Trail[0]?m26WorkGroups(m16Trail[0])?.map(n=>({label:n.label,items:n.items.map(x=>({label:x.label,relation:x.relation,id:x.graphId}))})):null});
     window.atlasM025Audit=()=>({inspected:m25Inspect,hover:m25Hover,pinned:[...m25Pins].map(([id,p])=>({id,label:N.get(id)?.name,...p})),related:[...m25Related(m25Inspect)].map(([id,relations])=>({id,label:N.get(id)?.name,relations})),background:[...m23Galaxy.values()].map(({id,x,y})=>({id,x,y}))});
