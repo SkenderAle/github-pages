@@ -1056,25 +1056,26 @@
     function m16Hit(canvas,e){const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',q=upper?m31World(e.clientX-r.left,e.clientY-r.top,r.width,r.height):{x:e.clientX-r.left,y:e.clientY-r.top};return (canvas._m16Hits||[]).map(p=>({p,d:Math.hypot(p.x-q.x,p.y-q.y)})).filter(x=>x.d<Math.max(upper?12/m17Zoom:12,x.p.r+5)).sort((a,b)=>a.d-b.d)[0]?.p}
     let m16ClickTimer,m17Yaw=0,m17Pitch=0,m17Zoom=1,m17Drag=null,m17Suppress=0,m31X=0,m31Y=0,m31Rotate=false;
     // M032: scoped interaction and reversible view state.
-    const m32History=[];
+    const m32History=[];let m32EligibleCache=null,m32WithinPrevious='';
     function m32Eligible(){
       if(!m16Trail.length)return new Map();
       const anchors=new Set(m16Trail.map(n=>n.graphId).filter(Boolean));
       // Inspection never creates a new anchor; only visible catalogue steps do.
       const current=m16Trail.at(-1);
       for(const n of m16Next()){if(n.graphId)anchors.add(n.graphId);if(m16Expanded.has(n.id))for(const c of m16Children(n))if(c.graphId)anchors.add(c.graphId)}
+      const key=[...anchors].sort().join('|');if(m32EligibleCache?.key===key)return m32EligibleCache.value;
       const out=new Map();
       for(const id of anchors)for(const [target,rels] of m25Related(id)){
         if(anchors.has(target))continue;
         if(!out.has(target))out.set(target,[]);
         out.get(target).push(...rels.map(r=>({...r,anchor:id})));
       }
-      return out;
+      m32EligibleCache={key,value:out};return out;
     }
     function m32Snapshot(action){return {action,trail:[...m16Trail],maps:new Map(m16Maps),expanded:new Set(m16Expanded),selected:m16Selected,spread:m16Spread,inspect:m25Inspect,pins:new Map([...m25Pins].map(([k,v])=>[k,{...v}])),yaw:m17Yaw,pitch:m17Pitch,zoom:m17Zoom,x:m31X,y:m31Y,rotate:m31Rotate,within:$('m16Within').value,live:m21Live};}
     function m32Remember(action){m32History.push(m32Snapshot(action));if(m32History.length>150)m32History.shift();}
     function m32Restore(v){
-      m16Trail=v.trail;m16Maps=v.maps;m16Expanded=v.expanded;m16Selected=v.selected;m16Spread=v.spread;m25Inspect=v.inspect;m25Pins=v.pins;m25Hover=null;m25RelatedCache=null;m17Yaw=v.yaw;m17Pitch=v.pitch;m17Zoom=v.zoom;m31X=v.x;m31Y=v.y;m31Rotate=v.rotate;$('m16Within').value=v.within;
+      m16Trail=v.trail;m16Maps=v.maps;m16Expanded=v.expanded;m16Selected=v.selected;m16Spread=v.spread;m25Inspect=v.inspect;m25Pins=v.pins;m25Hover=null;m25RelatedCache=null;m17Yaw=v.yaw;m17Pitch=v.pitch;m17Zoom=v.zoom;m31X=v.x;m31Y=v.y;m31Rotate=v.rotate;$('m16Within').value=v.within;m32WithinPrevious=v.within;
       $('m31Mode').textContent=m31Rotate?'Ruota':'Sposta';$('m31Mode').setAttribute('aria-pressed',String(m31Rotate));
       const was=m21Live;m21Live=v.live;$('m21Live').setAttribute('aria-pressed',String(m21Live));if(m21Live&&!was){m21Last=0;requestAnimationFrame(m21Animate)}
       m16Draw();
@@ -1120,7 +1121,7 @@
     $('m31Plus').onclick=()=>m31ZoomBy(1.25);$('m31Minus').onclick=()=>m31ZoomBy(.8);$('m31Left').onclick=()=>m31Pan(m17Canvas.clientWidth*.18,0);$('m31Right').onclick=()=>m31Pan(-m17Canvas.clientWidth*.18,0);$('m31Up').onclick=()=>m31Pan(0,m17Canvas.clientHeight*.18);$('m31Down').onclick=()=>m31Pan(0,-m17Canvas.clientHeight*.18);$('m31Home').onclick=m31Reset;$('m31Mode').onclick=()=>{m32Remember('Modalità visuale');m31Rotate=!m31Rotate;$('m31Mode').textContent=m31Rotate?'Ruota':'Sposta';$('m31Mode').setAttribute('aria-pressed',String(m31Rotate));m16Draw()};
     function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!n.hold&&!editorial(n)&&(!documentary(n)||R.has(n.id))&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author,'scheda Flaminio'].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
     $('m16Search').onclick=()=>{$('m16Drawer').hidden=!$('m16Drawer').hidden;if(!$('m16Drawer').hidden)$('m16Query').focus()};
-    $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('m16Within').oninput=m16Draw;$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m32Remember('Explode');m16Spread=!m16Spread;m16Draw()};
+    $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('m16Within').oninput=()=>{const v=m32Snapshot('Filtro locale');v.within=m32WithinPrevious;m32History.push(v);if(m32History.length>150)m32History.shift();m32WithinPrevious=$('m16Within').value;m16Draw()};$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m32Remember('Explode');m16Spread=!m16Spread;m16Draw()};
     $('m16Full').onclick=async()=>{try{await $('m16Stage').requestFullscreen()}catch{shell.classList.toggle('m16FullFallback');m16Draw()}};
     document.addEventListener('fullscreenchange',m16Draw);window.addEventListener('resize',m16Draw);
     document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea,button'))return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')m31Pan(100,0);else if(e.key==='ArrowRight')m31Pan(-100,0);else if(e.key==='ArrowUp')m31Pan(0,100);else if(e.key==='ArrowDown')m31Pan(0,-100);else m31ZoomBy(e.key==='-'?.8:1.25);return}if(e.key==='Backspace'){e.preventDefault();m16Back()}if(e.key.toLowerCase()==='e'){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}if(e.key==='Escape'){shell.classList.remove('m16FullFallback');m16Draw()}});
