@@ -523,7 +523,7 @@
     function m16Root(id){
       const n=N.get(id);if(!n)return;
       m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
-      const root=m16Node(id,n.name,'root',{graphId:id});m16Trail=[root];
+      const row=R.get(id);const root=m16Node(id,row?[row.number,row.title].filter(Boolean).join(' — '):n.name,'root',{graphId:id,sourceRecord:row?.id});m16Trail=[root];m25Inspect=id;m25RelatedCache=null;
       $('m16Drawer').hidden=true;m16Draw();
     }
     // M019: conservative evidence intersections; historical browsing is a separate path type.
@@ -632,9 +632,58 @@
       const output=official?[...official.nodes[official.root].children.map(project),m16Node('catalogueother:'+id,'Patrimonio Flaminio e Mundi (concordanze da verificare)','taxonomy',{items:result})]:result;
       m24Cache.set(id,output);return output;
     }
+    // M026: reverse catalogue navigation for works and source entries.
+    // Directly linked records are distinct from lexical candidates; neither is an identity approval.
+    const m26ByTarget=new Map(),m26ByTitle=new Map(),m26Cache=new Map();
+    const m26Title=t=>norm(t).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    for(const row of D.records){
+      if(row.hold)continue;
+      for(const id of row.targets||[]){if(!m26ByTarget.has(id))m26ByTarget.set(id,[]);m26ByTarget.get(id).push(row)}
+      const key=m26Title(row.title);if(key){if(!m26ByTitle.has(key))m26ByTitle.set(key,[]);m26ByTitle.get(key).push(row)}
+    }
+    function m26WorkGroups(node){
+      const id=node.graphId,own=R.get(node.sourceRecord||id);
+      if(!own&&!workNode(id))return null;
+      const key=id+'|'+(own?.id||'');if(m26Cache.has(key))return m26Cache.get(key);
+      const rows=own?[own]:m26ByTarget.get(id)||[],workIds=new Set([...(workNode(id)?[id]:[]),...(own?.targets||[]).filter(workNode)]);
+      const authors=new Map(),forms=new Map(),sources=new Map(),related=new Map();
+      const add=(map,i,label,kind,relation,extra={})=>{if(!map.has(i))map.set(i,m16Node(i,label,kind,{relation,...extra}))};
+      for(const w of workIds)for(const e of A.get(w)||[]){
+        const other=counterpart(e,w),n=N.get(other);if(!n||n.hold||editorial(n)||documentary(n))continue;
+        if(personNode(other)&&/^(?:compone(?:_|$)|autore_della_musica(?:_|$)|musica_di(?:_|$)|attribuzione_autore(?:_|$)|autorita_fonte_candidata$|composizione_attribuita_a_bach$|BACH_COMPOSIZIONE_ATTRIBUITA$)/i.test(e.relation)){
+          add(authors,other,n.name,'people',e.active===true?'Autorialità registrata':'Autorialità candidata',{graphId:other});continue;
+        }
+        if(browseGroup(other)==='forms'&&(formRelation.test(e.relation)||/^(work_has_genre|work_has_form)$/.test(e.relation))){
+          add(forms,other,n.name,'forms','Classificazione registrata',{graphId:other});continue;
+        }
+        const m=mundiEvidence.get(e.id);
+        if(historical(e)||(m?.sources?.length&&['documentato','con_riserve'].includes(m.class)))add(related,other,n.name,browseGroup(other),(e.source===w?m?.forward:m?.reverse)||e.relation,{graphId:other});
+      }
+      for(const row of rows){
+        for(const e of A.get(row.id)||[]){
+          const other=counterpart(e,row.id),n=N.get(other);
+          if(sourceAuthorRelation.test(e.relation)){
+            const p=sourceAuthority.get(other);
+            if(p?.size===1){const aid=[...p][0];add(authors,aid,N.get(aid).name,'people','Autore associato alla fonte; identità da verificare',{graphId:aid})}
+          }
+          if(e.relation==='classificazione_fonte_genere_candidata'&&n&&!n.hold&&browseGroup(other)==='forms')add(forms,other,n.name,'forms','Classificazione di fonte candidata',{graphId:other});
+        }
+        if(row.author&&!authors.size)add(authors,'source-author:'+row.author,row.author,'people','Intestazione della fonte, identità non riconciliata');
+        if(row.heading)add(forms,'source-heading:'+row.heading,row.heading.replace(/^Gruppo\s+\d+\s*:\s*/i,''),'taxonomy','Rubrica catalografica della fonte');
+        add(sources,'source-info:'+row.id,[row.number,row.title].filter(Boolean).join(' — ')||row.id,'catalogue_entry','Scheda Flaminio; collegamento catalografico non certificato',{sourceInfo:true});
+      }
+      // Exact-title matches without a recorded binding must remain explicitly separate.
+      const candidates=!rows.length?(m26ByTitle.get(m26Title(N.get(id)?.name))||[]):[];
+      const uncertain=new Map();
+      for(const row of candidates)add(uncertain,'candidate:'+row.id,[row.author,row.number,row.title].filter(Boolean).join(' — '),'catalogue_entry','Corrispondenza di titolo da verificare, non identità',{graphId:row.id,sourceRecord:row.id});
+      const result=[['Autore / attribuzione',authors],['Generi e forme',forms],['Fonti catalografiche',sources],['Relazioni documentate',related],['Corrispondenze da verificare',uncertain]].filter(([,m])=>m.size).map(([label,m])=>m16Node('workfacet:'+key+':'+label,label,'taxonomy',{items:[...m.values()]}));
+      m26Cache.set(key,result);return result;
+    }
     function m16Children(node){
       if(!node)return [];
       if(node.items)return node.items;
+      if(node.sourceInfo)return [];
+      const workFacets=m26WorkGroups(node);if(workFacets!==null)return workFacets;
       if(node.officialId&&m24Official){const x=m24Official.nodes[node.officialId];return (x.children||[]).map(i=>{const c=m24Official.nodes[i];return m16Node('official:'+i,(c.kv?'KV '+c.kv+' — ':'')+c.label+(c.entry_count===undefined?'':' ('+c.entry_count+')'),c.kind==='catalogue_entry'?'catalogue_entry':'taxonomy',{officialId:i,relation:'Catalogo Köchel; granularità da verificare'})});}
       if(node.children)return node.children.map(id=>m16Maps.get(id)).filter(Boolean);
       if(node.kind==='relation_family'){return [...(m22Relations(node.parent).get(node.family)||new Map()).values()].sort((a,b)=>a.label.localeCompare(b.label,'it'));}
@@ -647,7 +696,7 @@
       return Object.entries(groups).filter(([g])=>((g==='forms'||g==='works')&&personNode(node.graphId)&&m24AuthorIndex(node.graphId).length)||(g==='forms'&&node.catalogue?.length)||m16GraphOptions(node,g).length).map(([g,label])=>m16Node('filter:'+node.id+':'+g,label,'filter',{group:g,parent:node}));
     }
     function m16Next(){const q=norm($('m16Within').value.trim());return m16Children(m16Trail.at(-1)).filter(n=>!q||norm(n.label).includes(q))}
-    function m16Go(n){const k=m16Trail.findIndex(x=>x.id===n.id);if(k>=0)m16Trail=m16Trail.slice(0,k+1);else m16Trail.push(n);m16Expanded.clear();m16Selected=null;m16Draw()}
+    function m16Go(n){const k=m16Trail.findIndex(x=>x.id===n.id);if(k>=0)m16Trail=m16Trail.slice(0,k+1);else m16Trail.push(n);m16Expanded.clear();m16Selected=null;if(n.graphId){m25Inspect=n.graphId;m25RelatedCache=null}m16Draw()}
     function m16Back(){if(m16Trail.length>1)m16Trail.pop();m16Expanded.clear();m16Selected=null;m16Draw()}
     let m21Live=true,m21Time=0,m21Frame=0,m21Last=0,m21Scene=[];
     const m21Palette={forms:'#fb923c',works:'#a78bfa',people:'#34d399',periods:'#fbbf24',contexts:'#38bdf8',relations:'#f472b6',other:'#94a3b8'};
@@ -785,6 +834,7 @@
       function dot(n,x,y,r=6,show=true){const p={n,x,y,r};hits.push(p);g.fillStyle=colors[n.kind]||'#94a3b8';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();if(show){g.font=(n===current||m16Trail.includes(n)?'bold ':'')+(lower?'13':'15')+'px system-ui';g.fillStyle='#e2e8f0';g.textAlign='center';const label=n.label.slice(0,52),tw=g.measureText(label).width;const rect={x:x-tw/2,y:y-r-22,w:tw,h:18};if(n===current||m16Trail.includes(n)||!labels.some(b=>rect.x<b.x+b.w&&rect.x+rect.w>b.x&&rect.y<b.y+b.h&&rect.y+rect.h>b.y)){g.fillText(label,x,y-r-5);labels.push(rect)}}return p}
       const labels=[];
       let center;
+      if(lower&&!kids.length){g.fillStyle='#b9c9df';g.font='14px system-ui';g.fillText('Nessuna ulteriore connessione verificata per questo nodo',24,40);return}
       if(lower){center=dot(current,w/2,h/2,10)}
       else{let prev=null;m16Trail.forEach((n,i)=>{const a=-Math.PI*.78+i*.49,rr=i===0?0:Math.min(w,h)*Math.min(.34,.14+.045*i);const home=m23Point(m16Trail[0].graphId,w,h),fx=home?Math.max(w*.30,Math.min(w*.70,home.x)):w/2,fy=home?Math.max(h*.31,Math.min(h*.67,home.y)):h*.49;const x=fx+Math.cos(a)*rr,y=fy+Math.sin(a)*rr;if(n.graphId)m23Tether(g,n.graphId,{x,y},w,h);const p=dot(n,x,y,i===0?15:n===current?12:9);if(prev)edge(prev,p,true);prev=p;center=p})}
       const cx=w/2,cy=h*.50;
@@ -868,7 +918,7 @@
     m17Canvas.addEventListener('pointerleave',()=>{if(!m25Drag){m25Hover=null;m16Paint(m17Canvas,false)}});
     m17Canvas.addEventListener('pointercancel',()=>{m25Drag=null;m17Drag=null});
     m17Canvas.addEventListener('wheel',e=>{e.preventDefault();m17Zoom=Math.max(.5,Math.min(2.5,m17Zoom*Math.exp(-e.deltaY*.001)));m16Draw()},{passive:false});
-    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;for(const n of D.nodes.filter(n=>!n.hold&&!editorial(n)&&!documentary(n)&&norm(n.name).includes(q)&&(f==='all'||browseGroup(n.id)===f)).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const b=el('button',n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
+    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;for(const n of D.nodes.filter(n=>!n.hold&&!editorial(n)&&(!documentary(n)||R.has(n.id))&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author,'scheda Flaminio'].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
     $('m16Search').onclick=()=>{$('m16Drawer').hidden=!$('m16Drawer').hidden;if(!$('m16Drawer').hidden)$('m16Query').focus()};
     $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('m16Within').oninput=m16Draw;$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m16Spread=!m16Spread;m16Draw()};
     $('m16Full').onclick=async()=>{try{await $('m16Stage').requestFullscreen()}catch{shell.classList.toggle('m16FullFallback');m16Draw()}};
@@ -879,6 +929,7 @@
     $('m21Live').onclick=()=>{m21Live=!m21Live;$('m21Live').setAttribute('aria-pressed',String(m21Live));if(m21Live){m21Last=0;requestAnimationFrame(m21Animate)}else m16Draw()};
     function m21Animate(t){if(!m21Live)return;if(!document.hidden&&t-m21Last>100){m21Time=t;m21Last=t;m16Paint($('m16Cloud'),false)}requestAnimationFrame(m21Animate)}
     window.atlasM022RelationAudit=()=>{const n=m16Trail[0];return n?[...m22Relations(n)].map(([family,items])=>({family,items:[...items.values()].map(x=>({id:x.graphId,label:x.label,evidence:x.evidence}))})):[]};
+    window.atlasM026Audit=()=>({root:m16Trail[0]?.label,facets:m16Trail[0]?m26WorkGroups(m16Trail[0])?.map(n=>({label:n.label,items:n.items.map(x=>({label:x.label,relation:x.relation,id:x.graphId}))})):null});
     window.atlasM025Audit=()=>({inspected:m25Inspect,hover:m25Hover,pinned:[...m25Pins].map(([id,p])=>({id,label:N.get(id)?.name,...p})),related:[...m25Related(m25Inspect)].map(([id,relations])=>({id,label:N.get(id)?.name,relations})),background:[...m23Galaxy.values()].map(({id,x,y})=>({id,x,y}))});
     window.atlasM024Audit=()=>({privateOfficial:!!m24Official,sourceRecords:D.records.length,root:m16Trail[0]?.label,groups:m16Trail[0]?.graphId&&personNode(m16Trail[0].graphId)?m24AuthorIndex(m16Trail[0].graphId).map(n=>({label:n.label,count:n.items?.length??m24Official?.nodes[n.officialId]?.entry_count??null})):[]});
     window.atlasM023Audit=()=>({backgroundNodes:m23Galaxy.size,backgroundEdges:m23Edges.length,renderedEdges:m23VisibleEdges,groups:[...m23Buckets].map(([key,ns])=>({key,count:ns.length})),rootHome:m16Trail[0]?m23Galaxy.get(m16Trail[0].graphId)||null:null,foreground:m16Trail.map(n=>n.id),focus:m23FocusCache?.context.size||0});
