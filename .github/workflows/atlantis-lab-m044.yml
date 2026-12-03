@@ -1,0 +1,62 @@
+name: Atlantis M044 integrated laboratory regression
+on:
+  push:
+    paths:
+      - 'musurgia-atlantis/experimental/index-m044/**'
+      - '.github/workflows/atlantis-lab-m044.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Validate actual laboratory, source counts and scoped navigation
+        run: |
+          python -m http.server 8765 >/tmp/atlantis-m044-http.log 2>&1 &
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root=Path('musurgia-atlantis/experimental/index-m044')
+          m=json.loads((root/'manifest.json').read_text())
+          assert m['catalogue_rows']==104436 and m['authority_ids']==1734
+          for p in m['parts']:
+              data=(root/p['name']).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==p['sha256']
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page(viewport={'width':1800,'height':1200})
+              errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/',timeout=120000)
+              page.wait_for_function('typeof window.atlasM044Audit==="function"',timeout=120000)
+              assert page.evaluate('atlasM044Audit().manifest'),page.evaluate('atlasM044Audit()')
+              assert page.evaluate('atlasM044Audit().groups')==149
+              page.locator('#m21Live').click()
+              page.locator('#m16Search').click()
+              page.locator('#m16Query').fill('Mozart')
+              page.locator('#m16Hits button').filter(has_text='Indice catalografico').first.click()
+              page.wait_for_function('atlasM044Audit().loaded.includes("mozart")',timeout=120000)
+              a=page.evaluate('atlasM044Audit()')
+              assert a['group']=='mozart',a
+              s=next(x for x in a['genres'] if x['genre']=='sinfonia')
+              assert s['catalogue']==190 and s['authority']==105,s
+              def choose(prefix):
+                  a=page.evaluate('atlasM016Audit()')
+                  n=next(x for x in a['choices'] if x['label'].startswith(prefix))
+                  p=next(x for x in a['points'] if x['id']==n['id'])
+                  b=page.locator('#m16Cloud').bounding_box()
+                  page.mouse.dblclick(b['x']+p['x'],b['y']+p['y'])
+              choose('Generi e forme')
+              assert page.evaluate('atlasM044Audit().trail[-1]')=='Generi e forme'
+              assert any(x['label']=='Sinfonia' for x in page.evaluate('atlasM044Audit().choices'))
+              assert page.locator('#m16Choices').count()==0
+              assert not errors,errors
+              print(json.dumps({'manifest':True,'groups':149,'Mozart_symphonies':s,'single_canvas':True,'page_errors':errors},ensure_ascii=False))
+              browser.close()
+          PY
