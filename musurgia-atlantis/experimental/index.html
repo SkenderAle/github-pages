@@ -1587,7 +1587,7 @@ window.atlasTrattAudit=()=>({count:trattDocs.size,root:()=>trattRoot(trattBranch
       if(!lower)for(const {n,p} of positioned){
         if(!m16Expanded.has(n.id))continue;
         const sub=m16Children(n),spacing=12+spread*10;
-        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);if(current.kind==='filter'&&current.group==='relations'&&n.kind==='relation_family'&&c.graphId){const existing=hits.find(v=>v.n.graphId===c.graphId);if(existing){edge({...p,n},{...existing,n:c});return;}}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n});
+        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);const existing=hits.find(v=>v.n.id===c.id||(current.kind==='filter'&&current.group==='relations'&&n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){if(existing.n.id!==n.id)edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id]});
       }
 
       if(!lower)rel001Cross(g,hits,current);
