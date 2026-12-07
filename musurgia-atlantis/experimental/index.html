@@ -626,6 +626,34 @@
     function camRoot(key){trattRoot(camNode(key));}
     window.atlasCamAudit=()=>({root:camRoot,children:key=>camChildren(key).map(n=>({id:n.id,label:n.label})),history:id=>m45History({graphId:id}).map(n=>({id:n.id,label:n.label}))});
 
+
+    // CTX03: reconciled presentation, original attestations untouched.
+    const ctxDefs={
+      notre:{label:'Scuola di Notre-Dame',graphId:'n00929',aliases:['n00029','n00929'],groups:['relgroup-40a2e8f05f001425'],members:['n00304','n00354'],source:'https://www.notredamedeparis.fr/en/understand/music/polyphony-and-motets/'},
+      lyric:{label:'Lirica cortese medievale',graphId:'n00439',aliases:['n00439'],groups:['relgroup-a19fa4f99a524017'],children:['troubadours','trouveres','minnesang']},
+      troubadours:{label:'Trovatori',members:['n00190','n01316']},
+      trouveres:{label:'Trovieri',members:['n00781','n01001']},
+      minnesang:{label:'Minnesang',members:['n00399','n01417']},
+      ars:{label:'Ars nova e Trecento',graphId:'n00768',aliases:['n00768','n00942','n00943'],groups:['relgroup-63b6047be2c3b93d'],children:['arsfr','arsit']},
+      arsfr:{label:'Ars nova francese',graphId:'n00942',members:['n00312']},
+      arsit:{label:'Ars nova italiana / Trecento',graphId:'n00943',members:['n00299','n00783','n00785','n00784']},
+      jeune:{label:'La Jeune France (1936)',graphId:'n01070',aliases:['n01070'],groups:['relgroup-69ca586a8c3a4530'],members:['n00324','n01344'],missing:['Daniel-Lesur','Yves Baudrier'],source:'https://brahms.ircam.fr/fr/composer/andre-jolivet/biography'},
+      six:{label:'Les Six',graphId:'n00936',aliases:['n00936'],groups:['relgroup-75638f36e9518ff9'],children:['sixmembers','sixassociated']},
+      sixmembers:{label:'Sei membri',members:['n00939','n00940','n00844','n00843','n00360','n00941']},
+      sixassociated:{label:'Mentori e animatori',members:['n00229','n00284']},
+      five:{label:'Gruppo dei Cinque',graphId:'n00934',aliases:['n00934'],groups:['relgroup-b0a3689f38ebbebe'],children:['fivemembers','fivereception']},
+      fivemembers:{label:'Cinque membri',members:['n00840','n00938','n00333','n00334','n00839']},
+      fivereception:{label:'Ricezione successiva (non membri)',members:['n00387']}
+    };
+    const ctxTop=['notre','lyric','ars','jeune','six','five'];
+    const ctxAliases=new Map(ctxTop.flatMap(k=>ctxDefs[k].aliases.map(id=>[id,k])));
+    const ctxGroups=new Map(ctxTop.flatMap(k=>ctxDefs[k].groups.map(id=>[id,k])));
+    function ctxIds(k){const d=ctxDefs[k];return [...(d.members||[]),...(d.children||[]).flatMap(ctxIds)];}
+    function ctxNode(k){const d=ctxDefs[k];return m16Node('ctx:'+k,d.label,'contexts',{ctxKey:k,graphId:d.graphId,relation:d.source?'Contesto riconciliato · '+d.source:'Articolazione editoriale; attestazioni originali conservate'});}
+    function ctxChildren(k){const d=ctxDefs[k];const out=(d.children||[]).map(ctxNode);for(const id of d.members||[]){if(!N.has(id))continue;out.push(m16Node(id,N.get(id).name,'people',{graphId:id,collectiveMember:true,relation:d.label}));}for(const name of d.missing||[]){const matches=D.nodes.filter(n=>personNode(n.id)&&norm(n.name).replace(/[^a-z]/g,'').includes(norm(name).replace(/[^a-z]/g,'')));if(matches.length===1){const n=matches[0];out.push(m16Node(n.id,n.name,'people',{graphId:n.id,collectiveMember:true,relation:'Membro fondatore documentato'}));}else out.push(m16Node('ctx:pending:'+name,name+' · identità da riconciliare','contexts',{workInfo:true,relation:'Membro fondatore documentato; nessun nuovo ID anagrafico assegnato. '+d.source}));}return out;}
+    function ctxRoot(k){trattRoot(ctxNode(k));}
+    window.atlasCtxAudit=()=>({root:ctxRoot,children:k=>ctxChildren(k).map(n=>({id:n.id,label:n.label})),history:id=>m45History({graphId:id}).map(n=>({id:n.id,label:n.label}))});
+
     const rel026ByPerson=new Map(),rel026ByKey=new Map();
     for(const g of window.atlasRelGroups||[]){
       rel026ByKey.set(g.key,g);
@@ -647,7 +675,9 @@
         if(m45HistoryEdge(e,id))out.set(id,m16Node(id,n.name,browseGroup(id),{graphId:id,relation:e.relation}));
       }
       if(camMembers.has(node.graphId)){for(const id of camLegacy)out.delete(id);out.set('cam:root',camNode('root'));}
+      for(const k of ctxTop)if(ctxIds(k).includes(node.graphId)){for(const id of ctxDefs[k].aliases)out.delete(id);out.set('ctx:'+k,ctxNode(k));}
       for(const g of rel026ByPerson.get(node.graphId)||[]){
+        if(ctxGroups.has(g.key)){const k=ctxGroups.get(g.key);out.set('ctx:'+k,ctxNode(k));continue;}
         if(g.key===camGroupKey){out.set('cam:root',camNode('root'));continue;}
         const existing=[...out.values()].find(x=>norm(x.label)===norm(g.name)||g.existing_candidates.some(c=>c.id===x.graphId));
         if(existing)out.delete(existing.graphId);
@@ -697,7 +727,7 @@
     }
 
     function m16Allowed(e){return e.active!==false&&!editorial(N.get(e.source))&&!editorial(N.get(e.target))&&!documentary(N.get(e.source))&&!documentary(N.get(e.target))}
-    function m16Root(id){if(camLegacy.has(id)){camRoot(id==='n00421'?'bardi':id==='n00422'?'corsi':'root');return;}
+    function m16Root(id){if(ctxAliases.has(id)){const k=id==='n00942'?'arsfr':id==='n00943'?'arsit':ctxAliases.get(id);ctxRoot(k);return;}if(camLegacy.has(id)){camRoot(id==='n00421'?'bardi':id==='n00422'?'corsi':'root');return;}
       const n=N.get(id);if(!n)return;const group=m44GraphGroup.get(id);if(group){m44Start(group,id);return;}
       m32Remember('Ricerca');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
       const row=R.get(id);const root=m16Node(id,row?[row.number,row.title].filter(Boolean).join(' — '):n.name,'root',{graphId:id,sourceRecord:row?.id});m16Trail=[root];m25Inspect=id;m25RelatedCache=null;
@@ -775,7 +805,7 @@
       const history=new Set(m45History(node).map(h=>h.graphId));
       for(const e of A.get(anchor)||[]){
         const m=mundiEvidence.get(e.id),id=counterpart(e,anchor),n=N.get(id);
-        if(!n||id===anchor||n.hold||editorial(n)||documentary(n)||workNode(id)||browseGroup(id)==='forms'||m30Shortcut(e)||history.has(id)||camLegacy.has(id)&&camMembers.has(anchor))continue;
+        if(!n||id===anchor||n.hold||editorial(n)||documentary(n)||workNode(id)||browseGroup(id)==='forms'||m30Shortcut(e)||history.has(id)||camLegacy.has(id)&&camMembers.has(anchor)||ctxAliases.has(id)&&ctxIds(ctxAliases.get(id)).includes(anchor))continue;
         if(!personNode(anchor)||!m45Attested(e,m))continue;
         let keys=m45Families(m,e);
         if(!personNode(id)&&keys.length===1&&keys[0]==='review')keys=['context'];
@@ -1057,7 +1087,7 @@ const epoNodes=new Map(epoData.nodes.map(n=>[n.key,n]));
 const epoByGraph=new Map(epoData.nodes.filter(n=>n.graph_id).map(n=>[n.graph_id,n.key]));
 function epoNode(key){const n=epoNodes.get(key);return m16Node('epo:'+key,n.label,n.kind==='epoch'?'periods':'contexts',{epoKey:key,graphId:n.graph_id||undefined,relation:'Contesto storico: classificazione in revisione'});}
 function epoChildren(key){const out=[];for(const e of epoData.edges.filter(e=>e.source===key)){if(e.type==='navigation_not_subsumption'){if(epoNodes.has(e.target))out.push(epoNode(e.target));continue;}if(!N.has(e.target)||N.get(e.target).hold)continue;const group=m44GraphGroup.get(e.target);out.push(m16Node('epo:author:'+e.target,N.get(e.target).name,'people',{graphId:e.target,epoAuthor:true,relation:e.type==='documented_chronological_context'?'Collocazione cronologica documentata':'Associazione storica candidata',evidence:e.attestations.map(a=>({edge:a.original_edge?.id||e.source+':'+e.target,kind:a.original_edge?.relation||e.type,status:a.status,description:a.note||a.original_edge?.relation||e.type,sources:a.sources||historicalEvidence.get(a.original_edge?.id)?.evidence_urls||[],candidate:e.type!=='documented_chronological_context'}))}));}return out.sort((a,b)=>Number(!!b.epoKey)-Number(!!a.epoKey)||a.label.localeCompare(b.label,'it'));}
-function epoAuthorHistory(id){return [...new Set(epoData.edges.filter(e=>e.target===id&&epoNodes.has(e.source)).map(e=>e.source))].map(epoNode);}
+function epoAuthorHistory(id){return [...new Set(epoData.edges.filter(e=>e.target===id&&epoNodes.has(e.source)).map(e=>e.source))].map(epoNode).filter(n=>!ctxAliases.has(n.graphId)||!ctxIds(ctxAliases.get(n.graphId)).includes(id));}
 function epoRoot(key){m32Remember('Ricerca storica');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;m16Trail=[epoNode(key)];m25Inspect=epoNodes.get(key).graph_id||null;m25RelatedCache=null;$('m16Drawer').hidden=true;m16Draw();}
 window.atlasEpoAudit=()=>({nodes:epoNodes.size,children:key=>epoChildren(key).map(n=>({label:n.label,id:n.graphId,key:n.epoKey})),root:epoRoot});
 
@@ -1092,7 +1122,7 @@ function trattInfo(id){const d=trattDocs.get(id);if(!d)return;let dialog=documen
 window.atlasTrattAudit=()=>({count:trattDocs.size,root:()=>trattRoot(trattBranch()),author:id=>trattRoot(trattBranch(id)),doc:id=>trattInfo(id),children:n=>trattChildren(n)});
 
     function m16Children(node){
-      if(!node||m40End(node)||node.workInfo)return [];const tratt=trattChildren(node);if(tratt!==null)return tratt;if(node.camKey)return camChildren(node.camKey);
+      if(!node||m40End(node)||node.workInfo)return [];const tratt=trattChildren(node);if(tratt!==null)return tratt;if(node.camKey)return camChildren(node.camKey);if(node.ctxKey)return ctxChildren(node.ctxKey);
       const epoKey=node.epoKey||epoByGraph.get(node.graphId);if(epoKey&&!node.epoAuthor)return epoChildren(epoKey);
       if(node.epoAuthor){const group=m44GraphGroup.get(node.graphId);if(group)return [m16Node('epo:repertoire:'+node.graphId,'Generi e forme','taxonomy',{epoOpenAuthor:node.graphId}),...m45AuthorChoices(node,null)];}
       const integrated=m44Children(node);if(integrated!==null)return integrated;
@@ -1750,7 +1780,7 @@ window.atlasTrattAudit=()=>({count:trattDocs.size,root:()=>trattRoot(trattBranch
     m17Canvas.addEventListener('pointercancel',()=>{m38ForegroundDrag=null;m25Drag=null;m17Drag=null});
     m17Canvas.addEventListener('wheel',e=>{e.preventDefault();const b=m17Canvas.getBoundingClientRect();m31ZoomBy(Math.exp(-e.deltaY*.001),e.clientX-b.left,e.clientY-b.top)},{passive:false});
     $('m31Plus').onclick=()=>m31ZoomBy(1.25);$('m31Minus').onclick=()=>m31ZoomBy(.8);$('m31Left').onclick=()=>m31Pan(m17Canvas.clientWidth*.18,0);$('m31Right').onclick=()=>m31Pan(-m17Canvas.clientWidth*.18,0);$('m31Up').onclick=()=>m31Pan(0,m17Canvas.clientHeight*.18);$('m31Down').onclick=()=>m31Pan(0,-m17Canvas.clientHeight*.18);$('m31Home').onclick=m31Reset;$('m31Mode').onclick=()=>{m32Remember('Modalità visuale');m31Rotate=!m31Rotate;$('m31Mode').textContent=m31Rotate?'Ruota':'Sposta';$('m31Mode').setAttribute('aria-pressed',String(m31Rotate));m16Draw()};
-    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;if(['all','contexts'].includes(f)){for(const k of ['root','bardi','corsi','melodrama']){const n=camNode(k);if(norm(n.label).includes(q)||(k==='root'&&/camerata|ambiente di corsi|primi melodrammi/.test(q))){const b=el('button',n.label+' · Contesto storico');b.onclick=()=>camRoot(k);out.append(b);}}}if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!camLegacy.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
+    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;if(['all','contexts','periods'].includes(f)){for(const k of Object.keys(ctxDefs)){const d=ctxDefs[k];if(norm(d.label).includes(q)||(d.aliases||[]).some(id=>norm(N.get(id)?.name||'').includes(q))){const b=el('button',d.label+' · Contesto storico');b.onclick=()=>ctxRoot(k);out.append(b);}}}if(['all','contexts'].includes(f)){for(const k of ['root','bardi','corsi','melodrama']){const n=camNode(k);if(norm(n.label).includes(q)||(k==='root'&&/camerata|ambiente di corsi|primi melodrammi/.test(q))){const b=el('button',n.label+' · Contesto storico');b.onclick=()=>camRoot(k);out.append(b);}}}if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(ctxAliases.has(n.graph_id))continue;if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!camLegacy.has(n.id)&&!ctxAliases.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
     $('m16Search').onclick=()=>{$('m16Drawer').hidden=!$('m16Drawer').hidden;if(!$('m16Drawer').hidden)$('m16Query').focus()};
     $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('m16Within').oninput=()=>{const v=m32Snapshot('Filtro locale');v.within=m32WithinPrevious;m32History.push(v);if(m32History.length>150)m32History.shift();m32WithinPrevious=$('m16Within').value;m16Draw()};$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m32Remember('Explode');m16Spread=!m16Spread;m16Draw()};
     $('m16Full').onclick=async()=>{try{await $('m16Stage').requestFullscreen()}catch{shell.classList.toggle('m16FullFallback');m16Draw()}};
