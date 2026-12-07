@@ -615,6 +615,17 @@
       return e.active!==false&&(m45Attested(e,m)||!!m?.sources?.length)&&/appartenenza|appartiene|inquadramento.stor|periodo|epoca|membership|belongs|school|scuole/.test(k);
     }
     // REL026 collective associations, not a clique of personal relationships.
+
+    // CAM01: preserve source identities; normalize their display as one umbrella with two circles.
+    const camLegacy=new Set(['n00930','n00421','n00422']);
+    const camGroupKey='relgroup-fe88e9b7b76019b3';
+    const camBardi=['n01309','n00257'],camCorsi=['n00257','n00281','n00280','n00346'];
+    const camMembers=new Set([...camBardi,...camCorsi]);
+    function camNode(key){const labels={root:'Camerata fiorentina',bardi:'Camerata de’ Bardi',corsi:'Circolo di Jacopo Corsi',melodrama:'Nascita del melodramma'};return m16Node('cam:'+key,labels[key],'contexts',{camKey:key,graphId:({root:'n00930',bardi:'n00421',corsi:'n00422'})[key],relation:key==='melodrama'?'Concetto storico-musicale, non appartenenza a una cerchia':'Contesto storico riconciliato; ruoli individuali da documentare'});}
+    function camChildren(key){if(key==='root'||key==='melodrama')return [camNode('bardi'),camNode('corsi'),...(key==='root'?[camNode('melodrama')]:[])];const ids=key==='bardi'?camBardi:camCorsi;const out=ids.filter(id=>N.has(id)).map(id=>m16Node(id,N.get(id).name,'people',{graphId:id,collectiveMember:true,relation:'Associazione storica della cerchia; non implica appartenenza formale'}));if(key==='bardi'){const b=D.nodes.find(n=>personNode(n.id)&&/giovanni (de.? |di )?bardi/i.test(n.name));if(b&&!ids.includes(b.id))out.push(m16Node(b.id,b.name,'people',{graphId:b.id,collectiveMember:true,relation:'Promotore della cerchia'}));}return [...out,camNode('melodrama')];}
+    function camRoot(key){trattRoot(camNode(key));}
+    window.atlasCamAudit=()=>({root:camRoot,children:key=>camChildren(key).map(n=>({id:n.id,label:n.label})),history:id=>m45History({graphId:id}).map(n=>({id:n.id,label:n.label}))});
+
     const rel026ByPerson=new Map(),rel026ByKey=new Map();
     for(const g of window.atlasRelGroups||[]){
       rel026ByKey.set(g.key,g);
@@ -635,7 +646,9 @@
         const id=counterpart(e,node.graphId),n=N.get(id);
         if(m45HistoryEdge(e,id))out.set(id,m16Node(id,n.name,browseGroup(id),{graphId:id,relation:e.relation}));
       }
+      if(camMembers.has(node.graphId)){for(const id of camLegacy)out.delete(id);out.set('cam:root',camNode('root'));}
       for(const g of rel026ByPerson.get(node.graphId)||[]){
+        if(g.key===camGroupKey){out.set('cam:root',camNode('root'));continue;}
         const existing=[...out.values()].find(x=>norm(x.label)===norm(g.name)||g.existing_candidates.some(c=>c.id===x.graphId));
         if(existing)out.delete(existing.graphId);
         const collective=rel026Group(g,existing);
@@ -684,7 +697,7 @@
     }
 
     function m16Allowed(e){return e.active!==false&&!editorial(N.get(e.source))&&!editorial(N.get(e.target))&&!documentary(N.get(e.source))&&!documentary(N.get(e.target))}
-    function m16Root(id){
+    function m16Root(id){if(camLegacy.has(id)){camRoot(id==='n00421'?'bardi':id==='n00422'?'corsi':'root');return;}
       const n=N.get(id);if(!n)return;const group=m44GraphGroup.get(id);if(group){m44Start(group,id);return;}
       m32Remember('Ricerca');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
       const row=R.get(id);const root=m16Node(id,row?[row.number,row.title].filter(Boolean).join(' — '):n.name,'root',{graphId:id,sourceRecord:row?.id});m16Trail=[root];m25Inspect=id;m25RelatedCache=null;
@@ -762,7 +775,7 @@
       const history=new Set(m45History(node).map(h=>h.graphId));
       for(const e of A.get(anchor)||[]){
         const m=mundiEvidence.get(e.id),id=counterpart(e,anchor),n=N.get(id);
-        if(!n||id===anchor||n.hold||editorial(n)||documentary(n)||workNode(id)||browseGroup(id)==='forms'||m30Shortcut(e)||history.has(id))continue;
+        if(!n||id===anchor||n.hold||editorial(n)||documentary(n)||workNode(id)||browseGroup(id)==='forms'||m30Shortcut(e)||history.has(id)||camLegacy.has(id)&&camMembers.has(anchor))continue;
         if(!personNode(anchor)||!m45Attested(e,m))continue;
         let keys=m45Families(m,e);
         if(!personNode(id)&&keys.length===1&&keys[0]==='review')keys=['context'];
@@ -1079,7 +1092,7 @@ function trattInfo(id){const d=trattDocs.get(id);if(!d)return;let dialog=documen
 window.atlasTrattAudit=()=>({count:trattDocs.size,root:()=>trattRoot(trattBranch()),author:id=>trattRoot(trattBranch(id)),doc:id=>trattInfo(id),children:n=>trattChildren(n)});
 
     function m16Children(node){
-      if(!node||m40End(node)||node.workInfo)return [];const tratt=trattChildren(node);if(tratt!==null)return tratt;
+      if(!node||m40End(node)||node.workInfo)return [];const tratt=trattChildren(node);if(tratt!==null)return tratt;if(node.camKey)return camChildren(node.camKey);
       const epoKey=node.epoKey||epoByGraph.get(node.graphId);if(epoKey&&!node.epoAuthor)return epoChildren(epoKey);
       if(node.epoAuthor){const group=m44GraphGroup.get(node.graphId);if(group)return [m16Node('epo:repertoire:'+node.graphId,'Generi e forme','taxonomy',{epoOpenAuthor:node.graphId}),...m45AuthorChoices(node,null)];}
       const integrated=m44Children(node);if(integrated!==null)return integrated;
@@ -1737,7 +1750,7 @@ window.atlasTrattAudit=()=>({count:trattDocs.size,root:()=>trattRoot(trattBranch
     m17Canvas.addEventListener('pointercancel',()=>{m38ForegroundDrag=null;m25Drag=null;m17Drag=null});
     m17Canvas.addEventListener('wheel',e=>{e.preventDefault();const b=m17Canvas.getBoundingClientRect();m31ZoomBy(Math.exp(-e.deltaY*.001),e.clientX-b.left,e.clientY-b.top)},{passive:false});
     $('m31Plus').onclick=()=>m31ZoomBy(1.25);$('m31Minus').onclick=()=>m31ZoomBy(.8);$('m31Left').onclick=()=>m31Pan(m17Canvas.clientWidth*.18,0);$('m31Right').onclick=()=>m31Pan(-m17Canvas.clientWidth*.18,0);$('m31Up').onclick=()=>m31Pan(0,m17Canvas.clientHeight*.18);$('m31Down').onclick=()=>m31Pan(0,-m17Canvas.clientHeight*.18);$('m31Home').onclick=m31Reset;$('m31Mode').onclick=()=>{m32Remember('Modalità visuale');m31Rotate=!m31Rotate;$('m31Mode').textContent=m31Rotate?'Ruota':'Sposta';$('m31Mode').setAttribute('aria-pressed',String(m31Rotate));m16Draw()};
-    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
+    function m16Search(){const q=norm($('m16Query').value.trim()),f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();if(!q)return;if(['all','contexts'].includes(f)){for(const k of ['root','bardi','corsi','melodrama']){const n=camNode(k);if(norm(n.label).includes(q)||(k==='root'&&/camerata|ambiente di corsi|primi melodrammi/.test(q))){const b=el('button',n.label+' · Contesto storico');b.onclick=()=>camRoot(k);out.append(b);}}}if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!camLegacy.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
     $('m16Search').onclick=()=>{$('m16Drawer').hidden=!$('m16Drawer').hidden;if(!$('m16Drawer').hidden)$('m16Query').focus()};
     $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('m16Within').oninput=()=>{const v=m32Snapshot('Filtro locale');v.within=m32WithinPrevious;m32History.push(v);if(m32History.length>150)m32History.shift();m32WithinPrevious=$('m16Within').value;m16Draw()};$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m32Remember('Explode');m16Spread=!m16Spread;m16Draw()};
     $('m16Full').onclick=async()=>{try{await $('m16Stage').requestFullscreen()}catch{shell.classList.toggle('m16FullFallback');m16Draw()}};
