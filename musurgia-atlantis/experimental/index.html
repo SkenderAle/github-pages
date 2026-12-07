@@ -1359,6 +1359,31 @@
       g.canvas.dataset.labelOverlaps=String(labels.reduce((n,a,i)=>n+labels.slice(0,i).filter(b=>overlap(a,b)).length,0));
     }
 
+
+    // REL001: induced subgraph of existing attested edges, no graph mutation.
+    function rel001Cross(g,hits,current){
+      if(!(current?.kind==='filter'&&current.group==='relations'))return;
+      const visible=new Map();
+      for(const p of hits)if(p.n.graphId&&p.via?.kind==='relation_family'&&personNode(p.n.graphId))visible.set(p.n.graphId,p);
+      const pairs=new Map(),seen=new Set();
+      for(const [id,p] of visible)for(const e of A.get(id)||[]){
+        const other=counterpart(e,id),q=visible.get(other),m=mundiEvidence.get(e.id);
+        if(!q||id===other||seen.has(e.id)||!m45Attested(e,m)||m30Shortcut(e))continue;
+        seen.add(e.id);
+        const k=[id,other].sort().join('|');
+        if(!pairs.has(k))pairs.set(k,{a:p,b:q,relations:[]});
+        const text=(e.source===id?m?.forward:m?.reverse)||e.relation;
+        const row={text,status:m?.status||m?.class||'Relazione registrata',source:m?.sources||historicalEvidence.get(e.id)?.evidence_urls||[],edgeId:e.id};
+        const bucket=pairs.get(k).relations;
+        const old=bucket.find(r=>norm(r.text)===norm(row.text));
+        if(old){old.source=[...new Set([...old.source,...row.source])];}else bucket.push(row);
+      }
+      for(const [k,v] of pairs){
+        const q=m21Curve(v.a,v.b,m21Hash(k));g.save();g.strokeStyle='#e7b65a';g.lineWidth=1.8;g.setLineDash([5,4]);g.beginPath();g.moveTo(v.a.x,v.a.y);g.quadraticCurveTo(q.x,q.y,v.b.x,v.b.y);g.stroke();g.restore();
+        m33Register(g,v.a,v.b,q,{from:v.a.n.label,to:v.b.n.label,label:'Relazione trasversale',relations:v.relations});
+      }
+    }
+
     function m16Paint(canvas,lower){
       const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);const g=canvas.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#080e1b';g.fillRect(0,0,w,h);
       for(let i=0;i<180;i++){g.fillStyle='rgba(180,205,240,.2)';g.fillRect((i*137.51)%w,(i*73.17)%h,1,1)}
@@ -1420,9 +1445,10 @@
       if(!lower)for(const {n,p} of positioned){
         if(!m16Expanded.has(n.id))continue;
         const sub=m16Children(n),spacing=12+spread*10;
-        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n});
+        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);if(current.kind==='filter'&&current.group==='relations'&&n.kind==='relation_family'&&c.graphId){const existing=hits.find(v=>v.n.graphId===c.graphId);if(existing){edge({...p,n},{...existing,n:c});return;}}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n});
       }
 
+      if(!lower)rel001Cross(g,hits,current);
       if(!lower)m25Overlay(g,w,h,hits);
       if(layout)m39DrawLabels(g,w,h,hits,lower,current,layout);else m38DrawLabels(g,w,h,hits,lower,current);
       if(!lower){g.restore();m30Legend(g,w,h,m32Eligible());}
