@@ -695,7 +695,7 @@
       return scope;
     }
     // M022-R: typed projection of documented Mundi evidence, preserving all underlying edges.
-    const m22Families={family:'Familiari',formation:'Formative',artistic:'Artistiche',collaboration:'Collaborazioni',patronage:'Committenze e protezione',encounter:'Incontri e confronti',reception:'Influenze e ricezione',editorial:'Rapporti editoriali',context:'Contesti ed eventi documentati',institution:'Incarichi e istituzioni',correspondence:'Carteggi',review:'Da verificare'};
+    const m22Families={family:'Familiari',formation:'Formative',collaboration:'Collaborazioni artistiche',patronage:'Committenze e protezione',encounter:'Incontri e confronti',reception:'Influenze e ricezione',editorial:'Rapporti editoriali',context:'Contesti ed eventi documentati',institution:'Incarichi e istituzioni',correspondence:'Carteggi',review:'Da verificare'};
     function m22Family(m){
       return m45Families(m,null)[0];
     }
@@ -710,7 +710,7 @@
       add('editorial',/editorial|pubblicaz|pubblico.le.opere|edizione|editore|diritti.editoriali/);
       add('encounter',/incontr|confronto.pianistico|confronto.pubblico|competizion|rivalit|concorrenza/);
       add('correspondence',/cartegg|corrisponden|lettere|epistolar/);
-      add('artistic',/amicizia|dialogo.artistico|dedica|sostegno.artistico|sostegno.professionale|consultazione/);
+      add('collaboration',/amicizia|dialogo.artistico|dedica|sostegno.artistico|sostegno.professionale|consultazione/);
       add('collaboration',/collabor|co.composizione|composizione.congiunta|coautor|librettist|libretto.*musica|testo.e.musica|quartetto.privato/);
       add('reception',/influenz|ricezione|eredita|modello|trascriz|parafrasi|rielaboraz|variazioni.su|omaggio|precursor|ammirazione/);
       add('institution',/incarico|successione|direzione.*(conservatorio|cappella|istituzion)|fondazione|servizio.*corte|maestro.di.cappella|docenza|professorato/);
@@ -1074,7 +1074,7 @@
       }else m29Placement.unclassified++;
     }
     // M030: information edges are not catalogue navigation shortcuts.
-    const m30Colors={family:'#f9a8d4',formation:'#67e8f9',artistic:'#c4b5fd',collaboration:'#4ade80',patronage:'#facc15',encounter:'#fb7185',reception:'#818cf8',editorial:'#cbd5e1',review:'#94a3b8',context:'#e2b07c',multiple:'#f8fafc'};
+    const m30Colors={family:'#f9a8d4',formation:'#67e8f9',collaboration:'#4ade80',patronage:'#facc15',encounter:'#fb7185',reception:'#818cf8',editorial:'#cbd5e1',review:'#94a3b8',context:'#e2b07c',multiple:'#f8fafc'};
     function m30Shortcut(e){
       const a=e.source,b=e.target;
       return (personNode(a)&&(m27IsGenre(b)||browseGroup(b)==='forms'||workNode(b)))||(personNode(b)&&(m27IsGenre(a)||browseGroup(a)==='forms'||workNode(a)));
