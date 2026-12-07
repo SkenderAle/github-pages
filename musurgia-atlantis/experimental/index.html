@@ -1132,7 +1132,7 @@ const geoAreas=new Map(geoData.areas.map(a=>[a.label,a]));
 const geoPeople=new Map(geoData.persons.map(p=>[p.source_id,p]));
 const geoIds=new Map(geoData.persons.map(p=>[p.identity_id,p.source_id]));
 const geoPairs=new Map(geoData.pairs.map(p=>[p.source_id+'|'+p.area,p]));
-const geoMode=()=>$('geoMode').value;
+const geoMode=()=>{const el=$('geoMode');return !el||el.hidden?'all':el.value;};
 const geoAccept=p=>!!p&&(geoMode()==='all'||(geoMode()==='culture'?p.cultural.length:p.stays.length));
 const geoPair=(sid,area)=>geoPairs.get(sid+'|'+area);
 const geoLabel=p=>p.cultural.length?(p.stays.length?'Appartenenza culturale e soggiorno / attività':'Appartenenza culturale'):'Soggiorno / attività';
@@ -1167,7 +1167,7 @@ function geoSearch(q,f,out){
 function geoBar(){
  let b=$('geoLegend');
  if(!b){b=document.createElement('div');b.id='geoLegend';b.style.cssText='padding:5px 8px;font-size:12px;color:#cbd5e1;background:#111e30';$('m16Stage').before(b);const s=document.createElement('span');s.style.cssText='color:#38bdf8;font-weight:700';s.textContent='━━ Appartenenza culturale';const t=document.createElement('span');t.textContent='   ┄┄ Soggiorno / attività · fonte editoriale, periodi orientativi';b.append(s,t);}
- b.hidden=!m16Trail.some(n=>n.geoRoot||n.geoArea||n.geoPerson||n.geoOpen)&&!m16Next().some(n=>n.geoPerson&&m16Expanded.has(n.id));
+ const active=m16Trail.some(n=>n.geoRoot||n.geoArea||n.geoPerson||n.geoOpen)||m16Next().some(n=>n.geoPerson&&m16Expanded.has(n.id));b.hidden=!active;$('geoMode').hidden=!active&&$('m16Filter').value!=='geography';
 }
 window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>trattRoot(geoBranch(id)),mode:m=>{$('geoMode').value=m;m16Draw();},areas:sid=>(geoData.by_person[String(sid)]||[]).map(a=>geoPair(String(sid),a)),members:a=>(geoData.by_area[a]||[]).map(sid=>geoPair(sid,a)).filter(geoAccept),choices:m16Next().map(n=>({id:n.id,label:n.label,kind:n.geoLink||null,culture:!!n.geoCulture,stay:!!n.geoStay}))});
 
@@ -1498,8 +1498,17 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(line||!lines.length)lines.push(line);
       return {lines,w:Math.ceil(Math.max(0,...lines.map(x=>g.measureText(x).width)))+10,h:lines.length*(size+3)+6,size};
     }
+    // Explicit expansions only: preserve the root and sibling branches; stop cycles.
+    function atlasVisibleNodes(kids){
+      const seen=new Set(),out=[],queue=[...kids];
+      for(let i=0;i<queue.length;i++){
+        const n=queue[i];if(seen.has(n.id))continue;seen.add(n.id);out.push(n);
+        if(m16Expanded.has(n.id))queue.push(...m16Children(n).filter(m40NodeAllowed));
+      }
+      return out;
+    }
     function m39Layout(g,w,h,lower,trail,kids,current){
-      const nodes=lower?[current,...kids]:[...trail,...kids,...kids.flatMap(n=>m16Expanded.has(n.id)?m16Children(n):[])];
+      const nodes=lower?[current,...kids]:[...trail,...atlasVisibleNodes(kids)];
       const unique=[...new Map(nodes.map(n=>[n.id,n])).values()],metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower)]));
       const maxW=Math.max(32,...[...metrics.values()].map(m=>m.w)),maxH=Math.max(22,...[...metrics.values()].map(m=>m.h));
       const step=Math.max(maxW+20,(maxH+39)/.8660254037844386)*(m16Spread?1.18:1);
@@ -1597,7 +1606,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(lower){const p=layout?.points.get(current.id)||{x:w/2,y:h/2};center=dot(current,p.x,p.y,Math.max(2,10*(layout?.fit||1)))}
       else{let prev=null;m16Trail.forEach((n,i)=>{const a=-Math.PI*.78+i*.49,rr=i===0?0:Math.min(w,h)*Math.min(.34,.14+.045*i);const home=m23Point(m16Trail[0].graphId,w,h),fx=home?Math.max(w*.30,Math.min(w*.70,home.x)):w/2,fy=home?Math.max(h*.31,Math.min(h*.67,home.y)):h*.49;const pin=m38Pins.get(n.id),lp=layout?.points.get(n.id),x=lp?lp.x:pin?pin.x*w:fx+Math.cos(a)*rr,y=lp?lp.y:pin?pin.y*h:fy+Math.sin(a)*rr;if(n.graphId&&(!focused||n===current))m23Tether(g,n.graphId,{x,y},w,h);const p=dot(n,x,y,i===0?15:n===current?12:9);if(prev)edge(prev,p,true);prev=p;center=p})}
       const cx=w/2,cy=h*.50;
-      const expandedCount=kids.reduce((n,k)=>n+(m16Expanded.has(k.id)?m16Children(k).length:0),0),density=kids.length+expandedCount+m16Trail.length;const autoSpread=m38Auto?Math.min(1,Math.max(0,(density-5)/19)):0;const spread=m16Spread?1:autoSpread;const rx=w*(lower?.39:.29+.15*spread),ry=h*(lower?.34:.30+.12*spread);canvas.dataset.autoSpread=String(autoSpread);
+      const expandedCount=Math.max(0,atlasVisibleNodes(kids).length-kids.length),density=kids.length+expandedCount+m16Trail.length;const autoSpread=m38Auto?Math.min(1,Math.max(0,(density-5)/19)):0;const spread=m16Spread?1:autoSpread;const rx=w*(lower?.39:.29+.15*spread),ry=h*(lower?.34:.30+.12*spread);canvas.dataset.autoSpread=String(autoSpread);
       const positioned=[],occupied=hits.map(p=>({x:p.x,y:p.y,r:p.r+4}));
       function place(x,y,r,n){
         const lp=n&&layout?.points.get(n.id);if(lp)return {x:lp.x,y:lp.y};
@@ -1634,10 +1643,15 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
       }
       for(const {n,p,r} of positioned){if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
-      if(!lower)for(const {n,p} of positioned){
-        if(!m16Expanded.has(n.id))continue;
+      if(!lower){
+        const queue=[...positioned],walked=new Set();
+        for(let i=0;i<queue.length;i++){
+        const {n,p}=queue[i];
+        if(walked.has(n.id)||!m16Expanded.has(n.id))continue;
+        walked.add(n.id);
         const sub=m16Children(n).filter(m40NodeAllowed),spacing=12+spread*10;
-        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);const existing=hits.find(v=>v.n.id===c.id||(current.kind==='filter'&&current.group==='relations'&&n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){if(existing.n.id!==n.id)edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id]});
+        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);const existing=hits.find(v=>v.n.id===c.id||(n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){if(existing.n.id!==n.id)edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
+        }
       }
 
       if(!lower)rel001Cross(g,hits,current);
@@ -1665,6 +1679,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return !!structural&&m16Children(n).some(m40NodeAllowed);
     }
     function atlasBranchToggle(n){
+      if(n.geoPerson&&!m16Expanded.has(n.id)&&$('m16Filter').value!=='geography')$('geoMode').value='all';
       if(!atlasExpandable(n))return;
       m32Remember('Espandi/riduci '+n.label);
       if(m16Expanded.has(n.id))m16Expanded.delete(n.id);else m16Expanded.add(n.id);
@@ -1771,9 +1786,8 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const current=m16Trail.at(-1),focused=m35Focused(),kids=m16Next(),anchors=new Set(),visible=new Set(m16Trail.map(n=>n.graphId).filter(Boolean));
       if(!current||m40End(current)||m40Inspection(current))return {anchors,visible,focused};
       if(current.graphId&&(!focused||m16Trail.length>1))anchors.add(current.graphId);
-      for(const n of kids){
+      for(const n of atlasVisibleNodes(kids)){
         if(n.graphId&&!n.workInfo){visible.add(n.graphId);anchors.add(n.graphId)}
-        if(m16Expanded.has(n.id))for(const c of m16Children(n)){if(c.graphId&&!c.workInfo){visible.add(c.graphId);anchors.add(c.graphId)}}
       }
       // A deliberately selected real satellite becomes a new step only on double click.
       // Never restore the original author as an anchor solely because it is in the trail.
@@ -1822,7 +1836,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     $('m25Clear').onclick=()=>m25Clear();
     $('m17Reset').onclick=m17Reset;
     for(const canvas of [$('m16Cloud')]){
-      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{if(p.n.geoOpen){m33Panel({from:p.via?.label||m16Trail.at(-1)?.label,to:p.n.label,label:p.n.geoLink,relations:p.n.evidence.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge}))});return;}if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(!p.via&&m16Next().some(n=>n.id===p.n.id)&&atlasExpandable(p.n)){atlasBranchToggle(p.n);return;}if(p.n.trattBranch&&!p.via){m16Go(p.n);return;}m32Remember('Selezione');if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.kind==='filter'&&p.n.group==='relations'){m16Go(p.n,false);return;}m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){if(p.via)m16Go(p.via,false);m16Go(p.n,false);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
+      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{if(p.n.geoOpen){m33Panel({from:p.via?.label||m16Trail.at(-1)?.label,to:p.n.label,label:p.n.geoLink,relations:p.n.evidence.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge}))});return;}if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(atlasExpandable(p.n)){atlasBranchToggle(p.n);return;}if(p.n.trattBranch&&!p.via){m16Go(p.n);return;}m32Remember('Selezione');if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.kind==='filter'&&p.n.group==='relations'){m16Go(p.n,false);return;}m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){if(p.via)m16Go(p.via,false);m16Go(p.n,false);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
       canvas.addEventListener('dblclick',e=>{if(performance.now()<m17Suppress)return;clearTimeout(m16ClickTimer);const p=m16Hit(canvas,e);if(p){if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(!p.via&&atlasExpandable(p.n)){atlasCenter(p.n);return;}if(p.n.graphId&&(p.n.collectiveMember||p.via?.kind==='relation_family')){m16Root(p.n.graphId);return;}m32Remember('Navigazione');if(p.via)m16Go(p.via,false);m16Go(p.n,false);return}if(canvas.id==='m16Cloud'){const bg=m25BackgroundHit(canvas,e);if(!bg){const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m16Go(n);return}}}if(bg){const n=N.get(bg.id);if(!n)return;const evidence=(m32Eligible().get(bg.id)||[]).map(x=>({edge:x.edgeId,description:x.text,status:x.status,sources:x.source||[]}));m32Remember('Esplora connessione galattica');m16Go(m16Node(bg.id,n.name,browseGroup(bg.id),{graphId:bg.id,evidence,relation:evidence.map(x=>x.description).join(' · ')}),false)}}});
       canvas.addEventListener('mousemove',e=>{
         if(e.buttons||m34Hit(canvas,e)){m33Tip(null,e);return;}
