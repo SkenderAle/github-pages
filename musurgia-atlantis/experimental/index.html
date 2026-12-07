@@ -590,9 +590,12 @@
       const p=fetch(new URL('taxonomy-m046-'+key+'.json',location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
+    const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
+    const m144Name=(id,fallback)=>id===m144Alias.id?m144Alias.preferred:fallback;
+    const m144Shared=new Map([['trouvere:tischler:C562',new Set(['historical-n00781','historical-n01001'])]]);
     function m46Node(key,r){
       const label=(r.kind!=='branch'&&key==='mozart'?'KV '+r.identifier+' — ':r.kind!=='branch'&&key==='bach'?r.identifier+' — ':'')+r.label.charAt(0).toUpperCase()+r.label.slice(1);
-      return m16Node('m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:r,items:r.kind==='branch'?r.children.map(x=>m46Node(key,x)):undefined,relation:r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
+      return m16Node(m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:r,items:r.kind==='branch'?r.children.map(x=>m46Node(key,x)):undefined,relation:r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
     }
     function m44Tree(key){
       if(m46Trees.has(key))return m46Trees.get(key).children.map(x=>m46Node(key,x));
@@ -601,7 +604,7 @@
     function m44Start(key,graphId=m44GroupGraph.get(key)){
       const g=m44Groups.get(key);if(!g)return;
       m32Remember('Ricerca');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
-      const root=m16Node(graphId||'m44:author:'+key,graphId?N.get(graphId).name:g.label,'root',{graphId,integratedGroup:key,integratedGroupKey:key});
+      const root=m16Node(graphId||'m44:author:'+key,graphId?m144Name(graphId,N.get(graphId).name):g.label,'root',{graphId,integratedGroup:key,integratedGroupKey:key});
       m16Trail=[root];m25Inspect=graphId||null;m25RelatedCache=null;$('m16Drawer').hidden=true;m16Draw();
       Promise.all(m47Authors.has(key)?[...(m59New.has(key)?[]:[m44Load(key)]),m46Load(key)]:[]).then(()=>{if(m16Trail[0]?.integratedGroup===key)m16Draw();}).catch(e=>{m44Failures.set(key,e.message);if(m16Trail[0]?.integratedGroup===key)m16Draw();});
     }
@@ -755,8 +758,8 @@
     }
     function m44Search(q,f,out){
       const suppressed=new Set();if(f!=='all'&&f!=='people')return suppressed;
-      const matches=[...m44Groups.values()].filter(g=>norm(g.label).includes(q)||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q)).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
-      for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?N.get(id).name:g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
+      const matches=[...m44Groups.values()].filter(g=>norm(g.label).includes(q)||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q)).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
+      for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?m144Name(id,N.get(id).name):g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
       return suppressed;
     }
     function m44Info(n){
@@ -2005,6 +2008,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     };
     window.atlasREL013Audit=()=>({pairs:rel013Pairs.size,claims:[...rel013Pairs.values()].reduce((n,r)=>n+r.claims.length,0),graphEdges:D.links.length,visible:($('m16Cloud')._m16Hits||[]).filter(p=>p.via?.kind==='relation_family').map(p=>p.n.graphId)});
     window.atlasM059Audit=()=>({authors:m59New.size,bindings:m59Index.bindings.length,root:m16Trail[0]?.graphId,trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({label:n.label,kind:n.kind})),});
+    window.atlasM144Audit=()=>({alias:m144Alias,shared:[...m144Shared].map(([key,v])=>({key,groups:[...v]})),current:m16Trail.map(n=>({id:n.id,label:n.label}))});
     window.atlasM046Audit=()=>({loaded:[...m46Trees.keys()],choices:m16Next().map(n=>({label:n.label,kind:n.kind})),trail:m16Trail.map(n=>n.label)});
     window.atlasM045Audit=()=>({root:m16Trail[0]?.label||null,choices:m16Next().map(n=>({label:n.label,id:n.id})),history:m45History(m16Trail[0]||{}).map(n=>n.label),families:[...m22Relations(m16Trail[0]||{}).entries()].map(([key,v])=>({key,label:m22Families[key],nodes:[...v.values()].map(n=>({id:n.graphId,label:n.label,evidence:n.evidence}))})),satellites:m32Eligible().size});
     window.atlasM044Audit=()=>({manifest:!!m44Manifest,error:m44Error,groups:m44Groups.size,group:m16Trail[0]?.integratedGroup||null,loaded:[...m44Data.keys()],counts:m44Manifest?.counts||null,genres:m16Trail[0]?.integratedGroup?m44Tree(m16Trail[0].integratedGroup).map(n=>({label:n.label,genre:n.integratedGenre,catalogue:n.catalogueCount,authority:n.authorityCount})):[],trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({id:n.id,label:n.label})),terminal:m40End(m16Trail.at(-1))});
