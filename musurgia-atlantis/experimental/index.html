@@ -749,7 +749,7 @@
           if(!buckets.has(key))buckets.set(key,new Map());
           const bucket=buckets.get(key),existing=bucket.get(id);
           if(existing){existing.evidence.push(evidence);continue;}
-          bucket.set(id,m16Node('m45:rel:'+anchor+':'+key+':'+id,n.name,browseGroup(id),{graphId:id,relation:evidence.description,evidence:[evidence],relationFamily:key}));
+          bucket.set(id,m16Node('m45:rel:'+anchor+':'+id,n.name,browseGroup(id),{graphId:id,relation:evidence.description,evidence:[evidence],relationFamily:key}));
         }
       }
       for(const row of rel013ByPerson.get(anchor)||[]){
@@ -761,7 +761,7 @@
           if(!buckets.has(key))buckets.set(key,new Map());
           const bucket=buckets.get(key),existing=bucket.get(id);
           if(existing){if(!existing.evidence.some(x=>x.edge===ev.edge))existing.evidence.push(ev);}
-          else bucket.set(id,m16Node('m45:rel:'+anchor+':'+key+':'+id,n.name,browseGroup(id),{graphId:id,relation:ev.description,evidence:[ev],relationFamily:key}));
+          else bucket.set(id,m16Node('m45:rel:'+anchor+':'+id,n.name,browseGroup(id),{graphId:id,relation:ev.description,evidence:[ev],relationFamily:key}));
         }
       }
       return buckets;
@@ -1487,8 +1487,32 @@
       if(!lower){g.restore();m30Legend(g,w,h,m32Eligible());}
       if(!lower&&document.fullscreenElement===$('m16Stage')){g.textAlign='left';g.fillStyle='#dce7f3';g.font='14px system-ui';g.fillText('← Indietro     ·     Explode     ·     Esci',18,24)}
     }
-    function m16Draw(){const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ');$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
-    function m16Hit(canvas,e){const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',q=upper?m31World(e.clientX-r.left,e.clientY-r.top,r.width,r.height):{x:e.clientX-r.left,y:e.clientY-r.top};return (canvas._m16Hits||[]).map(p=>({p,d:Math.hypot(p.x-q.x,p.y-q.y)})).filter(x=>x.d<Math.max(upper?12/m17Zoom:12,x.p.r+5)).sort((a,b)=>a.d-b.d)[0]?.p}
+    function rel023Toggle(n){
+      if(n.kind!=='relation_family')return;
+      m32Remember('Espandi/riduci '+n.label);
+      if(m16Expanded.has(n.id))m16Expanded.delete(n.id);else m16Expanded.add(n.id);
+      m16Selected=n.id;m16Draw();
+    }
+    function rel023Bar(){
+      let bar=$('rel023Bar');
+      if(!bar){
+        bar=document.createElement('div');bar.id='rel023Bar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Categorie di relazioni');
+        bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;max-height:24vh;overflow:auto;background:#111e30;color:#eef6ff;border-radius:6px';
+        $('m16Stage').before(bar);
+      }
+      const current=m16Trail.at(-1),active=current?.kind==='filter'&&current.group==='relations';
+      bar.style.display=active?'flex':'none';bar.replaceChildren();
+      if(!active)return;
+      const hint=document.createElement('span');hint.textContent='Apri o chiudi più categorie:';hint.style.fontSize='12px';bar.append(hint);
+      for(const n of m16Next().filter(n=>n.kind==='relation_family')){
+        const b=document.createElement('button'),on=m16Expanded.has(n.id);
+        b.textContent=(on?'− ':'+ ')+n.label+' ('+m16Children(n).length+')';b.dataset.family=n.family;
+        b.setAttribute('aria-pressed',String(on));b.style.cssText='font-size:12px;padding:4px 8px;border:1px solid '+(m30Colors[n.family]||'#7694b8')+';border-radius:5px;color:#eef6ff;background:'+(on?'#304d65':'#172235');
+        b.onclick=()=>rel023Toggle(n);bar.append(b);
+      }
+    }
+    function m16Draw(){rel023Bar();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ');$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
+    function m16Hit(canvas,e){const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',q=upper?m31World(e.clientX-r.left,e.clientY-r.top,r.width,r.height):{x:e.clientX-r.left,y:e.clientY-r.top};const hits=canvas._m16Hits||[];const label=(canvas._m38Labels||[]).find(l=>q.x>=l.x&&q.x<=l.x+l.w&&q.y>=l.y&&q.y<=l.y+l.h);if(label){const hit=hits.find(p=>p.n.id===label.nodeId);if(hit&&(hit.n.kind==='relation_family'||hit.n.kind==='filter'&&hit.n.group==='relations'))return hit;}return hits.map(p=>({p,d:Math.hypot(p.x-q.x,p.y-q.y)})).filter(x=>x.d<Math.max(upper?12/m17Zoom:12,x.p.r+5)).sort((a,b)=>a.d-b.d)[0]?.p}
     let m16ClickTimer,m17Yaw=0,m17Pitch=0,m17Zoom=1,m17Drag=null,m17Suppress=0,m31X=0,m31Y=0,m31Rotate=false;
     // M032: scoped interaction and reversible view state.
     const m32History=[];let m32EligibleCache=null,m32WithinPrevious='';
@@ -1549,8 +1573,8 @@
     $('m25Clear').onclick=()=>m25Clear();
     $('m17Reset').onclick=m17Reset;
     for(const canvas of [$('m16Cloud')]){
-      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{m32Remember('Selezione');m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){if(p.via)m16Go(p.via,false);m16Go(p.n,false);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
-      canvas.addEventListener('dblclick',e=>{if(performance.now()<m17Suppress)return;clearTimeout(m16ClickTimer);const p=m16Hit(canvas,e);if(p){m32Remember('Navigazione');if(p.via)m16Go(p.via,false);m16Go(p.n,false);return}if(canvas.id==='m16Cloud'){const bg=m25BackgroundHit(canvas,e);if(!bg){const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m16Go(n);return}}}if(bg){const n=N.get(bg.id);if(!n)return;const evidence=(m32Eligible().get(bg.id)||[]).map(x=>({edge:x.edgeId,description:x.text,status:x.status,sources:x.source||[]}));m32Remember('Esplora connessione galattica');m16Go(m16Node(bg.id,n.name,browseGroup(bg.id),{graphId:bg.id,evidence,relation:evidence.map(x=>x.description).join(' · ')}),false)}}});
+      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{m32Remember('Selezione');if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.kind==='filter'&&p.n.group==='relations'){m16Go(p.n,false);return;}m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){if(p.via)m16Go(p.via,false);m16Go(p.n,false);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
+      canvas.addEventListener('dblclick',e=>{if(performance.now()<m17Suppress)return;clearTimeout(m16ClickTimer);const p=m16Hit(canvas,e);if(p){if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.graphId&&p.via?.kind==='relation_family'){m16Root(p.n.graphId);return;}m32Remember('Navigazione');if(p.via)m16Go(p.via,false);m16Go(p.n,false);return}if(canvas.id==='m16Cloud'){const bg=m25BackgroundHit(canvas,e);if(!bg){const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m16Go(n);return}}}if(bg){const n=N.get(bg.id);if(!n)return;const evidence=(m32Eligible().get(bg.id)||[]).map(x=>({edge:x.edgeId,description:x.text,status:x.status,sources:x.source||[]}));m32Remember('Esplora connessione galattica');m16Go(m16Node(bg.id,n.name,browseGroup(bg.id),{graphId:bg.id,evidence,relation:evidence.map(x=>x.description).join(' · ')}),false)}}});
       canvas.addEventListener('mousemove',e=>{
         if(e.buttons||m34Hit(canvas,e)){m33Tip(null,e);return;}
         const node=m43HoverNode(canvas,e);
