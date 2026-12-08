@@ -1754,6 +1754,12 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       return null;
     }
+    // LABEL001: semantic hue belongs to nodes and links, never to the foreground text.
+    function atlasLabelInk(g,text,x,y,scale=1){
+      g.save();g.globalAlpha=1;g.lineJoin='round';g.miterLimit=2;
+      g.strokeStyle='#080e1b';g.lineWidth=3.5*scale;g.strokeText(text,x,y);
+      g.fillStyle='#f8fafc';g.fillText(text,x,y);g.restore();
+    }
     function m38DrawLabels(g,w,h,hits,lower,current){
       const labels=g.canvas._m38Labels||[],edges=g.canvas._m33Edges||[];
       const sorted=hits.filter(p=>p.show||m38Pins.has(p.n.id)||m16Selected===p.n.id).sort((a,b)=>Number(b.n===current)-Number(a.n===current)||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id))||Number(m16Trail.includes(b.n))-Number(m16Trail.includes(a.n)));
@@ -1762,7 +1768,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         g.font=(p.n===current?'600 ':'')+(lower?'12':'13')+'px system-ui';const text=p.n.label;let label=text;while(label.length>3&&g.measureText(label).width>Math.min(220,w*.32))label=label.slice(0,-1);if(label!==text)label=label.slice(0,-1)+'…';
         const tw=g.measureText(label).width+8,th=18,rect=m38LabelRect(g,w,h,p,tw,th,hits,labels,edges);if(!rect){omitted++;continue;}
         labels.push(rect);g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(Math.max(rect.x,Math.min(rect.x+rect.w,p.x)),Math.max(rect.y,Math.min(rect.y+rect.h,p.y)));g.stroke();
-        g.fillStyle='#e2e8f0';g.textAlign='left';g.fillText(label,rect.x+4,rect.y+13);
+        g.textAlign='left';atlasLabelInk(g,label,rect.x+4,rect.y+13);
       }
       g.canvas.dataset.omittedLabels=String(omitted);g.canvas.dataset.labels=String(labels.length);
     }
@@ -1830,9 +1836,9 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         // Manually placed nodes keep their exact position. If necessary, move only their label.
         for(let i=0;labels.some(b=>overlap(rect,b));i++){rect.y=p.y+19*fit+(i+1)*(th+6);}
         rect.nodeId=p.n.id;rect.nodeLabel=p.n.label;labels.push(rect);
-        g.font=(p.n===current||p.n.geoCulture?'600 ':'')+(m.size*fit)+'px system-ui';g.textAlign='center';g.fillStyle=p.n.geoCulture?'#7dd3fc':p.n.geoStay?'#cbd5e1':'#e2e8f0';
+        g.font='600 '+(m.size*fit)+'px system-ui';g.textAlign='center';
         if(rect.y>p.y+20*fit){g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x,rect.y);g.stroke();}
-        m.lines.forEach((line,i)=>g.fillText(line,rect.x+tw/2,rect.y+(m.size+3)*(i+1)*fit));
+        m.lines.forEach((line,i)=>atlasLabelInk(g,line,rect.x+tw/2,rect.y+(m.size+3)*(i+1)*fit,fit));
       }
       g.canvas.dataset.omittedLabels='0';g.canvas.dataset.labels=String(labels.length);
       g.canvas.dataset.spacing=String(layout.step*fit);
