@@ -1330,12 +1330,12 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       sfByPerson.get(e.target).add(e.source);
     }
     const sfTypes={people:'Persone e autori',works:'Opere e brani',forms:'Generi e forme',contexts:'Epoche, scuole e contesti',documents:'Documenti e scritti',other:'Altri nodi'};
-    const sfBlank=()=>({epochs:new Set(),types:new Set(),hidden:new Set(),unknown:false,quiet:false});
+    const sfBlank=()=>({epochs:new Set(),types:new Set(),sceneTypes:new Set(),hidden:new Set(),unknown:false,quiet:false});
     let sf=sfBlank(),sfOpen=false,sfListQuery='',sfSignature='';
-    const sfActive=()=>sf.epochs.size+sf.types.size+sf.hidden.size>0||sf.quiet;
+    const sfActive=()=>sf.epochs.size+sf.types.size+sf.sceneTypes.size+sf.hidden.size>0||sf.quiet;
     const sfQuiet=()=>sf.quiet;
-    const sfCopy=()=>({epochs:[...sf.epochs],types:[...sf.types],hidden:[...sf.hidden],unknown:sf.unknown,quiet:sf.quiet});
-    function sfRestore(v){sf={epochs:new Set(v?.epochs||[]),types:new Set(v?.types||[]),hidden:new Set(v?.hidden||[]),unknown:!!v?.unknown,quiet:!!v?.quiet};sfSignature='';}
+    const sfCopy=()=>({epochs:[...sf.epochs],types:[...sf.types],sceneTypes:[...sf.sceneTypes],hidden:[...sf.hidden],unknown:sf.unknown,quiet:sf.quiet});
+    function sfRestore(v){sf={epochs:new Set(v?.epochs||[]),types:new Set(v?.types||[]),sceneTypes:new Set(v?.sceneTypes||[]),hidden:new Set(v?.hidden||[]),unknown:!!v?.unknown,quiet:!!v?.quiet};sfSignature='';}
     function sfIdentity(n){return n.graphId||n.geoOpen||n.id;}
     function sfType(n){
       if(n.trattDocument||n.trattClaim||n.trattPerson&&n.kind!=='people')return 'documents';
@@ -1345,17 +1345,45 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(n.kind==='forms'||n.kind==='taxonomy'&&!n.geoArea&&!n.geoRoot&&!n.geoPerson&&!n.trattBranch||n.group==='forms')return 'forms';
       return 'other';
     }
+    // CONTEXTFILTER001: classify the actual foreground navigation role, not the
+    // old galaxy palette. A relation branch is not a musical form; a place is not a school.
+    const sfSceneLabels={people:'Musicisti e persone',works:'Opere e brani',repertoire:'Generi, forme e famiglie del repertorio',relations:'Relazioni',geography:'Geografia e territori',epochs:'Epoche principali',schools:'Scuole, orientamenti e tecniche',history:'Inquadramento storico',collectives:'Cerchie e contesti storici',institutions:'Istituzioni',writings:'Trattatistica e scritti',documents:'Documenti e testimonianze',dossiers:'Repertori associati e dossier',structure:'Altri rami di navigazione'};
+    function sfSceneType(n){
+      if(n.kind==='relation_family'||n.relationFamily)return 'relation:'+ (n.family||n.relationFamily||'review');
+      if(n.group==='relations'||n.trattRelationsFor)return 'relations';
+      if(n.geoArea||n.geoRoot||n.geoPerson||N.get(n.graphId)?.category==='luoghi')return 'geography';
+      if(n.trattDocument||n.trattClaim||n.sourceInfo)return 'documents';
+      if(n.trattBranch||n.trattCategory||n.trattSpecialty||n.trattTheme||n.trattThemeRoot||n.trattTheorists)return 'writings';
+      if(n.m141Record||n.m141Branch||String(n.id).startsWith('m141:'))return 'dossiers';
+      if(n.epoAuthor||n.geoOpen||n.trattPerson||sfType(n)==='people')return 'people';
+      if(m40Work(n)||n.kind==='works')return 'works';
+      if(n.epoKey||n.geoEpoch){const k=n.epoKey||n.geoEpoch;return ['medieval','renaissance','baroque','classical','romantic','twentieth','twentyfirst'].includes(k)?'epochs':'schools';}
+      if(n.ctxKey||n.camKey||n.collectiveKey||n.kind==='collective')return 'collectives';
+      if(N.get(n.graphId)?.category==='istituzioni')return 'institutions';
+      if(String(n.id).startsWith('m45:history:'))return 'history';
+      if(n.kind==='periods')return 'epochs';
+      if(n.kind==='contexts')return 'schools';
+      if(n.group==='forms'||n.integratedForms||n.m46Record||n.genreLabel||n.epoOpenAuthor||n.kind==='forms'||n.integratedList)return 'repertoire';
+      if(n.kind==='taxonomy'&&n.integratedGroupKey)return 'repertoire';
+      return 'structure';
+    }
+    function sfSceneLabel(k){return k.startsWith('relation:')?(m22Families[k.slice(9)]||'Rapporti da verificare'):sfSceneLabels[k]||k;}
     function sfPeriods(n){return sfByPerson.get(sfIdentity(n))||new Set();}
-    function sfAllow(n){
-      if(!n)return false;
-      if(m16Trail.some(t=>t.id===n.id))return true;
-      if(!sfActive())return true;
-      if(sf.hidden.has(sfIdentity(n))||sf.types.has(sfType(n)))return false;
+    function sfEpochAllowed(n){
       if(sf.epochs.size&&sfType(n)==='people'){
         const keys=sfPeriods(n);
         return keys.size?[...keys].some(k=>sf.epochs.has(k)):sf.unknown;
       }
       return true;
+    }
+    function sfAllow(n,background=false){
+      if(!n)return false;
+      if(m16Trail.some(t=>t.id===n.id))return true;
+      if(!sfActive())return true;
+      if(sf.hidden.has(sfIdentity(n)))return false;
+      // Array.filter supplies an index as its second argument; only an explicit true denotes background.
+      if(background===true?sf.types.has(sfType(n)):sf.sceneTypes.has(sfSceneType(n)))return false;
+      return sfEpochAllowed(n);
     }
     function atlasAncestorSeeds(){return m16Trail.slice(0,-1).filter(n=>m16Expanded.has(n.id));}
     function atlasSceneNodes(kids){return atlasVisibleNodes([...kids,...atlasAncestorSeeds()]).filter(n=>!m16Trail.some(t=>t.id===n.id));}
@@ -1371,12 +1399,12 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       '#sfRail{position:fixed;left:0;top:0;bottom:0;z-index:20;width:6px;max-width:100vw;touch-action:pan-y}#sfRail.sfOpen{width:min(360px,92vw);touch-action:auto}'+
       '#sfRail:not(.sfOpen){background:transparent;box-shadow:none}'+
       '#sfPanel{box-sizing:border-box;width:100%;height:100%;max-height:100dvh;overflow:auto;overscroll-behavior:contain;background:#142236;color:#eef6ff;border:1px solid #7694b8;border-radius:8px;padding:12px;box-shadow:0 6px 24px #0009;font:13px system-ui}'+
-      '#sfPanel[hidden]{display:none}#sfPanel header{display:flex;align-items:center;justify-content:space-between;gap:6px}#sfPanel h3{margin:12px 0 5px;font-size:13px}#sfPanel p{margin:5px 0;color:#b9c9df}'+
+      '#sfPanel[hidden],#sfPanel [hidden]{display:none!important}#sfPanel header{display:flex;align-items:center;justify-content:space-between;gap:6px}#sfPanel h3{margin:12px 0 5px;font-size:13px}#sfPanel p{margin:5px 0;color:#b9c9df}'+
       '#sfPanel label{display:flex;align-items:center;gap:7px;min-height:32px;cursor:pointer}#sfPanel input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:#38bdf8}#sfPanel button{min-height:36px;touch-action:manipulation}#sfPanel input[type=search]{box-sizing:border-box;width:100%;margin:5px 0}#sfEpochList,#sfIndividualList{max-height:230px;overflow:auto}#sfPanel summary{cursor:pointer;padding:7px 0;font-weight:600}#sfPanel .sfOnly{margin-left:auto;font-size:11px;min-height:28px}'+
       '@media(pointer:coarse){#sfRail{width:12px}#sfPanel label{min-height:40px}}';
     document.head.append(sfStyle);
     const sfRail=document.createElement('div');sfRail.id='sfRail';
-    sfRail.innerHTML='<aside id="sfPanel" hidden aria-label="Filtri sottrattivi della vista"><header><strong>Filtri della vista</strong><button id="sfClose" aria-label="Chiudi pannello filtri">×</button></header><p id="sfCount" aria-live="polite"></p><button id="sfReset">Ripristina tutti</button><h3>Epoche e contesti storici</h3><p>Seleziona una o più appartenenze registrate. Nessuna selezione = tutte. Le associazioni possono essere in revisione.</p><div id="sfEpochList"></div><label><input id="sfUnknown" type="checkbox">Mostra anche persone senza classificazione</label><h3>Nascondi tipi di nodo</h3><div id="sfTypes"></div><label><input id="sfQuiet" type="checkbox">Sfondo pulito (senza nebulosa)</label><p>I filtri sottraggono soltanto i nodi selezionati e i loro archi. Le nebulose rimanenti restano visibili; usa Sfondo pulito per nasconderle tutte.</p><details id="sfIndividuals"><summary>Nascondi singoli nodi</summary><input id="sfQuery" type="search" aria-label="Cerca nodo da nascondere" placeholder="Cerca nel ramo"><div id="sfIndividualList"></div></details><p>Il nodo centrale e il percorso restano visibili. I filtri non cambiano l’archivio.</p></aside>';
+    sfRail.innerHTML='<aside id="sfPanel" hidden aria-label="Filtri sottrattivi della vista"><header><strong>Filtri della vista</strong><button id="sfClose" aria-label="Chiudi pannello filtri">×</button></header><p id="sfCount" aria-live="polite"></p><button id="sfReset">Ripristina tutti</button><h3 id="sfEpochHeading">Epoche e contesti storici</h3><p id="sfEpochHelp">Seleziona una o più appartenenze registrate. Nessuna selezione = tutte. Le associazioni possono essere in revisione.</p><div id="sfEpochList"></div><label><input id="sfUnknown" type="checkbox">Mostra anche persone senza classificazione</label><h3>Contenuti del ramo</h3><div id="sfSceneTypes"></div><p id="sfSceneHint"></p><label><input id="sfQuiet" type="checkbox">Sfondo pulito (senza nebulosa)</label><details id="sfBackground"><summary>Gruppi della nebulosa di sfondo</summary><p>Nascondi gruppi dello sfondo senza rimuovere i nodi del ramo esplorato.</p><div id="sfTypes"></div></details><details id="sfIndividuals"><summary>Nascondi singoli nodi</summary><input id="sfQuery" type="search" aria-label="Cerca nodo da nascondere" placeholder="Cerca nel ramo"><div id="sfIndividualList"></div></details><p>Il nodo centrale e il percorso restano visibili. I filtri non cambiano l’archivio.</p></aside>';
     $('m16Stage').append(sfRail);
     // No persistent visible control. Mouse at extreme left opens; leaving closes.
     // Touch: tap the invisible 12px edge or swipe inwards; tap outside to close.
@@ -1412,6 +1440,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     $('sfQuery').oninput=e=>{sfListQuery=e.target.value;sfRender(true);};
     $('sfIndividuals').addEventListener('toggle',()=>{if($('sfIndividuals').open)sfRender(true);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sfOpen){sfPanel(false);e.stopImmediatePropagation();}},true);
+    $('sfBackground').addEventListener('toggle',()=>{sfSignature='';sfRender(true);});
     function sfCheck(box,text,checked,change,extra){
       const row=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=checked;
       if(extra)Object.assign(input.dataset,extra);input.onchange=()=>change(input.checked);
@@ -1422,7 +1451,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       sfRail.dataset.active=String(sfActive());
       if(!sfOpen)return;
       $('sfCount').textContent=visible.length+' di '+raw.length+' nodi del ramo visibili'+(sfActive()?' · '+Math.max(0,hidden)+' nascosti':'');
-      const sign=JSON.stringify([raw.map(n=>[n.id,n.label]),sfCopy(),sfListQuery,$('sfIndividuals').open]);
+      const sign=JSON.stringify([raw.map(n=>[n.id,n.label,sfSceneType(n)]),visible.map(n=>n.id),sfCopy(),geoMode(),sfListQuery,$('sfIndividuals').open,$('sfBackground').open]);
       if(!force&&sfSignature===sign)return;sfSignature=sign;
       $('sfUnknown').checked=sf.unknown;$('sfUnknown').disabled=!sf.epochs.size;
       $('sfQuiet').checked=sf.quiet;
@@ -1431,14 +1460,42 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       for(const n of raw)if(sfType(n)==='people')for(const k of sfPeriods(n))counts.set(k,(counts.get(k)||0)+1);
       const main=['medieval','renaissance','baroque','classical','romantic','twentieth','twentyfirst'];
       const keys=[...main,...[...sfEpochs.keys()].filter(k=>!main.includes(k)).sort((a,b)=>sfEpochs.get(a).label.localeCompare(sfEpochs.get(b).label,'it'))];
+      const hasPeople=raw.some(n=>sfType(n)==='people'),hasGeoHub=m16Trail.some(n=>n.geoRoot);
+      $('sfEpochHeading').hidden=$('sfEpochHelp').hidden=ep.hidden=!(hasPeople||hasGeoHub||sf.epochs.size);
+      $('sfUnknown').parentElement.hidden=!hasPeople;
       for(const k of keys){
-        if(!counts.has(k)&&!sf.epochs.has(k)&&!main.includes(k))continue;
+        if(!counts.has(k)&&!sf.epochs.has(k)&&!(hasGeoHub&&main.includes(k)))continue;
         const title=sfEpochs.get(k).label;
-        const row=sfCheck(ep,title+' ('+(counts.get(k)||0)+')',sf.epochs.has(k),on=>sfChange('Filtro '+title,()=>{if(on)sf.epochs.add(k);else sf.epochs.delete(k);}),{sfEpoch:k});
+        const row=sfCheck(ep,title+(hasGeoHub&&!hasPeople?'': ' ('+(counts.get(k)||0)+')'),sf.epochs.has(k),on=>sfChange('Filtro '+title,()=>{if(on)sf.epochs.add(k);else sf.epochs.delete(k);}),{sfEpoch:k});
         const only=document.createElement('button');only.type='button';only.className='sfOnly';only.textContent='Solo';only.dataset.sfOnly=k;only.setAttribute('aria-label','Solo '+title);only.onclick=e=>{e.preventDefault();sfChange('Solo '+title,()=>{sf.epochs=new Set([k]);});};row.append(only);
       }
+      const scenes=$('sfSceneTypes');scenes.replaceChildren();
+      const available=new Map(),shown=new Map();
+      for(const n of raw)if(sfEpochAllowed(n)&&!sf.hidden.has(sfIdentity(n))){
+        const k=sfSceneType(n);available.set(k,(available.get(k)||0)+1);
+      }
+      for(const n of visible){const k=sfSceneType(n);shown.set(k,(shown.get(k)||0)+1);}
+      const sceneKeys=[...new Set([...available.keys(),...sf.sceneTypes])].sort((a,b)=>sfSceneLabel(a).localeCompare(sfSceneLabel(b),'it'));
+      const useful=sceneKeys.length>1||sf.sceneTypes.size>0;
+      $('sfSceneHint').textContent=useful?'Seleziona i contenuti da nascondere; i rami figli seguono il ramo nascosto. I conteggi indicano visibili / disponibili dopo i filtri storici.':sceneKeys.length?'Il ramo contiene solo '+sfSceneLabel(sceneKeys[0]).toLocaleLowerCase('it')+'. Usa i filtri specifici o i singoli nodi.':'Nessun contenuto filtrabile nel ramo corrente.';
+      if(useful)for(const k of sceneKeys){
+        const label=sfSceneLabel(k);
+        sfCheck(scenes,'Nascondi '+label+' ('+(shown.get(k)||0)+'/'+(available.get(k)||0)+')',sf.sceneTypes.has(k),on=>sfChange('Filtro ramo '+label,()=>{if(on)sf.sceneTypes.add(k);else sf.sceneTypes.delete(k);}),{sfSceneType:k});
+      }
       const types=$('sfTypes');types.replaceChildren();
-      for(const [k,label] of Object.entries(sfTypes))sfCheck(types,label+' ('+raw.filter(n=>sfType(n)===k).length+')',sf.types.has(k),on=>sfChange('Filtro tipo '+label,()=>{if(on)sf.types.add(k);else sf.types.delete(k);}),{sfType:k});
+      if($('sfBackground').open){
+        const totals=new Map();
+        for(const p of m23Galaxy.values()){
+          const n={id:p.id,graphId:p.id,kind:p.key};
+          if(!sfEpochAllowed(n)||sf.hidden.has(sfIdentity(n)))continue;
+          const k=sfType(n);totals.set(k,(totals.get(k)||0)+1);
+        }
+        for(const [k,label] of Object.entries(sfTypes)){
+          if(!totals.has(k)&&!sf.types.has(k))continue;
+          sfCheck(types,'Nascondi '+label+' ('+(totals.get(k)||0)+')',sf.types.has(k),on=>sfChange('Filtro sfondo '+label,()=>{if(on)sf.types.add(k);else sf.types.delete(k);}),{sfType:k});
+        }
+      }
+      sfGeo.hidden=!m16Trail.some(n=>n.geoRoot||n.geoArea||n.geoPerson||n.geoOpen)&&!raw.some(n=>n.geoArea||n.geoPerson||n.geoOpen);
       if($('sfIndividuals').open){
         const list=$('sfIndividualList');list.replaceChildren();const q=norm(sfListQuery);
         const unique=[...new Map(raw.map(n=>[sfIdentity(n),n])).values()].filter(n=>!q||norm(n.label).includes(q)).sort((a,b)=>a.label.localeCompare(b.label,'it'));
@@ -1446,7 +1503,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(unique.length>300){const p=document.createElement('p');p.textContent='Primi 300 nodi: usa la ricerca per restringere.';list.append(p);}
       }
     }
-    window.atlasSubfilterAudit=()=>({state:sfCopy(),active:sfActive(),open:sfOpen,raw:sfRawVisible().map(n=>({id:n.id,identity:sfIdentity(n),label:n.label,type:sfType(n),periods:[...sfPeriods(n)]})),visible:atlasSceneNodes(m16Next()).map(n=>({id:n.id,label:n.label})),trail:m16Trail.map(n=>n.id),expanded:[...m16Expanded],quiet:sfQuiet()});
+    window.atlasSubfilterAudit=()=>({state:sfCopy(),active:sfActive(),open:sfOpen,raw:sfRawVisible().map(n=>({id:n.id,identity:sfIdentity(n),label:n.label,type:sfType(n),sceneType:sfSceneType(n),periods:[...sfPeriods(n)]})),visible:atlasSceneNodes(m16Next()).map(n=>({id:n.id,label:n.label})),trail:m16Trail.map(n=>n.id),expanded:[...m16Expanded],quiet:sfQuiet()});
 
     function m16Children(node){
       if(!node||m40End(node)||node.workInfo)return [];const geo=geoChildren(node);if(geo!==null)return geo;const tratt=trattChildren(node);if(tratt!==null)return tratt;if(node.camKey)return camChildren(node.camKey);if(node.ctxKey)return ctxChildren(node.ctxKey);
@@ -1580,7 +1637,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const ids=new Set(),groups=new Set(),types={};
       if(!sfQuiet())for(const p of m23Galaxy.values()){
         const kind=p.key;
-        if(!sfAllow({id:p.id,graphId:p.id,kind}))continue;
+        if(!sfAllow({id:p.id,graphId:p.id,kind},true))continue;
         ids.add(p.id);groups.add(kind==='works'?'forms':kind);
         const type=sfType({id:p.id,graphId:p.id,kind});types[type]=(types[type]||0)+1;
       }
@@ -2190,7 +2247,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
     window.atlasREL026Audit=()=>({groups:rel026ByKey.size,members:[...rel026ByKey.values()].reduce((a,g)=>a+g.members.length,0),history:m16Trail[0]?m45History(m16Trail[0]).map(n=>({id:n.id,label:n.label,collective:n.collectiveKey||null})):[]});
     window.atlasREL024Audit=()=>rel024Sheets().map(s=>({name:s.name,rows:s.rows}));
-    function m16Draw(){workKeepSync();sfRender();rel023Bar();trattExpandBar();atlasExpandBar();atlasNestedBranches();geoBar();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ')+' · EXPAND04';$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
+    function m16Draw(){workKeepSync();sfRender();rel023Bar();trattExpandBar();atlasExpandBar();atlasNestedBranches();geoBar();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ')+' · CONTEXTFILTER004';$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
     function m16Hit(canvas,e){
       const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',w=canvas.clientWidth,h=canvas.clientHeight;
       if(!r.width||!r.height)return null;
