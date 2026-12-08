@@ -1848,9 +1848,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
     // REL001: induced subgraph of existing attested edges, no graph mutation.
     function rel001Cross(g,hits,current){
-      if(!(current?.kind==='filter'&&current.group==='relations'))return;
+      // CROSSHOVER001: only actual visible foreground people, regardless of browsing lens.
+      const relationView=current?.kind==='filter'&&current.group==='relations';
       const visible=new Map();
-      for(const p of hits)if(p.n.graphId&&p.via?.kind==='relation_family'&&personNode(p.n.graphId))visible.set(p.n.graphId,p);
+      for(const p of hits)if(p.n.graphId&&personNode(p.n.graphId)&&sfAllow(p.n)&&(!relationView||p.via?.kind==='relation_family'))visible.set(p.n.graphId,p);
       const pairs=new Map(),seen=new Set();
       for(const [id,p] of visible)for(const e of A.get(id)||[]){
         const other=counterpart(e,id),q=visible.get(other),m=mundiEvidence.get(e.id);
@@ -1861,8 +1862,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const text=(e.source===id?m?.forward:m?.reverse)||e.relation;
         const row={text,status:m?.status||m?.class||'Relazione registrata',source:m?.sources||historicalEvidence.get(e.id)?.evidence_urls||[],edgeId:e.id};
         const bucket=pairs.get(k).relations;
-        const old=bucket.find(r=>norm(r.text)===norm(row.text));
-        if(old){old.source=[...new Set([...old.source,...row.source])];}else bucket.push(row);
+        if(!bucket.some(r=>r.edgeId===row.edgeId))bucket.push({...row,candidate:m?.class==='con_riserve'});
       }
       for(const [id,p] of visible)for(const row of rel013ByPerson.get(id)||[]){
         const other=row.a===id?row.b:row.a,q=visible.get(other),k=[id,other].sort().join('|');
@@ -1873,7 +1873,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       for(const [k,v] of pairs){
         const q=m21Curve(v.a,v.b,m21Hash(k));g.save();g.strokeStyle=v.candidateOnly?m30Color(v.relations.map(r=>({family:r.family||'review'}))):'#e7b65a';g.lineWidth=1.8;g.setLineDash(v.relations.every(r=>r.candidate===true)?[5,4]:[]);g.beginPath();g.moveTo(v.a.x,v.a.y);g.quadraticCurveTo(q.x,q.y,v.b.x,v.b.y);g.stroke();g.restore();
-        m33Register(g,v.a,v.b,q,{from:v.a.n.label,to:v.b.n.label,label:'Relazione trasversale',relations:v.relations});
+        m33Register(g,v.a,v.b,q,{from:v.a.n.label,to:v.b.n.label,label:'Relazione trasversale',relations:v.relations,cross:true});
       }
     }
 
@@ -1935,7 +1935,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         // Only registered historical edges between displayed real entities are animated.
         const actual=new Map(positioned.filter(x=>x.n.graphId).map(x=>[x.n.graphId,x.p]));for(const p of hits)if(p.n.graphId)actual.set(p.n.graphId,p);
         const seen=new Set();let budget=220;
-        for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
+        for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;
+          // The foreground cross-link renderer registers the real person/person curve below.
+          if(personNode(id)&&personNode(counterpart(e,id)))continue;
+          seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
       }
       for(const {n,p,r} of positioned){if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
       if(!lower){
@@ -2233,14 +2236,15 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     $('m25Clear').onclick=()=>m25Clear();
     $('m17Reset').onclick=m17Reset;
     for(const canvas of [$('m16Cloud')]){
-      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{if(p.n.m141Record){m141Info(p.n.m141Record);return;}if(p.n.geoOpen){m33Panel({from:p.via?.label||m16Trail.at(-1)?.label,to:p.n.label,label:p.n.geoLink,relations:p.n.evidence.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge}))});return;}if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(atlasExpandable(p.n)){atlasBranchToggle(p.n);return;}if(p.n.trattBranch&&!p.via){m16Go(p.n);return;}m32Remember('Selezione');if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.kind==='filter'&&p.n.group==='relations'){m16Go(p.n,false);return;}m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){workKeepSelect(p);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
+      canvas.addEventListener('click',e=>{if(performance.now()<m17Suppress)return;const close=m34Hit(canvas,e);if(close){clearTimeout(m16ClickTimer);m32Remember('Chiudi etichetta');m34Hidden.add(close.id);m25Hover=null;m16Draw();return;}if(document.fullscreenElement===$('m16Stage')&&e.offsetY<35){if(e.offsetX<110)m16Back();else if(e.offsetX<215){m32Remember('Explode');m16Spread=!m16Spread;m16Draw()}else document.exitFullscreen();return}const p=m16Hit(canvas,e);if(!p){const cross=m33Hit(canvas,e);if(cross?.cross){m33Panel(cross);return;}const bg=canvas.id==='m16Cloud'?m25BackgroundHit(canvas,e):null;if(bg){m32Remember('Selezione informativa');m25Inspect=bg.id;m25Hover=bg.id;m34Hidden.delete(bg.id);m16Draw();return}const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m32Remember('Selezione posizione galattica');m16Selected=n.id;m16Draw();return}}const link=m33Hit(canvas,e);if(link)m33Panel(link);return;}clearTimeout(m16ClickTimer);m16ClickTimer=setTimeout(()=>{if(p.n.m141Record){m141Info(p.n.m141Record);return;}if(p.n.geoOpen){m33Panel({from:p.via?.label||m16Trail.at(-1)?.label,to:p.n.label,label:p.n.geoLink,relations:p.n.evidence.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge}))});return;}if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(atlasExpandable(p.n)){atlasBranchToggle(p.n);return;}if(p.n.trattBranch&&!p.via){m16Go(p.n);return;}m32Remember('Selezione');if(p.n.kind==='relation_family'&&m16Trail.at(-1)?.group==='relations'){rel023Toggle(p.n);return;}if(p.n.kind==='filter'&&p.n.group==='relations'){m16Go(p.n,false);return;}m16Selected=p.n.id;if(canvas.id==='m16Cloud'&&p.n.graphId)m25Inspect=p.n.graphId;if(m40Work(p.n)){workKeepSelect(p);}else{if(m16Expanded.has(p.n.id))m16Expanded.delete(p.n.id);else m16Expanded.add(p.n.id);m16Draw()}},250)});
       canvas.addEventListener('dblclick',e=>{if(performance.now()<m17Suppress)return;clearTimeout(m16ClickTimer);const p=m16Hit(canvas,e);if(p){if(p.n.m141Record){m141Info(p.n.m141Record);return;}if(p.n.trattDocument){trattInfo(p.n.trattDocument);return;}if(p.n.trattClaim){trattClaimInfo(p.n);return;}if(!p.via&&atlasExpandable(p.n)){atlasCenter(p.n);return;}if(p.n.graphId&&(p.n.collectiveMember||p.via?.kind==='relation_family')){m16Root(p.n.graphId);return;}m32Remember('Navigazione');workKeepPaths.clear();if(p.via)atlasFollowParent(p.n);m16Go(p.n,false);return}if(canvas.id==='m16Cloud'){const bg=m25BackgroundHit(canvas,e);if(!bg){const home=m36HomeHit(canvas,e);if(home){const n=m16Trail.find(n=>n.graphId===home.id)||m16Next().find(n=>n.graphId===home.id);if(n){m16Go(n);return}}}if(bg){const n=N.get(bg.id);if(!n)return;const evidence=(m32Eligible().get(bg.id)||[]).map(x=>({edge:x.edgeId,description:x.text,status:x.status,sources:x.source||[]}));m32Remember('Esplora connessione galattica');m16Go(m16Node(bg.id,n.name,browseGroup(bg.id),{graphId:bg.id,evidence,relation:evidence.map(x=>x.description).join(' · ')}),false)}}});
       canvas.addEventListener('mousemove',e=>{
         if(e.buttons||m34Hit(canvas,e)){m33Tip(null,e);return;}
         const node=m43HoverNode(canvas,e);
         canvas.title='';
-        if(node){m43NodeTip(node,e);canvas.style.cursor=node.kind==='Nodo della nebulosa'?'help':'pointer';return;}
-        const link=m33Hit(canvas,e);m33Tip(link,e);canvas.style.cursor=link?'pointer':'grab';
+        const link=m33Hit(canvas,e);
+        if(node&&(!link?.cross||node.kind==='Nodo del percorso')){m43NodeTip(node,e);canvas.style.cursor=node.kind==='Nodo della nebulosa'?'help':'pointer';return;}
+        m33Tip(link,e);canvas.style.cursor=link?'pointer':'grab';
       });
       canvas.addEventListener('mouseleave',()=>{const tip=$('m33Tip');tip.hidden=true;delete tip.dataset.nodeId;tip.dataset.kind='';});
 
