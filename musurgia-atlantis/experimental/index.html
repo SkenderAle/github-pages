@@ -1264,16 +1264,43 @@ function geoBranch(id){const sid=geoIds.get(id);return sid?m16Node('geo:person:'
 function geoMember(sid,area){const p=geoPair(sid,area),x=geoPeople.get(sid);return m16Node(x.identity_id,N.get(x.identity_id)?.name||x.source_name,'people',{geoOpen:x.identity_id,geoLink:geoLabel(p),geoCulture:!!p.cultural.length,geoStay:!!p.stays.length,evidence:geoEvidence(p),graphId:N.has(x.identity_id)?x.identity_id:undefined});}
 function geoChildren(n){
  if(n.geoOpen)return [];
- if(n.geoRoot)return [...geoAreas.keys()].filter(a=>(geoData.by_area[a]||[]).some(sid=>geoAccept(geoPair(sid,a)))).map(a=>geoAreaNode(a));
+ if(n.geoRoot)return [...[...geoAreas.keys()].map(a=>geoAreaNode(a)),...geoEpochKeys().map(k=>({...epoNode(k),geoEpoch:k}))];
  if(n.geoArea)return (geoData.by_area[n.geoArea]||[]).filter(sid=>geoAccept(geoPair(sid,n.geoArea))).map(sid=>geoMember(sid,n.geoArea));
  if(n.geoPerson)return (geoData.by_person[n.geoPerson]||[]).filter(a=>geoAccept(geoPair(n.geoPerson,a))).map(a=>geoAreaNode(a,geoPair(n.geoPerson,a)));
  return null;
 }
 function geoRoot(area){trattRoot(area?geoAreaNode(area):m16Node('geo:root','Geografia','taxonomy',{geoRoot:true}));}
+function geoEpochKeys(){
+ const main=['medieval','renaissance','baroque','classical','romantic','twentieth','twentyfirst'];
+ return [...new Set([...main,...sf.epochs])].filter(k=>epoNodes.has(k)&&(!sf.epochs.size||sf.epochs.has(k)));
+}
+// An aggregate is an intersection of two editorial indexes, not a direct historical assertion.
+function geoEpochMembers(area,k){
+ const culture=new Set(),stays=new Set(),people=new Set();
+ for(const sid of geoData.by_area[area]||[]){
+  const p=geoPair(sid,area),x=geoPeople.get(sid);
+  if(!x||!geoAccept(p)||!sfByPerson.get(x.identity_id)?.has(k)||!sfAllow(geoMember(sid,area)))continue;
+  people.add(x.identity_id);
+  if(p.cultural.length&&geoMode()!=='stay')culture.add(x.identity_id);
+  if(p.stays.length&&geoMode()!=='culture')stays.add(x.identity_id);
+ }
+ return {people:[...people],culture:[...culture],stays:[...stays]};
+}
+function geoEpochCross(g,hits){
+ const areas=hits.filter(p=>p.n.geoArea&&!p.n.geoLink),epochs=hits.filter(p=>p.n.geoEpoch);
+ for(const a of areas)for(const b of epochs){
+  const area=a.n.geoArea,k=b.n.geoEpoch,counts=geoEpochMembers(area,k);
+  if(!counts.people.length)continue;
+  const q=m21Curve(a,b,m21Hash(area+'|'+k));
+  g.save();g.strokeStyle='#c8a9eb';g.lineWidth=1.5;g.setLineDash([3,5]);g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y);g.stroke();g.restore();
+  const text=counts.people.length+' persone comuni · '+counts.culture.length+' appartenenze culturali · '+counts.stays.length+' soggiorni / attività (categorie sovrapponibili)';
+  m33Register(g,a,b,q,{from:a.n.label,to:b.n.label,label:'Intersezione geografico-storica',cross:true,geoAggregate:true,relations:[{text,status:'Incrocio di classificazioni editoriali, non attestazione diretta o contemporaneità dei soggiorni',description:counts.people.map(id=>N.get(id)?.name||geoPeople.get(geoIds.get(id))?.source_name||id).join('; '),source:[],edgeId:'geo:intersection:'+area+':'+k,candidate:true}],geoCounts:counts});
+ }
+}
 function geoOpen(id){const t=trattData.people.find(p=>p.id===id);if(t)trattRoot(trattPerson(t));else m16Root(id);}
 function geoSearch(q,f,out){
  if(!['all','geography'].includes(f))return;
- if(f==='geography'&&(!q||norm('Geografia').includes(q))){const b=el('button','Geografia · tutte le aree');b.onclick=()=>geoRoot();out.append(b);}
+ if((f==='geography'&&!q)||(q&&norm('Geografia').includes(q))){const b=el('button','Geografia · tutte le aree');b.dataset.geoRoot='true';b.onclick=()=>geoRoot();out.append(b);}
  for(const a of geoAreas.values()){
   if(q&&!norm(a.label).includes(q))continue;
   const ps=(geoData.by_area[a.label]||[]).map(sid=>geoPair(sid,a.label)).filter(geoAccept);
@@ -1288,7 +1315,7 @@ function geoSearch(q,f,out){
 }
 function geoBar(){
  let b=$('geoLegend');
- if(!b){b=document.createElement('div');b.id='geoLegend';b.style.cssText='padding:5px 8px;font-size:12px;color:#cbd5e1;background:#111e30';$('m16Stage').before(b);const s=document.createElement('span');s.style.cssText='color:#38bdf8;font-weight:700';s.textContent='━━ Appartenenza culturale';const t=document.createElement('span');t.textContent='   ┄┄ Soggiorno / attività · fonte editoriale, periodi orientativi';b.append(s,t);}
+ if(!b){b=document.createElement('div');b.id='geoLegend';b.style.cssText='padding:5px 8px;font-size:12px;color:#cbd5e1;background:#111e30';$('m16Stage').before(b);const s=document.createElement('span');s.style.cssText='color:#38bdf8;font-weight:700';s.textContent='━━ Appartenenza culturale';const t=document.createElement('span');t.textContent='   ┄┄ Soggiorno / attività · fonte editoriale, periodi orientativi';const u=document.createElement('span');u.style.color='#c8a9eb';u.textContent='   ··· Intersezione area / epoca (classificazioni editoriali)';b.append(s,t,u);}
  const active=m16Trail.some(n=>n.geoRoot||n.geoArea||n.geoPerson||n.geoOpen)||m16Next().some(n=>n.geoPerson&&m16Expanded.has(n.id));b.hidden=!active;$('geoMode').hidden=!active&&$('m16Filter').value!=='geography';
 }
 window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>trattRoot(geoBranch(id)),mode:m=>{$('geoMode').value=m;m16Draw();},areas:sid=>(geoData.by_person[String(sid)]||[]).map(a=>geoPair(String(sid),a)),members:a=>(geoData.by_area[a]||[]).map(sid=>geoPair(sid,a)).filter(geoAccept),choices:m16Next().map(n=>({id:n.id,label:n.label,kind:n.geoLink||null,culture:!!n.geoCulture,stay:!!n.geoStay}))});
@@ -1952,9 +1979,11 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         }
       }
 
-      if(!lower)rel001Cross(g,hits,current);
+      if(!lower){rel001Cross(g,hits,current);geoEpochCross(g,hits);}
       if(!lower)m25Overlay(g,w,h,hits);
-      if(layout||exportView)m39DrawLabels(g,w,h,hits,lower,current,layout||{fit:1,metrics:new Map(),step:0});else m38DrawLabels(g,w,h,hits,lower,current);
+      // Preserve names in filtered and geographic views even with manual spacing.
+      // Reposition labels only: never enable auto-spacing behind the user's back.
+      if(layout||exportView||sf.epochs.size||m16Trail.some(n=>n.geoRoot||n.geoArea))m39DrawLabels(g,w,h,hits,lower,current,layout||{fit:1,metrics:new Map(),step:0});else m38DrawLabels(g,w,h,hits,lower,current);
       if(!lower){g.restore();if(!exportView)m30Legend(g,w,h,m32Eligible());}
       if(!exportView&&!lower&&document.fullscreenElement===$('m16Stage')){g.textAlign='left';g.fillStyle='#dce7f3';g.font='14px system-ui';g.fillText('← Indietro     ·     Explode     ·     Esci',18,24)}
     }
