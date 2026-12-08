@@ -1305,7 +1305,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     const sfBlank=()=>({epochs:new Set(),types:new Set(),hidden:new Set(),unknown:false,quiet:false});
     let sf=sfBlank(),sfOpen=false,sfListQuery='',sfSignature='';
     const sfActive=()=>sf.epochs.size+sf.types.size+sf.hidden.size>0||sf.quiet;
-    const sfQuiet=()=>sfActive();
+    const sfQuiet=()=>sf.quiet;
     const sfCopy=()=>({epochs:[...sf.epochs],types:[...sf.types],hidden:[...sf.hidden],unknown:sf.unknown,quiet:sf.quiet});
     function sfRestore(v){sf={epochs:new Set(v?.epochs||[]),types:new Set(v?.types||[]),hidden:new Set(v?.hidden||[]),unknown:!!v?.unknown,quiet:!!v?.quiet};sfSignature='';}
     function sfIdentity(n){return n.graphId||n.geoOpen||n.id;}
@@ -1348,7 +1348,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       '@media(pointer:coarse){#sfRail{width:12px}#sfPanel label{min-height:40px}}';
     document.head.append(sfStyle);
     const sfRail=document.createElement('div');sfRail.id='sfRail';
-    sfRail.innerHTML='<aside id="sfPanel" hidden aria-label="Filtri sottrattivi della vista"><header><strong>Filtri della vista</strong><button id="sfClose" aria-label="Chiudi pannello filtri">×</button></header><p id="sfCount" aria-live="polite"></p><button id="sfReset">Ripristina tutti</button><h3>Epoche e contesti storici</h3><p>Seleziona una o più appartenenze registrate. Nessuna selezione = tutte. Le associazioni possono essere in revisione.</p><div id="sfEpochList"></div><label><input id="sfUnknown" type="checkbox">Mostra anche persone senza classificazione</label><h3>Nascondi tipi di nodo</h3><div id="sfTypes"></div><label><input id="sfQuiet" type="checkbox">Sfondo pulito (senza nebulosa)</label><p>Con un filtro attivo la nebulosa e i collegamenti secondari vengono sospesi per leggibilità.</p><details id="sfIndividuals"><summary>Nascondi singoli nodi</summary><input id="sfQuery" type="search" aria-label="Cerca nodo da nascondere" placeholder="Cerca nel ramo"><div id="sfIndividualList"></div></details><p>Il nodo centrale e il percorso restano visibili. I filtri non cambiano l’archivio.</p></aside>';
+    sfRail.innerHTML='<aside id="sfPanel" hidden aria-label="Filtri sottrattivi della vista"><header><strong>Filtri della vista</strong><button id="sfClose" aria-label="Chiudi pannello filtri">×</button></header><p id="sfCount" aria-live="polite"></p><button id="sfReset">Ripristina tutti</button><h3>Epoche e contesti storici</h3><p>Seleziona una o più appartenenze registrate. Nessuna selezione = tutte. Le associazioni possono essere in revisione.</p><div id="sfEpochList"></div><label><input id="sfUnknown" type="checkbox">Mostra anche persone senza classificazione</label><h3>Nascondi tipi di nodo</h3><div id="sfTypes"></div><label><input id="sfQuiet" type="checkbox">Sfondo pulito (senza nebulosa)</label><p>I filtri sottraggono soltanto i nodi selezionati e i loro archi. Le nebulose rimanenti restano visibili; usa Sfondo pulito per nasconderle tutte.</p><details id="sfIndividuals"><summary>Nascondi singoli nodi</summary><input id="sfQuery" type="search" aria-label="Cerca nodo da nascondere" placeholder="Cerca nel ramo"><div id="sfIndividualList"></div></details><p>Il nodo centrale e il percorso restano visibili. I filtri non cambiano l’archivio.</p></aside>';
     $('m16Stage').append(sfRail);
     // No persistent visible control. Mouse at extreme left opens; leaving closes.
     // Touch: tap the invisible 12px edge or swipe inwards; tap outside to close.
@@ -1526,25 +1526,40 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return m37Projection.points.get(id);
     }
     function m37PinPoint(id,w,h){const pin=m25Pins.get(id),home=m23Point(id,w,h);if(!pin)return home;if(!home||pin.dx===undefined)return {x:pin.x*w,y:pin.y*h};return {x:home.x+pin.dx*w,y:home.y+pin.dy*h};}
+    let sfNebulaCache=null;
+    function sfNebula(){
+      const key=JSON.stringify([sfCopy(),m16Trail.map(n=>n.id)]);
+      if(sfNebulaCache?.key===key)return sfNebulaCache;
+      const ids=new Set(),groups=new Set(),types={};
+      if(!sfQuiet())for(const p of m23Galaxy.values()){
+        const kind=p.key;
+        if(!sfAllow({id:p.id,graphId:p.id,kind}))continue;
+        ids.add(p.id);groups.add(kind==='works'?'forms':kind);
+        const type=sfType({id:p.id,graphId:p.id,kind});types[type]=(types[type]||0)+1;
+      }
+      const edges=m23Edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+      return sfNebulaCache={key,ids,groups,types,edges};
+    }
     function m23Backdrop(g,w,h,focused){
-      const key=[w,h,m17Yaw,m17Pitch].join('|');
+      const projection=sfNebula(),key=[w,h,m17Yaw,m17Pitch,projection.key].join('|');
       if(!m23Cache||m23Cache.key!==key){
         const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const b=c.getContext('2d');
         for(const [k,xy] of Object.entries(m23Centers)){
+          if(!projection.groups.has(k))continue;
           const q=m37Project(xy[0],xy[1],0,w,h),x=q.x,y=q.y,rad=Math.max(24,Math.min(w,h)*.24),grad=b.createRadialGradient(x,y,0,x,y,rad);
           grad.addColorStop(0,(m21Palette[k]||'#94a3b8')+'25');grad.addColorStop(1,(m21Palette[k]||'#94a3b8')+'00');b.fillStyle=grad;b.fillRect(x-rad,y-rad,rad*2,rad*2);
         }
         // Only existing, evidenced links; no synthetic inter-cluster relationships.
         b.lineWidth=.55;b.strokeStyle='rgba(137,172,221,.105)';b.beginPath();let count=0;
-        for(const e of m23Edges){const a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id));b.moveTo(a.x,a.y);b.quadraticCurveTo(q.x,q.y,z.x,z.y);count++}
+        for(const e of projection.edges){const a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id));b.moveTo(a.x,a.y);b.quadraticCurveTo(q.x,q.y,z.x,z.y);count++}
         b.stroke();m23VisibleEdges=count;
-        for(const p of m23Galaxy.values()){const hsh=m21Hash(p.id),r=.65+(hsh%7)*.16;b.globalAlpha=.32+(hsh%53)/100;b.fillStyle=m21Palette[p.key]||'#94a3b8';b.beginPath();const q=m23Point(p.id,w,h);b.arc(q.x,q.y,r,0,Math.PI*2);b.fill()}
+        for(const id of projection.ids){const p=m23Galaxy.get(id),hsh=m21Hash(p.id),r=.65+(hsh%7)*.16;b.globalAlpha=.32+(hsh%53)/100;b.fillStyle=m21Palette[p.key]||'#94a3b8';b.beginPath();const q=m23Point(p.id,w,h);b.arc(q.x,q.y,r,0,Math.PI*2);b.fill()}
         b.globalAlpha=1;m23Cache={key,canvas:c};
       }
       g.save();g.globalAlpha=focused?.49:1;g.drawImage(m23Cache.canvas,0,0,w,h);g.restore();
       // Slow motion follows existing edges, including between different semantic clusters.
-      if(m21Live&&m23Edges.length){g.save();g.fillStyle='#bad8ff';g.globalAlpha=focused?.20:.42;for(let i=0;i<Math.min(90,m23Edges.length);i++){
-        const e=m23Edges[Math.floor(i*m23Edges.length/Math.min(90,m23Edges.length))],a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id)),t=(m21Time*.000035+(m21Hash(e.id)%100)/100)%1;
+      if(m21Live&&projection.edges.length){g.save();g.fillStyle='#bad8ff';g.globalAlpha=focused?.20:.42;for(let i=0;i<Math.min(90,projection.edges.length);i++){
+        const e=projection.edges[Math.floor(i*projection.edges.length/Math.min(90,projection.edges.length))],a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id)),t=(m21Time*.000035+(m21Hash(e.id)%100)/100)%1;
         g.beginPath();g.arc((1-t)**2*a.x+2*t*(1-t)*q.x+t*t*z.x,(1-t)**2*a.y+2*t*(1-t)*q.y+t*t*z.y,1.15,0,Math.PI*2);g.fill();
       }g.restore()}
     }
@@ -1561,7 +1576,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       g.restore();
     }
     function m23Tether(g,id,p,w,h){
-       if(sfQuiet())return;
+       if(sfActive())return;
       const home=m23Point(id,w,h);if(!home)return;
       (g.canvas._m36Homes||=[]).push({id,x:home.x,y:home.y});
       if(m16Trail[0]?.graphId===id)return; // same entity, not a relationship
@@ -1637,7 +1652,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(best)return best;
       // Background stars are inspectable by hover only. Do not make them clickable
       // or loosen the author/work scope.
-      if(!sfQuiet())for(const id of m23Galaxy.keys())add(id,N.get(id)?.name,m23Point(id,b.width,b.height),1.6,0,'Nodo della nebulosa');
+      if(!sfQuiet())for(const id of sfNebula().ids)add(id,N.get(id)?.name,m23Point(id,b.width,b.height),1.6,0,'Nodo della nebulosa');
       return best;
     }
     function m43NodeTip(node,e){
@@ -1841,13 +1856,13 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       for(let i=0;i<180;i++){g.fillStyle='rgba(180,205,240,.2)';g.fillRect((i*137.51)%w,(i*73.17)%h,1,1)}
       const current=m16Trail.at(-1),kids=m16Next(),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];if(!lower)m21Scene=[];
       const focused=m35Focused();
-      if(!lower){g.save();g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);}
+      if(!lower){g.save();g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);else m23VisibleEdges=0;}
       if(!current){
         g.fillStyle='#cbd5e1';g.font=lower?'14px system-ui':'16px system-ui';g.fillText(lower?'Le scelte successive appariranno qui':'Esplora la galassia · Cerca un autore, un’opera, un genere',24,40);
         if(!lower){m25Overlay(g,w,h,hits);g.restore();m30Legend(g,w,h,m32Eligible());}
         return;
       }
-      if(!lower&&!focused&&!sfQuiet())m23Context(g,w,h,m16Trail,kids);
+      if(!lower&&!focused&&!sfActive())m23Context(g,w,h,m16Trail,kids);
       const colors={root:'#34d399',filter:'#60a5fa',forms:'#fb923c',works:'#a78bfa',catalogue_entry:'#a78bfa',taxonomy:'#fb923c',people:'#34d399',periods:'#f59e0b'};
       function edge(a,b,active=false){const isTax=['taxonomy','forms','catalogue_entry'].includes(b.n?.kind);g.strokeStyle=active?'#6ee7b7':m30Colors[b.n?.relationFamily||b.n?.family]?m30Colors[b.n.relationFamily||b.n.family]+'a0':isTax?'#fb923c88':'rgba(148,163,184,.28)';g.lineWidth=active?2.5:1;g.save();if(b.n?.geoLink){g.strokeStyle=b.n.geoCulture?'#38bdf8':'#94a3b8';g.lineWidth=b.n.geoCulture?2.8:1.5;if(!b.n.geoCulture)g.setLineDash([5,4]);}else if(b.n?.evidence?.length&&b.n.evidence.every(x=>x.candidate))g.setLineDash([5,4]);g.beginPath();g.moveTo(a.x,a.y);let c=null;if(active||lower)g.lineTo(b.x,b.y);else{c=m21Curve(a,b,m21Hash((a.n?.id||a.x)+'|'+(b.n?.id||b.x)));g.quadraticCurveTo(c.x,c.y,b.x,b.y)}g.stroke();if(b.n?.geoCulture&&b.n?.geoStay){g.strokeStyle='#d5efff';g.lineWidth=1;g.setLineDash([2,5]);g.stroke();}g.restore();m33Register(g,a,b,c,{from:a.n?.label||'Nodo precedente',to:b.n?.label||'Nodo successivo',label:b.n?.geoLink|| (b.n?.evidence?.length?'Relazione documentaria nella categoria selezionata':active?'Percorso attivo':isTax?'Passaggio catalografico / tassonomico':'Scelta di navigazione'),relations:b.n?.evidence?.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge}))||[]})}
       function dot(n,x,y,r=6,show=true){const p={n,x,y,r,show};hits.push(p);g.fillStyle=n.geoCulture?'#38bdf8':n.geoStay?'#94a3b8':m30Colors[n.relationFamily||n.family]||colors[n.kind]||'#94a3b8';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();return p}
@@ -2073,7 +2088,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return {anchors,visible,focused};
     }
     function m32Eligible(){
-      if(sfQuiet()||!m16Trail.length)return new Map();
+      if(sfActive()||!m16Trail.length)return new Map();
       // All author relations are accessed through the explicit hierarchy, not loose satellites.
       if(m45AuthorRoot(m16Trail[0]))return new Map();
       const {anchors,visible,focused}=m35Scope();
@@ -2184,6 +2199,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasM026Audit=()=>({root:m16Trail[0]?.label,facets:m16Trail[0]?m26WorkGroups(m16Trail[0])?.map(n=>({label:n.label,items:n.items.map(x=>({label:x.label,relation:x.relation,id:x.graphId}))})):null});
     window.atlasM025Audit=()=>({inspected:m25Inspect,hover:m25Hover,pinned:[...m25Pins].map(([id,p])=>({id,label:N.get(id)?.name,...p})),related:[...m25Related(m25Inspect)].map(([id,relations])=>({id,label:N.get(id)?.name,relations})),background:[...m23Galaxy.values()].map(({id,x,y})=>({id,x,y}))});
     window.atlasM024Audit=()=>({privateOfficial:!!m24Official,sourceRecords:D.records.length,root:m16Trail[0]?.label,groups:m16Trail[0]?.graphId&&personNode(m16Trail[0].graphId)?m24AuthorIndex(m16Trail[0].graphId).map(n=>({label:n.label,count:n.items?.length??m24Official?.nodes[n.officialId]?.entry_count??null})):[]});
+    window.atlasNebulaAudit=()=>{const p=sfNebula();return {quiet:sfQuiet(),ids:[...p.ids],groups:[...p.groups],types:p.types,edges:p.edges.map(e=>[e.source,e.target]),renderedEdges:m23VisibleEdges,cacheKey:m23Cache?.key||null};};
     window.atlasM023Audit=()=>({backgroundNodes:m23Galaxy.size,backgroundEdges:m23Edges.length,renderedEdges:m23VisibleEdges,groups:[...m23Buckets].map(([key,ns])=>({key,count:ns.length})),rootHome:m16Trail[0]?m23Galaxy.get(m16Trail[0].graphId)||null:null,foreground:m16Trail.map(n=>n.id),focus:m23FocusCache?.context.size||0});
     window.atlasM021Audit=()=>({live:m21Live,clusters:m21Scene,trail:m16Trail.map(n=>n.id)});
     $('m38Auto').onclick=()=>{m32Remember('Auto-explode');m38Auto=!m38Auto;$('m38Auto').setAttribute('aria-pressed',String(m38Auto));m16Draw()};
