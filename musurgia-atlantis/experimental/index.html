@@ -513,9 +513,9 @@
     window.atlasMundiAudit=()=>({total:mundiEvidence.size,documented:window.atlasMundiRows.filter(r=>r.class==='documentato').length,qualified:window.atlasMundiRows.filter(r=>r.class==='con_riserve').length,context:window.atlasMundiRows.filter(r=>r.class==='contestuale').length});
     window.atlasHistoricalEvidenceAudit=()=>({historical:D.links.filter(historical).length,recovered:historicalEvidence.size,active:D.links.filter(e=>e.active===true).length});
     // M016: independent experimental graph shell, preserving the original data and audit UI.
-    const shell=document.createElement('main');shell.id='m016';shell.innerHTML='<header><button id="m16Search">Ricerca</button><button id="m16Back">← Indietro</button><button id="m38Save">Salva ramo</button><select id="m38Branches" aria-label="Rami salvati"><option value="">Rami salvati</option></select><button id="m38Open">Apri ramo</button><button id="m40Info" disabled>Scheda del brano</button><button id="rel024Export" title="Esporta la schermata corrente, inclusi archi trasversali">Esporta Excel</button><button id="m16Explode">Explode</button><button id="m38Auto" aria-pressed="true" title="Spaziatura automatica dei nodi in base alle etichette">Spaziatura auto</button><button id="m21Live" aria-pressed="true">Archi vivi</button><button id="m25Clear" title="Riponi i nodi avvicinati">Riponi nodi</button><button id="m17Reset">◎ Ripristina vista</button><button id="m16Full">⛶ Schermo intero</button><span id="m44Status" style="font-size:11px;color:#b9c9df"></span><span id="m16Status"></span></header><aside id="m16Drawer" hidden><input id="m16Query" placeholder="Cerca Mozart, Romanticismo, Concerto…"><select id="m16Filter"><option value="all">Tutti i tipi</option><option value="people">Autori e persone</option><option value="periods">Epoche</option><option value="forms">Generi e forme</option><option value="works">Opere</option><option value="contexts">Scuole e contesti</option><option value="geography">Geografia</option></select><select id="geoMode" aria-label="Tipo di relazione geografica" hidden><option value="all">Tutte le relazioni geografiche</option><option value="culture">Appartenenza culturale</option><option value="stay">Soggiorno / attività</option></select><div id="m16Hits"></div><input id="m16Within" placeholder="Filtra le scelte successive"></aside><section id="m16Stage"><canvas id="m16Cloud" aria-label="Nebulosa interattiva e scelte successive"></canvas><div id="m31Camera" role="group" aria-label="Navigazione della galassia"><button id="m31Minus" title="Riduci" aria-label="Riduci zoom">−</button><output id="m31Zoom">100%</output><button id="m31Plus" title="Ingrandisci" aria-label="Aumenta zoom">+</button><button id="m31Left" title="Esplora a sinistra" aria-label="Sposta visuale a sinistra">←</button><button id="m31Up" title="Esplora in alto" aria-label="Sposta visuale in alto">↑</button><button id="m31Down" title="Esplora in basso" aria-label="Sposta visuale in basso">↓</button><button id="m31Right" title="Esplora a destra" aria-label="Sposta visuale a destra">→</button><button id="m31Mode" aria-pressed="false" title="Alterna spostamento e rotazione">Sposta</button><button id="m31Home" title="Centra e ripristina lo zoom">◎</button></div><div id="m33Tip" role="tooltip" hidden></div><aside id="m33Panel" aria-label="Dettaglio della relazione" hidden><button id="m33Close" aria-label="Chiudi dettaglio">×</button><div id="m33Details"></div></aside></section>';
+    const shell=document.createElement('main');shell.id='m016';shell.innerHTML='<header><button id="m16Search">Ricerca</button><button id="m16Back">← Indietro</button><button id="m38Save">Salva ramo</button><select id="m38Branches" aria-label="Rami salvati"><option value="">Rami salvati</option></select><button id="m38Open">Apri ramo</button><button id="m40Info" disabled>Scheda del brano</button><button id="rel024Export" title="Esporta la schermata corrente, inclusi archi trasversali">Esporta Excel</button><button id="jpgExport" title="Esporta tutti i nodi e archi del grafo corrente, anche fuori schermo">Esporta JPG</button><span id="jpgStatus" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><button id="m16Explode">Explode</button><button id="m38Auto" aria-pressed="true" title="Spaziatura automatica dei nodi in base alle etichette">Spaziatura auto</button><button id="m21Live" aria-pressed="true">Archi vivi</button><button id="m25Clear" title="Riponi i nodi avvicinati">Riponi nodi</button><button id="m17Reset">◎ Ripristina vista</button><button id="m16Full">⛶ Schermo intero</button><span id="m44Status" style="font-size:11px;color:#b9c9df"></span><span id="m16Status"></span></header><aside id="m16Drawer" hidden><input id="m16Query" placeholder="Cerca Mozart, Romanticismo, Concerto…"><select id="m16Filter"><option value="all">Tutti i tipi</option><option value="people">Autori e persone</option><option value="periods">Epoche</option><option value="forms">Generi e forme</option><option value="works">Opere</option><option value="contexts">Scuole e contesti</option><option value="geography">Geografia</option></select><select id="geoMode" aria-label="Tipo di relazione geografica" hidden><option value="all">Tutte le relazioni geografiche</option><option value="culture">Appartenenza culturale</option><option value="stay">Soggiorno / attività</option></select><div id="m16Hits"></div><input id="m16Within" placeholder="Filtra le scelte successive"></aside><section id="m16Stage"><canvas id="m16Cloud" aria-label="Nebulosa interattiva e scelte successive"></canvas><div id="m31Camera" role="group" aria-label="Navigazione della galassia"><button id="m31Minus" title="Riduci" aria-label="Riduci zoom">−</button><output id="m31Zoom">100%</output><button id="m31Plus" title="Ingrandisci" aria-label="Aumenta zoom">+</button><button id="m31Left" title="Esplora a sinistra" aria-label="Sposta visuale a sinistra">←</button><button id="m31Up" title="Esplora in alto" aria-label="Sposta visuale in alto">↑</button><button id="m31Down" title="Esplora in basso" aria-label="Sposta visuale in basso">↓</button><button id="m31Right" title="Esplora a destra" aria-label="Sposta visuale a destra">→</button><button id="m31Mode" aria-pressed="false" title="Alterna spostamento e rotazione">Sposta</button><button id="m31Home" title="Centra e ripristina lo zoom">◎</button><button id="jpgFullExport" title="Esporta il grafo completo in JPG">JPG</button></div><div id="m33Tip" role="tooltip" hidden></div><aside id="m33Panel" aria-label="Dettaglio della relazione" hidden><button id="m33Close" aria-label="Chiudi dettaglio">×</button><div id="m33Details"></div></aside></section>';
     document.body.prepend(shell);
-    const css=document.createElement('style');css.textContent='#m016{position:fixed;inset:0;overflow:hidden;z-index:9999;background:#080e1b;display:flex;flex-direction:column;gap:6px;padding:8px}#m016 header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#m16Status{font-size:12px;color:#b9c9df}#m16Stage{flex:1;min-height:0;position:relative;background:#080e1b}#m16Cloud{width:100%;height:100%;display:block;touch-action:none}#m31Camera{position:absolute;right:10px;top:8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:95%;z-index:3;background:rgba(8,14,27,.88);padding:4px;border-radius:8px}#m31Camera button{min-width:30px;padding:4px 8px}#m31Camera output{min-width:46px;text-align:center;color:#e2e8f0;font-variant-numeric:tabular-nums}#m33Tip,#m33Panel{position:absolute;z-index:5;background:#111e30;color:#eef6ff;border:1px solid #7694b8;border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px #0007}#m33Tip{pointer-events:none;max-width:min(420px,90%);font-size:13px}#m33Panel{right:12px;bottom:40px;width:min(420px,90%);max-height:70%;overflow:auto}#m33Panel a{color:#93c5fd;overflow-wrap:anywhere}#m33Panel p{margin:8px 0}#m33Close{float:right}#m33Tip[hidden],#m33Panel[hidden]{display:none}#m16Drawer{position:absolute;top:52px;left:8px;z-index:2;background:#172235;border:1px solid #475569;padding:12px;max-width:min(500px,90vw);border-radius:8px}#m16Drawer input,#m16Drawer select{display:block;width:100%;margin-bottom:5px}#m16Hits{max-height:36vh;overflow:auto}#m16Hits button{display:block;width:100%;text-align:left}#m16Stage:fullscreen{width:100vw;height:100vh;background:#080e1b}#m16Stage:fullscreen canvas{width:100%;height:100%}#m016.m16FullFallback #m16Stage{position:fixed;inset:0;z-index:10000}';document.head.append(css);
+    const css=document.createElement('style');css.textContent='#m016{position:fixed;inset:0;overflow:hidden;z-index:9999;background:#080e1b;display:flex;flex-direction:column;gap:6px;padding:8px}#m016 header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#m16Status{font-size:12px;color:#b9c9df}#m16Stage{flex:1;min-height:0;position:relative;background:#080e1b}#m16Cloud{width:100%;height:100%;display:block;touch-action:none}#m31Camera{position:absolute;right:10px;top:8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:95%;z-index:3;background:rgba(8,14,27,.88);padding:4px;border-radius:8px}#m31Camera button{min-width:30px;padding:4px 8px}#m16Stage:not(:fullscreen) #jpgFullExport{display:none}#m31Camera output{min-width:46px;text-align:center;color:#e2e8f0;font-variant-numeric:tabular-nums}#m33Tip,#m33Panel{position:absolute;z-index:5;background:#111e30;color:#eef6ff;border:1px solid #7694b8;border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px #0007}#m33Tip{pointer-events:none;max-width:min(420px,90%);font-size:13px}#m33Panel{right:12px;bottom:40px;width:min(420px,90%);max-height:70%;overflow:auto}#m33Panel a{color:#93c5fd;overflow-wrap:anywhere}#m33Panel p{margin:8px 0}#m33Close{float:right}#m33Tip[hidden],#m33Panel[hidden]{display:none}#m16Drawer{position:absolute;top:52px;left:8px;z-index:2;background:#172235;border:1px solid #475569;padding:12px;max-width:min(500px,90vw);border-radius:8px}#m16Drawer input,#m16Drawer select{display:block;width:100%;margin-bottom:5px}#m16Hits{max-height:36vh;overflow:auto}#m16Hits button{display:block;width:100%;text-align:left}#m16Stage:fullscreen{width:100vw;height:100vh;background:#080e1b}#m16Stage:fullscreen canvas{width:100%;height:100%}#m016.m16FullFallback #m16Stage{position:fixed;inset:0;z-index:10000}';document.head.append(css);
     const groups={forms:'Generi e forme',people:'Autori e persone',periods:'Epoche',contexts:'Scuole e contesti',relations:'Relazioni',other:'Altri nodi'};
     let m16Trail=[],m16Spread=false,m16Expanded=new Set(),m16Maps=new Map(),m16Selected=null;
     let m38Auto=true,m38Pins=new Map(),m38ForegroundDrag=null,m38Branches=[];
@@ -1708,7 +1708,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const persistent=!!pin&&!m34Hidden.has(id),extra=persistent?26:0;
         const text=N.get(id)?.name||id,detail=related.get(id)?.map(x=>x.text).filter(Boolean).join(' · ')||(id===m25Inspect?'Nodo selezionato':'Nodo della galassia');
         g.font='bold 14px system-ui';const tw=Math.min(w-24,Math.max(g.measureText(text).width+16+extra,Math.min(440,detail.length*6+16+extra)));
-        const rect=m38LabelRect(g,w,h,p,tw,43,hits,g.canvas._m38Labels||[],g.canvas._m33Edges||[]);if(!rect)continue;const {x,y}=rect;(g.canvas._m38Labels||=[]).push(rect);
+        const rect=m38LabelRect(g,w,h,p,tw,43,hits,g.canvas._m38Labels||[],g.canvas._m33Edges||[])||(g.canvas._jpgWorld?{x:p.x+12,y:p.y+12,w:tw,h:43}:null);if(!rect)continue;const {x,y}=rect;(g.canvas._m38Labels||=[]).push(rect);
         g.fillStyle='rgba(11,21,36,.94)';g.fillRect(x,y,tw,43);g.strokeStyle='rgba(130,192,232,.65)';g.strokeRect(x,y,tw,43);
         g.save();g.beginPath();g.rect(x+5,y,tw-10-extra,43);g.clip();g.textAlign='left';g.fillStyle='#f0f7ff';g.fillText(text,x+8,y+16);g.font='12px system-ui';g.fillStyle='#b6d2e8';g.fillText(detail,x+8,y+33);g.restore();
         if(persistent){const bx=x+tw-23,by=y+2;g.fillStyle='#24374e';g.fillRect(bx,by,21,21);g.strokeStyle='#dce7f3';g.lineWidth=1.6;g.beginPath();g.moveTo(bx+6,by+6);g.lineTo(bx+15,by+15);g.moveTo(bx+15,by+6);g.lineTo(bx+6,by+15);g.stroke();(g.canvas._m34Close||=[]).push({id,x:bx,y:by,w:21,h:21});}
@@ -1726,7 +1726,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       for(const gap of [10,23,42,70,100,145,200])for(const a of angles){
         const dx=Math.cos(a),dy=Math.sin(a),distance=rr+gap;
         const x=p.x+dx*(distance+tw/2)-tw/2,y=p.y+dy*(distance+th/2)-th/2,r={x,y,w:tw,h:th};
-        if(x<6||y<6||x+tw>w-6||y+th>h-6||labels.some(b=>overlaps(r,b)))continue;
+        if((!g.canvas._jpgWorld&&(x<6||y<6||x+tw>w-6||y+th>h-6))||labels.some(b=>overlaps(r,b)))continue;
         if(hits.some(q=>contains(r,q.x,q.y,(q.r||5)+3)))continue;
         let clash=false;
         for(const e of edges){const steps=Math.min(90,Math.max(12,Math.ceil(Math.hypot(e.b.x-e.a.x,e.b.y-e.a.y)/8)));for(let i=0;i<=steps;i++){const t=i/steps,u=1-t,x=e.q?u*u*e.a.x+2*u*t*e.q.x+t*t*e.b.x:u*e.a.x+t*e.b.x,y=e.q?u*u*e.a.y+2*u*t*e.q.y+t*t*e.b.y:u*e.a.y+t*e.b.y;if(contains(r,x,y,2)){clash=true;break;}}if(clash)break;}
@@ -1851,15 +1851,18 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
     }
 
-    function m16Paint(canvas,lower){
-      const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);const g=canvas.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#080e1b';g.fillRect(0,0,w,h);
+    function m16Paint(canvas,lower,exportView=null){
+      const w=exportView?.w||canvas.clientWidth,h=exportView?.h||canvas.clientHeight;if(!w||!h)return;const d=exportView?.scale||Math.min(devicePixelRatio||1,2);canvas.width=exportView?.width||Math.round(w*d);canvas.height=exportView?.height||Math.round(h*d);const g=canvas.getContext('2d');
+      canvas._jpgWorld=!!exportView;canvas._jpgExtras=[];
+      if(exportView){g.fillStyle='#080e1b';g.fillRect(0,0,canvas.width,canvas.height);g.setTransform(d,0,0,d,-exportView.left*d,-exportView.top*d);}
+      else{g.setTransform(d,0,0,d,0,0);g.fillStyle='#080e1b';g.fillRect(0,0,w,h);}
       for(let i=0;i<180;i++){g.fillStyle='rgba(180,205,240,.2)';g.fillRect((i*137.51)%w,(i*73.17)%h,1,1)}
       const current=m16Trail.at(-1),kids=m16Next(),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];if(!lower)m21Scene=[];
       const focused=m35Focused();
-      if(!lower){g.save();g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);else m23VisibleEdges=0;}
+      if(!lower){g.save();if(!exportView){g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);else m23VisibleEdges=0;}else if(!exportView.measure&&!sfQuiet())jpgBackdrop(g,w,h,!!current);}
       if(!current){
         g.fillStyle='#cbd5e1';g.font=lower?'14px system-ui':'16px system-ui';g.fillText(lower?'Le scelte successive appariranno qui':'Esplora la galassia · Cerca un autore, un’opera, un genere',24,40);
-        if(!lower){m25Overlay(g,w,h,hits);g.restore();m30Legend(g,w,h,m32Eligible());}
+        if(!lower){m25Overlay(g,w,h,hits);g.restore();if(!exportView)m30Legend(g,w,h,m32Eligible());}
         return;
       }
       if(!lower&&!focused&&!sfActive())m23Context(g,w,h,m16Trail,kids);
@@ -1899,14 +1902,14 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
           g.save();g.fillStyle=col;
           for(let j=0;j<cap;j++){const v=sub[j],t=j/Math.max(1,cap-1),theta=angle+t*Math.PI*2.35;const radius=.32+.68*t;
             const x=p.x+Math.cos(theta)*sx*radius,y=p.y+Math.sin(theta*1.05)*sy*radius;
-            if(x<8||x>w-8||y<38||y>h-8)continue;g.globalAlpha=.22+.40*(.5+.5*Math.sin(t*8-m21Time*.0012));g.beginPath();g.arc(x,y,1.3+(j%5===0?.8:0),0,Math.PI*2);g.fill();
+            if(!exportView&&(x<8||x>w-8||y<38||y>h-8))continue;if(exportView)canvas._jpgExtras.push({x,y,r:4});g.globalAlpha=.22+.40*(.5+.5*Math.sin(t*8-m21Time*.0012));g.beginPath();g.arc(x,y,1.3+(j%5===0?.8:0),0,Math.PI*2);g.fill();
           }
           g.restore();m21Scene.push({id:n.id,descendants:count,drawn:cap});
         }
         // Only registered historical edges between displayed real entities are animated.
         const actual=new Map(positioned.filter(x=>x.n.graphId).map(x=>[x.n.graphId,x.p]));for(const p of hits)if(p.n.graphId)actual.set(p.n.graphId,p);
         const seen=new Set();let budget=220;
-        for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
+        for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
       }
       for(const {n,p,r} of positioned){if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
       if(!lower){
@@ -1922,9 +1925,9 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
       if(!lower)rel001Cross(g,hits,current);
       if(!lower)m25Overlay(g,w,h,hits);
-      if(layout)m39DrawLabels(g,w,h,hits,lower,current,layout);else m38DrawLabels(g,w,h,hits,lower,current);
-      if(!lower){g.restore();m30Legend(g,w,h,m32Eligible());}
-      if(!lower&&document.fullscreenElement===$('m16Stage')){g.textAlign='left';g.fillStyle='#dce7f3';g.font='14px system-ui';g.fillText('← Indietro     ·     Explode     ·     Esci',18,24)}
+      if(layout||exportView)m39DrawLabels(g,w,h,hits,lower,current,layout||{fit:1,metrics:new Map(),step:0});else m38DrawLabels(g,w,h,hits,lower,current);
+      if(!lower){g.restore();if(!exportView)m30Legend(g,w,h,m32Eligible());}
+      if(!exportView&&!lower&&document.fullscreenElement===$('m16Stage')){g.textAlign='left';g.fillStyle='#dce7f3';g.font='14px system-ui';g.fillText('← Indietro     ·     Explode     ·     Esci',18,24)}
     }
     function rel023Toggle(n){
       if(n.kind!=='relation_family')return;
@@ -2054,6 +2057,79 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       a.href=url;a.download='Atlantis-'+(m16Trail[0]?.label||'galassia').replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
     }
     $('rel024Export').onclick=rel024Export;
+    // JPG001: render the current expanded and filtered world, not a viewport screenshot.
+    let jpgLast=null,jpgBusy=false;
+    function jpgBackdrop(g,w,h,focused){
+      const p=sfNebula(),alpha=focused?.49:1;
+      g.save();
+      for(const [k,xy] of Object.entries(m23Centers)){
+        if(!p.groups.has(k))continue;
+        const q=m37Project(xy[0],xy[1],0,w,h),rad=Math.max(24,Math.min(w,h)*.24),grad=g.createRadialGradient(q.x,q.y,0,q.x,q.y,rad);
+        grad.addColorStop(0,(m21Palette[k]||'#94a3b8')+'25');grad.addColorStop(1,(m21Palette[k]||'#94a3b8')+'00');
+        g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(q.x-rad,q.y-rad,2*rad,2*rad);
+      }
+      g.globalAlpha=alpha;g.lineWidth=.55;g.strokeStyle='rgba(137,172,221,.105)';g.beginPath();
+      for(const e of p.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h),q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y);}
+      g.stroke();
+      for(const id of p.ids){const star=m23Galaxy.get(id),q=m23Point(id,w,h),hash=m21Hash(id);g.globalAlpha=alpha*(.32+(hash%53)/100);g.fillStyle=m21Palette[star.key]||'#94a3b8';g.beginPath();g.arc(q.x,q.y,.65+(hash%7)*.16,0,Math.PI*2);g.fill();}
+      g.restore();
+    }
+    function jpgBounds(canvas,w,h){
+      let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+      const add=(x,y,r=0)=>{if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('Coordinate non valide');left=Math.min(left,x-r);top=Math.min(top,y-r);right=Math.max(right,x+r);bottom=Math.max(bottom,y+r);};
+      for(const p of canvas._m16Hits||[])add(p.x,p.y,p.r+4);
+      for(const l of canvas._m38Labels||[]){add(l.x,l.y,4);add(l.x+l.w,l.y+l.h,4);}
+      for(const e of canvas._m33Edges||[]){add(e.a.x,e.a.y,6);add(e.b.x,e.b.y,6);if(e.q)add(e.q.x,e.q.y,6);}
+      for(const p of canvas._jpgExtras||[])add(p.x,p.y,p.r);
+      for(const p of canvas._m36Homes||[])add(p.x,p.y,5);
+      if(!sfQuiet()){
+        const p=sfNebula();
+        for(const id of p.ids){const q=m23Point(id,w,h);add(q.x,q.y,3);}
+        for(const e of p.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h),q=m21Curve(a,b,m21Hash(e.id));add(q.x,q.y,2);}
+        for(const [k,xy] of Object.entries(m23Centers))if(p.groups.has(k)){const q=m37Project(xy[0],xy[1],0,w,h);add(q.x,q.y,Math.max(24,Math.min(w,h)*.24));}
+      }
+      if(!Number.isFinite(left)){add(0,0);add(w,h);}
+      const pad=48;
+      return {left:Math.floor(left-pad),top:Math.floor(top-pad),right:Math.ceil(right+pad),bottom:Math.ceil(bottom+pad)};
+    }
+    function jpgRender(){
+      const live=$('m16Cloud'),w=live.clientWidth,h=live.clientHeight;
+      if(!w||!h)throw Error('Vista non disponibile');
+      const oldScene=m21Scene,oldEdges=m23VisibleEdges;
+      try{
+        const scratch=document.createElement('canvas');
+        m16Paint(scratch,false,{w,h,width:1,height:1,scale:1,left:0,top:0,measure:true});
+        const bounds=jpgBounds(scratch,w,h),bw=bounds.right-bounds.left,bh=bounds.bottom-bounds.top;
+        // Limit memory on mobile browsers. Never crop; reduce scale only if necessary.
+        const scale=Math.min(2,8190/bw,8190/bh,Math.sqrt(15000000/(bw*bh)));
+        if(!Number.isFinite(scale)||scale<=0)throw Error('Dimensioni di esportazione non valide');
+        const canvas=document.createElement('canvas'),width=Math.ceil(bw*scale),height=Math.ceil(bh*scale);
+        m16Paint(canvas,false,{w,h,width,height,scale,left:bounds.left,top:bounds.top});
+        const points=(canvas._m16Hits||[]).map(p=>({id:p.n.id,label:p.n.label,x:p.x,y:p.y,r:p.r}));
+        const labels=(canvas._m38Labels||[]).map(l=>({id:l.nodeId||null,x:l.x,y:l.y,w:l.w,h:l.h}));
+        const drawn=(canvas._m33Edges||[]).length;
+        if(points.length!==(scratch._m16Hits||[]).length||drawn!==(scratch._m33Edges||[]).length)throw Error('Configurazione di esportazione non stabile');
+        jpgLast={width,height,scale,bounds,viewport:{w,h},points,labels,edges:drawn,trail:m16Trail.map(n=>n.id),filters:sfCopy(),expanded:[...m16Expanded],background:!sfQuiet()};
+        return canvas;
+      }finally{m21Scene=oldScene;m23VisibleEdges=oldEdges;}
+    }
+    async function jpgExport(){
+      if(jpgBusy)return;
+      jpgBusy=true;
+      const buttons=[$('jpgExport'),$('jpgFullExport')];
+      for(const b of buttons){b.disabled=true;b.setAttribute('aria-busy','true');}
+      try{
+        const canvas=jpgRender();
+        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b&&b.type==='image/jpeg'?resolve(b):reject(Error('Il browser non ha generato il JPG')),'image/jpeg',.95));
+        const url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download='Atlantis-'+(m16Trail[0]?.label||'galassia').replace(/[^\p{L}\p{N}]+/gu,'-')+'-grafo-completo.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+        $('jpgStatus').textContent='JPG '+canvas.width+' × '+canvas.height+' px';
+      }catch(e){$('jpgStatus').textContent='Esportazione non riuscita: '+e.message;console.error(e);alert('Esportazione JPG non riuscita: '+e.message);}
+      finally{jpgBusy=false;for(const b of buttons){b.disabled=false;b.removeAttribute('aria-busy');}}
+    }
+    $('jpgExport').onclick=jpgExport;$('jpgFullExport').onclick=jpgExport;
+    window.atlasJpgAudit=()=>jpgLast;
+
     window.atlasREL026Audit=()=>({groups:rel026ByKey.size,members:[...rel026ByKey.values()].reduce((a,g)=>a+g.members.length,0),history:m16Trail[0]?m45History(m16Trail[0]).map(n=>({id:n.id,label:n.label,collective:n.collectiveKey||null})):[]});
     window.atlasREL024Audit=()=>rel024Sheets().map(s=>({name:s.name,rows:s.rows}));
     function m16Draw(){sfRender();rel023Bar();trattExpandBar();atlasExpandBar();atlasNestedBranches();geoBar();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ')+' · EXPAND04';$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
