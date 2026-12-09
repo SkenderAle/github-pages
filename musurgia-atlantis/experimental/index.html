@@ -592,7 +592,7 @@
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
-    const m144Name=(id,fallback)=>id===m144Alias.id?m144Alias.preferred:fallback;
+    const m144Name=(id,fallback)=>id===m144Alias.id?m144Alias.preferred:id==='n13120'&&fallback==='MARTUCCI, Giuseppe'?'Giuseppe Martucci':fallback;
     const m144Shared=new Map([['trouvere:tischler:C562',new Set(['historical-n00781','historical-n01001'])]]);
     // DUP008 private pilot: display identity only, not a graph or catalog mutation.
     const dup008Enabled=new URLSearchParams(location.search).get('dup008')!=='off';
@@ -646,6 +646,7 @@
     function dup010Children(key,children){
       const seen=new Set(),out=[];
       for(const r of children){
+        if((r.graph_ref||rep042Rows.has(key+'|'+r.key))&&!rep042WorkRef(key,r))continue;
         const n=m46Node(key,r);
         if(n.dup010Pair&&seen.has(n.id))continue;
         if(n.dup010Pair)seen.add(n.id);
@@ -660,10 +661,26 @@
         source:typeof w.url==='string'&&/^https?:\/\//i.test(w.url)?[w.url]:[]
       })))
     ];
+    // REPINTEG042 display-only, exact record and graph identity; no graph mutations.
+    const rep042Rows=new Map([{"owner":"historical-n13120","key":"martucci:route:66","identifier":"Op. 66","id":"n13246","row":"n07511","number":"66","author":"MARTUCCI, Giuseppe","title":"Concerto in si bemolle minore per pianoforte e orchestra"},{"owner":"historical-n13120","key":"martucci:route:81","identifier":"Op. 81","id":"n13247","row":"n07517","number":"81","author":"MARTUCCI, Giuseppe","title":"Sinfonia n. 2 in fa maggiore"},{"owner":"historical-n01348","key":"castelnuovo:route:31","identifier":"Op. 31","id":"n13510","row":"n05234","number":"31","author":"CASTELNUOVO-TEDESCO, Mario","title":"Concerto italiano in sol minore"},{"owner":"historical-n01348","key":"castelnuovo:route:72","identifier":"Op. 72","id":"n11475","row":"n05233","number":"72","author":"CASTELNUOVO-TEDESCO, Mario","title":"Concerto in sol minore"},{"owner":"historical-n00857","key":"ives:route:7","identifier":"S. 7","id":"n14034","row":"n06628","number":"7","author":"IVES, Charles","title":"Orchestral Set No. 1: Three Places in New England"},{"owner":"historical-n00857","key":"ives:route:34","identifier":"S. 34","id":"n14028","row":"n06615","number":"34","author":"IVES, Charles","title":"Central Park in the Dark"},{"owner":"historical-n13120","key":"martucci:route:45","identifier":"Op. 45","id":"n14234","row":"n07506","number":"45","author":"MARTUCCI, Giuseppe","title":"Quintetto con pianoforte in do maggiore"},{"owner":"historical-n13120","key":"martucci:route:52","identifier":"Op. 52","id":"n13244","row":"n07508","number":"52","author":"MARTUCCI, Giuseppe","title":"Sonata in fa diesis minore per violoncello e pianoforte"},{"owner":"historical-n13120","key":"martucci:route:59","identifier":"Op. 59","id":"n13245","row":"n07510","number":"59","author":"MARTUCCI, Giuseppe","title":"Trio n. 1 in do maggiore per pianoforte, violino e violoncello"},{"owner":"historical-n13120","key":"martucci:route:62","identifier":"Op. 62","id":"n14235","row":"n07507","number":"62","author":"MARTUCCI, Giuseppe","title":"Secondo Trio in mi bemolle maggiore per pianoforte, violino e violoncello"}].map(x=>[x.owner+'|'+x.key,x]));
+    function rep042WorkRef(owner,r){
+      if(r.kind!=='candidate'||!r.graph_ref)return null;
+      const expected=rep042Rows.get(owner+'|'+r.key);
+      if(!expected||expected.identifier!==r.identifier||expected.id!==r.graph_ref.id||expected.row!==r.graph_ref.row)return null;
+      const record=R.get(expected.row),target=N.get(expected.id);
+      if(!record||record.hold!==false||record.author!==expected.author||record.number!==expected.number||record.title!==expected.title||
+         !Array.isArray(record.targets)||record.targets.length!==1||record.targets[0]!==expected.id||
+         !target||target.hold||target.category!=='opere'||target.name!==expected.title)return null;
+      return expected;
+    }
+    function rep042WorkEvidence(ref){
+      const witness=R.get(ref.row);
+      return [{text:'Scheda-fonte · '+[witness.author,witness.number,witness.heading].filter(Boolean).join(' · ')+' · '+witness.id,source:[]}];
+    }
     function m46Node(key,r){
-      const alias=dup008Tax(key,r),pair=r.kind==='branch'?null:dup010Pairs(key)?.get(r.key);
+      const alias=dup008Tax(key,r),pair=r.kind==='branch'?null:dup010Pairs(key)?.get(r.key),graphRef=rep042WorkRef(key,r);
       const label=pair?pair.s.title:alias?dup008Label(alias):(r.kind!=='branch'&&key==='mozart'?'KV '+r.identifier+' — ':r.kind!=='branch'&&key==='bach'?r.identifier+' — ':'')+r.label.charAt(0).toUpperCase()+r.label.slice(1);
-      return m16Node(pair?pair.id:alias?alias.id:m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:pair?.record||r,dup008Alias:alias,dup010Pair:pair,items:r.kind==='branch'?dup010Children(key,r.children):undefined,relation:pair?pair.record.state:r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
+      return m16Node(graphRef?graphRef.id:pair?pair.id:alias?alias.id:m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:pair?.record||r,dup008Alias:alias,dup010Pair:pair,rep042GraphRef:graphRef,items:r.kind==='branch'?dup010Children(key,r.children):undefined,relation:pair?pair.record.state:r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
     }
     function m44Tree(key){
       if(m46Trees.has(key))return dup010Children(key,m46Trees.get(key).children);
@@ -824,9 +841,18 @@
       const forms=m16Node('m44:'+key+':forms','Generi e forme','filter',{group:'forms',parent:node,integratedGroupKey:key,integratedForms:true});
       return m45AuthorChoices(node,m47Authors.has(key)?forms:null);
     }
+    // REPINTEG037: explicit search route only. Keep the M044 source group and its rows.
+    const m44MusorgSearchKey='historical-n00333';
+    const m44MusorgSpellings=['Modesto Musorgskij','Modest Mussorgsky','Modesto Mussorgsky','Musorgsky','Mussorgskij','Musorgski','Moussorgski','Модест Мусоргский'].map(norm);
     function m44Search(q,f,out){
       const suppressed=new Set();if(f!=='all'&&f!=='people')return suppressed;
-      const matches=[...m44Groups.values()].filter(g=>norm(g.label).includes(q)||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q)).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
+      const musorgRoute=m47Authors.has(m44MusorgSearchKey)&&m44GraphGroup.get('n00333')===m44MusorgSearchKey&&m44GroupGraph.get(m44MusorgSearchKey)==='n00333';
+      const martucciKey='historical-n13120';
+      const martucciRoute=m59New.has(martucciKey)&&m44GroupGraph.get(martucciKey)==='n13120'&&N.get('n13120')?.name==='MARTUCCI, Giuseppe';
+      const matches=[...m44Groups.values()].filter(g=>{
+        if(musorgRoute&&g.key==='musorgskij'||martucciRoute&&g.key==='martucci')return false;
+        return norm(g.label).includes(q)||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
+      }).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
       for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?m144Name(id,N.get(id).name):g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
       return suppressed;
     }
@@ -2433,7 +2459,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const n=m16Trail.at(-1);if(!m40Work(n))return;
       if(n.m46Record){const r=n.m46Record;const ids=[...new Set([r.identifier,...(r.aliases||[])].filter(Boolean))];const rows=n.dup010Pair?[]:(m44Data.get(n.integratedGroupKey)?.catalogue||[]);const wanted=new Set(ids.flatMap(x=>x.split(' / ')).map(x=>norm(x).replace(/[^a-z0-9]/g,'')));
       const links=[...new Set([...(r.links||[]),...rows.filter(x=>wanted.has(norm(x.number).replace(/[^a-z0-9]/g,''))||wanted.has(norm((x.namespace||'')+':'+(x.number||'')).replace(/[^a-z0-9]/g,''))).map(x=>x.url).filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u))])];
-      m33Panel({from:n.label,to:'Scheda e informazioni',label:r.state||'Identità e autonomia da verificare',relations:[{text:'Identificativi: '+ids.join(' · '),source:[]},...(n.dup008Alias?dup008Evidence(n.dup008Alias):[]),...(n.dup010Pair?dup010Evidence(n.dup010Pair):[]),...(links.length?[{text:'Approfondimenti esterni',source:links}]:[])]});return;}
+      m33Panel({from:n.label,to:'Scheda e informazioni',label:r.state||'Identità e autonomia da verificare',relations:[{text:'Identificativi: '+ids.join(' · '),source:[]},...(n.dup008Alias?dup008Evidence(n.dup008Alias):[]),...(n.dup010Pair?dup010Evidence(n.dup010Pair):[]),...(n.rep042GraphRef?rep042WorkEvidence(n.rep042GraphRef):[]),...(links.length?[{text:'Approfondimenti esterni',source:links}]:[])]});return;}
       if(m44Info(n))return;
       const own=R.get(n.sourceRecord||n.graphId);
       // Separate records and candidate links; no identity inference from an identical title.
