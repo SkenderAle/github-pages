@@ -1591,7 +1591,7 @@ function geoEpochCross(g,hits){
   const area=a.n.geoArea,k=b.n.geoEpoch,counts=geoEpochMembers(area,k);
   if(!counts.people.length)continue;
   const q=m21Curve(a,b,m21Hash(area+'|'+k));
-  g.save();g.strokeStyle='#c8a9eb';g.lineWidth=1.5;g.setLineDash([3,5]);g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y);g.stroke();g.restore();
+  g.save();g.strokeStyle='#c8a9eb';g.lineWidth=1.5;g.setLineDash([3,5]);g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y);vfStroke(g);g.restore();
   const text=counts.people.length+' persone comuni · '+counts.culture.length+' appartenenze culturali · '+counts.stays.length+' soggiorni / attività (categorie sovrapponibili)';
   m33Register(g,a,b,q,{from:a.n.label,to:b.n.label,label:'Intersezione geografico-storica',cross:true,geoAggregate:true,relations:[{text,status:'Incrocio di classificazioni editoriali, non attestazione diretta o contemporaneità dei soggiorni',description:counts.people.map(id=>N.get(id)?.name||geoPeople.get(geoIds.get(id))?.source_name||id).join('; '),source:[],edgeId:'geo:intersection:'+area+':'+k,candidate:true}],geoCounts:counts});
  }
@@ -1733,6 +1733,31 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     $('sfClose').onclick=()=>{sfBlocked=true;sfPanel(false);};
     document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.code==='KeyF'){e.preventDefault();sfBlocked=false;sfPanel(!sfOpen);}},true);
     function sfChange(action,fn){m32Remember(action);fn();sfSignature='';m25Hover=null;$('m33Tip').hidden=true;m33Panel(null,false);m16Draw();}
+
+    // GUI-FADERS001: appearance only, independent of filters and graph data.
+    let vfEdge=1,vfSize=1,vfOpen=false,vfBlocked=false,vfSliding=false,vfFromLeft=false;
+    function vfStroke(g){g.save();g.globalAlpha*=vfEdge;g.stroke();g.restore();}
+    function vfRadius(r){return r*vfSize;}
+    const vfStyle=document.createElement('style');
+    vfStyle.textContent='#vfRail{position:fixed;right:0;top:0;bottom:0;z-index:20;width:6px;max-width:100vw;touch-action:pan-y}#vfRail.vfOpen{width:min(360px,92vw);touch-action:auto}#vfRail:not(.vfOpen){background:transparent;box-shadow:none}#vfPanel{box-sizing:border-box;width:100%;height:100%;max-height:100dvh;overflow:auto;overscroll-behavior:contain;background:#142236;color:#eef6ff;border:1px solid #7694b8;border-radius:8px;padding:12px;box-shadow:0 6px 24px #0009;font:13px system-ui}#vfPanel[hidden]{display:none!important}#vfPanel header{display:flex;align-items:center;justify-content:space-between;gap:6px}#vfPanel h3{margin:18px 0 6px;font-size:13px}#vfPanel p{color:#b9c9df;margin:8px 0}#vfPanel label{display:flex;justify-content:space-between;gap:8px;font-weight:600}#vfPanel input[type=range]{display:block;width:100%;box-sizing:border-box;min-height:44px;accent-color:#38bdf8;touch-action:none}#vfPanel button{min-height:36px;touch-action:manipulation}#vfPanel output{font-variant-numeric:tabular-nums}#vfPanel .vfLimits{display:flex;justify-content:space-between;color:#b9c9df;font-size:11px}@media(pointer:coarse){#vfRail{width:12px}}';
+    document.head.append(vfStyle);
+    const vfRail=document.createElement('div');vfRail.id='vfRail';
+    vfRail.innerHTML='<aside id="vfPanel" hidden aria-label="Aspetto grafico"><header><strong>Aspetto grafico</strong><button id="vfClose" aria-label="Chiudi pannello aspetto">×</button></header><h3>Archi</h3><label for="vfOpacity">Opacità <output id="vfOpacityValue" for="vfOpacity">100%</output></label><input id="vfOpacity" type="range" min="0" max="100" step="1" value="100"><div class="vfLimits"><span>Trasparenti</span><span>Originale</span></div><h3>Nodi</h3><label for="vfNodeSize">Dimensione <output id="vfSizeValue" for="vfNodeSize">100%</output></label><input id="vfNodeSize" type="range" min="50" max="200" step="5" value="100"><div class="vfLimits"><span>Piccoli</span><span>Grandi</span></div><p><button id="vfReset">Ripristina aspetto</button></p><p>Le regolazioni riguardano solo la visualizzazione, non i dati o i filtri.</p></aside>';
+    $('m16Stage').append(vfRail);
+    function vfPanel(open){if(vfOpen===open)return;vfOpen=open;vfRail.classList.toggle('vfOpen',open);$('vfPanel').hidden=!open;if(open)sfPanel(false);}
+    function vfApply(){vfEdge=Number($('vfOpacity').value)/100;vfSize=Number($('vfNodeSize').value)/100;$('vfOpacityValue').value=Math.round(vfEdge*100)+'%';$('vfSizeValue').value=Math.round(vfSize*100)+'%';m16Paint($('m16Cloud'),false);}
+    for(const id of ['vfOpacity','vfNodeSize']){const x=$(id);x.addEventListener('input',vfApply);x.addEventListener('pointerdown',()=>{vfSliding=true;});}
+    document.addEventListener('pointerup',()=>{vfSliding=false;},true);
+    document.addEventListener('pointercancel',()=>{vfSliding=false;},true);
+    $('vfReset').onclick=()=>{$('vfOpacity').value='100';$('vfNodeSize').value='100';vfApply();};
+    $('vfClose').onclick=()=>{vfBlocked=true;vfPanel(false);};
+    vfRail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!vfBlocked)vfPanel(true);});
+    vfRail.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!vfSliding){vfBlocked=false;vfPanel(false);}});
+    window.addEventListener('pointerdown',()=>{vfFromLeft=sfOpen;},true);
+    vfRail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!vfOpen&&!vfFromLeft){e.preventDefault();vfPanel(true);}});
+    document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||vfSliding)return;const d=window.innerWidth-e.clientX;if(d>12)vfBlocked=false;if(d<=5&&!vfBlocked)vfPanel(true);else if(vfOpen&&!vfRail.contains(e.target))vfPanel(false);},true);
+    document.addEventListener('pointerdown',e=>{if(vfOpen&&!vfRail.contains(e.target))vfPanel(false);},true);
+    document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.code==='KeyG'){e.preventDefault();vfBlocked=false;vfPanel(!vfOpen);}else if(e.key==='Escape'&&vfOpen){vfPanel(false);e.stopImmediatePropagation();}},true);
     $('sfReset').onclick=()=>sfChange('Ripristina filtri della vista',()=>{sf=sfBlank();$('m16Within').value='';m32WithinPrevious='';$('geoMode').value='all';$('m16Filter').value='all';m16Search();});
     $('sfUnknown').onchange=e=>sfChange('Filtro persone senza classificazione',()=>{sf.unknown=e.target.checked;});
     $('sfQuiet').onchange=e=>sfChange('Nebulosa di sfondo',()=>{sf.quiet=e.target.checked;});
@@ -1948,7 +1973,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return sfNebulaCache={key,ids,groups,types,edges};
     }
     function m23Backdrop(g,w,h,focused){
-      const projection=sfNebula(),key=[w,h,m17Yaw,m17Pitch,projection.key].join('|');
+      const projection=sfNebula(),key=[w,h,m17Yaw,m17Pitch,projection.key,vfEdge,vfSize].join('|');
       if(!m23Cache||m23Cache.key!==key){
         const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const b=c.getContext('2d');
         for(const [k,xy] of Object.entries(m23Centers)){
@@ -1959,13 +1984,13 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         // Only existing, evidenced links; no synthetic inter-cluster relationships.
         b.lineWidth=.55;b.strokeStyle='rgba(137,172,221,.105)';b.beginPath();let count=0;
         for(const e of projection.edges){const a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id));b.moveTo(a.x,a.y);b.quadraticCurveTo(q.x,q.y,z.x,z.y);count++}
-        b.stroke();m23VisibleEdges=count;
-        for(const id of projection.ids){const p=m23Galaxy.get(id),hsh=m21Hash(p.id),r=.65+(hsh%7)*.16;b.globalAlpha=.32+(hsh%53)/100;b.fillStyle=m21Palette[p.key]||'#94a3b8';b.beginPath();const q=m23Point(p.id,w,h);b.arc(q.x,q.y,r,0,Math.PI*2);b.fill()}
+        vfStroke(b);m23VisibleEdges=count;
+        for(const id of projection.ids){const p=m23Galaxy.get(id),hsh=m21Hash(p.id),r=.65+(hsh%7)*.16;b.globalAlpha=.32+(hsh%53)/100;b.fillStyle=m21Palette[p.key]||'#94a3b8';b.beginPath();const q=m23Point(p.id,w,h);b.arc(q.x,q.y,vfRadius(r),0,Math.PI*2);b.fill()}
         b.globalAlpha=1;m23Cache={key,canvas:c};
       }
       g.save();g.globalAlpha=focused?.49:1;g.drawImage(m23Cache.canvas,0,0,w,h);g.restore();
       // Slow motion follows existing edges, including between different semantic clusters.
-      if(m21Live&&projection.edges.length){g.save();g.fillStyle='#bad8ff';g.globalAlpha=focused?.20:.42;for(let i=0;i<Math.min(90,projection.edges.length);i++){
+      if(m21Live&&projection.edges.length){g.save();g.fillStyle='#bad8ff';g.globalAlpha=(focused?.20:.42)*vfEdge;for(let i=0;i<Math.min(90,projection.edges.length);i++){
         const e=projection.edges[Math.floor(i*projection.edges.length/Math.min(90,projection.edges.length))],a=m23Point(e.source,w,h),z=m23Point(e.target,w,h),q=m21Curve(a,z,m21Hash(e.id)),t=(m21Time*.000035+(m21Hash(e.id)%100)/100)%1;
         g.beginPath();g.arc((1-t)**2*a.x+2*t*(1-t)*q.x+t*t*z.x,(1-t)**2*a.y+2*t*(1-t)*q.y+t*t*z.y,1.15,0,Math.PI*2);g.fill();
       }g.restore()}
@@ -1978,8 +2003,8 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         m23FocusCache={key,context,edges};
       }
       g.save();g.lineWidth=.8;g.strokeStyle='rgba(145,193,240,.18)';g.beginPath();
-      for(const e of m23FocusCache.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h);if(!a||!b)continue;const q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y)}g.stroke();
-      for(const id of m23FocusCache.context){const p=m23Point(id,w,h);if(!p)continue;if(visible.has(id)||allowed.has(id))(g.canvas._m36Homes||=[]).push({id,x:p.x,y:p.y});g.fillStyle=m21Palette[p.key]||'#94a3b8';g.globalAlpha=.60;g.beginPath();g.arc(p.x,p.y,1.8,0,Math.PI*2);g.fill()}
+      for(const e of m23FocusCache.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h);if(!a||!b)continue;const q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y)}vfStroke(g);
+      for(const id of m23FocusCache.context){const p=m23Point(id,w,h);if(!p)continue;if(visible.has(id)||allowed.has(id))(g.canvas._m36Homes||=[]).push({id,x:p.x,y:p.y});g.fillStyle=m21Palette[p.key]||'#94a3b8';g.globalAlpha=.60;g.beginPath();g.arc(p.x,p.y,vfRadius(1.8),0,Math.PI*2);g.fill()}
       g.restore();
     }
     function m23Tether(g,id,p,w,h){
@@ -1987,7 +2012,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const home=m23Point(id,w,h);if(!home)return;
       (g.canvas._m36Homes||=[]).push({id,x:home.x,y:home.y});
       if(m16Trail[0]?.graphId===id)return; // same entity, not a relationship
-      const q=m21Curve(home,p,m21Hash(id));g.save();g.strokeStyle='rgba(154,201,245,.40)';g.setLineDash([3,5]);g.lineWidth=1.15;g.beginPath();g.moveTo(home.x,home.y);g.quadraticCurveTo(q.x,q.y,p.x,p.y);g.stroke();m33Register(g,home,p,q,{from:N.get(id)?.name||id,to:N.get(id)?.name||id,label:'Raccordo grafico alla posizione originaria',relations:[]});g.setLineDash([]);g.fillStyle=m21Palette[home.key]||'#94a3b8';g.beginPath();g.arc(home.x,home.y,3,0,Math.PI*2);g.fill();g.restore();
+      const q=m21Curve(home,p,m21Hash(id));g.save();g.strokeStyle='rgba(154,201,245,.40)';g.setLineDash([3,5]);g.lineWidth=1.15;g.beginPath();g.moveTo(home.x,home.y);g.quadraticCurveTo(q.x,q.y,p.x,p.y);vfStroke(g);m33Register(g,home,p,q,{from:N.get(id)?.name||id,to:N.get(id)?.name||id,label:'Raccordo grafico alla posizione originaria',relations:[]});g.setLineDash([]);g.fillStyle=m21Palette[home.key]||'#94a3b8';g.beginPath();g.arc(home.x,home.y,vfRadius(3),0,Math.PI*2);g.fill();g.restore();
     }
     // M025: inspect and lift actual background entities without changing the catalogue trail.
     let m25Inspect=null,m25Hover=null,m25Pins=new Map(),m25Drag=null,m25RelatedCache=null;
@@ -2027,6 +2052,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       (g.canvas._m33Edges||=[]).push({a:{x:a.x,y:a.y},b:{x:b.x,y:b.y},q:q?{x:q.x,y:q.y}:null,...detail});
     }
     function m33Hit(canvas,e){
+      if(vfEdge===0)return null;
       const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',xy=upper?m31World(e.clientX-r.left,e.clientY-r.top,r.width,r.height):{x:e.clientX-r.left,y:e.clientY-r.top};
       let best=null,dist=7/(upper?m17Zoom:1);
       const seg=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)};
@@ -2101,8 +2127,8 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         for(const [id,rels] of related){
           const pin=m25Pins.get(id),p=m37PinPoint(id,w,h);if(!p)continue;
           const byAnchor=new Map();for(const rel of rels){if(!byAnchor.has(rel.anchor))byAnchor.set(rel.anchor,[]);byAnchor.get(rel.anchor).push(rel)}
-          for(const [aid,rs] of byAnchor){const ap=hits.find(p=>p.n.graphId===aid)||(m25Pins.has(aid)?m37PinPoint(aid,w,h):m23Point(aid,w,h))||anchor;if(!ap)continue;const q=m21Curve(ap,p,m21Hash(id+'|'+aid));g.strokeStyle=m30Color(rs)+'b8';g.lineWidth=1.3;g.beginPath();g.moveTo(ap.x,ap.y);g.quadraticCurveTo(q.x,q.y,p.x,p.y);g.stroke();m33Register(g,ap,p,q,{from:N.get(aid)?.name||aid,to:N.get(id)?.name||id,label:'Relazione registrata',relations:rs});}
-          g.fillStyle=m30Color(rels);g.beginPath();g.arc(p.x,p.y,4.6,0,Math.PI*2);g.fill();
+          for(const [aid,rs] of byAnchor){const ap=hits.find(p=>p.n.graphId===aid)||(m25Pins.has(aid)?m37PinPoint(aid,w,h):m23Point(aid,w,h))||anchor;if(!ap)continue;const q=m21Curve(ap,p,m21Hash(id+'|'+aid));g.strokeStyle=m30Color(rs)+'b8';g.lineWidth=1.3;g.beginPath();g.moveTo(ap.x,ap.y);g.quadraticCurveTo(q.x,q.y,p.x,p.y);vfStroke(g);m33Register(g,ap,p,q,{from:N.get(aid)?.name||aid,to:N.get(id)?.name||id,label:'Relazione registrata',relations:rs});}
+          g.fillStyle=m30Color(rels);g.beginPath();g.arc(p.x,p.y,vfRadius(4.6),0,Math.PI*2);g.fill();
         }
       }
       const show=new Set([...m25Pins.keys(),...(m25Hover?[m25Hover]:[])].filter(id=>related.has(id)));
@@ -2110,7 +2136,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const pin=m25Pins.get(id),home=m23Point(id,w,h);if(!home)continue;
         const p=m37PinPoint(id,w,h);
         if(pin)m23Tether(g,id,p,w,h);
-        g.fillStyle=related.has(id)?m30Color(related.get(id)):(m21Palette[home.key]||'#94a3b8');g.strokeStyle='#e3f2ff';g.lineWidth=1.4;g.beginPath();g.arc(p.x,p.y,pin?7:5,0,Math.PI*2);g.fill();g.stroke();
+        g.fillStyle=related.has(id)?m30Color(related.get(id)):(m21Palette[home.key]||'#94a3b8');g.strokeStyle='#e3f2ff';g.lineWidth=1.4;g.beginPath();g.arc(p.x,p.y,vfRadius(pin?7:5),0,Math.PI*2);g.fill();g.stroke();
         if(m34Hidden.has(id)&&m25Hover!==id)continue;
         const persistent=!!pin&&!m34Hidden.has(id),extra=persistent?26:0;
         const text=N.get(id)?.name||id,detail=related.get(id)?.map(x=>x.text).filter(Boolean).join(' · ')||(id===m25Inspect?'Nodo selezionato':'Nodo della galassia');
@@ -2190,9 +2216,9 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const nodes=lower?[current,...kids]:[...trail,...atlasSceneNodes(kids)];
       const unique=[...new Map(nodes.map(n=>[n.id,n])).values()],metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower)]));
       const maxW=Math.max(32,...[...metrics.values()].map(m=>m.w)),maxH=Math.max(22,...[...metrics.values()].map(m=>m.h));
-      const step=Math.max(maxW+20,(maxH+39)/.8660254037844386)*(m16Spread?1.18:1);
+      const step=Math.max(maxW+20,(maxH+39+Math.max(0,15*(vfSize-1)))/.8660254037844386)*(m16Spread?1.18:1);
       const ox=w/2,oy=h*.46,points=new Map(),fixed=[];
-      const labelRect=(n,x,y)=>{const m=metrics.get(n.id);return {x:x-m.w/2,y:y+19,w:m.w,h:m.h}};
+      const labelRect=(n,x,y)=>{const m=metrics.get(n.id);return {x:x-m.w/2,y:y+19+Math.max(0,15*(vfSize-1)),w:m.w,h:m.h}};
       const conflicts=(n,x,y)=>{const a=labelRect(n,x,y);return fixed.some(p=>{const b=p.rect;return Math.hypot(x-p.x,y-p.y)<step*.96||(a.x<b.x+b.w+7&&a.x+a.w+7>b.x&&a.y<b.y+b.h+7&&a.y+a.h+7>b.y)||(x>=b.x-14&&x<=b.x+b.w+14&&y>=b.y-14&&y<=b.y+b.h+14)||(p.x>=a.x-14&&p.x<=a.x+a.w+14&&p.y>=a.y-14&&p.y<=a.y+a.h+14)});};
       const put=(n,x,y,pinned=false)=>{const rect=labelRect(n,x,y),p={x,y,rect,pinned};points.set(n.id,p);fixed.push(p);};
       if(!lower)for(const n of unique){const pin=m38Pins.get(n.id);if(pin)put(n,pin.x*w,pin.y*h,true);}
@@ -2219,9 +2245,9 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const ordered=hits.slice().sort((a,b)=>Number(b.n===current)-Number(a.n===current)||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id)));
       const overlap=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
       for(const p of ordered){
-        const m=layout.metrics.get(p.n.id)||m39Text(g,p.n,lower),tw=m.w*fit,th=m.h*fit;let rect={x:p.x-tw/2,y:p.y+19*fit,w:tw,h:th};
+        const m=layout.metrics.get(p.n.id)||m39Text(g,p.n,lower),tw=m.w*fit,th=m.h*fit;let rect={x:p.x-tw/2,y:p.y+Math.max(19*fit,p.r+4),w:tw,h:th};
         // Manually placed nodes keep their exact position. If necessary, move only their label.
-        for(let i=0;labels.some(b=>overlap(rect,b));i++){rect.y=p.y+19*fit+(i+1)*(th+6);}
+        for(let i=0;labels.some(b=>overlap(rect,b));i++){rect.y=p.y+Math.max(19*fit,p.r+4)+(i+1)*(th+6);}
         rect.nodeId=p.n.id;rect.nodeLabel=p.n.label;labels.push(rect);
         g.font='600 '+(m.size*fit)+'px system-ui';g.textAlign='center';
         if(rect.y>p.y+20*fit){g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x,rect.y);g.stroke();}
@@ -2259,7 +2285,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         for(const e of rel013Evidence(row))if(!v.relations.some(r=>r.edgeId===e.edge))v.relations.push({text:e.description,status:e.status,source:e.sources||[],edgeId:e.edge,candidate:e.candidate,family:rel013Family(row.claims.find(c=>c.id===e.edge))});
       }
       for(const [k,v] of pairs){
-        const q=m21Curve(v.a,v.b,m21Hash(k));g.save();g.strokeStyle=v.candidateOnly?m30Color(v.relations.map(r=>({family:r.family||'review'}))):'#e7b65a';g.lineWidth=1.8;g.setLineDash(v.relations.every(r=>r.candidate===true)?[5,4]:[]);g.beginPath();g.moveTo(v.a.x,v.a.y);g.quadraticCurveTo(q.x,q.y,v.b.x,v.b.y);g.stroke();g.restore();
+        const q=m21Curve(v.a,v.b,m21Hash(k));g.save();g.strokeStyle=v.candidateOnly?m30Color(v.relations.map(r=>({family:r.family||'review'}))):'#e7b65a';g.lineWidth=1.8;g.setLineDash(v.relations.every(r=>r.candidate===true)?[5,4]:[]);g.beginPath();g.moveTo(v.a.x,v.a.y);g.quadraticCurveTo(q.x,q.y,v.b.x,v.b.y);vfStroke(g);g.restore();
         m33Register(g,v.a,v.b,q,{from:v.a.n.label,to:v.b.n.label,label:'Relazione trasversale',relations:v.relations,cross:true});
       }
     }
@@ -2280,8 +2306,8 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       if(!lower&&!focused&&!sfActive())m23Context(g,w,h,m16Trail,kids);
       const colors={root:'#34d399',filter:'#60a5fa',forms:'#fb923c',works:'#a78bfa',catalogue_entry:'#a78bfa',taxonomy:'#fb923c',people:'#34d399',periods:'#f59e0b'};
-      function edge(a,b,active=false){const isTax=['taxonomy','forms','catalogue_entry'].includes(b.n?.kind);g.strokeStyle=active?'#6ee7b7':m30Colors[b.n?.relationFamily||b.n?.family]?m30Colors[b.n.relationFamily||b.n.family]+'a0':isTax?'#fb923c88':'rgba(148,163,184,.28)';g.lineWidth=active?2.5:1;g.save();if(b.n?.geoLink){g.strokeStyle=b.n.geoCulture?'#38bdf8':'#94a3b8';g.lineWidth=b.n.geoCulture?2.8:1.5;if(!b.n.geoCulture)g.setLineDash([5,4]);}else if(b.n?.evidence?.length&&b.n.evidence.every(x=>x.candidate))g.setLineDash([5,4]);g.beginPath();g.moveTo(a.x,a.y);let c=null;if(active||lower)g.lineTo(b.x,b.y);else{c=m21Curve(a,b,m21Hash((a.n?.id||a.x)+'|'+(b.n?.id||b.x)));g.quadraticCurveTo(c.x,c.y,b.x,b.y)}g.stroke();if(b.n?.geoCulture&&b.n?.geoStay){g.strokeStyle='#d5efff';g.lineWidth=1;g.setLineDash([2,5]);g.stroke();}g.restore();m33Register(g,a,b,c,{from:a.n?.label||'Nodo precedente',to:b.n?.label||'Nodo successivo',label:b.n?.geoLink|| (b.n?.evidence?.length?'Relazione documentaria nella categoria selezionata':active?'Percorso attivo':isTax?'Passaggio catalografico / tassonomico':'Scelta di navigazione'),relations:b.n?.evidence?.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge,kind:x.kind,originalSource:x.originalSource,originalTarget:x.originalTarget,originalPredicate:x.originalPredicate,originalDirection:x.originalDirection}))||[]})}
-      function dot(n,x,y,r=6,show=true){const p={n,x,y,r,show};hits.push(p);g.fillStyle=n.geoCulture?'#38bdf8':n.geoStay?'#94a3b8':m30Colors[n.relationFamily||n.family]||colors[n.kind]||'#94a3b8';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();if(!lower&&workKeepPaths.has(n.id)){g.save();g.strokeStyle='#6ee7b7';g.lineWidth=2;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.stroke();g.restore();}return p}
+      function edge(a,b,active=false){const isTax=['taxonomy','forms','catalogue_entry'].includes(b.n?.kind);g.strokeStyle=active?'#6ee7b7':m30Colors[b.n?.relationFamily||b.n?.family]?m30Colors[b.n.relationFamily||b.n.family]+'a0':isTax?'#fb923c88':'rgba(148,163,184,.28)';g.lineWidth=active?2.5:1;g.save();if(b.n?.geoLink){g.strokeStyle=b.n.geoCulture?'#38bdf8':'#94a3b8';g.lineWidth=b.n.geoCulture?2.8:1.5;if(!b.n.geoCulture)g.setLineDash([5,4]);}else if(b.n?.evidence?.length&&b.n.evidence.every(x=>x.candidate))g.setLineDash([5,4]);g.beginPath();g.moveTo(a.x,a.y);let c=null;if(active||lower)g.lineTo(b.x,b.y);else{c=m21Curve(a,b,m21Hash((a.n?.id||a.x)+'|'+(b.n?.id||b.x)));g.quadraticCurveTo(c.x,c.y,b.x,b.y)}vfStroke(g);if(b.n?.geoCulture&&b.n?.geoStay){g.strokeStyle='#d5efff';g.lineWidth=1;g.setLineDash([2,5]);vfStroke(g);}g.restore();m33Register(g,a,b,c,{from:a.n?.label||'Nodo precedente',to:b.n?.label||'Nodo successivo',label:b.n?.geoLink|| (b.n?.evidence?.length?'Relazione documentaria nella categoria selezionata':active?'Percorso attivo':isTax?'Passaggio catalografico / tassonomico':'Scelta di navigazione'),relations:b.n?.evidence?.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge,kind:x.kind,originalSource:x.originalSource,originalTarget:x.originalTarget,originalPredicate:x.originalPredicate,originalDirection:x.originalDirection}))||[]})}
+      function dot(n,x,y,r=6,show=true){r=vfRadius(r);const p={n,x,y,r,show};hits.push(p);g.fillStyle=n.geoCulture?'#38bdf8':n.geoStay?'#94a3b8':m30Colors[n.relationFamily||n.family]||colors[n.kind]||'#94a3b8';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();if(!lower&&workKeepPaths.has(n.id)){g.save();g.strokeStyle='#6ee7b7';g.lineWidth=2;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.stroke();g.restore();}return p}
       const layout=m38Auto?m39Layout(g,w,h,lower,m16Trail,kids,current):null;
       let center;
       if(lower&&!kids.length){g.fillStyle='#b9c9df';g.font='14px system-ui';g.fillText(m40End(current)?'Opera raggiunta · fine del percorso. Apri la scheda o avvia un nuovo percorso.':'Nessuna ulteriore connessione verificata per questo nodo',24,40);return}
@@ -2303,7 +2329,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const rad=lower?1:Math.sqrt((i+.5)/Math.max(1,kids.length));
         let x=cx+Math.cos(angle)*rx*rad,y=cy+Math.sin(angle)*ry*rad;
         if(!lower){const xx=Math.cos(angle)*rad,yy=Math.sin(angle)*rad,zz=.52*Math.sin(i*1.618)*rad;const u=xx*Math.cos(m17Yaw)-zz*Math.sin(m17Yaw),z=xx*Math.sin(m17Yaw)+zz*Math.cos(m17Yaw),v=yy*Math.cos(m17Pitch)-z*Math.sin(m17Pitch),depth=yy*Math.sin(m17Pitch)+z*Math.cos(m17Pitch),p=1/(1+.24*depth);x=cx+u*rx*p;y=cy+v*ry*p;}
-        const r=Math.max(2,(m16Expanded.has(n.id)?11:n.kind==='filter'?9:6)*(layout?.fit||1)),p=place(x,y,r,n);positioned.push({n,p,r});
+        const r=Math.max(2,(m16Expanded.has(n.id)?11:n.kind==='filter'?9:6)*(layout?.fit||1)),p=place(x,y,vfRadius(r),n);positioned.push({n,p,r});
       });
       if(!lower&&!focused){
         // One point per actual descendant, never a fabricated star count. Curves are navigation guides, not evidence.
@@ -2315,7 +2341,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
           g.save();g.fillStyle=col;
           for(let j=0;j<cap;j++){const v=sub[j],t=j/Math.max(1,cap-1),theta=angle+t*Math.PI*2.35;const radius=.32+.68*t;
             const x=p.x+Math.cos(theta)*sx*radius,y=p.y+Math.sin(theta*1.05)*sy*radius;
-            if(!exportView&&(x<8||x>w-8||y<38||y>h-8))continue;if(exportView)canvas._jpgExtras.push({x,y,r:4});g.globalAlpha=.22+.40*(.5+.5*Math.sin(t*8-m21Time*.0012));g.beginPath();g.arc(x,y,1.3+(j%5===0?.8:0),0,Math.PI*2);g.fill();
+            if(!exportView&&(x<8||x>w-8||y<38||y>h-8))continue;if(exportView)canvas._jpgExtras.push({x,y,r:4*Math.max(1,vfSize)});g.globalAlpha=.22+.40*(.5+.5*Math.sin(t*8-m21Time*.0012));g.beginPath();g.arc(x,y,vfRadius(1.3+(j%5===0?.8:0)),0,Math.PI*2);g.fill();
           }
           g.restore();m21Scene.push({id:n.id,descendants:count,drawn:cap});
         }
@@ -2325,7 +2351,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         for(const [id,p] of actual){for(const e of A.get(id)||[]){if(budget<=0)break;if(!historical(e)||seen.has(e.id)||m30Shortcut(e))continue;const q=actual.get(counterpart(e,id));if(!q)continue;
           // The foreground cross-link renderer registers the real person/person curve below.
           if(personNode(id)&&personNode(counterpart(e,id)))continue;
-          seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);g.stroke();const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
+          seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);vfStroke(g);const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58*vfEdge;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
       }
       for(const {n,p,r} of positioned){if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
       if(!lower){
@@ -2335,7 +2361,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(walked.has(n.id)||!m16Expanded.has(n.id))continue;
         walked.add(n.id);
         const sub=m16Children(n).filter(c=>m40NodeAllowed(c)&&sfAllow(c)),spacing=12+spread*10;
-        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),3,c);const existing=hits.find(v=>v.n.id===c.id||(n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){const ti=m16Trail.findIndex(t=>t.id===n.id);if(existing.n.id!==n.id&&!(ti>=0&&m16Trail[ti+1]?.id===existing.n.id))edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
+        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),vfRadius(3),c);const existing=hits.find(v=>v.n.id===c.id||(n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){const ti=m16Trail.findIndex(t=>t.id===n.id);if(existing.n.id!==n.id&&!(ti>=0&&m16Trail[ti+1]?.id===existing.n.id))edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
         }
       }
 
@@ -2490,8 +2516,8 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       g.globalAlpha=alpha;g.lineWidth=.55;g.strokeStyle='rgba(137,172,221,.105)';g.beginPath();
       for(const e of p.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h),q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y);}
-      g.stroke();
-      for(const id of p.ids){const star=m23Galaxy.get(id),q=m23Point(id,w,h),hash=m21Hash(id);g.globalAlpha=alpha*(.32+(hash%53)/100);g.fillStyle=m21Palette[star.key]||'#94a3b8';g.beginPath();g.arc(q.x,q.y,.65+(hash%7)*.16,0,Math.PI*2);g.fill();}
+      vfStroke(g);
+      for(const id of p.ids){const star=m23Galaxy.get(id),q=m23Point(id,w,h),hash=m21Hash(id);g.globalAlpha=alpha*(.32+(hash%53)/100);g.fillStyle=m21Palette[star.key]||'#94a3b8';g.beginPath();g.arc(q.x,q.y,vfRadius(.65+(hash%7)*.16),0,Math.PI*2);g.fill();}
       g.restore();
     }
     function jpgBounds(canvas,w,h){
