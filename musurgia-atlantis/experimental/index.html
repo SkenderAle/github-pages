@@ -2212,9 +2212,12 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       return out;
     }
+    // GUI-CONVERGE001: use the same confirmed person identity across browsing routes.
+    function gvSamePerson(a,b){return !!a?.graphId&&a.graphId===b?.graphId&&personNode(a.graphId);}
+    function gvHit(hits,n){return hits.find(v=>v.n.id===n.id||gvSamePerson(v.n,n));}
     function m39Layout(g,w,h,lower,trail,kids,current){
       const nodes=lower?[current,...kids]:[...trail,...atlasSceneNodes(kids)];
-      const unique=[...new Map(nodes.map(n=>[n.id,n])).values()],metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower)]));
+      const unique=[];for(const n of nodes)if(!unique.some(x=>x.id===n.id||gvSamePerson(x,n)))unique.push(n);const metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower)]));
       const maxW=Math.max(32,...[...metrics.values()].map(m=>m.w)),maxH=Math.max(22,...[...metrics.values()].map(m=>m.h));
       const step=Math.max(maxW+20,(maxH+39+Math.max(0,15*(vfSize-1)))/.8660254037844386)*(m16Spread?1.18:1);
       const ox=w/2,oy=h*.46,points=new Map(),fixed=[];
@@ -2312,7 +2315,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       let center;
       if(lower&&!kids.length){g.fillStyle='#b9c9df';g.font='14px system-ui';g.fillText(m40End(current)?'Opera raggiunta · fine del percorso. Apri la scheda o avvia un nuovo percorso.':'Nessuna ulteriore connessione verificata per questo nodo',24,40);return}
       if(lower){const p=layout?.points.get(current.id)||{x:w/2,y:h/2};center=dot(current,p.x,p.y,Math.max(2,10*(layout?.fit||1)))}
-      else{let prev=null;m16Trail.forEach((n,i)=>{const a=-Math.PI*.78+i*.49,rr=i===0?0:Math.min(w,h)*Math.min(.34,.14+.045*i);const home=m23Point(m16Trail[0].graphId,w,h),fx=home?Math.max(w*.30,Math.min(w*.70,home.x)):w/2,fy=home?Math.max(h*.31,Math.min(h*.67,home.y)):h*.49;const pin=m38Pins.get(n.id),lp=layout?.points.get(n.id),x=lp?lp.x:pin?pin.x*w:fx+Math.cos(a)*rr,y=lp?lp.y:pin?pin.y*h:fy+Math.sin(a)*rr;if(n.graphId&&(!focused||n===current))m23Tether(g,n.graphId,{x,y},w,h);const p=dot(n,x,y,i===0?15:n===current?12:9);if(prev)edge(prev,p,true);prev=p;center=p})}
+      else{let prev=null;m16Trail.forEach((n,i)=>{const a=-Math.PI*.78+i*.49,rr=i===0?0:Math.min(w,h)*Math.min(.34,.14+.045*i);const home=m23Point(m16Trail[0].graphId,w,h),fx=home?Math.max(w*.30,Math.min(w*.70,home.x)):w/2,fy=home?Math.max(h*.31,Math.min(h*.67,home.y)):h*.49;const pin=m38Pins.get(n.id),lp=layout?.points.get(n.id),x=lp?lp.x:pin?pin.x*w:fx+Math.cos(a)*rr,y=lp?lp.y:pin?pin.y*h:fy+Math.sin(a)*rr;if(n.graphId&&(!focused||n===current))m23Tether(g,n.graphId,{x,y},w,h);const p=gvHit(hits,n)||dot(n,x,y,i===0?15:n===current?12:9);if(prev&&prev!==p)edge(prev,{...p,n},true);prev=p;center=p})}
       const cx=w/2,cy=h*.50;
       const expandedCount=Math.max(0,atlasSceneNodes(kids).length-kids.length),density=kids.length+expandedCount+m16Trail.length;const autoSpread=m38Auto?Math.min(1,Math.max(0,(density-5)/19)):0;const spread=m16Spread?1:autoSpread;const rx=w*(lower?.39:.29+.15*spread),ry=h*(lower?.34:.30+.12*spread);canvas.dataset.autoSpread=String(autoSpread);
       const positioned=[],occupied=hits.map(p=>({x:p.x,y:p.y,r:p.r+4}));
@@ -2353,7 +2356,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
           if(personNode(id)&&personNode(counterpart(e,id)))continue;
           seen.add(e.id);budget--;const k=m21Hash(e.id),c=m21Curve(p,q,k);if(exportView)canvas._jpgExtras.push({...c,r:4});g.save();g.strokeStyle='#7fa8d4';g.globalAlpha=.14+.11*(.5+.5*Math.sin(m21Time*.0008+k));g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(c.x,c.y,q.x,q.y);vfStroke(g);const t=(m21Time*.00007+(k%100)/100)%1;g.fillStyle='#b8d9ff';g.globalAlpha=.58*vfEdge;g.beginPath();g.arc((1-t)**2*p.x+2*t*(1-t)*c.x+t*t*q.x,(1-t)**2*p.y+2*t*(1-t)*c.y+t*t*q.y,1.8,0,Math.PI*2);g.fill();g.restore()}}
       }
-      for(const {n,p,r} of positioned){if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
+      for(const pos of positioned){const {n,p,r}=pos;const existing=gvHit(hits,n);if(existing){if(existing!==center)edge(center,{...existing,n});existing.parents=[...new Set([...(existing.parents||[]),current.id])];existing.show=true;pos.p=existing;continue;}if(!lower&&n.graphId)m23Tether(g,n.graphId,p,w,h);edge(center,{...p,n});pos.p=dot(n,p.x,p.y,r,kids.length<32||m16Selected===n.id||m16Expanded.has(n.id))}
       if(!lower){
         const queue=[...positioned,...atlasAncestorSeeds().map(n=>({n,p:hits.find(v=>v.n.id===n.id)})).filter(x=>x.p)],walked=new Set();
         for(let i=0;i<queue.length;i++){
@@ -2361,7 +2364,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(walked.has(n.id)||!m16Expanded.has(n.id))continue;
         walked.add(n.id);
         const sub=m16Children(n).filter(c=>m40NodeAllowed(c)&&sfAllow(c)),spacing=12+spread*10;
-        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),vfRadius(3),c);const existing=hits.find(v=>v.n.id===c.id||(n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId));if(existing){const ti=m16Trail.findIndex(t=>t.id===n.id);if(existing.n.id!==n.id&&!(ti>=0&&m16Trail[ti+1]?.id===existing.n.id))edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
+        sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),vfRadius(3),c);const existing=gvHit(hits,c)||hits.find(v=>n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId);if(existing){const ti=m16Trail.findIndex(t=>t.id===n.id);if(existing!==p&&existing.n.id!==n.id&&!(ti>=0&&m16Trail[ti+1]?.id===existing.n.id))edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;if(m16Expanded.has(c.id)&&c.id!==existing.n.id)queue.push({n:c,p:existing});return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
         }
       }
 
