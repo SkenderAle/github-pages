@@ -525,7 +525,7 @@
     window.atlasMundiAudit=()=>({total:mundiEvidence.size,documented:window.atlasMundiRows.filter(r=>r.class==='documentato').length,qualified:window.atlasMundiRows.filter(r=>r.class==='con_riserve').length,context:window.atlasMundiRows.filter(r=>r.class==='contestuale').length});
     window.atlasHistoricalEvidenceAudit=()=>({historical:D.links.filter(historical).length,recovered:historicalEvidence.size,active:D.links.filter(e=>e.active===true).length});
     // M016: independent experimental graph shell, preserving the original data and audit UI.
-    const shell=document.createElement('main');shell.id='m016';shell.innerHTML='<header><button id="m16Search">Ricerca</button><button id="m16Back">← Indietro</button><button id="m38Save">Salva ramo</button><select id="m38Branches" aria-label="Rami salvati"><option value="">Rami salvati</option></select><button id="m38Open">Apri ramo</button><button id="m40Info" disabled>Scheda del brano</button><button id="rel024Export" title="Esporta la schermata corrente, inclusi archi trasversali">Esporta Excel</button><button id="jpgExport" title="Esporta tutti i nodi e archi del grafo corrente, anche fuori schermo">Esporta JPG</button><button id="jpgUltraExport" title="JPG Ultra HD: fino a 10 volte i pixel, se il browser lo consente">JPG Ultra HD</button><span id="jpgStatus" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><button id="m16Explode">Explode</button><button id="m38Auto" aria-pressed="true" title="Spaziatura automatica dei nodi in base alle etichette">Spaziatura auto</button><button id="m21Live" aria-pressed="true">Archi vivi</button><button id="m25Clear" title="Riponi i nodi avvicinati">Riponi nodi</button><button id="m17Reset">◎ Ripristina vista</button><button id="m16Full">⛶ Schermo intero</button><span id="m44Status" style="font-size:11px;color:#b9c9df"></span><span id="m16Status"></span></header><aside id="m16Drawer" hidden><input id="m16Query" placeholder="Cerca Mozart, Romanticismo, Concerto…"><select id="m16Filter"><option value="all">Tutti i tipi</option><option value="people">Autori e persone</option><option value="periods">Epoche</option><option value="forms">Generi e forme</option><option value="works">Opere</option><option value="contexts">Scuole e contesti</option><option value="geography">Geografia</option></select><select id="geoMode" aria-label="Tipo di relazione geografica" hidden><option value="all">Tutte le relazioni geografiche</option><option value="culture">Appartenenza culturale</option><option value="stay">Soggiorno / attività</option></select><div id="m16Hits"></div><input id="m16Within" placeholder="Filtra le scelte successive"></aside><section id="m16Stage"><canvas id="m16Cloud" aria-label="Nebulosa interattiva e scelte successive"></canvas><div id="m31Camera" role="group" aria-label="Navigazione della galassia"><button id="m31Minus" title="Riduci" aria-label="Riduci zoom">−</button><output id="m31Zoom">100%</output><button id="m31Plus" title="Ingrandisci" aria-label="Aumenta zoom">+</button><button id="m31Left" title="Esplora a sinistra" aria-label="Sposta visuale a sinistra">←</button><button id="m31Up" title="Esplora in alto" aria-label="Sposta visuale in alto">↑</button><button id="m31Down" title="Esplora in basso" aria-label="Sposta visuale in basso">↓</button><button id="m31Right" title="Esplora a destra" aria-label="Sposta visuale a destra">→</button><button id="m31Mode" aria-pressed="false" title="Alterna spostamento e rotazione">Sposta</button><button id="m31Home" title="Centra e ripristina lo zoom">◎</button><button id="jpgFullExport" title="Esporta il grafo completo in JPG">JPG</button><button id="jpgFullUltraExport" title="Esporta JPG Ultra HD">Ultra HD</button></div><div id="m33Tip" role="tooltip" hidden></div><aside id="m33Panel" aria-label="Dettaglio della relazione" hidden><button id="m33Close" aria-label="Chiudi dettaglio">×</button><div id="m33Details"></div></aside></section>';
+    const shell=document.createElement('main');shell.id='m016';shell.innerHTML='<header><button id="m16Search">Ricerca</button><button id="m16Back">← Indietro</button><button id="m38Save">Salva ramo</button><button id="shareView" title="Condividi il link della vista corrente" disabled>Condividi</button><select id="m38Branches" aria-label="Rami salvati"><option value="">Rami salvati</option></select><button id="m38Open">Apri ramo</button><button id="m40Info" disabled>Scheda del brano</button><button id="rel024Export" title="Esporta la schermata corrente, inclusi archi trasversali">Esporta Excel</button><button id="jpgExport" title="Esporta tutti i nodi e archi del grafo corrente, anche fuori schermo">Esporta JPG</button><button id="jpgUltraExport" title="JPG Ultra HD: fino a 10 volte i pixel, se il browser lo consente">JPG Ultra HD</button><span id="jpgStatus" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><button id="m16Explode">Explode</button><button id="m38Auto" aria-pressed="true" title="Spaziatura automatica dei nodi in base alle etichette">Spaziatura auto</button><button id="m21Live" aria-pressed="true">Archi vivi</button><button id="m25Clear" title="Riponi i nodi avvicinati">Riponi nodi</button><button id="m17Reset">◎ Ripristina vista</button><button id="m16Full">⛶ Schermo intero</button><span id="m44Status" style="font-size:11px;color:#b9c9df"></span><span id="m16Status"></span></header><aside id="m16Drawer" hidden><input id="m16Query" placeholder="Cerca Mozart, Romanticismo, Concerto…"><select id="m16Filter"><option value="all">Tutti i tipi</option><option value="people">Autori e persone</option><option value="periods">Epoche</option><option value="forms">Generi e forme</option><option value="works">Opere</option><option value="contexts">Scuole e contesti</option><option value="geography">Geografia</option></select><select id="geoMode" aria-label="Tipo di relazione geografica" hidden><option value="all">Tutte le relazioni geografiche</option><option value="culture">Appartenenza culturale</option><option value="stay">Soggiorno / attività</option></select><div id="m16Hits"></div><input id="m16Within" placeholder="Filtra le scelte successive"></aside><section id="m16Stage"><canvas id="m16Cloud" aria-label="Nebulosa interattiva e scelte successive"></canvas><div id="m31Camera" role="group" aria-label="Navigazione della galassia"><button id="m31Minus" title="Riduci" aria-label="Riduci zoom">−</button><output id="m31Zoom">100%</output><button id="m31Plus" title="Ingrandisci" aria-label="Aumenta zoom">+</button><button id="m31Left" title="Esplora a sinistra" aria-label="Sposta visuale a sinistra">←</button><button id="m31Up" title="Esplora in alto" aria-label="Sposta visuale in alto">↑</button><button id="m31Down" title="Esplora in basso" aria-label="Sposta visuale in basso">↓</button><button id="m31Right" title="Esplora a destra" aria-label="Sposta visuale a destra">→</button><button id="m31Mode" aria-pressed="false" title="Alterna spostamento e rotazione">Sposta</button><button id="m31Home" title="Centra e ripristina lo zoom">◎</button><button id="jpgFullExport" title="Esporta il grafo completo in JPG">JPG</button><button id="jpgFullUltraExport" title="Esporta JPG Ultra HD">Ultra HD</button><button id="shareFull" disabled>Condividi</button></div><div id="m33Tip" role="tooltip" hidden></div><aside id="m33Panel" aria-label="Dettaglio della relazione" hidden><button id="m33Close" aria-label="Chiudi dettaglio">×</button><div id="m33Details"></div></aside></section>';
     document.body.prepend(shell);
     const css=document.createElement('style');css.textContent='#m016{position:fixed;inset:0;overflow:hidden;z-index:9999;background:#080e1b;display:flex;flex-direction:column;gap:6px;padding:8px}#m016 header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#m16Status{font-size:12px;color:#b9c9df}#m16Stage{flex:1;min-height:0;position:relative;background:#080e1b}#m16Cloud{width:100%;height:100%;display:block;touch-action:none}#m31Camera{position:absolute;right:10px;top:8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:95%;z-index:3;background:rgba(8,14,27,.88);padding:4px;border-radius:8px}#m31Camera button{min-width:30px;padding:4px 8px}#m16Stage:not(:fullscreen) #jpgFullExport,#m16Stage:not(:fullscreen) #jpgFullUltraExport{display:none}#m31Camera output{min-width:46px;text-align:center;color:#e2e8f0;font-variant-numeric:tabular-nums}#m33Tip,#m33Panel{position:absolute;z-index:5;background:#111e30;color:#eef6ff;border:1px solid #7694b8;border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px #0007}#m33Tip{pointer-events:none;max-width:min(420px,90%);font-size:13px}#m33Panel{right:12px;bottom:40px;width:min(420px,90%);max-height:70%;overflow:auto}#m33Panel a{color:#93c5fd;overflow-wrap:anywhere}#m33Panel p{margin:8px 0}#m33Close{float:right}#m33Tip[hidden],#m33Panel[hidden]{display:none}#m16Drawer{position:absolute;top:52px;left:8px;z-index:4;background:#172235;border:1px solid #475569;padding:12px;max-width:min(500px,90vw);border-radius:8px}#m16Drawer input,#m16Drawer select{display:block;width:100%;margin-bottom:5px}#m16Hits{max-height:36vh;overflow:auto}#m16Hits button{display:block;width:100%;text-align:left}#m16Stage:fullscreen{width:100vw;height:100vh;background:#080e1b}#m16Stage:fullscreen canvas{width:100%;height:100%}#m016.m16FullFallback #m16Stage{position:fixed;inset:0;z-index:10000}';document.head.append(css);
     const groups={forms:'Generi e forme',people:'Autori e persone',periods:'Epoche',contexts:'Scuole e contesti',relations:'Relazioni',other:'Altri nodi'};
@@ -2611,7 +2611,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
     window.atlasREL026Audit=()=>({groups:rel026ByKey.size,members:[...rel026ByKey.values()].reduce((a,g)=>a+g.members.length,0),history:m16Trail[0]?m45History(m16Trail[0]).map(n=>({id:n.id,label:n.label,collective:n.collectiveKey||null})):[]});
     window.atlasREL024Audit=()=>rel024Sheets().map(s=>({name:s.name,rows:s.rows}));
-    function m16Draw(){workKeepSync();sfRender();rel023Bar();trattExpandBar();atlasExpandBar();atlasNestedBranches();geoBar();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ')+' · CTXLEGACY011';$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
+    function m16Draw(){workKeepSync();sfRender();rel023Bar();trattExpandBar();atlasExpandBar();atlasNestedBranches();geoBar();if($('branchRail'))branchSync();const group=m16Trail[0]?.integratedGroup,g=group?m44Groups.get(group):null;$('m44Status').textContent=m44Error?'Indice integrato non disponibile: '+m44Error:group&&m44Failures.has(group)?'Errore indice: '+m44Failures.get(group):group&&m47Authors.has(group)&&!m46Trees.has(group)?'Caricamento tassonomia '+g?.label+'…':g?g.label+' · '+(m59New.has(group)?'Repertorio provvisorio':m47Authors.has(group)?'Tassonomia specialistica':'Tassonomia in revisione'):m44Manifest?'Musurgia Atlantis · repertori in integrazione':'';const target=m16Trail.at(-1),available=m40Work(target)&&!!(target.sourceRecord||target.graphId||target.integratedRecord||target.m46Record);$('m40Info').disabled=!available;if($('m31Zoom'))$('m31Zoom').textContent=Math.round(m17Zoom*100)+'%';m16Paint($('m16Cloud'),false);$('m16Back').disabled=!m32History.length;$('m16Back').title=m32History.length?'Annulla: '+m32History.at(-1).action:'Nessuna operazione da annullare';$('m16Status').textContent=m16Trail.map(n=>n.label).join(' → ')+' · CTXLEGACY011';$('m16Explode').setAttribute('aria-pressed',String(m16Spread))}
     function m16Hit(canvas,e){
       const r=canvas.getBoundingClientRect(),upper=canvas.id==='m16Cloud',w=canvas.clientWidth,h=canvas.clientHeight;
       if(!r.width||!r.height)return null;
@@ -2810,7 +2810,131 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasM043Audit=()=>({tooltip:$('m33Tip').hidden?null:$('m33Tip').textContent,kind:$('m33Tip').dataset.kind||null,nodeId:$('m33Tip').dataset.nodeId||null});
     window.atlasM040Audit=()=>({trail:m16Trail.map(n=>n.label),author:m40Author(),terminal:m40End(m16Trail.at(-1)),choices:m16Next().map(n=>({id:n.id,label:n.label})),eligible:[...m32Eligible().keys()]});
     window.atlasM038Audit=()=>({auto:m38Auto,pins:[...m38Pins],branches:m38Branches.length,spread:Number($('m16Cloud').dataset.autoSpread||0),labels:Number($('m16Cloud').dataset.labels||0),omitted:Number($('m16Cloud').dataset.omittedLabels||0),spacing:Number($('m16Cloud').dataset.spacing||0),labelOverlaps:Number($('m16Cloud').dataset.labelOverlaps||0)});
-    m16Draw();requestAnimationFrame(m21Animate);
+    // SHARE001 / BRANCHSLIDE001: state links use public identifiers, not embedded graph records.
+    const sharePanelStyle=document.createElement('style');
+    sharePanelStyle.textContent='#branchRail{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,94%);z-index:18;display:flex;flex-direction:column;align-items:center;pointer-events:none}#branchRail button,#branchPanel{pointer-events:auto}#branchRail[hidden],#branchPanel[hidden]{display:none!important}#branchTab{min-height:32px;padding:4px 16px;border-radius:8px 8px 0 0;background:#17283d;color:#eef6ff;border:1px solid #7694b8;font-size:13px;touch-action:manipulation}#branchPanel{box-sizing:border-box;width:100%;max-height:min(50dvh,420px);overflow:auto;overscroll-behavior:contain;background:#142236;color:#eef6ff;border:1px solid #7694b8;border-radius:8px 8px 0 0;box-shadow:0 -4px 20px #0009;padding:8px}#branchPanel>header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#142236;z-index:1}#branchPanel button{touch-action:manipulation}#branchPanel #atlasExpandBar,#branchPanel #atlasNestedBranches,#branchPanel #trattExpandBar,#branchPanel #rel023Bar{max-height:none!important;overflow:visible!important;margin:4px 0}#m16Stage:not(:fullscreen) #shareFull{display:none}#shareDialog{box-sizing:border-box;width:min(560px,92vw);max-height:85dvh;overflow:auto;background:#172235;color:#eef6ff;border:1px solid #7694b8;border-radius:10px;padding:16px}#shareDialog input{box-sizing:border-box;width:100%;margin:12px 0}#shareDialog button{margin:4px;min-height:40px}@media(pointer:coarse){#branchTab{min-height:44px}}';
+    document.head.append(sharePanelStyle);
+    const branchRail=document.createElement('div');branchRail.id='branchRail';branchRail.hidden=true;
+    branchRail.innerHTML='<button id="branchTab" aria-controls="branchPanel" aria-expanded="false">▲ Rami</button><aside id="branchPanel" hidden aria-label="Rami navigabili"><header><strong>Rami navigabili</strong><button id="branchClose" aria-label="Chiudi pannello rami">×</button></header><div id="branchContent"></div></aside>';
+    $('m16Stage').append(branchRail);
+    let branchOpen=false,branchBlocked=false;
+    function branchPanel(open){
+      if(open&&branchRail.hidden)return;
+      branchOpen=open;$('branchPanel').hidden=!open;$('branchTab').setAttribute('aria-expanded',String(open));$('branchTab').textContent=open?'▼ Rami':'▲ Rami';
+      if(open){sfPanel(false);vfPanel(false);}
+    }
+    function branchSync(){
+      const bars=['rel023Bar','trattExpandBar','atlasExpandBar','atlasNestedBranches'].map($).filter(Boolean);
+      for(const b of bars)if(b.parentNode!==$('branchContent'))$('branchContent').append(b);
+      const available=bars.some(b=>b.style.display!=='none'&&b.childElementCount>0);
+      branchRail.hidden=!available;if(!available)branchPanel(false);
+      $('shareView').disabled=!m16Trail.length;$('shareFull').disabled=!m16Trail.length;
+    }
+    branchRail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!branchBlocked)branchPanel(true);});
+    branchRail.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){branchBlocked=false;branchPanel(false);}});
+    $('branchTab').onclick=e=>{branchBlocked=false;branchPanel(e.pointerType==='mouse'?true:!branchOpen);};
+    $('branchClose').onclick=()=>{branchBlocked=true;branchPanel(false);};
+    document.addEventListener('pointerdown',e=>{if(branchOpen&&!branchRail.contains(e.target))branchPanel(false);},true);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&branchOpen){branchBlocked=true;branchPanel(false);e.stopImmediatePropagation();}else if(e.altKey&&e.shiftKey&&e.code==='KeyB'){e.preventDefault();branchBlocked=false;branchPanel(!branchOpen);}},true);
+    function shareRootDescriptor(n){
+      if(!n)return null;
+      if(n.integratedGroup)return ['author',n.integratedGroup,n.graphId||null];
+      if(n.ctxKey)return ['context',n.ctxKey];
+      if(n.camKey)return ['camerata',n.camKey];
+      if(n.epoKey)return ['epoch',n.epoKey];
+      if(n.geoRoot)return ['geo',null];
+      if(n.geoArea)return ['geo',n.geoArea];
+      if(n.geoPerson)return ['geoPerson',String(n.geoPerson)];
+      if(n.trattPerson)return ['theorist',n.trattPerson];
+      if(n.trattBranch)return ['treatise',n.trattAuthor||null];
+      if(n.trattThemeRoot)return ['theme',n.trattAuthor||null];
+      if(n.trattRelationsFor)return ['treatiseRelation',n.trattRelationsFor];
+      if(n.graphId&&N.has(n.graphId))return ['graph',n.graphId];
+      throw Error('Questa radice non è ancora condivisibile.');
+    }
+    function shareCapture(){
+      const v=m32Snapshot('Condivisione'),canvas=$('m16Cloud');
+      if(!v.trail.length)throw Error('Apri prima una ricerca.');
+      return {v:1,r:shareRootDescriptor(v.trail[0]),t:v.trail.map(n=>n.id),e:[...v.expanded],s:v.selected,i:v.inspect,
+        f:v.subfilter,w:v.within,g:$('geoMode').value,gh:$('geoMode').hidden,q:$('m16Filter').value,
+        z:[v.yaw,v.pitch,v.zoom,v.x/Math.max(1,canvas.clientWidth),v.y/Math.max(1,canvas.clientHeight)],
+        b:[v.spread,v.rotate,v.live,v.auto],h:[...v.hiddenLabels],p:[...v.pins],o:[...v.foregroundPins],
+        k:[...v.workKeepPaths],a:[vfEdge,vfSize]};
+    }
+    const shareMaxRaw=262144,shareMaxToken=24000;
+    function shareB64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function shareUnb64(s){if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length>shareMaxToken)throw Error('Link non valido o troppo lungo.');const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+    async function shareStream(bytes,stream,limit){
+      const reader=new Blob([bytes]).stream().pipeThrough(stream).getReader();let count=0,chunks=[];
+      try{while(true){const {done,value}=await reader.read();if(done)break;count+=value.length;if(count>limit){await reader.cancel();throw Error('Stato condiviso troppo grande.');}chunks.push(value);}}finally{reader.releaseLock();}
+      const out=new Uint8Array(count);let at=0;for(const c of chunks){out.set(c,at);at+=c.length;}return out;
+    }
+    async function shareURL(){
+      const raw=new TextEncoder().encode(JSON.stringify(shareCapture()));if(raw.length>shareMaxRaw)throw Error('Ricerca troppo estesa da condividere in un solo link.');
+      let format='j',bytes=raw;if(typeof CompressionStream==='function'){bytes=await shareStream(raw,new CompressionStream('gzip'),shareMaxRaw+1024);format='g';}
+      const token=format+'.'+shareB64(bytes);if(token.length>shareMaxToken)throw Error('Link troppo lungo: chiudi alcuni rami e riprova.');
+      const u=new URL(location.href);u.searchParams.delete('v');for(const k of [...u.searchParams.keys()])if(k.startsWith('utm_'))u.searchParams.delete(k);u.hash='atlantis='+token;return u.href;
+    }
+    const shareString=x=>typeof x==='string'&&x.length<=512;
+    const shareList=(v,max=12000)=>{if(!Array.isArray(v)||v.length>max||!v.every(shareString))throw Error('Elenco di identificativi non valido.');return [...new Set(v)];};
+    const shareNum=(x,min,max)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<min||x>max)throw Error('Valore di visualizzazione non valido.');return x;};
+    function sharePins(v){
+      if(!Array.isArray(v)||v.length>3000)throw Error('Posizioni non valide.');
+      return new Map(v.map(row=>{if(!Array.isArray(row)||row.length!==2||!shareString(row[0])||!row[1]||typeof row[1]!=='object')throw Error('Posizione non valida.');const p=row[1],out={x:shareNum(p.x,-100,100),y:shareNum(p.y,-100,100)};for(const k of ['dx','dy'])if(p[k]!==undefined)out[k]=shareNum(p[k],-100,100);return [row[0],out];}));
+    }
+    async function shareRoot(r){
+      if(!Array.isArray(r)||r.length<2||r.length>3||!r.every(x=>x===null||shareString(x)))throw Error('Radice non valida.');
+      const [type,key,id]=r;
+      if(type==='author'&&m44Groups.has(key)){
+        if(id&&(!N.has(id)||m44GraphGroup.get(id)!==key&&m44GroupGraph.get(key)!==id))throw Error('Autore non riconosciuto.');
+        if(m47Authors.has(key))await Promise.all([m46Load(key),...(m59New.has(key)?[]:[m44Load(key)]),...(key===rep061Owner&&rep061On?[m44Load('ives').catch(()=>null)]:[])]);
+        return m16Node(id||'m44:author:'+key,id?m144Name(id,N.get(id).name):m44Groups.get(key).label,'root',{graphId:id||undefined,integratedGroup:key,integratedGroupKey:key});
+      }
+      if(type==='context'&&Object.hasOwn(ctxDefs,key))return ctxNode(key);
+      if(type==='camerata'&&['root','bardi','corsi','melodrama'].includes(key))return camNode(key);
+      if(type==='epoch'&&epoNodes.has(key))return epoNode(key);
+      if(type==='geo'&&(key===null||geoAreas.has(key)))return key===null?m16Node('geo:root','Geografia','taxonomy',{geoRoot:true}):geoAreaNode(key);
+      if(type==='geoPerson'){const row=geoData.persons.find(p=>String(p.source_id)===key);if(row)return geoBranch(row.identity_id);}
+      if(type==='theorist'){const row=trattData.people.find(p=>p.id===key);if(row)return trattPerson(row);}
+      if(['treatise','theme','treatiseRelation'].includes(type)&&(key===null||N.has(key)||trattData.people.some(p=>p.id===key)))return type==='treatise'?trattBranch(key):type==='theme'?trattThemeRoot(key):trattRelBranch(key);
+      if(type==='graph'&&N.has(key)&&!N.get(key).hold&&!editorial(N.get(key))&&!documentary(N.get(key))){const n=N.get(key),row=R.get(key),alias=dup008ByGraph.get(key);return m16Node(key,alias?dup008Label(alias):row?[row.number,row.title].filter(Boolean).join(' — '):n.name,'root',{graphId:key,sourceRecord:row?.id});}
+      throw Error('La radice condivisa non è più disponibile.');
+    }
+    async function shareRestore(token){
+      if(typeof token!=='string'||token.length>shareMaxToken)throw Error('Link non valido.');
+      const format=token.slice(0,2);let bytes=shareUnb64(token.slice(2));
+      if(format==='g.')bytes=await shareStream(bytes,new DecompressionStream('gzip'),shareMaxRaw);else if(format!=='j.')throw Error('Versione del link non riconosciuta.');
+      if(bytes.length>shareMaxRaw)throw Error('Link troppo grande.');
+      const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!d||d.v!==1)throw Error('Versione del link non riconosciuta.');
+      const path=shareList(d.t,128),expanded=shareList(d.e),hiddenLabels=shareList(d.h),pins=sharePins(d.p),foregroundPins=sharePins(d.o);
+      if(!path.length||path.length!==d.t.length||!d.f||!Array.isArray(d.z)||d.z.length!==5||!Array.isArray(d.b)||d.b.length!==4||!d.b.every(x=>typeof x==='boolean')||!Array.isArray(d.a)||d.a.length!==2||!shareString(d.w)||!['all','culture','stay'].includes(d.g)||!Array.from($('m16Filter').options).some(o=>o.value===d.q))throw Error('Stato condiviso non valido.');
+      const filters={epochs:shareList(d.f.epochs),types:shareList(d.f.types),sceneTypes:shareList(d.f.sceneTypes),hidden:shareList(d.f.hidden),unknown:d.f.unknown===true,quiet:d.f.quiet===true};
+      const camera=[shareNum(d.z[0],-100000,100000),shareNum(d.z[1],-1.4,1.4),shareNum(d.z[2],.35,8),shareNum(d.z[3],-100,100),shareNum(d.z[4],-100,100)];
+      const aspect=[shareNum(d.a[0],0,1),shareNum(d.a[1],.5,2)];
+      if(!Array.isArray(d.k)||d.k.length>3000)throw Error('Percorsi conservati non validi.');
+      const keep=new Map(d.k.map(row=>{if(!Array.isArray(row)||row.length!==2||!shareString(row[0]))throw Error('Percorso conservato non valido.');return [row[0],shareList(row[1],128)];}));
+      const root=await shareRoot(d.r);if(!root||root.id!==path[0])throw Error('Radice condivisa non corrispondente.');
+      const before=m32Snapshot('Prima del link'),previousGeo=$('geoMode').value,previousGeoHidden=$('geoMode').hidden,previousQuery=$('m16Filter').value,previousAspect=[vfEdge,vfSize];
+      try{
+        $('m16Filter').value=d.q;$('geoMode').value=d.g;$('geoMode').hidden=typeof d.gh==='boolean'?d.gh:d.q!=='geography';sfRestore(null);m16Trail=[root];m16Maps=new Map();m16Expanded=new Set();$('m16Within').value='';
+        for(const id of path.slice(1)){const n=m16Children(m16Trail.at(-1)).find(n=>n.id===id);if(!n||!m40NodeAllowed(n))throw Error('Il percorso condiviso non è più disponibile: '+id);m16Trail.push(n);}
+        const canvas=$('m16Cloud'),[yaw,pitch,zoom,px,py]=camera,[spread,rotate,live,auto]=d.b;
+        const view={...before,trail:[...m16Trail],maps:new Map(),expanded:new Set(expanded),selected:shareString(d.s)?d.s:null,inspect:shareString(d.i)&&N.has(d.i)?d.i:null,spread,pins,yaw,pitch,zoom,x:px*canvas.clientWidth,y:py*canvas.clientHeight,rotate,within:d.w,live,edgePanel:null,hiddenLabels:new Set(hiddenLabels),foregroundPins,auto,subfilter:filters,workKeepRoot:root.id,workKeepPaths:keep};
+        $('vfOpacity').value=String(Math.round(aspect[0]*100));$('vfNodeSize').value=String(Math.round(aspect[1]*100));vfEdge=aspect[0];vfSize=aspect[1];$('vfOpacityValue').value=Math.round(vfEdge*100)+'%';$('vfSizeValue').value=Math.round(vfSize*100)+'%';
+        m32Restore(view);$('m16Drawer').hidden=true;branchPanel(false);m31X=px*canvas.clientWidth;m31Y=py*canvas.clientHeight;m16Draw();m32History.length=0;$('m16Back').disabled=true;
+      }catch(e){$('m16Filter').value=previousQuery;$('geoMode').value=previousGeo;$('geoMode').hidden=previousGeoHidden;[vfEdge,vfSize]=previousAspect;m32Restore(before);throw e;}
+    }
+    async function shareOpen(){
+      let dialog=$('shareDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='shareDialog';dialog.innerHTML='<h2>Condividi questa vista</h2><p>Il link ricrea percorso, rami, filtri e impostazioni grafiche. La disposizione si adatta allo schermo di chi lo apre.</p><input id="shareLink" readonly aria-label="Link della vista"><button id="shareCopy">Copia link</button><button id="shareNative">Condividi…</button><button id="shareClose">Chiudi</button><p id="shareStatus" role="status"></p>';document.body.append(dialog);$('shareClose').onclick=()=>dialog.close();$('shareCopy').onclick=async()=>{const input=$('shareLink');input.select();try{await navigator.clipboard.writeText(input.value);$('shareStatus').textContent='Link copiato.';}catch{$('shareStatus').textContent='Seleziona e copia il link manualmente.';}};$('shareNative').hidden=typeof navigator.share!=='function';$('shareNative').onclick=async()=>{try{await navigator.share({title:'Musurgia Atlantis',url:$('shareLink').value});}catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='Usa Copia link.';}};}
+      $('shareLink').value='';$('shareStatus').textContent='Preparazione del link…';$('shareCopy').disabled=$('shareNative').disabled=true;if(!dialog.open)dialog.showModal();
+      try{$('shareLink').value=await shareURL();$('shareStatus').textContent='Link pronto. Non vengono inviati dati a un servizio di condivisione.';$('shareCopy').disabled=$('shareNative').disabled=false;}catch(e){$('shareStatus').textContent=e.message;}
+    }
+    $('shareView').onclick=shareOpen;$('shareFull').onclick=shareOpen;
+    window.atlasShareAudit=()=>shareCapture();
+    window.atlasBranchPanelAudit=()=>({open:branchOpen,hidden:branchRail.hidden,canvasHeight:$('m16Cloud').clientHeight});
+    async function shareInitial(){const h=location.hash;if(!h.startsWith('#atlantis='))return;try{await shareRestore(h.slice(10));$('m16Status').dataset.shareRestored='true';$('m16Status').title='Vista condivisa ripristinata';}catch(e){$('m16Status').textContent='Link condiviso non ripristinato: '+e.message;console.warn('SHARE001',e);}}
+
+    m16Draw();requestAnimationFrame(m21Animate);await shareInitial();
 
 
     $('browseStart').disabled=false;
