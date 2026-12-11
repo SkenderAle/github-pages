@@ -1629,12 +1629,12 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       sfByPerson.get(e.target).add(e.source);
     }
     const sfTypes={people:'Persone e autori',works:'Opere e brani',forms:'Generi e forme',contexts:'Epoche, scuole e contesti',documents:'Documenti e scritti',other:'Altri nodi'};
-    const sfBlank=()=>({epochs:new Set(),types:new Set(),sceneTypes:new Set(),hidden:new Set(),unknown:false,quiet:false});
+    const sfBlank=()=>({epochs:new Set(),types:new Set(),sceneTypes:new Set(),hidden:new Set(),unknown:false,quiet:false,openOnly:false});
     let sf=sfBlank(),sfOpen=false,sfListQuery='',sfSignature='';
-    const sfActive=()=>sf.epochs.size+sf.types.size+sf.sceneTypes.size+sf.hidden.size>0||sf.quiet;
+    const sfActive=()=>sf.epochs.size+sf.types.size+sf.sceneTypes.size+sf.hidden.size>0||sf.quiet||sf.openOnly;
     const sfQuiet=()=>sf.quiet;
-    const sfCopy=()=>({epochs:[...sf.epochs],types:[...sf.types],sceneTypes:[...sf.sceneTypes],hidden:[...sf.hidden],unknown:sf.unknown,quiet:sf.quiet});
-    function sfRestore(v){sf={epochs:new Set(v?.epochs||[]),types:new Set(v?.types||[]),sceneTypes:new Set(v?.sceneTypes||[]),hidden:new Set(v?.hidden||[]),unknown:!!v?.unknown,quiet:!!v?.quiet};sfSignature='';}
+    const sfCopy=()=>({epochs:[...sf.epochs],types:[...sf.types],sceneTypes:[...sf.sceneTypes],hidden:[...sf.hidden],unknown:sf.unknown,quiet:sf.quiet,openOnly:sf.openOnly});
+    function sfRestore(v){sf={epochs:new Set(v?.epochs||[]),types:new Set(v?.types||[]),sceneTypes:new Set(v?.sceneTypes||[]),hidden:new Set(v?.hidden||[]),unknown:!!v?.unknown,quiet:!!v?.quiet,openOnly:v?.openOnly===true};sfSignature='';}
     function sfIdentity(n){return n.graphId||n.geoOpen||n.id;}
     function sfType(n){
       if(n.trattDocument||n.trattClaim||n.trattPerson&&n.kind!=='people')return 'documents';
@@ -1685,7 +1685,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return sfEpochAllowed(n);
     }
     function atlasAncestorSeeds(){return m16Trail.slice(0,-1).filter(n=>m16Expanded.has(n.id));}
-    function atlasSceneNodes(kids){return atlasVisibleNodes([...kids,...atlasAncestorSeeds()]).filter(n=>!m16Trail.some(t=>t.id===n.id));}
+    function atlasSceneNodes(kids){return atlasVisibleNodes([...kids,...atlasAncestorSeeds()],true).filter(n=>!m16Trail.some(t=>t.id===n.id));}
     function sfRawVisible(){
       const seen=new Set(),out=[],q=[...m16NextRaw(),...atlasAncestorSeeds().flatMap(n=>m16Children(n).filter(m40NodeAllowed))];
       for(let i=0;i<q.length;i++){
@@ -2204,10 +2204,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return {lines,w:Math.ceil(Math.max(0,...lines.map(x=>g.measureText(x).width)))+10,h:lines.length*(size+3)+6,size};
     }
     // Explicit expansions only: preserve the root and sibling branches; stop cycles.
-    function atlasVisibleNodes(kids){
+    function atlasVisibleNodes(kids,project=false){
       const seen=new Set(),out=[],queue=[...kids];
       for(let i=0;i<queue.length;i++){
-        const n=queue[i];if(seen.has(n.id))continue;seen.add(n.id);out.push(n);
+        const n=queue[i];if(seen.has(n.id)||(project&&!openBranchAllow(n)))continue;seen.add(n.id);out.push(n);
         if(m16Expanded.has(n.id))queue.push(...m16Children(n).filter(c=>m40NodeAllowed(c)&&sfAllow(c)));
       }
       return out;
@@ -2299,7 +2299,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(exportView){g.fillStyle='#080e1b';g.fillRect(0,0,canvas.width,canvas.height);g.setTransform(d,0,0,d,-exportView.left*d,-exportView.top*d);}
       else{g.setTransform(d,0,0,d,0,0);g.fillStyle='#080e1b';g.fillRect(0,0,w,h);}
       for(let i=0;i<180;i++){g.fillStyle='rgba(180,205,240,.2)';g.fillRect((i*137.51)%w,(i*73.17)%h,1,1)}
-      const current=m16Trail.at(-1),kids=m16Next(),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];if(!lower)m21Scene=[];
+      const current=m16Trail.at(-1),kids=m16Next().filter(openBranchAllow),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];if(!lower)m21Scene=[];
       const focused=m35Focused();
       if(!lower){g.save();if(!exportView){g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);else m23VisibleEdges=0;}else if(!exportView.measure&&!sfQuiet())jpgBackdrop(g,w,h,!!current);}
       if(!current){
@@ -2337,7 +2337,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(!lower&&!focused){
         // One point per actual descendant, never a fabricated star count. Curves are navigation guides, not evidence.
         for(const {n,p} of positioned){
-          const sub=m16Children(n).filter(sfAllow),count=sub.length;if(!count)continue;
+          const sub=m16Children(n).filter(c=>sfAllow(c)&&openBranchAllow(c)),count=sub.length;if(!count)continue;
           const seed=m21Hash(n.id),col=m21Palette[n.group||n.kind]||'#a78bfa',angle=(seed%628)/100;
           const sx=Math.min(w*.16,Math.max(28,Math.sqrt(count)*9))*(m16Spread?1.35:1),sy=Math.min(h*.18,sx*.72);
           const cap=Math.min(count,300);
@@ -2363,7 +2363,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const {n,p}=queue[i];
         if(walked.has(n.id)||!m16Expanded.has(n.id))continue;
         walked.add(n.id);
-        const sub=m16Children(n).filter(c=>m40NodeAllowed(c)&&sfAllow(c)),spacing=12+spread*10;
+        const sub=m16Children(n).filter(c=>m40NodeAllowed(c)&&sfAllow(c)&&openBranchAllow(c)),spacing=12+spread*10;
         sub.forEach((c,j)=>{const a=j*2.399963+m17Yaw,rr=23+Math.sqrt(j+1)*spacing;const q=place(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr*Math.cos(m17Pitch*.65),vfRadius(3),c);const existing=gvHit(hits,c)||hits.find(v=>n.kind==='relation_family'&&c.graphId&&v.n.graphId===c.graphId);if(existing){const ti=m16Trail.findIndex(t=>t.id===n.id);if(existing!==p&&existing.n.id!==n.id&&!(ti>=0&&m16Trail[ti+1]?.id===existing.n.id))edge({...p,n},{...existing,n:c});existing.parents=[...new Set([...(existing.parents||[existing.via?.id].filter(Boolean)),n.id])];existing.show=existing.show||sub.length<12;if(m16Expanded.has(c.id)&&c.id!==existing.n.id)queue.push({n:c,p:existing});return;}if(c.graphId)m23Tether(g,c.graphId,q,w,h);edge({...p,n},{...q,n:c});const cp=dot(c,q.x,q.y,3,sub.length<12);cp.via=n;cp.parents=[n.id];queue.push({n:c,p:cp});});
         }
       }
@@ -2394,6 +2394,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const structural=pelWitnessByPart.has(n.graphId)||pellegrina004Parts.has(n.graphId)||n.graphId===pellegrina?.work||n.graphId===pellegrina?.genre||n.ctxInstitution||n.trattBranch||n.trattCategory||n.trattSpecialty||n.trattTheorists||n.camKey||n.ctxKey||n.epoKey||n.collectiveKey||n.integratedForms||n.genreLabel||n.items||['taxonomy','filter','relation_family','forms','contexts','periods','collective'].includes(n.kind);
       return !!structural&&m16Children(n).some(m40NodeAllowed);
     }
+    function openBranchAllow(n){return !sf.openOnly||m16Trail.some(t=>t.id===n.id)||m16Expanded.has(n.id)||(!n.geoArea&&!n.geoEpoch&&!atlasExpandable(n));}
     function atlasBranchToggle(n){
       if(n.geoPerson&&!m16Expanded.has(n.id)&&$('m16Filter').value!=='geography')$('geoMode').value='all';
       if(!atlasExpandable(n))return;
@@ -2409,14 +2410,14 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     function atlasCenter(n){
       clearTimeout(m16ClickTimer);
       if(n.graphId&&(n.collectiveMember||n.epoAuthor)){m16Root(n.graphId);return;}
-      m32Remember('Centra '+n.label);workKeepPaths.clear();atlasFollowParent(n);m16Go(n,false);
+      m32Remember('Centra '+n.label);workKeepPaths.clear();if(sf.openOnly&&!$('m16Cloud')._m16Hits?.some(p=>p.n.id===n.id)){m16Expanded.add(n.id);m16Paint($('m16Cloud'),false);}atlasFollowParent(n);m16Go(n,false);
     }
     function atlasExpandBar(){
       let bar=$('atlasExpandBar');
       if(!bar){bar=document.createElement('div');bar.id='atlasExpandBar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Rami navigabili');bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;max-height:24vh;overflow:auto;background:#111e30;color:#eef6ff;border-radius:6px';$('m16Stage').before(bar);}
       const current=m16Trail.at(-1),special=current?.trattBranch||current?.trattCategory||current?.kind==='filter'&&current.group==='relations';
       const pelChoices=current?.graphId&&pellegrina?.parts.some(p=>p.id===current.graphId)?m16Next().filter(n=>n.pellegrina004||n.pelWitness):[];
-      const branches=special?[]:[...new Map([...m16Next(),...atlasSceneNodes(m16Next()),...m16Trail.slice(0,-1)].filter(atlasExpandable).map(n=>[n.id,n])).values()];
+      const branches=special?[]:[...new Map([...m16Next(),...atlasVisibleNodes([...m16Next(),...atlasAncestorSeeds()]),...m16Trail.slice(0,-1)].filter(atlasExpandable).map(n=>[n.id,n])).values()];
       bar.style.display=branches.length||pelChoices.length?'flex':'none';bar.replaceChildren();
       if(pelChoices.length){for(const n of pelChoices){const b=document.createElement('button');b.textContent=n.label;b.dataset.pellegrinaLeaf=n.id;b.style.cssText='min-height:40px;touch-action:manipulation';b.onclick=()=>atlasCenter(n);bar.append(b);}return;}
       if(!branches.length)return;
@@ -2815,7 +2816,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     sharePanelStyle.textContent='#branchRail{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,94%);z-index:18;display:flex;flex-direction:column;align-items:center;pointer-events:none}#branchRail button,#branchPanel{pointer-events:auto}#branchRail[hidden],#branchPanel[hidden]{display:none!important}#branchTab{min-height:32px;padding:4px 16px;border-radius:8px 8px 0 0;background:#17283d;color:#eef6ff;border:1px solid #7694b8;font-size:13px;touch-action:manipulation}#branchPanel{box-sizing:border-box;width:100%;max-height:min(50dvh,420px);overflow:auto;overscroll-behavior:contain;background:#142236;color:#eef6ff;border:1px solid #7694b8;border-radius:8px 8px 0 0;box-shadow:0 -4px 20px #0009;padding:8px}#branchPanel>header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#142236;z-index:1}#branchPanel button{touch-action:manipulation}#branchPanel #atlasExpandBar,#branchPanel #atlasNestedBranches,#branchPanel #trattExpandBar,#branchPanel #rel023Bar{max-height:none!important;overflow:visible!important;margin:4px 0}#m16Stage:not(:fullscreen) #shareFull{display:none}#shareDialog{box-sizing:border-box;width:min(560px,92vw);max-height:85dvh;overflow:auto;background:#172235;color:#eef6ff;border:1px solid #7694b8;border-radius:10px;padding:16px}#shareDialog input{box-sizing:border-box;width:100%;margin:12px 0}#shareDialog button{margin:4px;min-height:40px}@media(pointer:coarse){#branchTab{min-height:44px}}';
     document.head.append(sharePanelStyle);
     const branchRail=document.createElement('div');branchRail.id='branchRail';branchRail.hidden=true;
-    branchRail.innerHTML='<button id="branchTab" aria-controls="branchPanel" aria-expanded="false">▲ Rami</button><aside id="branchPanel" hidden aria-label="Rami navigabili"><header><strong>Rami navigabili</strong><button id="branchClose" aria-label="Chiudi pannello rami">×</button></header><div id="branchContent"></div></aside>';
+    branchRail.innerHTML='<button id="branchTab" aria-controls="branchPanel" aria-expanded="false">▲ Rami</button><aside id="branchPanel" hidden aria-label="Rami navigabili"><header><strong>Rami navigabili</strong><button id="branchClose" aria-label="Chiudi pannello rami">×</button></header><div style="padding:6px 0"><button id="branchOpenOnly" aria-pressed="false" style="min-height:40px;width:100%;border:1px solid #7694b8;border-radius:6px">Mostra solo i rami aperti</button></div><div id="branchContent"></div></aside>';
     $('m16Stage').append(branchRail);
     let branchOpen=false,branchBlocked=false;
     function branchPanel(open){
@@ -2827,13 +2828,14 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const bars=['rel023Bar','trattExpandBar','atlasExpandBar','atlasNestedBranches'].map($).filter(Boolean);
       for(const b of bars)if(b.parentNode!==$('branchContent'))$('branchContent').append(b);
       const available=bars.some(b=>b.style.display!=='none'&&b.childElementCount>0);
-      branchRail.hidden=!available;if(!available)branchPanel(false);
+      branchRail.hidden=!available&&!sf.openOnly;if(branchRail.hidden)branchPanel(false);const toggle=$('branchOpenOnly');toggle.setAttribute('aria-pressed',String(sf.openOnly));toggle.style.background=sf.openOnly?'#1e5368':'';toggle.textContent=sf.openOnly?'✓ Mostra solo i rami aperti':'Mostra solo i rami aperti';
       $('shareView').disabled=!m16Trail.length;$('shareFull').disabled=!m16Trail.length;
     }
     branchRail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!branchBlocked)branchPanel(true);});
     branchRail.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){branchBlocked=false;branchPanel(false);}});
     $('branchTab').onclick=e=>{branchBlocked=false;branchPanel(e.pointerType==='mouse'?true:!branchOpen);};
     $('branchClose').onclick=()=>{branchBlocked=true;branchPanel(false);};
+    $('branchOpenOnly').onclick=()=>sfChange(sf.openOnly?'Mostra tutti i rami':'Mostra solo i rami aperti',()=>{sf.openOnly=!sf.openOnly;});
     document.addEventListener('pointerdown',e=>{if(branchOpen&&!branchRail.contains(e.target))branchPanel(false);},true);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&branchOpen){branchBlocked=true;branchPanel(false);e.stopImmediatePropagation();}else if(e.altKey&&e.shiftKey&&e.code==='KeyB'){e.preventDefault();branchBlocked=false;branchPanel(!branchOpen);}},true);
     function shareRootDescriptor(n){
@@ -2908,7 +2910,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!d||d.v!==1)throw Error('Versione del link non riconosciuta.');
       const path=shareList(d.t,128),expanded=shareList(d.e),hiddenLabels=shareList(d.h),pins=sharePins(d.p),foregroundPins=sharePins(d.o);
       if(!path.length||path.length!==d.t.length||!d.f||!Array.isArray(d.z)||d.z.length!==5||!Array.isArray(d.b)||d.b.length!==4||!d.b.every(x=>typeof x==='boolean')||!Array.isArray(d.a)||d.a.length!==2||!shareString(d.w)||!['all','culture','stay'].includes(d.g)||!Array.from($('m16Filter').options).some(o=>o.value===d.q))throw Error('Stato condiviso non valido.');
-      const filters={epochs:shareList(d.f.epochs),types:shareList(d.f.types),sceneTypes:shareList(d.f.sceneTypes),hidden:shareList(d.f.hidden),unknown:d.f.unknown===true,quiet:d.f.quiet===true};
+      const filters={epochs:shareList(d.f.epochs),types:shareList(d.f.types),sceneTypes:shareList(d.f.sceneTypes),hidden:shareList(d.f.hidden),unknown:d.f.unknown===true,quiet:d.f.quiet===true,openOnly:d.f.openOnly===true};
       const camera=[shareNum(d.z[0],-100000,100000),shareNum(d.z[1],-1.4,1.4),shareNum(d.z[2],.35,8),shareNum(d.z[3],-100,100),shareNum(d.z[4],-100,100)];
       const aspect=[shareNum(d.a[0],0,1),shareNum(d.a[1],.5,2)];
       if(!Array.isArray(d.k)||d.k.length>3000)throw Error('Percorsi conservati non validi.');
