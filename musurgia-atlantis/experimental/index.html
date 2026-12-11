@@ -1972,8 +1972,19 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const edges=m23Edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
       return sfNebulaCache={key,ids,groups,types,edges};
     }
+    // IDENTITYCONVERGE002: one visible position per foreground person identity.
+    function icForegroundIds(kids=m16Next().filter(openBranchAllow)){
+      return new Set([...m16Trail,...atlasSceneNodes(kids)].map(n=>n.graphId||n.geoOpen||n.id).filter(personNode));
+    }
+    let icProjectionCache=null;
+    function icBackdropProjection(){
+      const base=sfNebula(),foreground=icForegroundIds(),key=base.key+'|foreground:'+JSON.stringify([...foreground].sort());
+      if(icProjectionCache?.key===key)return icProjectionCache;
+      const ids=new Set([...base.ids].filter(id=>!foreground.has(id))),edges=base.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+      return icProjectionCache={...base,key,ids,edges,foreground};
+    }
     function m23Backdrop(g,w,h,focused){
-      const projection=sfNebula(),key=[w,h,m17Yaw,m17Pitch,projection.key,vfEdge,vfSize].join('|');
+      const projection=icBackdropProjection(),key=[w,h,m17Yaw,m17Pitch,projection.key,vfEdge,vfSize].join('|');
       if(!m23Cache||m23Cache.key!==key){
         const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const b=c.getContext('2d');
         for(const [k,xy] of Object.entries(m23Centers)){
@@ -1996,19 +2007,19 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }g.restore()}
     }
     function m23Context(g,w,h,trail,kids){
-      const ids=[...new Set([...trail,...kids].map(n=>n.graphId).filter(Boolean))],allowed=m32Eligible(),visible=new Set(ids),key=ids.join('|')+'::'+[...allowed.keys()].sort().join('|');
+      const foreground=icForegroundIds(kids),ids=[...new Set([...trail,...kids].map(n=>n.graphId).filter(Boolean))],allowed=m32Eligible(),visible=new Set(ids),key=ids.join('|')+'::'+[...allowed.keys()].sort().join('|')+'::'+[...foreground].sort().join('|');
       if(!m23FocusCache||m23FocusCache.key!==key){
         const active=new Set(ids),context=new Set(ids),edges=[];
         for(const e of m23Edges){if((active.has(e.source)&&(allowed.has(e.target)||visible.has(e.target)))||(active.has(e.target)&&(allowed.has(e.source)||visible.has(e.source)))){context.add(e.source);context.add(e.target);edges.push(e)}}
         m23FocusCache={key,context,edges};
       }
       g.save();g.lineWidth=.8;g.strokeStyle='rgba(145,193,240,.18)';g.beginPath();
-      for(const e of m23FocusCache.edges){const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h);if(!a||!b)continue;const q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y)}vfStroke(g);
-      for(const id of m23FocusCache.context){const p=m23Point(id,w,h);if(!p)continue;if(visible.has(id)||allowed.has(id))(g.canvas._m36Homes||=[]).push({id,x:p.x,y:p.y});g.fillStyle=m21Palette[p.key]||'#94a3b8';g.globalAlpha=.60;g.beginPath();g.arc(p.x,p.y,vfRadius(1.8),0,Math.PI*2);g.fill()}
+      for(const e of m23FocusCache.edges){if(foreground.has(e.source)||foreground.has(e.target))continue;const a=m23Point(e.source,w,h),b=m23Point(e.target,w,h);if(!a||!b)continue;const q=m21Curve(a,b,m21Hash(e.id));g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,b.x,b.y)}vfStroke(g);
+      for(const id of m23FocusCache.context){if(foreground.has(id))continue;const p=m23Point(id,w,h);if(!p)continue;if(visible.has(id)||allowed.has(id))(g.canvas._m36Homes||=[]).push({id,x:p.x,y:p.y});g.fillStyle=m21Palette[p.key]||'#94a3b8';g.globalAlpha=.60;g.beginPath();g.arc(p.x,p.y,vfRadius(1.8),0,Math.PI*2);g.fill()}
       g.restore();
     }
     function m23Tether(g,id,p,w,h){
-       if(sfActive())return;
+       if(sfActive()||personNode(id)&&g.canvas._icForeground?.has(id))return;
       const home=m23Point(id,w,h);if(!home)return;
       (g.canvas._m36Homes||=[]).push({id,x:home.x,y:home.y});
       if(m16Trail[0]?.graphId===id)return; // same entity, not a relationship
@@ -2029,17 +2040,17 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       m25RelatedCache={id,map};return map;
     }
-    function m36HomeHit(canvas,e){if(canvas.id!=='m16Cloud')return null;const b=canvas.getBoundingClientRect(),q=m31World(e.clientX-b.left,e.clientY-b.top,b.width,b.height);let best=null,d=11/m17Zoom;for(const p of canvas._m36Homes||[]){const distance=Math.hypot(q.x-p.x,q.y-p.y);if(distance<=d){d=distance;best=p}}return best;}
+    function m36HomeHit(canvas,e){if(canvas.id!=='m16Cloud')return null;const b=canvas.getBoundingClientRect(),q=m31World(e.clientX-b.left,e.clientY-b.top,b.width,b.height);let best=null,d=11/m17Zoom;for(const p of canvas._m36Homes||[]){if(canvas._icForeground?.has(p.id))continue;const distance=Math.hypot(q.x-p.x,q.y-p.y);if(distance<=d){d=distance;best=p}}return best;}
     function m25BackgroundHit(canvas,e){
       const b=canvas.getBoundingClientRect(),w=b.width,h=b.height,q=m31World(e.clientX-b.left,e.clientY-b.top,w,h),x=q.x,y=q.y;
       if(e.clientY-b.top<35&&document.fullscreenElement===$('m16Stage'))return null;
       let best=null,dist=Infinity;
-      const allowed=m32Eligible();for(const [id,p] of m25Pins){if(!allowed.has(id))continue;const q=m37PinPoint(id,w,h),d=Math.hypot(x-q.x,y-q.y);if(d<Math.max(5,15/m17Zoom)&&d<dist){best={id,pinned:true};dist=d}}
+      const allowed=m32Eligible();for(const [id,p] of m25Pins){if(!allowed.has(id)||canvas._icForeground?.has(id))continue;const q=m37PinPoint(id,w,h),d=Math.hypot(x-q.x,y-q.y);if(d<Math.max(5,15/m17Zoom)&&d<dist){best={id,pinned:true};dist=d}}
       if(best)return best;
       const home=m36HomeHit(canvas,e);if(home&&allowed.has(home.id))return {id:home.id,pinned:false,home:true};
       const related=m32Eligible();
       for(const p of m23Galaxy.values()){
-        if(m25Pins.has(p.id)||!related.has(p.id))continue;
+        if(m25Pins.has(p.id)||!related.has(p.id)||canvas._icForeground?.has(p.id))continue;
         const q=m23Point(p.id,w,h),d=Math.hypot(x-q.x,y-q.y),score=d-(related.has(p.id)?3:0);
         if(d<=Math.max(3,(related.has(p.id)?12:6)/m17Zoom)&&score<dist){best={id:p.id,pinned:false};dist=score}
       }
@@ -2119,7 +2130,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(record)m16Draw();
     }
     function m25Overlay(g,w,h,hits){
-      const related=m32Eligible();
+      const foreground=g.canvas._icForeground||new Set(),related=new Map([...m32Eligible()].filter(([id])=>!foreground.has(id)));
       const selected=hits.find(p=>p.n.graphId===m25Inspect);
       const anchor=selected|| (m25Inspect&&m25Pins.has(m25Inspect)?m37PinPoint(m25Inspect,w,h):m23Point(m25Inspect,w,h));
       g.save();
@@ -2299,7 +2310,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(exportView){g.fillStyle='#080e1b';g.fillRect(0,0,canvas.width,canvas.height);g.setTransform(d,0,0,d,-exportView.left*d,-exportView.top*d);}
       else{g.setTransform(d,0,0,d,0,0);g.fillStyle='#080e1b';g.fillRect(0,0,w,h);}
       for(let i=0;i<180;i++){g.fillStyle='rgba(180,205,240,.2)';g.fillRect((i*137.51)%w,(i*73.17)%h,1,1)}
-      const current=m16Trail.at(-1),kids=m16Next().filter(openBranchAllow),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];if(!lower)m21Scene=[];
+      const current=m16Trail.at(-1),kids=m16Next().filter(openBranchAllow),hits=[];canvas._m16Hits=hits;canvas._m38Labels=[];canvas._m33Edges=[];canvas._m34Close=[];canvas._m36Homes=[];canvas._icForeground=lower?new Set():icForegroundIds(kids);if(!lower)m21Scene=[];
       const focused=m35Focused();
       if(!lower){g.save();if(!exportView){g.translate(w/2+m31X,h/2+m31Y);g.scale(m17Zoom,m17Zoom);g.translate(-w/2,-h/2);if(!sfQuiet())m23Backdrop(g,w,h,!!current);else m23VisibleEdges=0;}else if(!exportView.measure&&!sfQuiet())jpgBackdrop(g,w,h,!!current);}
       if(!current){
@@ -2342,7 +2353,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
           const sx=Math.min(w*.16,Math.max(28,Math.sqrt(count)*9))*(m16Spread?1.35:1),sy=Math.min(h*.18,sx*.72);
           const cap=Math.min(count,300);
           g.save();g.fillStyle=col;
-          for(let j=0;j<cap;j++){const v=sub[j],t=j/Math.max(1,cap-1),theta=angle+t*Math.PI*2.35;const radius=.32+.68*t;
+          for(let j=0;j<cap;j++){const v=sub[j],t=j/Math.max(1,cap-1),theta=angle+t*Math.PI*2.35;if(canvas._icForeground.has(v.graphId||v.geoOpen||v.id))continue;const radius=.32+.68*t;
             const x=p.x+Math.cos(theta)*sx*radius,y=p.y+Math.sin(theta*1.05)*sy*radius;
             if(!exportView&&(x<8||x>w-8||y<38||y>h-8))continue;if(exportView)canvas._jpgExtras.push({x,y,r:4*Math.max(1,vfSize)});g.globalAlpha=.22+.40*(.5+.5*Math.sin(t*8-m21Time*.0012));g.beginPath();g.arc(x,y,vfRadius(1.3+(j%5===0?.8:0)),0,Math.PI*2);g.fill();
           }
@@ -2510,7 +2521,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     // JPG001: render the current expanded and filtered world, not a viewport screenshot.
     let jpgLast=null,jpgBusy=false;
     function jpgBackdrop(g,w,h,focused){
-      const p=sfNebula(),alpha=focused?.49:1;
+      const p=icBackdropProjection(),alpha=focused?.49:1;
       g.save();
       for(const [k,xy] of Object.entries(m23Centers)){
         if(!p.groups.has(k))continue;
@@ -2932,6 +2943,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       try{$('shareLink').value=await shareURL();$('shareStatus').textContent='Link pronto. Non vengono inviati dati a un servizio di condivisione.';$('shareCopy').disabled=$('shareNative').disabled=false;}catch(e){$('shareStatus').textContent=e.message;}
     }
     $('shareView').onclick=shareOpen;$('shareFull').onclick=shareOpen;
+    window.atlasIdentityConvergeAudit=()=>{const c=$('m16Cloud'),projection=icBackdropProjection(),fg=c._icForeground||new Set();return {root:m16Trail[0]?.graphId,foreground:[...fg],background:[...projection.ids],homes:(c._m36Homes||[]).map(p=>p.id),hits:(c._m16Hits||[]).filter(p=>personNode(p.n.graphId||p.n.geoOpen||p.n.id)).map(p=>({id:p.n.graphId||p.n.geoOpen||p.n.id,label:p.n.label,parents:p.parents||[],kind:p.n.kind})),prokof:D.nodes.filter(n=>/prokof/i.test(n.name||'')&&personNode(n.id)).map(n=>({id:n.id,name:n.name})),edges:(c._m33Edges||[]).map(e=>({from:e.from,to:e.to,label:e.label,relations:e.relations})),labels:(c._m38Labels||[]).map(l=>l.nodeId)};};
     window.atlasShareAudit=()=>shareCapture();
     window.atlasBranchPanelAudit=()=>({open:branchOpen,hidden:branchRail.hidden,canvasHeight:$('m16Cloud').clientHeight});
     async function shareInitial(){const h=location.hash;if(!h.startsWith('#atlantis='))return;try{await shareRestore(h.slice(10));$('m16Status').dataset.shareRestored='true';$('m16Status').title='Vista condivisa ripristinata';}catch(e){$('m16Status').textContent='Link condiviso non ripristinato: '+e.message;console.warn('SHARE001',e);}}
