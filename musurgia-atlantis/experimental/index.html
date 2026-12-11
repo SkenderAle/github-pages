@@ -2070,7 +2070,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     function icBackdropProjection(){
       const base=sfNebula(),foreground=icForegroundIds(),key=base.key+'|foreground:'+JSON.stringify([...foreground].sort());
       if(icProjectionCache?.key===key)return icProjectionCache;
-      const ids=new Set([...base.ids].filter(id=>!foreground.has(id))),edges=base.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+      const ids=new Set([...base.ids].filter(id=>!foreground.has(id))),edges=ghStructuralView()?[]:base.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
       return icProjectionCache={...base,key,ids,edges,foreground};
     }
     function m23Backdrop(g,w,h,focused){
@@ -2109,7 +2109,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       g.restore();
     }
     function m23Tether(g,id,p,w,h){
-       if(sfActive()||personNode(id)&&g.canvas._icForeground?.has(id))return;
+       if(ghStructuralView()||sfActive()||personNode(id)&&g.canvas._icForeground?.has(id))return;
       const home=m23Point(id,w,h);if(!home)return;
       (g.canvas._m36Homes||=[]).push({id,x:home.x,y:home.y});
       if(m16Trail[0]?.graphId===id)return; // same entity, not a relationship
@@ -2365,7 +2365,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
     // REL001: induced subgraph of existing attested edges, no graph mutation.
     function rel001Cross(g,hits,current){
-      // CROSSHOVER001: only actual visible foreground people, regardless of browsing lens.
+      // In the new hierarchy relation evidence is reached through explicit Relazioni branches.
+      // Do not infer a relation view merely from two people being visible.
+      if(ghStructuralView())return;
+      // CROSSHOVER001: only actual visible foreground people in the legacy browsing lens.
       const relationView=current?.kind==='filter'&&current.group==='relations';
       const visible=new Map();
       for(const p of hits)if(p.n.graphId&&personNode(p.n.graphId)&&sfAllow(p.n)&&(!relationView||p.via?.kind==='relation_family'))visible.set(p.n.graphId,p);
@@ -2408,7 +2411,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(!lower){m25Overlay(g,w,h,hits);g.restore();if(!exportView)m30Legend(g,w,h,m32Eligible());}
         return;
       }
-      if(!lower&&!focused&&!sfActive())m23Context(g,w,h,m16Trail,kids);
+      if(!lower&&!focused&&!sfActive()&&!ghStructuralView())m23Context(g,w,h,m16Trail,kids);
       const colors={root:'#34d399',filter:'#60a5fa',forms:'#fb923c',works:'#a78bfa',catalogue_entry:'#a78bfa',taxonomy:'#fb923c',people:'#34d399',periods:'#f59e0b'};
       function edge(a,b,active=false){const isTax=['taxonomy','forms','catalogue_entry'].includes(b.n?.kind);g.strokeStyle=active?'#6ee7b7':m30Colors[b.n?.relationFamily||b.n?.family]?m30Colors[b.n.relationFamily||b.n.family]+'a0':isTax?'#fb923c88':'rgba(148,163,184,.28)';g.lineWidth=active?2.5:1;g.save();if(b.n?.geoLink){g.strokeStyle=b.n.geoCulture?'#38bdf8':'#94a3b8';g.lineWidth=b.n.geoCulture?2.8:1.5;if(!b.n.geoCulture)g.setLineDash([5,4]);}else if(b.n?.evidence?.length&&b.n.evidence.every(x=>x.candidate))g.setLineDash([5,4]);g.beginPath();g.moveTo(a.x,a.y);let c=null;if(active||lower)g.lineTo(b.x,b.y);else{c=m21Curve(a,b,m21Hash((a.n?.id||a.x)+'|'+(b.n?.id||b.x)));g.quadraticCurveTo(c.x,c.y,b.x,b.y)}vfStroke(g);if(b.n?.geoCulture&&b.n?.geoStay){g.strokeStyle='#d5efff';g.lineWidth=1;g.setLineDash([2,5]);vfStroke(g);}g.restore();m33Register(g,a,b,c,{from:a.n?.label||'Nodo precedente',to:b.n?.label||'Nodo successivo',label:b.n?.geoLink|| (b.n?.evidence?.length?'Relazione documentaria nella categoria selezionata':active?'Percorso attivo':isTax?'Passaggio catalografico / tassonomico':'Scelta di navigazione'),relations:b.n?.evidence?.map(x=>({text:x.description,status:x.status,source:x.sources,edgeId:x.edge,kind:x.kind,originalSource:x.originalSource,originalTarget:x.originalTarget,originalPredicate:x.originalPredicate,originalDirection:x.originalDirection}))||[]})}
       function dot(n,x,y,r=6,show=true){r=vfRadius(r);const p={n,x,y,r,show};hits.push(p);g.fillStyle=n.geoCulture?'#38bdf8':n.geoStay?'#94a3b8':m30Colors[n.relationFamily||n.family]||colors[n.kind]||'#94a3b8';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();if(!lower&&workKeepPaths.has(n.id)){g.save();g.strokeStyle='#6ee7b7';g.lineWidth=2;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.stroke();g.restore();}return p}
@@ -2435,7 +2438,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(!lower){const xx=Math.cos(angle)*rad,yy=Math.sin(angle)*rad,zz=.52*Math.sin(i*1.618)*rad;const u=xx*Math.cos(m17Yaw)-zz*Math.sin(m17Yaw),z=xx*Math.sin(m17Yaw)+zz*Math.cos(m17Yaw),v=yy*Math.cos(m17Pitch)-z*Math.sin(m17Pitch),depth=yy*Math.sin(m17Pitch)+z*Math.cos(m17Pitch),p=1/(1+.24*depth);x=cx+u*rx*p;y=cy+v*ry*p;}
         const r=Math.max(2,(m16Expanded.has(n.id)?11:n.kind==='filter'?9:6)*(layout?.fit||1)),p=place(x,y,vfRadius(r),n);positioned.push({n,p,r});
       });
-      if(!lower&&!focused){
+      if(!lower&&!focused&&!ghStructuralView()){
         // One point per actual descendant, never a fabricated star count. Curves are navigation guides, not evidence.
         for(const {n,p} of positioned){
           const sub=m16Children(n).filter(c=>sfAllow(c)&&openBranchAllow(c)),count=sub.length;if(!count)continue;
@@ -2776,8 +2779,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       // Never restore the original author as an anchor solely because it is in the trail.
       return {anchors,visible,focused};
     }
+    // RELSCOPE001: structural browsing never lifts historical relation satellites.
+    function ghStructuralView(){return !!(m16Trail[0]?.ghRoot||m16Trail[0]?.ghHistoryRoot);}
     function m32Eligible(){
-      if(sfActive()||!m16Trail.length)return new Map();
+      if(ghStructuralView()||sfActive()||!m16Trail.length)return new Map();
       // All author relations are accessed through the explicit hierarchy, not loose satellites.
       if(m45AuthorRoot(m16Trail[0]))return new Map();
       const {anchors,visible,focused}=m35Scope();
@@ -3075,6 +3080,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasGeoNavAudit=()=>{const c=$('m16Cloud');return {trail:m16Trail.map(n=>n.id),expanded:[...m16Expanded],hits:(c._m16Hits||[]).map(p=>({id:p.n.id,label:p.n.label,owner:p.n.geoScopedAuthor||null,geoOpen:p.n.geoOpen||null,via:p.via?.id||null,parents:p.parents||[],kind:p.n.kind,...m31Screen(p.x,p.y,c.clientWidth,c.clientHeight)})),loaded:[...m46Trees.keys()]};};
     window.atlasGeoHistoryAudit=()=>{const c=$('m16Cloud');return {trail:m16Trail.map(n=>({id:n.id,label:n.label})),expanded:[...m16Expanded],openOnly:sf.openOnly,points:(c._m16Hits||[]).map(p=>({id:p.n.id,label:p.n.label,person:personNode(p.n.graphId)||!!p.n.geoOpen,area:p.n.geoArea||p.n.ghHistoryArea||null,epoch:p.n.ghKey||null,membership:p.n.ghMembership||null,owner:p.n.geoScopedAuthor||null,kind:p.n.kind,parents:p.parents||[],via:p.via?.id||null,...m31Screen(p.x,p.y,c.clientWidth,c.clientHeight)}))};};
     window.atlasGeoHistoryMembers=(area,key)=>area?ghAreaIds(area).filter(id=>ghMatches(id,key)):ghHistoryIds(key);
+    window.atlasRelScopeAudit=()=>{const c=$('m16Cloud');return {structural:ghStructuralView(),satellites:[...m32Eligible().keys()],backgroundEdges:icBackdropProjection().edges.length,edges:(c._m33Edges||[]).map(e=>({from:e.from,to:e.to,label:e.label,cross:!!e.cross,relations:(e.relations||[]).map(r=>({edgeId:r.edgeId,text:r.text}))}))};};
     window.atlasShareAudit=()=>shareCapture();
     window.atlasBranchPanelAudit=()=>({open:branchOpen,hidden:branchRail.hidden,canvasHeight:$('m16Cloud').clientHeight});
     async function shareInitial(){const h=location.hash;if(!h.startsWith('#atlantis='))return;try{await shareRestore(h.slice(10));$('m16Status').dataset.shareRestored='true';$('m16Status').title='Vista condivisa ripristinata';}catch(e){$('m16Status').textContent='Link condiviso non ripristinato: '+e.message;console.warn('SHARE001',e);}}
