@@ -54,7 +54,23 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
     const attest=e.attestations||[],checked=attest.some(a=>/^source_checked/.test(a.status||""));
     add({id:"epoch:"+i,source:e.target,target:epochIds.get(e.source),kind:"context",uncertain:!checked,label:"Inquadramento storico",status:checked?"Cronologia documentata; non necessariamente appartenenza stilistica":"Inquadramento candidato / editoriale",sources:[...new Set(attest.flatMap(a=>a.sources||[]))],origin:"epoche",attestations:attest});
   }
-  return {nodes:[...nodes.values()].filter(n=>eligible(n.id)),edges:[...edges.values()]};
+  // GEOIDENT001: canonical geographic entity, distinct evidence per edge.
+  const norm=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('it');
+  const areaByName=new Map(geo.areas.map(a=>[norm(a.label),a.id]));
+  const aliases={};
+  for(const n of nodes.values()){
+    const canonical=areaByName.get(norm(n.name));
+    if(!canonical||canonical===n.id||!eligible(n.id))continue;
+    const cat=norm(n.category);
+    if(/person|compositor|librett|oper[ae]|brano|genere|forma|epoca|document/.test(cat))continue;
+    const inc=[...edges.values()].filter(e=>e.source===n.id||e.target===n.id);
+    const geoCategory=/geograf|nazi|paes|luog|area/.test(cat);
+    const geoPredicate=inc.some(e=>e.kind==='context'&&/geograf|nazi|paes|appartenenza/.test(norm(e.originalPredicate||e.label)));
+    if(!geoCategory&&!geoPredicate)continue;
+    aliases[n.id]=canonical;
+  }
+  const mapId=id=>aliases[id]||id;
+  return {nodes:[...nodes.values()].filter(n=>eligible(n.id)&&!aliases[n.id]),edges:[...edges.values()].map(e=>({...e,source:mapId(e.source),target:mapId(e.target),...(aliases[e.source]||aliases[e.target]?{originalEndpoints:[e.source,e.target]}:{})})).filter(e=>e.source!==e.target),geoAliases:aliases};
 }
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=()=>reject(Error("Risorsa non caricata: "+url));document.head.append(s);});}
 import {addWorkProjection} from "./work-projection-r5.mjs";
@@ -70,5 +86,5 @@ export async function loadAtlantis(){
   const extra=html.match(/const extra=(\[[^\n]*?\]);const ids/);
   const result=normalizeGraph({D,geo:literal(html,"geoData"),epo:literal(html,"epoData"),historical:JSON.parse(h[1]),mundi:window.atlasMundiRows||[],rel:window.atlasRel013||[],extra:extra?JSON.parse(extra[1]):[]});
   // Runtime overlays and full M046 work trees need an explicit adapter before a complete-corpus claim.
-  return addWorkProjection(result);
+  return {...addWorkProjection(result),geoAliases:result.geoAliases};
 }
