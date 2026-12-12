@@ -1,6 +1,8 @@
 // CONVERGENZE005 — multi-layer evidence projection, not a new historical assertion.
 import {compareGraph} from './compare-core.mjs';
 export const birthFacts={
+ n00262:{birth:1707,death:1793,source:"https://carlogoldoni.visitmuve.it/en/il-museo/museum/carlo-goldoni/"},
+ n00268:{birth:1685,death:1759,source:"https://www.treccani.it/enciclopedia/georg-friedrich-handel/"},
  n00270:{birth:1732,death:1809,source:"https://www.treccani.it/enciclopedia/franz-joseph-haydn/"},
  n00332:{birth:1756,death:1791,source:"https://www.treccani.it/enciclopedia/wolfgang-amadeus-mozart/"},
  n00187:{birth:1770,death:1827,source:"https://www.bonn.de/bonn-erleben/beethoven/beethoven-kuenstler?loc=en"}

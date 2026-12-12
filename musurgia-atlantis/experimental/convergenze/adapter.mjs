@@ -42,6 +42,8 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
       for(const [i,r] of (rows||[]).entries())add({id:"geo:"+p.identity_id+":"+p.area_id+":"+type+":"+i,source:p.identity_id,target:p.area_id,kind:"context",uncertain:false,label:type,description:r.period_as_written||null,status:r.editorial_id?"Fonte bibliografica":"Classificazione geografica editoriale · riga "+(r.source_row??"non indicata"),sources:r.sources||[],origin:"geografia"});
     }
   }
+  // Geographic circulation is distinct from residence or cultural belonging.
+  add({id:"geo:reception:n00270:francia",source:"n00270",target:"geo:area:francia",kind:"context",uncertain:false,label:"Committenza e circolazione del repertorio",description:"Sinfonie parigine nn. 82–87, commissionate dal Concert de la Société Olympique, composte nel 1785–1786 a distanza; non implica soggiorno in Francia.",status:"Circolazione musicale",sources:["https://www.joseph-haydn.art/en/sinfoniae/86"],origin:"geografia"});
   const epochIds=new Map();
   for(const e of epo.nodes){
     const id=e.graph_id&&eligible(e.graph_id)?e.graph_id:"epoch:"+e.key;
