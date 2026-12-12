@@ -1,9 +1,8 @@
 // SEMANTICA001: person-to-genre projection from the public taxonomy, not inferred personal relations.
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 const opera=new Set(['opera','opere','opera lirica','melodramma','melodrammi','teatro musicale','musica teatrale']);
-const instruments=new Map([['violino',new Set(['violino','violino solista','per violino','violino solo','concerto per violino','sonata per violino'])],['pianoforte',new Set(['pianoforte','pianoforte solo','concerto per pianoforte','sonata per pianoforte'])],['violoncello',new Set(['violoncello','violoncello solista','concerto per violoncello','sonata per violoncello'])],['mandolino',new Set(['mandolino','mandolino solista','concerto per mandolino'])]]);
-const aliases=s=>opera.has(norm(s))?opera:instruments.get(norm(s))||new Set([norm(s)]);
-export function thematicLabels(crosswalk){return [...new Set(['Opera','Melodramma','Opera lirica','Teatro musicale',...instruments.keys(),...(crosswalk?.shared||[]).filter(g=>g.kind==='genre').map(g=>g.label)])];}
+const aliases=s=>opera.has(norm(s))?opera:new Set([norm(s)]);
+export function thematicLabels(crosswalk){return [...new Set(['Opera','Melodramma','Opera lirica','Teatro musicale',...(crosswalk?.shared||[]).filter(g=>g.kind==='genre').map(g=>g.label)])];}
 export function thematicPair(nodes,keys,a,b,labels){
  const n=new Map(nodes.map(x=>[x.id,x])), valid=new Set(labels.map(norm));
  const category=id=>{const x=n.get(id);return x&&!keys.has(id)&&!['persona','persone'].includes(x.category)&&valid.has(norm(x.name));};
