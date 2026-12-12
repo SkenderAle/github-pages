@@ -2211,7 +2211,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         const heading=document.createElement('strong');heading.textContent=edge.from+' → '+edge.to;body.append(heading);
         const kind=document.createElement('p');kind.textContent=edge.label;body.append(kind);
         for(const rel of edge.relations||[]){
-          const p=document.createElement('p');p.textContent=[rel.text,rel.status&&!/^(?:Attendibilità redazionale:|con_riserve$|con riserve?$|documentato$|Inquadramento candidato \/ editoriale$)/i.test(rel.status)?'('+rel.status+')':'',rel.description].filter(Boolean).join(' — ');body.append(p);
+          const p=document.createElement('p');p.textContent=[rel.text,rel.status&&!/^(?:Attendibilità redazionale:|con[ _-]+riserv[ae]$|documentato-con-cautela(?:-[a-z]+)?$|documentato$|Inquadramento candidato \/ editoriale$)/i.test(rel.status)?'('+rel.status+')':'',rel.description].filter(Boolean).join(' — ');body.append(p);
           const sources=Array.isArray(rel.source)?rel.source:rel.source?[rel.source]:[];
           for(const raw of sources){const url=typeof raw==='string'?raw:raw?.url||raw?.href;if(!url)continue;
             const line=document.createElement('p');if(/^https?:\/\//i.test(url)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=url;line.append(a)}else line.textContent=url;body.append(line)}
