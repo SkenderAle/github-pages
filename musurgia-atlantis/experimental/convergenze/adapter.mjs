@@ -57,6 +57,7 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
   return {nodes:[...nodes.values()].filter(n=>eligible(n.id)),edges:[...edges.values()]};
 }
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=()=>reject(Error("Risorsa non caricata: "+url));document.head.append(s);});}
+import {addWorkProjection} from "./work-projection-r1.mjs";
 export async function loadAtlantis(){
   const url=new URL("../index.html",location.href),resp=await fetch(url,{cache:"no-cache"});if(!resp.ok)throw Error("HTML Atlantis non disponibile");const html=await resp.text();
   const sources=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(x=>/preview\/data-\d+\.js|preview\/mundi-view-\d+\.js|rel013-overlay\.js/.test(x));
@@ -69,5 +70,5 @@ export async function loadAtlantis(){
   const extra=html.match(/const extra=(\[[^\n]*?\]);const ids/);
   const result=normalizeGraph({D,geo:literal(html,"geoData"),epo:literal(html,"epoData"),historical:JSON.parse(h[1]),mundi:window.atlasMundiRows||[],rel:window.atlasRel013||[],extra:extra?JSON.parse(extra[1]):[]});
   // Runtime overlays and full M046 work trees need an explicit adapter before a complete-corpus claim.
-  return result;
+  return addWorkProjection(result);
 }
