@@ -73,7 +73,7 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
   return {nodes:[...nodes.values()].filter(n=>eligible(n.id)&&!aliases[n.id]),edges:[...edges.values()].map(e=>({...e,source:mapId(e.source),target:mapId(e.target),...(aliases[e.source]||aliases[e.target]?{originalEndpoints:[e.source,e.target]}:{})})).filter(e=>e.source!==e.target),geoAliases:aliases};
 }
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=()=>reject(Error("Risorsa non caricata: "+url));document.head.append(s);});}
-import {addWorkProjection} from "./work-projection-r5.mjs";
+import {addWorkProjection} from "./work-projection-r6.mjs";
 export async function loadAtlantis(){
   const url=new URL("../index.html",location.href),resp=await fetch(url,{cache:"no-cache"});if(!resp.ok)throw Error("HTML Atlantis non disponibile");const html=await resp.text();
   const sources=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(x=>/preview\/data-\d+\.js|preview\/mundi-view-\d+\.js|rel013-overlay\.js/.test(x));
