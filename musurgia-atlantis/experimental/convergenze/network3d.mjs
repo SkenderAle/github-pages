@@ -45,7 +45,7 @@ export function drawNetwork(host,projection,{a,b,name,commonIds,onNode,onEdge,on
    const p=pos.get(e.source),q=pos.get(e.target),d=unit(sub(q,p)),side=unit(cross(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0])),offset=(i-(rows.length-1)/2)*.24;
    const control=add(mul(add(p,q),.5),mul(side,offset)),curve=[];
    for(let j=0;j<=16;j++){const t=j/16;curve.push(add(add(mul(p,(1-t)**2),mul(control,2*t*(1-t))),mul(q,t*t)));}
-   const uncertain=e.evidence.every(v=>v.uncertain),color=uncertain&&e.kind!=="genre"&&e.kind!=="genre_ensemble"?[.84,.59,1]:colors[e.kind]||colors.documentary;
+   const color=colors[e.kind]||colors.documentary;
    // Continuous tubes with world-space radius; projected thickness naturally decreases with depth.
    const direct=(e.source===a&&e.target===b)||(e.source===b&&e.target===a);const rr=direct?.020:e.kind==="chronology"?.017:.0135;
    for(let j=0;j<16;j++){const v=curve[j],w=curve[j+1],t=unit(sub(w,v)),u=unit(cross(t,Math.abs(t[1])>.9?[1,0,0]:[0,1,0])),k=unit(cross(t,u));
