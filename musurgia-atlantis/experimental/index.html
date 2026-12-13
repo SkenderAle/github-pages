@@ -3026,7 +3026,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     function shareCapture(){
       const v=m32Snapshot('Condivisione'),canvas=$('m16Cloud');
       if(!v.trail.length)throw Error('Apri prima una ricerca.');
-      return {v:1,r:shareRootDescriptor(v.trail[0]),t:v.trail.map(n=>n.id),e:[...v.expanded],s:v.selected,i:v.inspect,
+      return {v:1,bv:1,r:shareRootDescriptor(v.trail[0]),t:v.trail.map(n=>n.id),e:[...v.expanded],s:v.selected,i:v.inspect,
         f:v.subfilter,w:v.within,g:$('geoMode').value,gh:$('geoMode').hidden,q:$('m16Filter').value,
         z:[v.yaw,v.pitch,v.zoom,v.x/Math.max(1,canvas.clientWidth),v.y/Math.max(1,canvas.clientHeight)],
         b:[v.spread,v.rotate,v.live,v.auto],h:[...v.hiddenLabels],p:[...v.pins],o:[...v.foregroundPins],
@@ -3079,6 +3079,17 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       if(format==='g.')bytes=await shareStream(bytes,new DecompressionStream('gzip'),shareMaxRaw);else if(format!=='j.')throw Error('Versione del link non riconosciuta.');
       if(bytes.length>shareMaxRaw)throw Error('Link troppo grande.');
       const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!d||d.v!==1)throw Error('Versione del link non riconosciuta.');
+      // Beethoven: old shared views used one ID for two distinct Sonata branches.
+      // Route IDs can be recovered exactly from their parent; an old expansion
+      // or hidden label without a parent was shared by both branches.
+      if(d.bv!==1&&d.r?.[0]==='author'&&d.r[1]==='beethoven'){
+        const old='m46:beethoven:beethoven-taxonomy:4747e1ccd301950b1a31ea5979',solo=old+':solo',parent='m46:beethoven:solo-review';
+        const route=ids=>Array.isArray(ids)?ids.map((id,i)=>id===old&&ids[i-1]===parent?solo:id):ids;
+        const both=ids=>Array.isArray(ids)&&ids.includes(old)?[...new Set([...ids,solo])]:ids;
+        d.t=route(d.t);d.e=both(d.e);d.h=both(d.h);
+        if(d.s===old&&d.t?.includes(solo))d.s=solo;
+        if(Array.isArray(d.k))d.k=d.k.map(row=>Array.isArray(row)&&row.length===2?[row[0],route(row[1])]:row);
+      }
       const path=shareList(d.t,128),expanded=shareList(d.e),hiddenLabels=shareList(d.h),pins=sharePins(d.p),foregroundPins=sharePins(d.o);
       if(!path.length||path.length!==d.t.length||!d.f||!Array.isArray(d.z)||d.z.length!==5||!Array.isArray(d.b)||d.b.length!==4||!d.b.every(x=>typeof x==='boolean')||!Array.isArray(d.a)||d.a.length!==2||!shareString(d.w)||!['all','culture','stay'].includes(d.g)||!Array.from($('m16Filter').options).some(o=>o.value===d.q))throw Error('Stato condiviso non valido.');
       const filters={epochs:shareList(d.f.epochs),types:shareList(d.f.types),sceneTypes:shareList(d.f.sceneTypes),hidden:shareList(d.f.hidden),unknown:d.f.unknown===true,quiet:d.f.quiet===true,openOnly:d.f.openOnly===true};
