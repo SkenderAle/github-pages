@@ -710,9 +710,31 @@
         {text:'Scheda-fonte · '+s.archiveTitle+' · '+s.row,source:[s.archiveUrl]}
       ]});
     }
+    const dotint006Pairs=[{"alias":"w-7fa3431487b027e6782d","keep":"w-0587068d653a5a72ed5c","label":"JB 1:87 — Braniboři v Čechách (I Brandeburghesi in Boemia)"},{"alias":"w-f0bbe28eabe5804ffaf1","keep":"w-b8480d6929a9a920caec","label":"JB 1:100 — Prodaná nevěsta (La sposa venduta)"},{"alias":"w-2b819e22de9ae82f0ff5","keep":"w-0ea15c6c494a0afd870f","label":"JB 1:102 — Libuše"},{"alias":"w-720d28a8628908818609","keep":"w-6910a2b9874c0010f090","label":"JB 1:108 — Dvě vdovy (Le due vedove)"},{"alias":"w-bebb1afd4b68ce7869ac","keep":"w-04b82c681605ea80096b","label":"JB 1:110 — Tajemství (Il segreto)"},{"alias":"w-d812d475515d2f437f2b","keep":"w-9b41dfa93b449c33711c","label":"JB 1:122 — Čertova stěna (Il muro del diavolo)"},{"alias":"w-3dd3b4e295e81a12e28f","keep":"w-3f68a1a605c7f8c2974a","label":"JB 2:48 — Viola (opera incompiuta)"},{"alias":"w-510fe93af6d06da0188a","keep":"w-8122aa6f1a59b6431d00","label":"JB 1:64 — Trio op. 15 in sol minore"},{"alias":"w-1117514119020a3adfc5","keep":"w-ac4d174efa7d375ea8ca","label":"JB 1:105 — Quartetto per archi n. 1 in mi minore (Dalla mia vita)"},{"alias":"w-f65b06fde29cc69c252e","keep":"w-3c04a4bbc41e12c1fe4c","label":"JB 1:124 — Quartetto per archi n. 2 in re minore"}];
+
+    function dotint006Alias(key,r){
+      if(key!=='historical-n00186'||!r.display_alias_of)return null;
+      const p=dotint006Pairs.find(p=>p.alias===r.key&&p.keep===r.display_alias_of);
+      if(!p)return null;
+      const tree=m46Trees.get(key),hits=[];
+      function visit(n){if(n.key===p.keep)hits.push(n);for(const c of n.children||[])visit(c);}
+      if(tree)visit(tree);
+      return hits.length===1&&hits[0].label===p.label&&hits[0].legacy_keys?.includes(p.alias)?p:null;
+    }
+    function dotint006Redirect(root,id){
+      if(root?.integratedGroup!=='historical-n00186')return null;
+      const p=dotint006Pairs.find(p=>id==='m46:historical-n00186:'+p.alias);
+      if(!p)return null;
+      const target='m46:historical-n00186:'+p.keep,found=[];
+      function visit(n,path,depth){if(depth>10)return;if(n.id===target){found.push(path);return;}if(n.kind==='catalogue_entry')return;
+        for(const c of m16Children(n))if(c.integratedForms||c.kind==='taxonomy'||c.id===target)visit(c,[...path,c],depth+1);}
+      visit(root,[root],0);
+      return found.length===1?found[0]:null;
+    }
     function dup010Children(key,children){
       const seen=new Set(),out=[],ives=rep061Pairs(key,children);
       for(const r of children){
+        if(dotint006Alias(key,r))continue;
         const pel=key==='marenzio'&&pellegrina004ByKey.get(r.key);
         if(pel&&!pellegrina004Exact(pel,r))continue;
         const iv=ives?.get(r.key);
@@ -3070,7 +3092,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         $('m16Filter').value=d.q;$('geoMode').value=d.g;$('geoMode').hidden=typeof d.gh==='boolean'?d.gh:d.q!=='geography';sfRestore(null);m16Trail=[root];m16Maps=new Map();m16Expanded=new Set();$('m16Within').value='';
         const geoAuthors=[...new Set([...path,...expanded].filter(id=>personNode(id)&&m44GraphGroup.has(id)))];
         for(let i=0;i<geoAuthors.length;i+=8)await Promise.all(geoAuthors.slice(i,i+8).map(geoLoadAuthor));
-        for(const id of path.slice(1)){const n=m16Children(m16Trail.at(-1)).find(n=>n.id===id);if(!n||!m40NodeAllowed(n))throw Error('Il percorso condiviso non è più disponibile: '+id);m16Trail.push(n);}
+        for(const id of path.slice(1)){const n=m16Children(m16Trail.at(-1)).find(n=>n.id===id);if(!n&&id===path.at(-1)){const redirect=dotint006Redirect(root,id);if(redirect){m16Trail=redirect;break;}}if(!n||!m40NodeAllowed(n))throw Error('Il percorso condiviso non è più disponibile: '+id);m16Trail.push(n);}
         const canvas=$('m16Cloud'),[yaw,pitch,zoom,px,py]=camera,[spread,rotate,live,auto]=d.b;
         const view={...before,trail:[...m16Trail],maps:new Map(),expanded:new Set(expanded),selected:shareString(d.s)?d.s:null,inspect:shareString(d.i)&&N.has(d.i)?d.i:null,spread,pins,yaw,pitch,zoom,x:px*canvas.clientWidth,y:py*canvas.clientHeight,rotate,within:d.w,live,edgePanel:null,hiddenLabels:new Set(hiddenLabels),foregroundPins,auto,subfilter:filters,workKeepRoot:root.id,workKeepPaths:keep};
         $('vfOpacity').value=String(Math.round(aspect[0]*100));$('vfNodeSize').value=String(Math.round(aspect[1]*100));vfEdge=aspect[0];vfSize=aspect[1];$('vfOpacityValue').value=Math.round(vfEdge*100)+'%';$('vfSizeValue').value=Math.round(vfSize*100)+'%';
