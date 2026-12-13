@@ -1,0 +1,71 @@
+name: Atlantis genealogy quick filter
+on:
+  push:
+    branches: [atlantis-ci-genealogy-filter]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-genealogy-filter-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify primary graph, aliases, edges and author regressions
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/quadri-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/test.cjs" <<'JS'
+          const {chromium,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const [label,opts] of [['desktop',{viewport:{width:1440,height:900}}],['touch',{...devices['Pixel 7']}]]) {
+                const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/convergenze/';
+                await page.goto(url+'?a=n00182&b=n00397',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result?.genealogyCount===11,null,{timeout:60000});
+                const b=page.locator('#genealogyQuick');
+                assert.equal(await b.textContent(),'Genealogie musicali (11)');
+                assert.ok(await b.isVisible());assert.ok(await b.isEnabled());
+                await b.click();
+                const layers=()=>page.locator('[data-layer]:checked').evaluateAll(es=>es.map(e=>e.dataset.layer));
+                assert.deepEqual(await layers(),['genealogy']);
+                assert.equal(await b.getAttribute('aria-pressed'),'true');
+                const a=await page.evaluate(()=>window.atlasConvergenzeAudit());
+                assert.equal(a.result.genealogyCount,11);
+                assert.equal(a.result.allowed.filter(e=>e.kind==='genealogy'&&e.direction==='original_to_derived').length,11);
+                await b.click();assert.equal((await layers()).length,8);
+                await page.locator('#filterToggle').click();
+                assert.ok(await page.locator('#onlyGenealogy').isVisible());
+                await page.locator('#onlyGenealogy').click();assert.deepEqual(await layers(),['genealogy']);
+                console.log('PASS',label,'11 Bach Vivaldi genealogies, both filter shortcuts');
+                await page.goto(url+'?a=n00397&b=n00182&layers=genealogy',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result?.genealogyCount===11,null,{timeout:60000});
+                assert.deepEqual(await layers(),['genealogy']);
+                assert.equal(await b.getAttribute('aria-pressed'),'true');
+                console.log('PASS',label,'shared reverse query');
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/quadri/test.cjs"
