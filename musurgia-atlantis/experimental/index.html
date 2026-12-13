@@ -17,6 +17,7 @@
     {const extra=[{"id":"medieval-person-piero","name":"Maestro Piero","category":"persone","layer":"medieval_editorial_supplement","hold":false,"canonical_approved":false,"role":"Compositore","sources":["https://www.treccani.it/enciclopedia/piero_%28Dizionario-Biografico%29/"]},{"id":"medieval-person-marchetto","name":"Marchetto da Padova","category":"persone","layer":"medieval_editorial_supplement","hold":false,"canonical_approved":false,"role":"Compositore e teorico","sources":["https://www.treccani.it/enciclopedia/marchetto-da-padova_%28Dizionario-Biografico%29/"]}];const ids=new Set(D.nodes.map(n=>n.id));for(const n of extra){if(ids.has(n.id))throw Error("MEDIEVAL004 identity collision");ids.add(n.id);}D.nodes.push(...extra);}
     // EPOCHCOVER001: suppress contradicted Strozzi/Renaissance legacy assertion in display only.
     D.links=D.links.filter(e=>e.id!=='e01769');
+    let qFamily=null;
     const N=new Map(D.nodes.map(n=>[n.id,n])), R=new Map(D.records.map(r=>[r.id,r])), A=new Map();
     for(const e of D.links){for(const id of [e.source,e.target]){if(!A.has(id))A.set(id,[]);A.get(id).push(e)}}
     for(const a of [...new Set(D.records.map(r=>r.author))].sort()){const o=document.createElement('option');o.value=a;o.textContent=a;$('author').append(o)}
@@ -1503,7 +1504,6 @@
 
 
     // QUADRI-MAIN001: use the already published genealogy registry, not a second catalogue.
-    let qFamily=null;
     try{
       const [{projectWorkFamily},{genealogyRecords},scope,bindings]=await Promise.all([
         import(new URL('convergenze/family.mjs?v=GENEALOGIA008',location.href)),
