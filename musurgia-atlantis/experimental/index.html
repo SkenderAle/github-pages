@@ -1546,8 +1546,13 @@
       for(const e of a.relations){
         const o=candidate.entities.get(e.from)?.kind==='witness'?candidate.entities.get(e.from):candidate.entities.get(e.to)?.kind==='witness'?candidate.entities.get(e.to):null;
         const description=o?[o.witnessType,o.recorded?'Registrazione: '+o.recorded:'',o.event?'Evento: '+o.event:'',o.venue,o.release?'Pubblicazione: '+o.release:'',o.release_date||o.release_year].filter(Boolean).join(' · '):'';
-        const edge={id:e.id,source:e.from,target:e.to,label:e.role,description,sources:e.sources,kind:e.kind==='credit'||e.kind==='membership'?'relations':'genealogy',receptionKind:e.kind};
+        const edge={id:e.id,source:e.from,target:e.to,label:e.kind==='membership'?'Componente del gruppo — '+e.role:e.role,description,sources:e.sources,kind:e.kind==='credit'||e.kind==='membership'?'relations':'genealogy',receptionKind:e.kind};
         qFamily.edges.push(edge);edgeMap.set(e.id,edge);
+      }
+      // GENREG007: group memberships are not additional versions or composer credits.
+      for(const family of candidate.families.values())if(family.id!==a.id)for(const e of family.relations.filter(e=>e.kind==='membership')){
+        if(!qFamily.byId.has(e.from)||!qFamily.byId.has(e.to))throw Error('Appartenenza priva di identità '+e.id);
+        qFamily.edges.push({id:e.id,source:e.from,target:e.to,label:'Componente del gruppo — '+e.role,description:'Appartenenza documentata al gruppo musicale, distinta dal credito della rielaborazione.',sources:e.sources,kind:'relations',receptionKind:'membership'});
       }
       receptionAlabama={ids,root:a.root,edgeMap};
       receptionIndex=candidate;
@@ -1563,7 +1568,7 @@
       if(![root.title,...root.aliases].some(a=>clean(a)===clean(q)))return;
       const b=el('button',root.title+' · Kurt Weill · Opera e genealogia');b.dataset.familyWork=root.id;b.onclick=()=>qFamilyStart(root.id);out.append(b);
     }
-    window.atlasReceptionAudit=()=>receptionIndex?{artists:[...receptionIndex.artists.keys()],entities:receptionIndex.entities.size,edges:receptionIndex.edges.size,root:m16Trail.at(-1)?.qFamilyId||null}:null;
+    window.atlasReceptionAudit=()=>receptionIndex?{artists:[...receptionIndex.artists.keys()],entities:receptionIndex.entities.size,edges:receptionIndex.edges.size,memberships:qFamily.edges.filter(e=>e.receptionKind==='membership').map(e=>({id:e.id,source:e.source,target:e.target,label:e.label})),root:m16Trail.at(-1)?.qFamilyId||null}:null;
     function qFamilyId(n){
       if(!n||!qFamily)return null;
       const id=n.qFamilyId||n.graphId||n.id;
@@ -1594,7 +1599,7 @@
       const upstream=(n.qFamilyUp||n.qFamilyEdge?.kind==='relations')?qFamily.records.filter(r=>r.target===id).map(r=>({...qFamilyNode(r.source,r.edge),qFamilyUp:true})): [];
       return [...credit,...derived,...upstream];
     }
-    function qFamilyArtistWorks(id){if(receptionAlabama?.ids.has(id))return receptionIndex.neighbors(id).filter(n=>receptionAlabama.edgeMap.has(n.edge.id)).map(n=>qFamilyNode(n.id,receptionAlabama.edgeMap.get(n.edge.id)));return qFamily?.artists.has(id)?qFamily.edges.filter(e=>e.kind==='relations'&&e.source===id).map(e=>qFamilyNode(e.target,e)):[];}
+    function qFamilyArtistWorks(id){if(receptionAlabama?.ids.has(id))return receptionIndex.neighbors(id).filter(n=>receptionAlabama.edgeMap.has(n.edge.id)).map(n=>qFamilyNode(n.id,receptionAlabama.edgeMap.get(n.edge.id)));return qFamily?.artists.has(id)?qFamily.edges.filter(e=>e.kind==='relations'&&(e.source===id||e.receptionKind==='membership'&&e.target===id)).map(e=>qFamilyNode(e.source===id?e.target:e.source,e)):[];}
     function qFamilyAuthorBranch(id){const items=qFamilyArtistWorks(id);return items.length?m16Node('family:artist:works:'+id,'Genealogia delle opere','taxonomy',{items}):null;}
     function qFamilyPersonSearch(q,f,out){
       if(!qFamily||!['all','people'].includes(f))return;
