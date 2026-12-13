@@ -7,7 +7,7 @@ export function projectReceptionPair(index,a,b){
  function edge(e){
   const witness=[e.from,e.to].map(entity).find(n=>n.kind==='witness');
   const description=witness?[witness.witnessType,witness.recorded?'Registrazione: '+witness.recorded:'',witness.event?'Evento: '+witness.event:'',witness.venue,witness.release?'Pubblicazione: '+witness.release:'',witness.release_date||witness.release_year].filter(Boolean).join(' · '):'';
-  return {id:e.id,source:e.from,target:e.to,label:e.role,kind:'genealogy',receptionKind:e.kind,description,sources:[...new Set([...e.sources,...(witness?.media||[]).map(m=>m.url)])],origin:'Genealogia e ricezione musicale',uncertain:false,...(e.kind==='derives'?{direction:'original_to_derived'}:{})};
+  return {id:e.id,source:e.from,target:e.to,label:e.kind==='membership'?'Componente del gruppo — '+e.role:e.role,kind:'genealogy',receptionKind:e.kind,description,sources:[...new Set([...e.sources,...(witness?.media||[]).map(m=>m.url)])],origin:'Genealogia e ricezione musicale',uncertain:false,...(e.kind==='derives'?{direction:'original_to_derived'}:{})};
  }
  const step=(e,from,to)=>({edge:e,from,to,againstOriginal:e.source!==from});
  function recordPath(p){for(const id of p.nodes){const n=entity(id);if(n&&!index.artists.has(id))nodes.set(id,{id,name:n.title,category:n.kind==='witness'?'testimonianza musicale':'opera musicale',layer:'genealogy'});}for(const s of p.steps){edges.set(s.edge.id,s.edge);relations.add(s.edge.id);}}
@@ -29,6 +29,8 @@ export function projectReceptionPair(index,a,b){
      // No traversal through unrelated credited artists. Membership is the only artist-to-artist hop.
      if(index.artists.has(to)&&e.receptionKind!=='membership')continue;
      if(e.receptionKind==='contains')continue;
+     // Move from the testimony to its own work, then from version to antecedent, never to a sibling version.
+     if(e.receptionKind==='witness_of'&&e.source!==id||e.receptionKind==='derives'&&e.target!==id)continue;
      paths.set(to,{nodes:[...p.nodes,to],steps:[...p.steps,step(e,id,to)]});queue.push(to);
     }
    }return paths;
