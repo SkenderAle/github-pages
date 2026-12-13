@@ -1,0 +1,107 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import assert from 'node:assert/strict';
+import {buildArtistRegistry} from '../convergenze/artist-registry.mjs';
+import {projectReceptionPair} from '../convergenze/reception-pair.mjs';
+const E='musurgia-atlantis/experimental';
+const read=p=>JSON.parse(fs.readFileSync(path.join(E,p),'utf8'));
+const tree=read('taxonomy-m046-historical-n00843.json').tree;
+const walk=(n,parents=[])=>[[n,parents],...(n.children||[]).flatMap(c=>walk(c,[...parents,n.label]))];
+const rows=walk(tree),leaves=rows.filter(([n])=>n.kind!=='branch');
+assert.equal(new Set(rows.map(([n])=>n.key)).size,rows.length);
+assert.equal(leaves.length,272);
+const byKey=new Map(leaves.map(([n,p])=>[n.key,{n,p}]));
+const added=leaves.filter(([n])=>n.key.startsWith('dotint008:milhaud:'));
+assert.equal(added.length,62);
+const aliases=leaves.filter(([n])=>n.display_alias_of);
+assert.equal(aliases.length,6);
+for(const [n] of aliases){const keep=byKey.get(n.display_alias_of)?.n;assert.ok(keep?.legacy_keys?.includes(n.key));}
+const catalogue=new Map();
+for(const name of fs.readdirSync(E+'/index-m044').filter(n=>/^part-.*\.txt$/.test(n)).sort()){
+ const part=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(E+'/index-m044/'+name,'utf8'),'base64')));
+ for(const key of ['milhaud','historical-n00843'])for(const row of part[key]?.catalogue||[]){assert.ok(!catalogue.has(row[0]),row[0]);catalogue.set(row[0],row);}
+ if(catalogue.size===1024)break;
+}
+assert.equal(catalogue.size,1024);
+for(const [n] of added){
+ assert.ok(n.links?.length,n.key);
+ for(const id of [...(n.source_catalogue?.rows||[]),...(n.documentary_parent?.rows||[])])assert.ok(catalogue.has(id),id);
+ assert.ok(n.source_catalogue?.rows?.length||n.documentary_parent?.rows?.length,n.key);
+}
+const html=fs.readFileSync(E+'/index.html','utf8');
+const refs=JSON.parse(html.match(/const rep042Rows=new Map\((\[.*?\])\.map\(x=>\[x.owner\+'\|'\+x.key,x\]\)\);/s)[1]);
+assert.equal(refs.length,108);
+const ref=refs.find(r=>r.owner==='historical-n00843'&&r.key==='dotint008:milhaud:81');
+assert.equal(ref?.id,'n14330');
+assert.ok(refs.some(r=>r.id==='n14937'));
+const chunks=[...html.matchAll(/<script src="([^"]*preview\/data-\d+\.js)"/g)].map(m=>path.resolve(E,m[1]));
+assert.ok(chunks.length);
+const graph=JSON.parse(zlib.gunzipSync(Buffer.from(chunks.map(p=>fs.readFileSync(p,'utf8').match(/window\.__previewChunks\.push\("([A-Za-z0-9+/=]+)"\)/)[1]).join(''),'base64')));
+const record=graph.records.find(r=>r.id===ref.row),target=graph.nodes.find(n=>n.id===ref.id);
+assert.ok(record&&target&&!record.hold&&!target.hold);
+for(const key of ['number','author','title'])assert.equal(record[key],ref[key]);
+assert.deepEqual(record.targets,[ref.id]);
+assert.equal(target.name,ref.targetName);
+assert.ok(graph.links.some(e=>e.source===record.id&&e.target===target.id&&e.relation==='riferimento_documentario_candidato'));
+assert.ok(graph.links.some(e=>e.source===target.id&&e.target==='n00843'&&e.relation==='autorita_fonte_candidata'));
+console.log('PASS DOTINT008 static:',catalogue.size,'M044 records,',added.length,'new entries,',aliases.length,'legacy aliases, exact graph binding');
+const reg=buildArtistRegistry(read('convergenze/artist-registry.json'));
+const scope=read('convergenze/family-scope.json');
+const family=reg.families.get('quadri'),deriv=family.relations.filter(e=>e.kind==='derives');
+assert.equal(deriv.length,29);
+for(const r of scope.records)assert.ok(deriv.some(e=>e.id===r.id&&e.from===r.sourceId&&e.to===r.targetId));
+assert.equal(family.people.length,33);
+assert.equal(family.objects.length,30);
+assert.equal(family.relations.filter(e=>e.kind==='membership').length,3);
+assert.equal(reg.artists.size,49);
+assert.equal(reg.entities.size,91);
+assert.equal(reg.edges.size,93);
+console.log('PASS QUADRI baseline:',deriv.length,'preserved derivations, 33 identities, 30 works, three memberships');
+assert.equal(projectReceptionPair(reg,'n00298','artist:reception:bowie').count,3);
+assert.equal(projectReceptionPair(reg,'artist:reception:milva','artist:reception:simone').count,4);
+assert.equal(projectReceptionPair(reg,'artist:reception:morrison','n00298').count,4);
+assert.equal(projectReceptionPair(reg,'artist:reception:bowie','n00333').count,0);
+console.log('PASS GENREG static: reception semantics');
+
+const fresh=scope.records.filter(r=>r.id.startsWith('quadri-census004:'));
+assert.equal(fresh.length,6);
+const signature=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').sort().join(' ');
+const manifest=read('index-m044/manifest.json'),specialist=read('index-m059.json');
+for(const r of fresh){
+ const sig=signature(r.authorName);
+ const hits=[...graph.nodes,...manifest.groups,...specialist.authors].filter(n=>signature(n.name||n.label)===sig);
+ assert.equal(hits.length,0,'Identity requires reconciliation: '+r.authorName+' '+JSON.stringify(hits.map(n=>n.id||n.key)));
+ assert.ok(r.sources.length>=2,r.id);
+}
+assert.equal(fresh.filter(r=>r.predicate.includes('parziale')).length,2);
+assert.equal(fresh.find(r=>r.id==='quadri-census004:schyns').sourceId,'n00600');
+console.log('PASS QUADRI-CENSUS004: six documented versions, collision guard, two partial arrangements, Schyns from Ravel');
+
+const catalogues=new Map(),wants=new Set(['martucci','historical-n13120','castelnuovo','historical-n01348']);
+for(const name of fs.readdirSync(E+'/index-m044').filter(n=>/^part-.*\.txt$/.test(n)).sort()){
+ const part=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(E+'/index-m044/'+name,'utf8'),'base64')));
+ for(const key of wants)for(const row of part[key]?.catalogue||[]){
+  if(!catalogues.has(key))catalogues.set(key,new Map());
+  const m=catalogues.get(key);assert.ok(!m.has(row[0]),row[0]);m.set(row[0],row);
+ }
+}
+for(const [owner,slug,expected,oldCount] of [['historical-n13120','martucci',39,12],['historical-n01348','castelnuovo',7,48]]){
+ const current=walk(read('taxonomy-m046-'+owner+'.json').tree);
+ const all=current.filter(([n])=>n.kind!=='branch');
+ const fresh=all.filter(([n])=>n.key.startsWith(slug==='martucci'?'dotint009:':'dotint010:'));
+ assert.equal(new Set(current.map(([n])=>n.key)).size,current.length);
+ assert.equal(all.length,oldCount+expected);assert.equal(fresh.length,expected);
+ const cat=new Map([...(catalogues.get(owner)||[]),...(catalogues.get(slug)||[])]);
+ const used=new Set();
+ const op=s=>String(s||'').trim().toLowerCase().replace(/^op\.\s*/,'').replace(/\s+/g,'');
+ for(const [n,p] of fresh){
+   assert.ok(n.links?.length,n.key);
+   assert.equal(n.source_catalogue.rows.length,2,n.key);
+   const pair=n.source_catalogue.rows.map(id=>{assert.ok(!used.has(id),id);used.add(id);const r=cat.get(id);assert.ok(r,id);return r;});
+   for(const r of pair)assert.equal(op(r[2]),op(n.identifier),n.key+' catalogue opus '+r[0]);
+   assert.equal(new Set(pair.map(r=>r[8])).size,2,n.key+' two distinct catalogue views');
+   assert.equal(all.filter(([m])=>op(m.identifier)===op(n.identifier)).length,1,n.key+' opus collision in taxonomy');
+ }
+ console.log('PASS '+slug+' static',fresh.length,'new entries,',used.size,'catalogue witnesses, preserved',oldCount,'previous entries');
+}
