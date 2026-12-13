@@ -1,0 +1,412 @@
+name: Atlantis MEGAMACRO002 - catalogue and genealogy
+on:
+  push:
+    branches: [atlantis-ci-megamacro002]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-megamacro002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-megamacro002
+  cancel-in-progress: false
+jobs:
+  chained-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: DOTINT008 and Quadri - static data, identity and source checks
+        run: node musurgia-atlantis/experimental/tools/megamacro002-static.mjs
+      - name: Install Chromium once for all browser gates
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --with-deps chromium
+      - name: GENREG007 and Quadri - primary graph, memberships and regressions
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/quadri-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/test.cjs" <<'JS'
+          const {chromium,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const [label,opts] of [['desktop',{viewport:{width:1440,height:900}}],['touch',{...devices['Pixel 7']}]]) {
+                const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>typeof window.atlasM016Audit==='function',null,{timeout:60000});
+                await page.waitForFunction(()=>window.atlasReceptionAudit?.()?.artists.length===49,null,{timeout:60000});
+                const reception=await page.evaluate(()=>window.atlasReceptionAudit());
+                assert.equal(reception.entities,91);assert.equal(reception.edges,93);
+                const registry=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/convergenze/artist-registry.json','utf8'));
+                const alabama=registry.families.find(f=>f.id==='alabama-song');
+                const search=async q=>{
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(q);
+                };
+                for(const p of alabama.people.filter(p=>p.id.startsWith('artist:reception:'))){
+                  await search(p.name);
+                  const hit=page.locator('#m16Hits button[data-family-artist="'+p.id+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,p.id);
+                  const scene=await page.evaluate(()=>window.atlasM016Audit());
+                  const neighborIds=alabama.relations.filter(e=>e.from===p.id||e.to===p.id).map(e=>e.from===p.id?e.to:e.from);
+                  assert.ok(neighborIds.every(id=>scene.choices.some(n=>n.id===id)),p.name+' missing credits or memberships');
+                  console.log('PASS',label,'reception artist',p.name);
+                }
+                for(const [alias,id] of [['David Robert Jones','artist:reception:bowie'],['Maria Ilva Biolcati','artist:reception:milva'],['James Douglas Morrison','artist:reception:morrison']]){
+                  await search(alias);assert.equal(await page.locator('#m16Hits button[data-family-artist="'+id+'"]').count(),1);
+                }
+                for(const title of ['Alabama Song','Moon of Alabama','Whisky Bar']){
+                  await search(title);
+                  const hit=page.locator('#m16Hits button[data-family-work="'+alabama.root+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,alabama.root);
+                  const scene=await page.evaluate(()=>window.atlasM016Audit());
+                  assert.ok(scene.choices.some(n=>n.id==='witness:alabama:bowie-1980'));
+                  assert.ok(scene.choices.some(n=>n.id==='n00298'));
+                  console.log('PASS',label,title,'canonical song and witness access');
+                }
+                assert.equal(reception.memberships.length,7);
+                const elpId='family:person:elp';
+                const members=['keith-emerson','greg-lake','carl-palmer'].map(k=>'family:person:'+k);
+                for(const [query,id,neighbors] of [['ELP',elpId,members],['Keith Emerson',members[0],[elpId]],['Greg Lake',members[1],[elpId]],['Carl Palmer',members[2],[elpId]],['The Doors','artist:reception:doors',['artist:reception:morrison','artist:reception:manzarek','artist:reception:krieger','artist:reception:densmore']]]){
+                  await search(query);
+                  const hit=page.locator('#m16Hits button[data-family-artist="'+id+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,id);
+                  const scene=await page.evaluate(()=>({scene:window.atlasM016Audit(),arcs:window.atlasM033Audit()}));
+                  for(const other of neighbors){
+                    assert.ok(scene.scene.choices.some(n=>n.id===other),query+' missing membership '+other);
+                    const m=reception.memberships.find(e=>[e.source,e.target].includes(id)&&[e.source,e.target].includes(other));
+                    assert.ok(m,query+' missing typed membership');
+                    assert.ok(scene.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId===m.id)),query+' missing foreground membership arc '+m.id);
+                  }
+                  assert.equal(new Set(scene.scene.points.map(n=>n.id)).size,scene.scene.points.length);
+                  if(id===elpId)assert.equal(scene.scene.choices.filter(n=>n.id==='family:quadri:work:elp').length,1);
+                  console.log('PASS',label,'explicit group membership',query);
+                }
+                const f=await page.evaluate(()=>window.atlasQuadriMainAudit());
+                assert.ok(f,'family registry unavailable');
+                assert.equal(f.nodes,63);assert.equal(f.edges,62);assert.equal(f.works.length,30);
+                assert.equal(f.derivations.filter(r=>r[0]==='n00130').length,27);
+                assert.equal(f.derivations.filter(r=>r[0]==='n00600'&&r[1]==='family:quadri:work:lavender').length,1);
+                for(const query of ["Quadri di una esposizione","Quadri di un'esposizione","Pictures at an Exhibition"]){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  const hit=page.locator('#m16Hits button[data-family-work="n00130"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(()=>window.atlasM016Audit().trail[0]?.id==='n00130');
+                  const a=await page.evaluate(()=>({scene:window.atlasM016Audit(),arcs:window.atlasM033Audit(),end:window.atlasM040Audit()}));
+                  const ids=a.scene.points.map(p=>p.id);
+                  assert.equal(new Set(ids).size,ids.length,'duplicate foreground nodes');
+                  assert.equal(ids.length,63,'full family not visible');
+                  assert.equal(a.end.terminal,false);
+                  const edgeIds=a.arcs.upper.flatMap(e=>e.relations||[]).map(r=>r.edgeId).filter(id=>id?.startsWith('genealogia')||/^quadri-census00[24]:/.test(id||''));
+                  assert.equal(new Set(edgeIds).size,29,'missing genealogy arcs');
+                  assert.equal(edgeIds.length,29,'duplicate genealogy arcs');
+                  assert.ok(a.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId==='genealogia007:quadri:lavender'&&r.originalSource==='n00600'&&r.originalTarget==='family:quadri:work:lavender')));
+                  console.log('PASS',label,query,ids.length,'nodes',edgeIds.length,'genealogical arcs');
+                }
+                assert.equal(f.artists.length,33);
+                const scope=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/convergenze/family-scope.json','utf8'));
+                for(const record of scope.records){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(record.authorName);
+                  const hit=page.locator('#m16Hits button[data-family-artist="'+record.authorId+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,record.authorId);
+                  const a=await page.evaluate(()=>({scene:window.atlasM016Audit(),arcs:window.atlasM033Audit()}));
+                  assert.ok(a.scene.choices.some(n=>n.id===record.targetId),record.authorName+' own version');
+                  assert.ok(a.scene.points.some(n=>n.id===record.sourceId),record.authorName+' immediate antecedent');
+                  assert.ok(a.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId===record.id)),record.authorName+' derivation');
+                  assert.equal(new Set(a.scene.points.map(n=>n.id)).size,a.scene.points.length);
+                  console.log('PASS',label,'artist',record.authorName);
+                }
+                for(const credit of scope.additionalCredits){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(credit.authorName);
+                  const hit=page.locator('#m16Hits button[data-family-artist="'+credit.authorId+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,credit.authorId);
+                  const a=await page.evaluate(()=>window.atlasM016Audit());
+                  assert.ok(a.choices.some(n=>n.id===credit.targetId));
+                  assert.ok(a.points.some(n=>n.id==='n00130'));
+                  console.log('PASS',label,'ELP individual',credit.authorName);
+                }
+                for(const query of ['ELP','Emerson Lake and Palmer','Emerson, Lake & Palmer']){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  assert.equal(await page.locator('#m16Hits button[data-family-artist="family:person:elp"]').count(),1);
+                }
+                for(const [query,key,old] of [['Smetana','historical-n00186','smetana'],['Milhaud','historical-n00843','milhaud'],['Martucci','historical-n13120','martucci'],['Musorgskij','historical-n00333','musorgskij'],['Castelnuovo','historical-n01348','castelnuovo']]){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  const hit=page.locator('#m16Hits button[data-author-key="'+key+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});
+                  assert.equal(await hit.count(),1);assert.equal(await page.locator('#m16Hits button[data-author-key="'+old+'"]').count(),0);
+                  if(query==='Musorgskij'){
+                    if(opts.hasTouch)await hit.tap();else await hit.click();
+                    await page.waitForFunction(()=>window.atlasM016Audit().choices.some(n=>n.label==='Genealogia delle opere'));
+                  }
+                  console.log('PASS',label,'canonical author',query);
+                }
+                for(const name of ['Mozart','Bach','Beethoven']){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(name);
+                  const hit=page.locator('#m16Hits button[data-author-key="'+name.toLowerCase()+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(n=>window.atlasM016Audit().trail[0]?.label.toLowerCase().includes(n.toLowerCase()),name);
+                  assert.ok((await page.evaluate(()=>window.atlasM016Audit())).choices.length);
+                  console.log('PASS',label,name);
+                }
+                await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/convergenze/famiglia.html?work=n00130',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>typeof window.atlasFamilyAudit==='function',null,{timeout:60000});
+                const fam=await page.evaluate(()=>window.atlasFamilyAudit());
+                assert.equal(fam.workIds.length,30);assert.equal(fam.records.length,29);assert.equal(fam.nodes.length,63);
+                assert.equal(fam.workIds.filter(id=>id==='family:quadri:work:elp').length,1);
+                console.log('PASS',label,'shared family page');
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/quadri/test.cjs"
+      - name: GENREG006 - Convergenze, reception and Bach Vivaldi regressions
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/quadri-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/test.cjs" <<'JS'
+          const {chromium,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const [label,opts] of [['desktop',{viewport:{width:1440,height:900}}],['touch',{...devices['Pixel 7']}]]) {
+                const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/convergenze/';
+                await page.goto(url+'?a=n00182&b=n00397',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result?.genealogyCount===11,null,{timeout:60000});
+                const b=page.locator('#genealogyQuick');
+                assert.equal(await b.textContent(),'Genealogie musicali (11)');
+                assert.ok(await b.isVisible());assert.ok(await b.isEnabled());
+                await b.click();
+                const layers=()=>page.locator('[data-layer]:checked').evaluateAll(es=>es.map(e=>e.dataset.layer));
+                assert.deepEqual(await layers(),['genealogy']);
+                assert.equal(await b.getAttribute('aria-pressed'),'true');
+                const a=await page.evaluate(()=>window.atlasConvergenzeAudit());
+                assert.equal(a.result.genealogyCount,11);
+                const summary=a.result.direct.find(e=>e.id.startsWith('genealogy:summary:'));
+                assert.ok(summary);
+                for(const [rv,bwv,organico] of [['RV 208','BWV 594','organo solo'],['RV 522','BWV 593','organo solo'],['RV 565','BWV 596','organo solo'],['RV 580','BWV 1065','quattro clavicembali, archi e basso continuo']]){
+                  const line=summary.description.split('\n').find(l=>l.includes(rv)&&l.includes(bwv));
+                  assert.ok(line&&line.includes(organico),rv+' instrumentation missing');
+                }
+                const direct=page.locator('#direct button').filter({hasText:'Derivazioni musicali'});
+                await direct.click();
+                assert.match(await page.locator('#detail').textContent(),/Concerto in do maggiore per organo solo — BWV 594/);
+                await page.locator('#closeDetails').click();
+                console.log('PASS',label,'explicit instrumentation in genealogy detail');
+                assert.equal(a.result.allowed.filter(e=>e.kind==='genealogy'&&e.direction==='original_to_derived').length,11);
+                await b.click();assert.equal((await layers()).length,8);
+                await page.locator('#filterToggle').click();
+                assert.ok(await page.locator('#onlyGenealogy').isVisible());
+                await page.locator('#onlyGenealogy').click();assert.deepEqual(await layers(),['genealogy']);
+                console.log('PASS',label,'11 Bach Vivaldi genealogies, both filter shortcuts');
+                await page.goto(url+'?a=n00397&b=n00182&layers=genealogy',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result?.genealogyCount===11,null,{timeout:60000});
+                assert.deepEqual(await layers(),['genealogy']);
+                assert.equal(await b.getAttribute('aria-pressed'),'true');
+                console.log('PASS',label,'shared reverse query');
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>typeof window.atlasConvergenzeAudit==='function',null,{timeout:60000});
+                assert.equal(await page.locator('#run').count(),0);
+                const pick=async(k,query,id)=>{
+                  await page.locator('#query'+k).fill(query);
+                  const hit=page.locator('#options'+k+' button[data-id="'+id+'"]');
+                  await hit.waitFor({state:'visible'});
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                };
+                await pick('A','Bach','n00182');
+                assert.equal(await page.evaluate(()=>window.atlasConvergenzeAudit().result),null);
+                await page.locator('#queryB').fill('Vivaldi');
+                assert.equal(await page.evaluate(()=>window.atlasConvergenzeAudit().result),null);
+                await pick('B','Vivaldi','n00397');
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit().result?.genealogyCount===11);
+                await page.locator('#depth').selectOption('2');
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit().result?.genealogyCount===11);
+                await page.locator('#swap').click();
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit().selected.A==='n00397'&&window.atlasConvergenzeAudit().result?.genealogyCount===11);
+                await pick('A','Bach','n00182');
+                assert.equal(await page.evaluate(()=>window.atlasConvergenzeAudit().result),null);
+                assert.match(await page.locator('#summary').textContent(),/due nodi diversi/);
+                await pick('A','Vivaldi','n00397');
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit().result?.genealogyCount===11);
+                console.log('PASS',label,'automatic second selection, depth, swap, same-node guard, A replacement');
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().reception?.artists===49,null,{timeout:60000});
+                await pick('A','Weill','n00298');
+                await pick('B','David Robert Jones','artist:reception:bowie');
+                const root='m46:historical-n00298:w-846ae00dc3c264a09343';
+                await page.waitForFunction(root=>window.atlasConvergenzeAudit().result?.common.some(c=>c.id===root),root);
+                let r=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                assert.ok(r.allowed.some(e=>e.receptionKind==='witness_of'&&e.source==='witness:alabama:bowie-1980'&&e.target===root));
+                assert.ok(!r.allowed.some(e=>e.receptionKind==='derives'&&e.target==='version:alabama:weill-dance'));
+                assert.ok(!r.direct.some(e=>e.receptionKind));
+                await page.locator('#genealogyQuick').click();assert.deepEqual(await layers(),['genealogy']);
+                await page.locator('#swap').click();
+                await page.waitForFunction(root=>window.atlasConvergenzeAudit().selected.A==='artist:reception:bowie'&&window.atlasConvergenzeAudit().result?.common.some(c=>c.id===root),root);
+                console.log('PASS',label,'Weill Bowie actual testimony, alias, swap and filter');
+                await page.goto(url+'?a=artist:reception:milva&b=artist:reception:simone&layers=genealogy',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(root=>window.atlasConvergenzeAudit?.().result?.common.some(c=>c.id===root),root,{timeout:60000});
+                r=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                assert.equal(r.allowed.filter(e=>e.receptionKind==='witness_of').length,2);
+                assert.ok(!r.direct.some(e=>e.receptionKind));
+                console.log('PASS',label,'Milva Simone two distinct recorded testimonies and shared work');
+                await page.goto(url+'?a=artist:reception:morrison&b=n00298',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(root=>window.atlasConvergenzeAudit?.().result?.common.some(c=>c.id===root),root,{timeout:60000});
+                r=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                assert.ok(r.allowed.some(e=>e.receptionKind==='membership'&&e.source==='artist:reception:morrison'&&e.target==='artist:reception:doors'));
+                assert.ok(!r.direct.some(e=>e.receptionKind));
+                console.log('PASS',label,'Morrison Weill mediated by The Doors');
+                await page.goto(url+'?a=family:person:keith-emerson&b=family:person:elp',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result?.direct.some(e=>e.receptionKind==='membership'),null,{timeout:60000});
+                r=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                assert.equal(r.direct.filter(e=>e.receptionKind==='membership').length,1);
+                console.log('PASS',label,'ELP documented individual membership');
+                await page.goto(url+'?a=artist:reception:bowie&b=n00333',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().result!==null&&!!window.atlasConvergenzeAudit?.().result,null,{timeout:60000});
+                r=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                assert.ok(!r.receptionCount);
+                console.log('PASS',label,'no fabricated unrelated family connection');
+                for(const [a,b,edge,parent] of [['family:person:del-borgo','n00333','quadri-census004:del-borgo','n00130'],['family:person:schyns','n00366','quadri-census004:schyns','n00600']]){
+                  await page.goto(url+'?a='+encodeURIComponent(a)+'&b='+encodeURIComponent(b)+'&layers=genealogy',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(edge=>window.atlasConvergenzeAudit?.().result?.allowed.some(e=>e.id===edge),edge,{timeout:60000});
+                  const result=await page.evaluate(()=>window.atlasConvergenzeAudit().result);
+                  assert.equal(result.allowed.find(e=>e.id===edge).source,parent);
+                  assert.ok(result.common.some(c=>c.id===parent));
+                  console.log('PASS',label,'new Quadri comparison',edge);
+                }
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/quadri/test.cjs"
+      - name: DOTINT008 - 62 repertoire entries and six legacy routes
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/milhaud-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/milhaud.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const {chromium,devices}=require('playwright');
+          const owner='historical-n00843';
+          const tree=JSON.parse(fs.readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8')).tree;
+          const walk=(n,p=[])=>[[n,p],...(n.children||[]).flatMap(c=>walk(c,[...p,n.label]))];
+          const leaves=walk(tree).filter(([n])=>n.kind!=='branch');
+          const byKey=new Map(leaves.map(([n,p])=>[n.key,{n,p}]));
+          const id=n=>n.graph_ref?.id||'m46:'+owner+':'+n.key;
+          const added=leaves.filter(([n])=>n.key.startsWith('dotint008:milhaud:'));
+          const aliases=leaves.filter(([n])=>n.display_alias_of);
+          const base='http://127.0.0.1:8765/musurgia-atlantis/experimental/';
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                async function init(){
+                  await page.goto(base);
+                  await page.waitForFunction(()=>typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                  await click(page.locator('#m21Live'));
+                }
+                async function root(){
+                  const box=page.locator('#m16Query');
+                  if(!await box.isVisible())await click(page.locator('#m16Search'));
+                  await box.fill('Milhaud');
+                  const hit=page.locator('[data-author-key="'+owner+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});
+                  assert.equal(await hit.count(),1);
+                  await click(hit);
+                  await page.waitForFunction(k=>atlasM046Audit().loaded.includes(k),owner);
+                }
+                async function descend(labels){
+                  for(const label of labels){
+                    const n=(await draw()).choices.find(x=>x.label===label);
+                    assert.ok(n,label);
+                    if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                    const choice=page.locator('#branchPanel [data-atlas-center='+JSON.stringify(n.id)+']').filter({visible:true}).first();
+                    await click(choice);
+                    assert.equal((await draw()).trail.at(-1).id,n.id);
+                  }
+                }
+                await init();
+                const groups=new Map();
+                for(const [n,p] of added){const k=JSON.stringify(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(n);}
+                for(const [k,ds] of groups){
+                  await root();await descend(JSON.parse(k));
+                  const {choices,points}=await draw();
+                  for(const n of ds){
+                    assert.equal(choices.filter(x=>x.label===n.label&&x.id===id(n)).length,1,n.label);
+                    assert.equal(points.filter(x=>x.id===id(n)).length,1,id(n)+' drawing');
+                  }
+                }
+                for(const [n,p] of aliases){
+                  const keep=byKey.get(n.display_alias_of).n;
+                  await root();await descend(p);
+                  const oldId='m46:'+owner+':'+n.key,target=id(keep);
+                  const {choices,points}=await draw();
+                  assert.equal(choices.filter(x=>x.id===target&&x.label===keep.label).length,1,keep.label);
+                  assert.equal(points.filter(x=>x.id===target).length,1,keep.label);
+                  assert.ok(!choices.some(x=>x.id===oldId),oldId);
+                  const state=await page.evaluate(()=>atlasShareAudit());
+                  state.t.push(oldId);state.e=[];state.k=[];state.s=null;
+                  const token='j.'+Buffer.from(JSON.stringify(state),'utf8').toString('base64url');
+                  await page.goto(base+'#atlantis='+token);await page.reload();
+                  await page.waitForFunction(()=>document.querySelector('#m16Status')?.dataset.shareRestored==='true',undefined,{timeout:20000});
+                  assert.equal((await draw()).trail.at(-1).id,target,'legacy shared link '+oldId);
+                  await init();
+                }
+                assert.equal(added.length,62);assert.equal(aliases.length,6);
+                assert.deepEqual(errors,[]);
+                console.log('PASS DOTINT008',mobile?'touch':'desktop',added.length,'new routes, six legacy aliases');
+                await ctx.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/milhaud.cjs"
+      - name: All chained gates passed
+        run: |
+          echo "MEGAMACRO002 SUCCESS: static catalogue, primary graph, Convergenze and Milhaud" >> "$GITHUB_STEP_SUMMARY"
