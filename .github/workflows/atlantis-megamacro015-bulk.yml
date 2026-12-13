@@ -27,7 +27,13 @@ jobs:
       - name: Install Chromium once for all browser gates
         run: |
           npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
-          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+          # Hosted runner already includes browser libraries. If a library is missing, install dependencies from the Ubuntu repositories.
+          browser="$("$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --dry-run chromium | sed -n "s/^  Install location: *//p" | head -n 1)"
+          node -e "const {chromium}=require(process.env.RUNNER_TEMP+'/quadri/node_modules/playwright'); (async()=>{const b=await chromium.launch();await b.close()})().catch(e=>{console.error(e);process.exit(1)})" || {
+            sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -iname "*microsoft*" -exec sh -c 'mv "$1" "$1.disabled"' _ {} \;
+            "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install-deps chromium
+          }
       - name: GENREG007 and Quadri - primary graph, memberships and regressions
         shell: bash
         run: |
