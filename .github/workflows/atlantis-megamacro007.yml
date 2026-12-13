@@ -103,7 +103,7 @@ jobs:
                 const f=await page.evaluate(()=>window.atlasQuadriMainAudit());
                 assert.ok(f,'family registry unavailable');
                 assert.equal(f.nodes,77);assert.equal(f.edges,76);assert.equal(f.works.length,37);
-                assert.equal(f.derivations.filter(r=>r[0]==='n00130').length,30);
+                assert.equal(f.derivations.filter(r=>r[0]==='n00130').length,34);
                 assert.equal(f.derivations.filter(r=>r[0]==='n00600'&&r[1]==='family:quadri:work:lavender').length,1);
                 for(const query of ["Quadri di una esposizione","Quadri di un'esposizione","Pictures at an Exhibition"]){
                   if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
@@ -117,7 +117,7 @@ jobs:
                   assert.equal(new Set(ids).size,ids.length,'duplicate foreground nodes');
                   assert.equal(ids.length,77,'full family not visible');
                   assert.equal(a.end.terminal,false);
-                  const edgeIds=a.arcs.upper.flatMap(e=>e.relations||[]).map(r=>r.edgeId).filter(id=>id?.startsWith('genealogia')||/^quadri-census00[245]:/.test(id||''));
+                  const edgeIds=a.arcs.upper.flatMap(e=>e.relations||[]).map(r=>r.edgeId).filter(id=>id?.startsWith('genealogia')||/^quadri-census00[2456]:/.test(id||''));
                   assert.equal(new Set(edgeIds).size,36,'missing genealogy arcs');
                   assert.equal(edgeIds.length,36,'duplicate genealogy arcs');
                   assert.ok(a.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId==='genealogia007:quadri:lavender'&&r.originalSource==='n00600'&&r.originalTarget==='family:quadri:work:lavender')));
