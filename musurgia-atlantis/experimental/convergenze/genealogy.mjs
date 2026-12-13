@@ -25,6 +25,15 @@ export function projectGenealogy(graph, authorKeys, a, b, records){
   const e1=add({...props,id:"genealogy:author:"+u,source:original,target:u,label:"Compositore dell'originale"});
   const e2=add({...props,id:"genealogy:author:"+v,source:derived,target:v,label:"Autore della derivazione"});
   const e3=add({...props,id:r.id,source:u,target:v,label:r.predicate,description:r.description||"",reverseLabel:"Deriva da",direction:"original_to_derived"});
+  if(r.preserveEdge){
+   const historical=graph.edges.filter(e=>(e.originalId===r.preserveEdge||e.id==="graph:"+r.preserveEdge)&&((e.source===u&&e.target===v)||(e.source===v&&e.target===u)));
+   if(historical.length>1)throw Error("Attestazione storica ambigua: "+r.preserveEdge);
+   if(historical.length){
+    e3.reconciledEdgeIds=historical.map(e=>e.id);
+    e3.historicalAttestations=historical;
+    e3.sources=[...new Set([...(e3.sources||[]),...historical.flatMap(e=>e.sources||[])])];
+   }
+  }
   const pa={nodes:[original,u],steps:[step(e1,original,u)]},pb={nodes:[derived,v,u],steps:[step(e2,derived,v),step(e3,v,u)]};
   const route={id:u,kind:"genealogy",distanceA:forward?1:2,distanceB:forward?2:1,pathA:forward?pa:pb,pathB:forward?pb:pa};
   const prior=commonMap.get(u);if(prior)prior.routes.push(route);else commonMap.set(u,{...route,routes:[route]});
@@ -41,5 +50,12 @@ export function attachGenealogy(result,p){
  const map=new Map(result.common.map(c=>[c.id,c]));
  for(const c of p.common){const old=map.get(c.id);if(old)map.set(c.id,{...old,routes:[...old.routes,...c.routes]});else map.set(c.id,c);}
  const unique=arr=>[...new Map(arr.map(e=>[e.id,e])).values()];
- return {...result,common:[...map.values()],direct:unique([...result.direct,...p.direct]),allowed:unique([...(result.allowed||[]),...p.edges]),genealogyCount:p.count};
+ const reconciled=new Map(p.edges.flatMap(e=>(e.reconciledEdgeIds||[]).map(id=>[id,e])));
+ const replacePath=path=>path?{...path,steps:path.steps.map(s=>{
+  const e=reconciled.get(s.edge.id);return e?{...s,edge:e,againstOriginal:e.source!==s.from}:s;
+ })}:path;
+ const replaceRoute=r=>({...r,pathA:replacePath(r.pathA),pathB:replacePath(r.pathB)});
+ const common=[...map.values()].map(c=>({...replaceRoute(c),routes:c.routes.map(replaceRoute)}));
+ const replaceEdge=e=>reconciled.get(e.id)||e;
+ return {...result,common,direct:unique([...result.direct.map(replaceEdge),...p.direct]),allowed:unique([...(result.allowed||[]).map(replaceEdge),...p.edges]),genealogyCount:p.count};
 }
