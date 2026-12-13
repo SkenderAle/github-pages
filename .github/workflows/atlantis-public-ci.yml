@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-author-search]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -199,6 +199,27 @@ jobs:
                       if(!legacy) assert.ok(!restored.e.includes(mode==='solo'?old:solo),'branches must expand independently');
                       console.log('PASS',label,mode,legacy?'legacy shared URL':'new shared URL');
                     }
+                  }
+                  // Replaced source groups must not appear as a second author.
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=author-search',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                  await page.locator('#m16Search').press('Enter');
+                  for(const [query,key,old] of [
+                    ['Smetana','historical-n00186','smetana'],
+                    ['Bedrich Smetana','historical-n00186','smetana'],
+                    ['Milhaud','historical-n00843','milhaud'],
+                    ['Martucci','historical-n13120','martucci'],
+                    ['Musorgskij','historical-n00333','musorgskij']
+                  ]) {
+                    await page.locator('#m16Query').fill(query);
+                    await page.locator('#m16Hits button[data-author-key="'+key+'"]').waitFor({state:'visible',timeout:30000});
+                    assert.equal(await page.locator('#m16Hits button[data-author-key="'+old+'"]').count(),0,label+' stale '+old);
+                    assert.equal(await page.locator('#m16Hits button[data-author-key="'+key+'"]').count(),1,label+' duplicate '+key);
+                    if(query==='Smetana'||query==='Bedrich Smetana') {
+                      const names=await page.locator('#m16Hits button').allTextContents();
+                      assert.equal(names.filter(n=>/smetana/i.test(n)).length,1,label+' Smetana search results: '+names.join('; '));
+                    }
+                    console.log('PASS',label,'canonical author search',query);
                   }
                   // Smetana: only public taxonomy fields, no private dossier or credentials.
                   const smOwner='historical-n00186';
