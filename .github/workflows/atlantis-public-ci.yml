@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, atlantis-ci-beethoven-fix]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -150,8 +150,12 @@ jobs:
                   await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/', {waitUntil:'domcontentloaded'});
                   await page.waitForFunction(() => typeof window.atlasM016Audit === 'function', null, {timeout:60000});
                   await page.locator('#m16Cloud').waitFor({state:'visible', timeout:60000});
-                  for (const name of ['Mozart','Bach']) {
-                    if (!(await page.locator('#m16Query').isVisible())) await page.locator('#m16Search').click();
+                  for (const name of ['Mozart','Bach','Beethoven']) {
+                    if (!(await page.locator('#m16Query').isVisible())) {
+                      // Keyboard activation avoids the adjacent hover-operated filter rail.
+                      await page.locator('#m16Search').press('Enter');
+                    }
+                    await page.locator('#m16Drawer:not([hidden])').waitFor({state:'visible', timeout:10000});
                     await page.locator('#m16Filter').selectOption('people');
                     await page.locator('#m16Query').fill(name);
                     const hit = page.locator('#m16Hits button').filter({hasText:new RegExp(name,'i')}).first();
