@@ -2753,8 +2753,10 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       const current=m16Trail.at(-1),special=current?.trattBranch||current?.trattCategory||current?.kind==='filter'&&current.group==='relations';
       const pelChoices=current?.graphId&&pellegrina?.parts.some(p=>p.id===current.graphId)?m16Next().filter(n=>n.pellegrina004||n.pelWitness):[];
       const branches=special?[]:[...new Map([...m16Next(),...atlasVisibleNodes([...m16Next(),...atlasAncestorSeeds()]),...m16Trail.slice(0,-1)].filter(atlasExpandable).map(n=>[n.id,n])).values()];
-      bar.style.display=branches.length||pelChoices.length?'flex':'none';bar.replaceChildren();
+      const relatedLeaves=special?[]:m16Next().filter(n=>n.m46Record&&m40End(n)&&m46Related(n.integratedGroupKey,n.m46Record.key).length);
+      bar.style.display=branches.length||pelChoices.length||relatedLeaves.length?'flex':'none';bar.replaceChildren();
       if(pelChoices.length){for(const n of pelChoices){const b=document.createElement('button');b.textContent=n.label;b.dataset.pellegrinaLeaf=n.id;b.style.cssText='min-height:40px;touch-action:manipulation';b.onclick=()=>atlasCenter(n);bar.append(b);}return;}
+      for(const n of relatedLeaves){const b=document.createElement('button');b.textContent='◎ '+n.label;b.dataset.atlasCenter=n.id;b.title='Centra '+n.label+' — opere collegate';b.style.cssText='min-height:40px;touch-action:manipulation';b.onclick=()=>atlasCenter(n);bar.append(b);}
       if(!branches.length)return;
       const structuralBranches=branches.filter(n=>!n.geoOpen),all=structuralBranches.every(n=>m16Expanded.has(n.id));
       if(structuralBranches.length){const bulk=document.createElement('button');bulk.textContent=all?'Chiudi tutte':'Apri tutte';bulk.dataset.atlasBulk='true';bulk.onclick=()=>{m32Remember(all?'Chiudi tutti i rami':'Apri tutti i rami');for(const n of structuralBranches){if(all)m16Expanded.delete(n.id);else m16Expanded.add(n.id);}if(all)for(const n of branches.filter(n=>n.geoOpen))m16Expanded.delete(n.id);m16Draw();};bar.append(bulk);}
