@@ -599,9 +599,14 @@
     }
     const m46Trees=new Map(),m46Pending=new Map(),m47Authors=new Set(["albeniz", "albinoni", "alfano", "auber", "bach", "bachc", "bachfriedrich", "barber", "bartok", "beach", "beethoven", "bellini", "berg", "berlioz", "bizet", "bloch", "boccherini", "bononcini", "borodin", "bossi", "bottesini", "brahms", "britten", "bruch", "bruckner", "busoni", "buxtehude", "cajkovskij", "caldara", "carulli", "casella", "catalani", "chaminade", "charpentier", "chausson", "cherubini", "chopin", "cimarosa", "clara", "copland", "corelli", "dallapiccola", "debussy", "defalla", "donizetti", "dvorak", "elgar", "enescu", "franck", "frescobaldi", "geminiani", "glazunov", "glinka", "gluck", "gounod", "grieg", "guglielmi", "handel", "hasse", "haydn", "haydnm", "hensel", "hindemith", "holst", "honegger", "hummel", "indy", "janacek", "kodaly", "lalo", "leo", "liszt", "lully", "mahler", "malipiero", "marcello", "marenzio", "martinu", "massenet", "mayr", "mendelssohn", "mercadante", "messiaen", "meyerbeer", "molter", "monteverdi", "mozart", "nielsen", "pachelbel", "paganini", "paisiello", "palestrina", "pergolesi", "pilati", "pizzetti", "ponchielli", "poulenc", "prokofiev", "puccini", "purcell", "rachmaninov", "rameau", "ravel", "recli", "reger", "respighi", "rieti", "rimskij", "rossini", "saintsaens", "salieri", "sarasate", "satie", "scarlatti", "scarlattialessandro", "schoenberg", "schubert", "schumann", "sgambati", "shostakovich", "sibelius", "sinigaglia", "skrjabin", "smareglia", "spohr", "stradella", "strauss", "stravinskij", "szymanowski", "tartini", "telemann", "torelli", "tosatti", "trocchia", "verdi", "vinci", "vivaldi", "wagner", "weber", "webern", "zemlinsky"]);
     const m59Index=await fetch(new URL('index-m059.json',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
-    const m59New=new Set();
-    for(const a of m59Index.authors){if(!N.has(a.id)||!personNode(a.id)||N.get(a.id).name!==a.label)throw Error('Identità M059 non conforme');if(m44GraphGroup.has(a.id)&&m47Authors.has(m44GraphGroup.get(a.id)))throw Error("Specialist identity conflict "+a.id);const prior=m44GraphGroup.get(a.id);if(prior)m44GroupGraph.delete(prior);m44Groups.set(a.key,{key:a.key,label:a.label,parts:[],catalogue_count:0,authority_count:0});m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);m47Authors.add(a.key);m59New.add(a.key);}
+    const m59New=new Set(),m59Superseded=new Map();
+    for(const a of m59Index.authors){if(!N.has(a.id)||!personNode(a.id)||N.get(a.id).name!==a.label)throw Error('Identità M059 non conforme');if(m44GraphGroup.has(a.id)&&m47Authors.has(m44GraphGroup.get(a.id)))throw Error("Specialist identity conflict "+a.id);const prior=m44GraphGroup.get(a.id);if(prior){m59Superseded.set(prior,a.key);m44GroupGraph.delete(prior);}m44Groups.set(a.key,{key:a.key,label:a.label,parts:[],catalogue_count:0,authority_count:0});m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);m47Authors.add(a.key);m59New.add(a.key);}
     for(const a of m59Index.bindings){if(N.has(a.id)&&m44Groups.has(a.key)&&!m44GraphGroup.has(a.id)&&!m44GroupGraph.has(a.key)){m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);}}
+    // Explicit, documented catalogue aliases whose source label is only a surname.
+    // Never derive identity from surnames alone (e.g. Wagner, Marcello).
+    for(const [old,key,id] of [['milhaud','historical-n00843','n00843'],['martucci','historical-n13120','n13120'],['musorgskij','historical-n00333','n00333'],['castelnuovo','historical-n01348','n01348']]){
+      if(m44Groups.has(old)&&!m47Authors.has(old)&&m59New.has(key)&&m44GraphGroup.get(id)===key&&m44GroupGraph.get(key)===id&&!m44GroupGraph.has(old))m59Superseded.set(old,key);
+    }
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
@@ -1090,6 +1095,7 @@
 
     function m45AuthorChoices(node,forms){
       const dossier=m141Branch(node.graphId);const result=[...(forms&&!dossier?[forms]:[]),...(dossier?[dossier]:[]),m16Node('filter:'+node.id+':relations','Relazioni','filter',{group:'relations',parent:node})];
+      const genealogy=qFamilyAuthorBranch(node.graphId);if(genealogy)result.push(genealogy);
       const geography=geoBranch(node.graphId);if(geography)result.push(geography);
        if(trattData.documents.some(d=>d.author.id===node.graphId))result.push(trattBranch(node.graphId));
       if(trattRelations.some(r=>r.b===node.graphId))result.push(trattRelBranch(node.graphId));
@@ -1115,8 +1121,8 @@
       const martucciKey='historical-n13120';
       const martucciRoute=m59New.has(martucciKey)&&m44GroupGraph.get(martucciKey)==='n13120'&&N.get('n13120')?.name==='MARTUCCI, Giuseppe';
       const matches=[...m44Groups.values()].filter(g=>{
-        if(musorgRoute&&g.key==='musorgskij'||martucciRoute&&g.key==='martucci')return false;
-        return norm(g.label).includes(q)||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
+        if(m59Superseded.has(g.key)||musorgRoute&&g.key==='musorgskij'||martucciRoute&&g.key==='martucci')return false;
+        return norm(g.label).includes(q)||[...m59Superseded].some(([old,key])=>key===g.key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
       }).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
       for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?m144Name(id,N.get(id).name):g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
       return suppressed;
@@ -1139,7 +1145,7 @@
     }
 
     function m16Allowed(e){return e.active!==false&&!editorial(N.get(e.source))&&!editorial(N.get(e.target))&&!documentary(N.get(e.source))&&!documentary(N.get(e.target))}
-    function m16Root(id){if(qFamily?.works.has(id)){qFamilyStart(id);return;}if(ctxAliases.has(id)){const k=id==='n00942'?'arsfr':id==='n00943'?'arsit':ctxAliases.get(id);ctxRoot(k);return;}if(camLegacy.has(id)){camRoot(id==='n00421'?'bardi':id==='n00422'?'corsi':'root');return;}
+    function m16Root(id){if(qFamily?.works.has(id)||qFamily?.artists.has(id)&&!N.has(id)){qFamilyStart(id);return;}if(ctxAliases.has(id)){const k=id==='n00942'?'arsfr':id==='n00943'?'arsit':ctxAliases.get(id);ctxRoot(k);return;}if(camLegacy.has(id)){camRoot(id==='n00421'?'bardi':id==='n00422'?'corsi':'root');return;}
       const n=N.get(id);if(!n)return;if(rep057ById.has(id)){m44Start('beethoven','n00187',id);return;}const group=m44GraphGroup.get(id);if(group){m44Start(group,id);return;}
       m32Remember('Ricerca');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
       const row=R.get(id),alias=dup008ByGraph.get(id);const root=m16Node(id,alias?dup008Label(alias):row?[row.number,row.title].filter(Boolean).join(' — '):n.name,'root',{graphId:id,sourceRecord:row?.id});m16Trail=[root];m25Inspect=id;m25RelatedCache=null;
@@ -1505,9 +1511,10 @@
 
     // QUADRI-MAIN001: use the already published genealogy registry, not a second catalogue.
     try{
-      const [{projectWorkFamily},{genealogyRecords},scope,bindings]=await Promise.all([
+      const [{projectWorkFamily},{genealogyRecords},{buildQuadriIndex},scope,bindings]=await Promise.all([
         import(new URL('convergenze/family.mjs?v=GENEALOGIA008',location.href)),
         import(new URL('convergenze/genealogy-data.mjs?v=GENEALOGIA008',location.href)),
+        import(new URL('convergenze/quadri-search.mjs?v=GENEALOGIA009',location.href)),
         fetch(new URL('convergenze/family-scope.json?v=GENEALOGIA007',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
         fetch(new URL('convergenze/convergence014-bindings.json?v=GENEALOGIA006',location.href)).then(r=>{if(!r.ok)throw Error('Indice autori');return r.json()})
       ]);
@@ -1515,7 +1522,8 @@
       const records=genealogyRecords.filter(r=>r.source.graphId===scope.root);
       const p=projectWorkFamily(D,new Map(Object.entries(bindings)),records,scope.records,scope.root);
       if(!p||p.roots.length!==1||p.roots[0]!==scope.root||p.records.length!==17||p.workIds.length!==18||p.nodes.length!==36)throw Error('Famiglia incompleta');
-      qFamily={...p,byId:new Map(p.nodes.map(n=>[n.id,n])),works:new Set(p.workIds),edges:p.projection.edges.flatMap(e=>e.evidence)};
+      const index=buildQuadriIndex(D,new Map(Object.entries(bindings)),genealogyRecords,scope);
+      qFamily={...p,byId:new Map(p.nodes.map(n=>[n.id,n])),works:new Set(p.workIds),edges:p.projection.edges.flatMap(e=>e.evidence),artists:new Set(index.credits.keys()),aliases:index.searchAliases};
     }catch(e){console.warn('QUADRI-MAIN001',e);}
     function qFamilyId(n){
       if(!n||!qFamily)return null;
@@ -1530,24 +1538,42 @@
     function qFamilyNode(id,edge=null,root=false){
       const n=qFamily.byId.get(id),work=qFamily.works.has(id);
       const label=N.get(id)?.name||n.name;
-      return m16Node(id,label,root?'root':work?'catalogue_entry':'people',{
-        qFamilyId:id,qFamilyEdge:edge,qFamilyCredit:!work,graphId:N.has(id)?id:undefined,
+      return m16Node(id,label,root&&work?'root':work?'catalogue_entry':'people',{
+        qFamilyId:id,qFamilyEdge:edge,qFamilyCredit:!work,qFamilyArtistRoot:root&&!work,graphId:N.has(id)?id:undefined,
         relation:edge?.label||'',evidence:edge?[{edge:edge.id,description:[edge.label,edge.description].filter(Boolean).join(' — '),sources:edge.sources||[],originalSource:edge.source,originalTarget:edge.target,originalPredicate:edge.label,originalDirection:edge.direction}]:undefined
       });
     }
     function qFamilyChildren(n){
+      if(n?.qFamilyArtistRoot)return qFamilyArtistWorks(n.qFamilyId);
       const id=qFamilyId(n);if(!id)return null;
-      const credit=qFamily.edges.filter(e=>e.kind==='relations'&&e.target===id).map(e=>qFamilyNode(e.source,e));
-      const derived=qFamily.records.filter(r=>r.source===id).map(r=>qFamilyNode(r.target,r.edge));
-      return [...credit,...derived];
+      const owner=m16Trail[0]?.qFamilyArtistRoot?m16Trail[0].qFamilyId:m16Trail[0]?.graphId;
+      const credit=qFamily.edges.filter(e=>e.kind==='relations'&&e.target===id&&e.source!==owner).map(e=>qFamilyNode(e.source,e));
+      const derived=n.qFamilyUp?[]:qFamily.records.filter(r=>r.source===id).map(r=>qFamilyNode(r.target,r.edge));
+      const upstream=(n.qFamilyUp||n.qFamilyEdge?.kind==='relations')?qFamily.records.filter(r=>r.target===id).map(r=>({...qFamilyNode(r.source,r.edge),qFamilyUp:true})): [];
+      return [...credit,...derived,...upstream];
+    }
+    function qFamilyArtistWorks(id){return qFamily?.artists.has(id)?qFamily.edges.filter(e=>e.kind==='relations'&&e.source===id).map(e=>qFamilyNode(e.target,e)):[];}
+    function qFamilyAuthorBranch(id){const items=qFamilyArtistWorks(id);return items.length?m16Node('family:artist:works:'+id,'Genealogia delle opere','taxonomy',{items}):null;}
+    function qFamilyPersonSearch(q,f,out){
+      if(!qFamily||!['all','people'].includes(f))return;
+      const clean=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim(),needle=clean(q);
+      if(!needle)return;
+      for(const id of qFamily.artists){
+        if(N.has(id))continue;
+        const n=qFamily.byId.get(id),aliases=qFamily.aliases.get(id)||'';
+        if(!clean(n.name+' '+aliases).includes(needle))continue;
+        const b=el('button',n.name+' · '+(n.category==='gruppo musicale'?'Gruppo musicale':'Musicista'));
+        b.dataset.familyArtist=id;b.onclick=()=>qFamilyStart(id);out.append(b);
+      }
     }
     function qFamilyStart(id){
       m32Remember('Ricerca opera e genealogia');m38Pins.clear();m16Maps.clear();m16Expanded.clear();m16Spread=false;m16Selected=null;
       m16Trail=[qFamilyNode(id,null,true)];m25Inspect=N.has(id)?id:null;m25RelatedCache=null;
       if(id==='n00130')for(const w of qFamily.workIds)if(w!==id)m16Expanded.add(w);
+      if(qFamily.artists.has(id))for(const n of qFamilyArtistWorks(id))m16Expanded.add(n.id);
       $('m16Drawer').hidden=true;m16Draw();
     }
-    window.atlasQuadriMainAudit=()=>qFamily?{works:qFamily.workIds,derivations:qFamily.records.map(r=>[r.source,r.target]),nodes:qFamily.nodes.length,edges:qFamily.edges.length,root:qFamilyId(m16Trail.at(-1))}:null;
+    window.atlasQuadriMainAudit=()=>qFamily?{works:qFamily.workIds,derivations:qFamily.records.map(r=>[r.source,r.target]),nodes:qFamily.nodes.length,edges:qFamily.edges.length,artists:[...qFamily.artists],root:qFamilyId(m16Trail.at(-1))||m16Trail.at(-1)?.qFamilyId}:null;
 
     // M040: ordinary works are terminal; documented families are explicit exceptions.
     function m40Work(n){return !!n&&(!!qFamilyId(n)||n.kind==='catalogue_entry'||!!n.sourceRecord||!!n.graphId&&(workNode(n.graphId)||R.has(n.graphId)));}
@@ -2622,6 +2648,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     }
     function atlasCenter(n){
       clearTimeout(m16ClickTimer);
+      if(n.qFamilyCredit&&qFamily?.artists.has(n.qFamilyId)){m16Root(n.qFamilyId);return;}
       if(n.geoOpen){geoOpen(n.geoOpen);return;}
       if(n.geoScopedAuthor||n.ghNav){m32Remember('Centra '+n.label);geoScopedCenter(n);return;}
       if(n.graphId&&(n.collectiveMember||n.epoAuthor)){m16Root(n.graphId);return;}
@@ -2948,7 +2975,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     m17Canvas.addEventListener('pointercancel',()=>{m38ForegroundDrag=null;m25Drag=null;m17Drag=null});
     m17Canvas.addEventListener('wheel',e=>{e.preventDefault();const b=m17Canvas.getBoundingClientRect();m31ZoomBy(Math.exp(-e.deltaY*.001),e.clientX-b.left,e.clientY-b.top)},{passive:false});
     $('m31Plus').onclick=()=>m31ZoomBy(1.25);$('m31Minus').onclick=()=>m31ZoomBy(.8);$('m31Left').onclick=()=>m31Pan(m17Canvas.clientWidth*.18,0);$('m31Right').onclick=()=>m31Pan(-m17Canvas.clientWidth*.18,0);$('m31Up').onclick=()=>m31Pan(0,m17Canvas.clientHeight*.18);$('m31Down').onclick=()=>m31Pan(0,-m17Canvas.clientHeight*.18);$('m31Home').onclick=m31Reset;$('m31Mode').onclick=()=>{m32Remember('Modalità visuale');m31Rotate=!m31Rotate;$('m31Mode').textContent=m31Rotate?'Ruota':'Sposta';$('m31Mode').setAttribute('aria-pressed',String(m31Rotate));m16Draw()};
-    function m16Search(){const q0=norm($('m16Query').value.trim()),q=qFamily&&['quadri di una esposizione','quadri di un esposizione','pictures at an exhibition'].includes(q0)?"quadri di un'esposizione":q0,f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();$('geoMode').hidden=f!=='geography';if(q||f==='geography')geoSearch(q,f,out);if(!q||f==='geography')return;if(['all','contexts','periods'].includes(f)&&norm('Storia').includes(q)){const b=el('button','Storia · tutte le epoche e i contesti');b.dataset.historyRoot='true';b.onclick=()=>ghHistoryRoot();out.append(b);}if(['all','contexts','periods'].includes(f)){for(const n of epoNodes.values()){if(!norm(n.label).includes(q)||!sfByPerson.size||![...sfByPerson.values()].some(keys=>keys.has(n.key)))continue;const b=el('button',n.label+' · Storia → aree geografiche');b.dataset.historyEpoch=n.key;b.onclick=()=>ghHistoryRoot(n.key);out.append(b);}}if(['all','contexts','periods'].includes(f)){for(const k of Object.keys(ctxDefs)){const d=ctxDefs[k];if(norm(d.label).includes(q)||(d.aliases||[]).some(id=>norm(N.get(id)?.name||'').includes(q))){const b=el('button',d.label+' · Contesto storico');b.onclick=()=>ctxRoot(k);out.append(b);}}}if(['all','contexts'].includes(f)){for(const k of ['root','bardi','corsi','melodrama']){const n=camNode(k);if(norm(n.label).includes(q)||(k==='root'&&/camerata|ambiente di corsi|primi melodrammi/.test(q))){const b=el('button',n.label+' · Contesto storico');b.onclick=()=>camRoot(k);out.append(b);}}}if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(ctxAliases.has(n.graph_id))continue;if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);if(qFamily&&['all','works'].includes(f)&&q==="quadri di un'esposizione"){const b=el('button',"Quadri di un'esposizione · Musorgskij (1874) · Opera e genealogia");b.dataset.familyWork='n00130';b.onclick=()=>qFamilyStart('n00130');out.append(b);m44Suppressed.add('n00130');}pellegrina004Search(q,f,out,m44Suppressed);if(pellegrina&&q==='intermedi'&&(f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q)))m44Suppressed.add(pellegrina.genre);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!rep054ParallelSearchIds.has(n.id)&&!camLegacy.has(n.id)&&!ctxAliases.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||rep054SearchByWork.get(n.id)?.some(alias=>alias.includes(q))||rep057ById.has(n.id)&&[rep057ById.get(n.id).label,rep057ById.get(n.id).op].some(alias=>norm(alias).includes(q))||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(ctxInstIds.has(n.id)?'Istituzione / contesto istituzionale':groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
+    function m16Search(){const q0=norm($('m16Query').value.trim()),q=qFamily&&['quadri di una esposizione','quadri di un esposizione','pictures at an exhibition'].includes(q0)?"quadri di un'esposizione":q0,f=$('m16Filter').value;const out=$('m16Hits');out.replaceChildren();$('geoMode').hidden=f!=='geography';if(q||f==='geography')geoSearch(q,f,out);if(!q||f==='geography')return;if(['all','contexts','periods'].includes(f)&&norm('Storia').includes(q)){const b=el('button','Storia · tutte le epoche e i contesti');b.dataset.historyRoot='true';b.onclick=()=>ghHistoryRoot();out.append(b);}if(['all','contexts','periods'].includes(f)){for(const n of epoNodes.values()){if(!norm(n.label).includes(q)||!sfByPerson.size||![...sfByPerson.values()].some(keys=>keys.has(n.key)))continue;const b=el('button',n.label+' · Storia → aree geografiche');b.dataset.historyEpoch=n.key;b.onclick=()=>ghHistoryRoot(n.key);out.append(b);}}if(['all','contexts','periods'].includes(f)){for(const k of Object.keys(ctxDefs)){const d=ctxDefs[k];if(norm(d.label).includes(q)||(d.aliases||[]).some(id=>norm(N.get(id)?.name||'').includes(q))){const b=el('button',d.label+' · Contesto storico');b.onclick=()=>ctxRoot(k);out.append(b);}}}if(['all','contexts'].includes(f)){for(const k of ['root','bardi','corsi','melodrama']){const n=camNode(k);if(norm(n.label).includes(q)||(k==='root'&&/camerata|ambiente di corsi|primi melodrammi/.test(q))){const b=el('button',n.label+' · Contesto storico');b.onclick=()=>camRoot(k);out.append(b);}}}if(['all','contexts','works'].includes(f)){if(norm('Trattatistica e scritti').includes(q)){const b=el('button','Trattatistica e scritti · Documenti');b.onclick=()=>trattRoot(trattBranch());out.append(b);}for(const d of trattData.documents.filter(d=>norm(d.original[4]+' '+d.original[0]).includes(q)).slice(0,40)){const b=el('button',d.original[4]+' · '+d.original[0]+' · Documento');b.onclick=()=>trattInfo(d.id);out.append(b);}}if(['all','people'].includes(f))for(const p of trattData.people.filter(p=>norm(p.name).includes(q))){const b=el('button',p.name+' · Teorico (provvisorio)');b.onclick=()=>trattRoot(trattPerson(p));out.append(b);}const epoHits=new Set();if(['all','periods','contexts'].includes(f))for(const n of epoNodes.values()){if(ctxAliases.has(n.graph_id))continue;if(!norm(n.label).includes(q))continue;if(f==='contexts'&&n.kind==='epoch')continue;const b=el('button',n.label+' · Contesto storico (in revisione)');b.onclick=()=>epoRoot(n.key);out.append(b);if(n.graph_id)epoHits.add(n.graph_id);}const m44Suppressed=m44Search(q,f,out);qFamilyPersonSearch(q,f,out);if(qFamily&&['all','works'].includes(f)&&q==="quadri di un'esposizione"){const b=el('button',"Quadri di un'esposizione · Musorgskij (1874) · Opera e genealogia");b.dataset.familyWork='n00130';b.onclick=()=>qFamilyStart('n00130');out.append(b);m44Suppressed.add('n00130');}pellegrina004Search(q,f,out,m44Suppressed);if(pellegrina&&q==='intermedi'&&(f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q)))m44Suppressed.add(pellegrina.genre);for(const id of epoHits)m44Suppressed.add(id);if((f==='all'||f==='forms')&&m27GenreNames.has(m27Key(q))){const ids=m27ByName.get(m27Key(q))||[];const id=ids.find(i=>m27IsGenre(i)&&!identityView.aliases.has(i));if(id){const b=el('button',N.get(id).name+' · Genere / tassonomia');b.onclick=()=>m16Root(id);out.append(b);}}for(const n of D.nodes.filter(n=>!m44Suppressed.has(n.id)&&!rep054ParallelSearchIds.has(n.id)&&!camLegacy.has(n.id)&&!ctxAliases.has(n.id)&&!n.hold&&!editorial(n)&&!documentary(n)&&!R.has(n.id)&&(norm(n.name).includes(q)||rep054SearchByWork.get(n.id)?.some(alias=>alias.includes(q))||rep057ById.has(n.id)&&[rep057ById.get(n.id).label,rep057ById.get(n.id).op].some(alias=>norm(alias).includes(q))||R.has(n.id)&&norm([R.get(n.id).number,R.get(n.id).title].join(' ')).includes(q))&&(f==='all'||browseGroup(n.id)===f||f==='works'&&R.has(n.id))).sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q)||a.name.localeCompare(b.name)).slice(0,40)){const row=R.get(n.id);const b=el('button',row?[row.number,row.title,row.author].filter(Boolean).join(' · '):n.name+' · '+(ctxInstIds.has(n.id)?'Istituzione / contesto istituzionale':groups[browseGroup(n.id)]||n.category));b.onclick=()=>m16Root(n.id);out.append(b)}}
     $('m16Search').onclick=()=>{sfPanel(false);$('m16Drawer').hidden=!$('m16Drawer').hidden;if(!$('m16Drawer').hidden)$('m16Query').focus()};
     $('m16Query').oninput=m16Search;$('m16Filter').onchange=m16Search;$('geoMode').onchange=()=>{m16Search();m16Draw();};$('m16Within').oninput=()=>{const v=m32Snapshot('Filtro locale');v.within=m32WithinPrevious;m32History.push(v);if(m32History.length>150)m32History.shift();m32WithinPrevious=$('m16Within').value;m16Draw()};$('m16Back').onclick=m16Back;$('m16Explode').onclick=()=>{m32Remember('Explode');m16Spread=!m16Spread;m16Draw()};
     $('m16Full').onclick=async()=>{try{await $('m16Stage').requestFullscreen()}catch{shell.classList.toggle('m16FullFallback');m16Draw()}};
@@ -3058,6 +3085,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&branchOpen){branchBlocked=true;branchPanel(false);e.stopImmediatePropagation();}else if(e.altKey&&e.shiftKey&&e.code==='KeyB'){e.preventDefault();branchBlocked=false;branchPanel(!branchOpen);}},true);
     function shareRootDescriptor(n){
       if(!n)return null;
+      if(n.qFamilyId&&qFamily?.byId.has(n.qFamilyId))return ['family',n.qFamilyId];
       if(n.integratedGroup)return ['author',n.integratedGroup,n.graphId||null];
       if(n.ctxKey)return ['context',n.ctxKey];
       if(n.camKey)return ['camerata',n.camKey];
@@ -3107,6 +3135,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     async function shareRoot(r){
       if(!Array.isArray(r)||r.length<2||r.length>3||!r.every(x=>x===null||shareString(x)))throw Error('Radice non valida.');
       const [type,key,id]=r;
+      if(type==='family'&&qFamily?.byId.has(key))return qFamilyNode(key,null,true);
       if(type==='author'&&m44Groups.has(key)){
         if(id&&(!N.has(id)||m44GraphGroup.get(id)!==key&&m44GroupGraph.get(key)!==id))throw Error('Autore non riconosciuto.');
         if(m47Authors.has(key))await Promise.all([m46Load(key),...(m59New.has(key)?[]:[m44Load(key)]),...(key===rep061Owner&&rep061On?[m44Load('ives').catch(()=>null)]:[])]);
