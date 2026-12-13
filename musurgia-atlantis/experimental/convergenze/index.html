@@ -21,13 +21,13 @@
 import {compareGraph} from "./compare-core.mjs";
 import {loadAtlantis} from "./adapter.mjs?v=works-r7-geoident001";
 import {compareLayers,networkProjection,birthFacts} from "./layers.mjs?v=goldoni-r1";
-import {drawNetwork} from "./network3d.mjs?v=GENEALOGIA003";
+import {drawNetwork} from "./network3d.mjs?v=GENEALOGIA008";
 import {intersectionPair,intersectionProjection} from "./intersections.mjs?v=semantica005";
 import {contextPair,contextProjection} from "./context.mjs?v=semantica004";
 import {thematicLabels,thematicPair,thematicProjection} from "./theme.mjs?v=semantica008-scope";
 import {projectMusicology} from "./musicology.mjs?v=musicology-r1";
 import {projectGenealogy,attachGenealogy} from "./genealogy.mjs?v=GENEALOGIA006R2";
-import {genealogyRecords} from "./genealogy-data.mjs?v=GENEALOGIA006";
+import {genealogyRecords} from "./genealogy-data.mjs?v=GENEALOGIA008";
 const $=id=>document.getElementById(id), norm=s=>String(s??"").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};
 const svg=(tag,attrs,t)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(t!==undefined)e.textContent=t;return e};
