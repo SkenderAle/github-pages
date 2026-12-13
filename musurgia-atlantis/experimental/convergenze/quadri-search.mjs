@@ -31,9 +31,15 @@ export function buildQuadriIndex(graph,bindings,globalRecords,scope){
  for(const r of scope.records){
   const k=r.authorId.split(':').at(-1),variants=[r.authorName,...(spellings[k]||[])],signature=x=>norm(x).split(' ').sort().join(' '),signatures=new Set(variants.map(signature));
   const collision=graph.nodes.find(n=>/person|gruppo|compositor/i.test(n.category||'')&&signatures.has(signature(n.name)));
-  if(collision||byId.has(r.authorId)||byId.has(r.targetId)||works.has(r.targetId)||roles.has(r.authorId))throw Error('Identità da riconciliare '+r.authorId);
-  const n={id:r.authorId,name:r.authorName,category:r.authorCategory,layer:'genealogy-family'};
-  byId.set(n.id,n);newNodes.push(n);roles.set(n.id,r.predicate);searchAliases.set(n.id,variants.join(' '));
+  if(collision||byId.has(r.targetId)||works.has(r.targetId))throw Error('Identità da riconciliare '+r.authorId);
+  let n=byId.get(r.authorId);
+  if(n){
+   if(!r.reusesArtist||!roles.has(r.authorId)||n.name!==r.authorName||n.category!==r.authorCategory)throw Error('Identità da riconciliare '+r.authorId);
+  }else{
+   if(r.reusesArtist)throw Error('Riuso privo di identità '+r.authorId);
+   n={id:r.authorId,name:r.authorName,category:r.authorCategory,layer:'genealogy-family'};
+   byId.set(n.id,n);newNodes.push(n);roles.set(n.id,r.predicate);searchAliases.set(n.id,variants.join(' '));
+  }
   work(r.targetId,r.label);credit(n.id,r.targetId,r.predicate,r.sources);derive(r,r.sourceId,r.targetId);
  }
  for(const c of scope.additionalCredits||[]){
@@ -44,8 +50,8 @@ export function buildQuadriIndex(graph,bindings,globalRecords,scope){
   byId.set(n.id,n);newNodes.push(n);roles.set(n.id,c.role);searchAliases.set(n.id,c.authorName);
   credit(n.id,c.targetId,c.role,c.sources);
  }
- const extras=(scope.additionalCredits||[]).length;
- if(newNodes.length!==scope.records.length+extras||works.size!==scope.records.length+3||parent.size!==scope.records.length+2||credits.size!==scope.records.length+3+extras)throw Error('Cardinalità famiglia Quadri inattesa');
+ const extras=(scope.additionalCredits||[]).length,uniqueArtists=new Set(scope.records.map(r=>r.authorId)).size;
+ if(newNodes.length!==uniqueArtists+extras||works.size!==scope.records.length+3||parent.size!==scope.records.length+2||credits.size!==uniqueArtists+3+extras)throw Error('Cardinalità famiglia Quadri inattesa');
  return {newNodes,works,credits,parent,roles,searchAliases,globalPairs};
 }
 const step=(edge,from,to)=>({edge,from,to,againstOriginal:edge.source!==from});
