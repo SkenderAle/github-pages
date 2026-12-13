@@ -1513,7 +1513,7 @@
     try{
       const [{projectWorkFamily},{genealogyRecords},{buildQuadriIndex},scope,bindings]=await Promise.all([
         import(new URL('convergenze/family.mjs?v=QUADRI-CENSUS002',location.href)),
-        import(new URL('convergenze/genealogy-data.mjs?v=GENEALOGIA008',location.href)),
+        import(new URL('convergenze/genealogy-data.mjs?v=GENEALOGY-ORGANICO001',location.href)),
         import(new URL('convergenze/quadri-search.mjs?v=QUADRI-CENSUS002',location.href)),
         fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS002',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
         fetch(new URL('convergenze/convergence014-bindings.json?v=GENEALOGIA006',location.href)).then(r=>{if(!r.ok)throw Error('Indice autori');return r.json()})
