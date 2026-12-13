@@ -4,7 +4,7 @@ const keyOf=w=>w.graphId||'m46:'+w.author+':'+w.key;
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const spellings={tushmalov:['Mikhail Tushmalov','Mikhail Touschmaloff','Michail Tusmalov'],gorchakov:['Sergei Gorchakov','Sergey Gorchakov','Sergej Gortschakow'],elp:['ELP','Emerson Lake and Palmer'],ashkenazy:['Vladimir Ashkenazi','Vladimir Aschkenasi'],horowitz:['Vladimir Horovitz']};
 export function buildQuadriIndex(graph,bindings,globalRecords,scope){
- if(scope.schema!=='atlantis-family-scope-v1'||scope.root!==ROOT||scope.records.length!==15)throw Error('Registro Quadri inatteso');
+ if(scope.schema!=='atlantis-family-scope-v1'||scope.root!==ROOT||!Array.isArray(scope.records)||scope.records.length<15)throw Error('Registro Quadri inatteso');
  const byId=new Map(graph.nodes.map(n=>[n.id,n])),owner=new Map([...bindings].map(([id,k])=>[k,id]));
  const works=new Map(),credits=new Map(),parent=new Map(),newNodes=[],roles=new Map(),searchAliases=new Map(),globalPairs=new Set();
  const global=globalRecords.filter(r=>r.source.graphId===ROOT);
@@ -29,14 +29,23 @@ export function buildQuadriIndex(graph,bindings,globalRecords,scope){
   globalPairs.add([originalOwner,person].sort().join('|'));
  }
  for(const r of scope.records){
-  const k=r.authorId.split(':').at(-1),variants=[r.authorName,...(spellings[k]||[])],signatures=new Set(variants.map(norm));
-  const collision=graph.nodes.find(n=>/person|gruppo|compositor/i.test(n.category||'')&&signatures.has(norm(n.name)));
+  const k=r.authorId.split(':').at(-1),variants=[r.authorName,...(spellings[k]||[])],signature=x=>norm(x).split(' ').sort().join(' '),signatures=new Set(variants.map(signature));
+  const collision=graph.nodes.find(n=>/person|gruppo|compositor/i.test(n.category||'')&&signatures.has(signature(n.name)));
   if(collision||byId.has(r.authorId)||byId.has(r.targetId)||works.has(r.targetId)||roles.has(r.authorId))throw Error('Identità da riconciliare '+r.authorId);
   const n={id:r.authorId,name:r.authorName,category:r.authorCategory,layer:'genealogy-family'};
   byId.set(n.id,n);newNodes.push(n);roles.set(n.id,r.predicate);searchAliases.set(n.id,variants.join(' '));
   work(r.targetId,r.label);credit(n.id,r.targetId,r.predicate,r.sources);derive(r,r.sourceId,r.targetId);
  }
- if(newNodes.length!==15||works.size!==18||parent.size!==17||credits.size!==18)throw Error('Cardinalità famiglia Quadri inattesa');
+ for(const c of scope.additionalCredits||[]){
+  const signature=x=>norm(x).split(' ').sort().join(' ');
+  const collision=graph.nodes.find(n=>/person|gruppo|compositor/i.test(n.category||'')&&signature(n.name)===signature(c.authorName));
+  if(collision||byId.has(c.authorId)||!works.has(c.targetId)||!c.sources?.length)throw Error('Credito da riconciliare '+c.authorId);
+  const n={id:c.authorId,name:c.authorName,category:c.authorCategory,layer:'genealogy-family'};
+  byId.set(n.id,n);newNodes.push(n);roles.set(n.id,c.role);searchAliases.set(n.id,c.authorName);
+  credit(n.id,c.targetId,c.role,c.sources);
+ }
+ const extras=(scope.additionalCredits||[]).length;
+ if(newNodes.length!==scope.records.length+extras||works.size!==scope.records.length+3||parent.size!==scope.records.length+2||credits.size!==scope.records.length+3+extras)throw Error('Cardinalità famiglia Quadri inattesa');
  return {newNodes,works,credits,parent,roles,searchAliases,globalPairs};
 }
 const step=(edge,from,to)=>({edge,from,to,againstOriginal:edge.source!==from});
