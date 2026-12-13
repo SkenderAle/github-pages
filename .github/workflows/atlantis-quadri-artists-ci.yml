@@ -1,0 +1,116 @@
+name: Atlantis Quadri artist registry and main graph
+on:
+  push:
+    branches: [atlantis-ci-quadri-artists]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-quadri-artists-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify primary graph, aliases, edges and author regressions
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/quadri-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/test.cjs" <<'JS'
+          const {chromium,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const [label,opts] of [['desktop',{viewport:{width:1440,height:900}}],['touch',{...devices['Pixel 7']}]]) {
+                const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>typeof window.atlasM016Audit==='function',null,{timeout:60000});
+                const f=await page.evaluate(()=>window.atlasQuadriMainAudit());
+                assert.ok(f,'family registry unavailable');
+                assert.equal(f.nodes,36);assert.equal(f.edges,35);assert.equal(f.works.length,18);
+                assert.equal(f.derivations.filter(r=>r[0]==='n00130').length,16);
+                assert.equal(f.derivations.filter(r=>r[0]==='n00600'&&r[1]==='family:quadri:work:lavender').length,1);
+                for(const query of ["Quadri di una esposizione","Quadri di un'esposizione","Pictures at an Exhibition"]){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  const hit=page.locator('#m16Hits button[data-family-work="n00130"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(()=>window.atlasM016Audit().trail[0]?.id==='n00130');
+                  const a=await page.evaluate(()=>({scene:window.atlasM016Audit(),arcs:window.atlasM033Audit(),end:window.atlasM040Audit()}));
+                  const ids=a.scene.points.map(p=>p.id);
+                  assert.equal(new Set(ids).size,ids.length,'duplicate foreground nodes');
+                  assert.equal(ids.length,36,'full family not visible');
+                  assert.equal(a.end.terminal,false);
+                  const edgeIds=a.arcs.upper.flatMap(e=>e.relations||[]).map(r=>r.edgeId).filter(id=>id?.startsWith('genealogia'));
+                  assert.equal(new Set(edgeIds).size,17,'missing genealogy arcs');
+                  assert.equal(edgeIds.length,17,'duplicate genealogy arcs');
+                  assert.ok(a.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId==='genealogia007:quadri:lavender'&&r.originalSource==='n00600'&&r.originalTarget==='family:quadri:work:lavender')));
+                  console.log('PASS',label,query,ids.length,'nodes',edgeIds.length,'genealogical arcs');
+                }
+                assert.equal(f.artists.length,18);
+                const scope=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/convergenze/family-scope.json','utf8'));
+                for(const record of scope.records){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(record.authorName);
+                  const hit=page.locator('#m16Hits button[data-family-artist="'+record.authorId+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(id=>window.atlasM016Audit().trail[0]?.id===id,record.authorId);
+                  const a=await page.evaluate(()=>({scene:window.atlasM016Audit(),arcs:window.atlasM033Audit()}));
+                  assert.ok(a.scene.choices.some(n=>n.id===record.targetId),record.authorName+' own version');
+                  assert.ok(a.scene.points.some(n=>n.id===record.sourceId),record.authorName+' immediate antecedent');
+                  assert.ok(a.arcs.upper.some(e=>e.relations?.some(r=>r.edgeId===record.id)),record.authorName+' derivation');
+                  assert.equal(new Set(a.scene.points.map(n=>n.id)).size,a.scene.points.length);
+                  console.log('PASS',label,'artist',record.authorName);
+                }
+                for(const query of ['ELP','Emerson Lake and Palmer','Emerson, Lake & Palmer']){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  assert.equal(await page.locator('#m16Hits button[data-family-artist="family:person:elp"]').count(),1);
+                }
+                for(const [query,key,old] of [['Smetana','historical-n00186','smetana'],['Milhaud','historical-n00843','milhaud'],['Martucci','historical-n13120','martucci'],['Musorgskij','historical-n00333','musorgskij'],['Castelnuovo','historical-n01348','castelnuovo']]){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(query);
+                  const hit=page.locator('#m16Hits button[data-author-key="'+key+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});
+                  assert.equal(await hit.count(),1);assert.equal(await page.locator('#m16Hits button[data-author-key="'+old+'"]').count(),0);
+                  if(query==='Musorgskij'){
+                    if(opts.hasTouch)await hit.tap();else await hit.click();
+                    await page.waitForFunction(()=>window.atlasM016Audit().choices.some(n=>n.label==='Genealogia delle opere'));
+                  }
+                  console.log('PASS',label,'canonical author',query);
+                }
+                for(const name of ['Mozart','Bach','Beethoven']){
+                  if(!(await page.locator('#m16Query').isVisible()))await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill(name);
+                  const hit=page.locator('#m16Hits button[data-author-key="'+name.toLowerCase()+'"]');
+                  await hit.waitFor({state:'visible',timeout:30000});
+                  if(opts.hasTouch)await hit.tap();else await hit.click();
+                  await page.waitForFunction(n=>window.atlasM016Audit().trail[0]?.label.toLowerCase().includes(n.toLowerCase()),name);
+                  assert.ok((await page.evaluate(()=>window.atlasM016Audit())).choices.length);
+                  console.log('PASS',label,name);
+                }
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/quadri/test.cjs"
