@@ -10,7 +10,7 @@
 <script type="module">
 import {loadAtlantis} from "./adapter.mjs?v=works-r7-geoident001";
 import {drawNetwork} from "./network3d.mjs?v=GENEALOGIA008";
-import {genealogyRecords} from "./genealogy-data.mjs?v=MEGAMACRO007";
+import {genealogyRecords} from "./genealogy-data.mjs?v=MEGAMACRO008";
 import {projectWorkFamily} from "./family.mjs?v=QUADRI-CENSUS002";
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
@@ -21,7 +21,7 @@ function setOrbit(v){auto=v;$("orbit").setAttribute("aria-pressed",String(v));$(
 $("plus").onclick=()=>net?.zoom(1.2);$("minus").onclick=()=>net?.zoom(1/1.2);$("reset").onclick=()=>net?.reset();$("orbit").onclick=()=>setOrbit(!auto);
 try{
  const graph=await loadAtlantis();
- const [br,lr]=await Promise.all([fetch("./convergence014-bindings.json?v=GENEALOGIA006"),fetch("./family-scope.json?v=QUADRI-CENSUS006")]);
+ const [br,lr]=await Promise.all([fetch("./convergence014-bindings.json?v=GENEALOGIA006"),fetch("./family-scope.json?v=QUADRI-CENSUS007")]);
  if(!br.ok||!lr.ok)throw Error("Registro non disponibile");
  const bindings=new Map(Object.entries(await br.json())),scope=await lr.json();
  const family=projectWorkFamily(graph,bindings,genealogyRecords,scope.records,q.get("work")||"n00130",scope.additionalCredits||[]);
