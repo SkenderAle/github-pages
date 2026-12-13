@@ -385,10 +385,10 @@ const iRows013=walk(read('taxonomy-m046-historical-n00857.json').tree),iLeaves01
 for(const [n] of iRows013){const children=n.children||[];assert.equal(new Set(children.map(c=>c.label)).size,children.length,'duplicate sibling '+n.key);}
 assert.equal(new Set(iRows013.map(([n])=>n.key)).size,iRows013.length);
 const iByKey013=new Map(iLeaves013.map(([n])=>[n.key,n]));
-const iCat013=new Map();for(const name of fs.readdirSync(E+'/index-m044').filter(n=>/^part-.*\\.txt$/.test(n)).sort()){const part=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(E+'/index-m044/'+name,'utf8'),'base64')));for(const key of ['ives','historical-n00857'])for(const row of part[key]?.catalogue||[]){assert.ok(!iCat013.has(row[0]),row[0]);iCat013.set(row[0],row);}}
+const iCat013=new Map();for(const name of fs.readdirSync(E+'/index-m044').filter(n=>/^part-.*\.txt$/.test(n)).sort()){const part=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(E+'/index-m044/'+name,'utf8'),'base64')));for(const key of ['ives','historical-n00857'])for(const row of part[key]?.catalogue||[]){assert.ok(!iCat013.has(row[0]),row[0]);iCat013.set(row[0],row);}}
 assert.ok(iCat013.size>0,'Ives catalogue missing');
 const ids013=new Set(delta013.map(d=>d.key));const other013=new Set(iLeaves013.filter(([n])=>!ids013.has(n.key)).flatMap(([n])=>n.source_catalogue?.rows||[]));const used013=new Set();
-const number013=s=>String(s||'').trim().toLowerCase().replace(/^s\\.\\s*/,'').replace(/\\s+/g,'');
+const number013=s=>String(s||'').trim().toLowerCase().replace(/^s\.\s*/,'').replace(/\s+/g,'');
 for(const d of delta013){const n=iByKey013.get(d.key);assert.ok(n,d.key);assert.equal(n.label,d.label);assert.equal(n.identifier,d.identifier);assert.deepEqual(n.source_catalogue?.rows||[],d.rows);assert.ok(n.links?.some(u=>u.includes('charlesives.org')),d.key);assert.ok(d.rows.length===1||d.identifier==='S. 296'&&d.rows.length===2,d.key);for(const id of d.rows){assert.ok(iCat013.has(id)&&!other013.has(id)&&!used013.has(id),id);used013.add(id);const row=iCat013.get(id),actual=number013(row[2]),expected=number013(d.identifier);assert.ok(actual===expected||expected==='296'&&['296a','296b'].includes(actual),d.key+' number '+actual);}}
 assert.equal(used013.size,160);assert.equal(new Set(delta013.map(d=>d.identifier)).size,159);
 for(const k of ['296','297','355','380'])assert.equal(iLeaves013.filter(([n])=>n.identifier==='S. '+k).length,1,k+' family identity');
