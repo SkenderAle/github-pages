@@ -1,7 +1,7 @@
 // Standalone family projection: published graph identities take precedence.
 // Local family-only entries do not become global search entities or author bindings.
 export const workId=w=>w.graphId||"m46:"+w.author+":"+w.key;
-export function projectWorkFamily(graph,bindings,records,localRecords,selected){
+export function projectWorkFamily(graph,bindings,records,localRecords,selected,additionalCredits=[]){
  const existing=new Map(graph.nodes.map(n=>[n.id,n]));
  const owner=new Map([...bindings].map(([id,k])=>[k,id]));
  const nodes=new Map(),edges=new Map(),derivations=[],rows=new Set();
@@ -36,6 +36,11 @@ export function projectWorkFamily(graph,bindings,records,localRecords,selected){
   add("family:credit:"+r.authorId+":"+r.targetId,r.authorId,r.targetId,"Autore",[],"","relations");
   add(r.id,r.sourceId,r.targetId,r.predicate,r.sources,r.description||"");
   derivations.push({id:r.id,source:r.sourceId,target:r.targetId,authorId:r.authorId});
+ }
+ for(const c of additionalCredits){
+  if(!nodes.has(c.targetId)||!c.sources?.length||existing.has(c.authorId)||nodes.has(c.authorId))throw Error("Credito da riconciliare: "+c.id);
+  put(c.authorId,c.authorName,c.authorCategory);
+  add("family:credit:"+c.authorId+":"+c.targetId,c.authorId,c.targetId,c.role,c.sources,"","relations");
  }
  if(!derivations.some(r=>r.source===selected||r.target===selected))return null;
  const ancestors=new Set([selected]),pending=[selected];
