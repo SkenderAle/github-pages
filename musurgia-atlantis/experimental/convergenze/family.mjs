@@ -31,6 +31,9 @@ export function projectWorkFamily(graph,bindings,records,localRecords,selected,a
  for(const r of localRecords){
   if(!nodes.has(r.sourceId)||!r.sources?.length)throw Error("Fonte o genitore assente: "+r.id);
   if(nodes.has(r.targetId)||existing.has(r.targetId)||existing.has(r.authorId))throw Error("Collisione identità locale: "+r.id);
+  const known=nodes.get(r.authorId);
+  if(known&&(!r.reusesArtist||known.name!==r.authorName||known.category!==r.authorCategory))throw Error("Riuso identità locale ambiguo: "+r.id);
+  if(!known&&r.reusesArtist)throw Error("Riuso identità locale mancante: "+r.id);
   put(r.authorId,r.authorName,r.authorCategory);
   put(r.targetId,r.label,"opera musicale");
   add("family:credit:"+r.authorId+":"+r.targetId,r.authorId,r.targetId,"Autore",[],"","relations");
