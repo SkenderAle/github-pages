@@ -970,7 +970,7 @@
       const librettiVersion=key==="gluck"?({"gluck-fifth-profile:6c76bdc5f8faccc637afd97b06":{"id":"flaminio-local:gluck-fifth-local:fd8a3250165e10b1b654f77266","label":"Alceste (Vienna 1767)","row":"f086415","number":"41"},"gluck-fifth-profile:9982648d2cf666cd0555d47294":{"id":"flaminio-local:gluck-fifth-local:5127896eea7de86fde4f55a75b","label":"Alceste (Parigi 1776)","row":"f014826","number":"48"}})[r.key]:null;
       const verifiedVersion=librettiVersion&&r.identifier===librettiVersion.id&&m44Data.get(key)?.catalogue.some(w=>w.id===librettiVersion.row&&String(w.number)===librettiVersion.number&&w.title==="Alceste");
       const label=verifiedVersion?librettiVersion.label:pair?pair.s.title:alias?dup008Label(alias):(r.kind!=='branch'&&key==='mozart'?'KV '+r.identifier+' — ':r.kind!=='branch'&&key==='bach'?r.identifier+' — ':'')+r.label.charAt(0).toUpperCase()+r.label.slice(1);
-      return m16Node(graphRef?graphRef.id:pair?pair.id:alias?alias.id:m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:pair?.record||r,dup008Alias:alias,dup010Pair:pair,rep042GraphRef:graphRef,items:r.kind==='branch'?dup010Children(key,r.children):undefined,relation:pair?pair.record.state:(r.literary_source||r.derives_from||r.musical_source||r.key?.startsWith('dotint008b:milhaud:'))?r.state||'':r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
+      return m16Node(graphRef?graphRef.id:pair?pair.id:alias?alias.id:m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:pair?.record||r,dup008Alias:alias,dup010Pair:pair,rep042GraphRef:graphRef,items:r.kind==='branch'?dup010Children(key,r.children):undefined,relation:pair?pair.record.state:(r.literary_source||r.derives_from||r.musical_source||/^dotint008[bc]:milhaud:/.test(r.key||''))?r.state||'':r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
     }
     function m44Tree(key){
       if(m46Trees.has(key))return dup010Children(key,m46Trees.get(key).children);
@@ -1533,15 +1533,15 @@
     try{
       const [{projectWorkFamily},{genealogyRecords},{buildQuadriIndex},scope,bindings]=await Promise.all([
         import(new URL('convergenze/family.mjs?v=QUADRI-CENSUS002',location.href)),
-        import(new URL('convergenze/genealogy-data.mjs?v=MEGAMACRO007',location.href)),
-        import(new URL('convergenze/quadri-search.mjs?v=QUADRI-CENSUS002',location.href)),
-        fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS006',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
+        import(new URL('convergenze/genealogy-data.mjs?v=MEGAMACRO008',location.href)),
+        import(new URL('convergenze/quadri-search.mjs?v=QUADRI-CENSUS007',location.href)),
+        fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS007',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
         fetch(new URL('convergenze/convergence014-bindings.json?v=GENEALOGIA006',location.href)).then(r=>{if(!r.ok)throw Error('Indice autori');return r.json()})
       ]);
       if(scope.schema!=='atlantis-family-scope-v1'||scope.root!=='n00130')throw Error('Registro inatteso');
       const records=genealogyRecords.filter(r=>r.source.graphId===scope.root);
       const p=projectWorkFamily(D,new Map(Object.entries(bindings)),records,scope.records,scope.root,scope.additionalCredits||[]);
-      if(!p||p.roots.length!==1||p.roots[0]!==scope.root||p.records.length!==scope.records.length+2||p.workIds.length!==scope.records.length+3||p.nodes.length!==2*(scope.records.length+3)+(scope.additionalCredits||[]).length)throw Error('Famiglia incompleta');
+      if(!p||p.roots.length!==1||p.roots[0]!==scope.root||p.records.length!==scope.records.length+2||p.workIds.length!==scope.records.length+3||p.nodes.length!==scope.records.length+6+new Set(scope.records.map(r=>r.authorId)).size+(scope.additionalCredits||[]).length)throw Error('Famiglia incompleta');
       const index=buildQuadriIndex(D,new Map(Object.entries(bindings)),genealogyRecords,scope);
       qFamily={...p,byId:new Map(p.nodes.map(n=>[n.id,n])),works:new Set(p.workIds),edges:p.projection.edges.flatMap(e=>e.evidence),artists:new Set(index.credits.keys()),aliases:index.searchAliases};
     }catch(e){console.warn('QUADRI-MAIN001',e);}
@@ -1549,7 +1549,7 @@
     try{
       const [{buildArtistRegistry},registry]=await Promise.all([
         import(new URL('convergenze/artist-registry.mjs?v=GENREG005',location.href)),
-        fetch(new URL('convergenze/artist-registry.json?v=QUADRI-CENSUS006',location.href)).then(r=>{if(!r.ok)throw Error('Registro artisti');return r.json()})
+        fetch(new URL('convergenze/artist-registry.json?v=QUADRI-CENSUS007',location.href)).then(r=>{if(!r.ok)throw Error('Registro artisti');return r.json()})
       ]);
       if(!qFamily)throw Error('Baseline Quadri non disponibile');
       const local=[...qFamily.artists].filter(id=>!N.has(id)).map(id=>qFamily.byId.get(id));
