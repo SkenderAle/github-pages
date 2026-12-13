@@ -1,0 +1,91 @@
+name: Atlantis public CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlantis-public-ci.yml'
+      - 'musurgia-atlantis/experimental/**'
+      - 'musurgia-atlantis/preview/**'
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-public-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Validate published graph, taxonomy and JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, json, re, subprocess, tempfile
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('musurgia-atlantis')
+          page = root / 'experimental/index.html'
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.scripts = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'script' and not a.get('src') and a.get('type', '') in ('', 'text/javascript', 'application/javascript'):
+                      self.active = True
+                      self.parts = []
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.active:
+                      self.scripts.append(''.join(self.parts))
+                      self.active = False
+          parser = Scripts()
+          parser.feed(page.read_text(encoding='utf-8'))
+          assert parser.scripts, 'No inline scripts'
+          with tempfile.TemporaryDirectory() as td:
+              for i, script in enumerate(parser.scripts):
+                  f = Path(td) / f'script-{i}.js'
+                  f.write_text(script, encoding='utf-8')
+                  subprocess.run(['node', '--check', str(f)], check=True)
+          print('PASS inline JavaScript syntax:', len(parser.scripts))
+          chunks = []
+          for f in sorted((root / 'preview').glob('data-*.js')):
+              m = re.fullmatch(r'window\.__previewChunks\.push\("([A-Za-z0-9+/=]+)"\);\s*', f.read_text(encoding='utf-8'))
+              assert m, f
+              chunks.append(m.group(1))
+          assert chunks
+          g = json.loads(gzip.decompress(base64.b64decode(''.join(chunks), validate=True)))
+          for k in ('nodes', 'links', 'records'):
+              assert isinstance(g[k], list) and g[k], k
+          print('PASS published graph gzip and JSON:', {k: len(g[k]) for k in ('nodes','links','records')})
+          files = sorted((root / 'experimental').glob('taxonomy-m046-*.json'))
+          assert files, 'No public taxonomy files'
+          total = 0
+          for f in files:
+              data = json.loads(f.read_text(encoding='utf-8'))
+              assert data['schema'] == 'atlantis-m046-display-v1', f
+              keys = set()
+              def walk(n):
+                  global total
+                  key = n['key']
+                  assert key not in keys, (f.name, key)
+                  keys.add(key)
+                  assert isinstance(n['label'], str) and n['label'].strip(), (f.name, key)
+                  if n['kind'] != 'branch':
+                      total += 1
+                  for child in n.get('children', []):
+                      walk(child)
+              walk(data['tree'])
+          print('PASS taxonomy uniqueness:', len(files), 'files;', total, 'leaves')
+          PY
