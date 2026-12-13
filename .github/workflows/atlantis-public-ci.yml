@@ -89,3 +89,72 @@ jobs:
               walk(data['tree'])
           print('PASS taxonomy uniqueness:', len(files), 'files;', total, 'leaves')
           PY
+  browser-smoke:
+    needs: public-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install Chromium test environment
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlantis-ci" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/atlantis-ci/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Desktop and touch smoke tests against public checkout
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/atlantis-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8765/musurgia-atlantis/experimental/ > /dev/null; then break; fi
+            sleep 1
+          done
+          cat > "$RUNNER_TEMP/atlantis-ci/smoke.cjs" <<'JS'
+          const { chromium, devices } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              for (const [label, opts] of [
+                ['desktop', {viewport:{width:1440,height:900}}],
+                ['Android emulated', {...devices['Pixel 7']}]
+              ]) {
+                const context = await browser.newContext(opts);
+                try {
+                  const page = await context.newPage();
+                  const errors = [];
+                  page.on('pageerror', e => errors.push(e.message));
+                  // Test only the checked-out public site, not external services.
+                  await page.route('**/*', route => {
+                    const url = new URL(route.request().url());
+                    return url.origin === 'http://127.0.0.1:8765' || url.protocol === 'data:' || url.protocol === 'blob:'
+                      ? route.continue() : route.abort();
+                  });
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/', {waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(() => typeof window.atlasM016Audit === 'function', {timeout:60000});
+                  await page.locator('#m16Cloud').waitFor({state:'visible', timeout:60000});
+                  for (const name of ['Mozart','Bach']) {
+                    if (!(await page.locator('#m16Query').isVisible())) await page.locator('#m16Search').click();
+                    await page.locator('#m16Filter').selectOption('people');
+                    await page.locator('#m16Query').fill(name);
+                    const hit = page.locator('#m16Hits button').filter({hasText:new RegExp(name,'i')}).first();
+                    await hit.waitFor({state:'visible',timeout:30000});
+                    if (opts.hasTouch) await hit.tap(); else await hit.click();
+                    await page.waitForFunction(n => window.atlasM016Audit().trail[0]?.label.toLowerCase().includes(n.toLowerCase()), name);
+                    const audit = await page.evaluate(() => window.atlasM016Audit());
+                    assert.ok(audit.choices.length, label+' '+name+' empty choices');
+                    assert.ok(audit.points.length, label+' '+name+' empty canvas');
+                    console.log('PASS', label, name, 'search and visible graph');
+                  }
+                  assert.deepEqual(errors, [], label+' page exceptions');
+                } finally { await context.close(); }
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+          node "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
