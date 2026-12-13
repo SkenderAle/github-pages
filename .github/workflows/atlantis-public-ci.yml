@@ -156,9 +156,9 @@ jobs:
                       await page.locator('#m16Search').press('Enter');
                     }
                     await page.locator('#m16Drawer:not([hidden])').waitFor({state:'visible', timeout:10000});
-                    await page.locator('#m16Filter').selectOption('people');
+                    // Scope selector lives in the separate collapsed filter rail; default 'all' suffices.
                     await page.locator('#m16Query').fill(name);
-                    const hit = page.locator('#m16Hits button').filter({hasText:new RegExp(name,'i')}).first();
+                    const hit = page.locator('#m16Hits button[data-author-key="'+name.toLowerCase()+'"]');
                     await hit.waitFor({state:'visible',timeout:30000});
                     if (opts.hasTouch) await hit.tap(); else await hit.click();
                     await page.waitForFunction(n => window.atlasM016Audit().trail[0]?.label.toLowerCase().includes(n.toLowerCase()), name);
@@ -166,6 +166,39 @@ jobs:
                     assert.ok(audit.choices.length, label+' '+name+' empty choices');
                     assert.ok(audit.points.length, label+' '+name+' empty canvas');
                     console.log('PASS', label, name, 'search and visible graph');
+                  }
+                  // Exercise legacy and new shared URLs with each distinct Sonata branch.
+                  const base = await page.evaluate(() => window.atlasShareAudit());
+                  assert.equal(base.r[1], 'beethoven');
+                  const taxonomy = JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-beethoven.json','utf8'));
+                  const oldKey='beethoven-taxonomy:4747e1ccd301950b1a31ea5979';
+                  const prefix='m46:beethoven:', old=prefix+oldKey, solo=old+':solo';
+                  const paths = {};
+                  function walk(n, p=[]) {
+                    const path=[...p,n.key];
+                    if(n.key===oldKey) paths.chamber=path;
+                    if(n.key===oldKey+':solo') paths.solo=path;
+                    for(const child of n.children||[])walk(child,path);
+                  }
+                  walk(taxonomy.tree);
+                  assert.ok(paths.chamber && paths.solo);
+                  for(const mode of ['chamber','solo']) {
+                    const trail=[base.t[0],'m44:beethoven:forms',...paths[mode].slice(1).map(k=>prefix+k)];
+                    for(const legacy of [true,false]) {
+                      const view={...base,t:[...trail],e:[legacy?old:trail.at(-1)],s:null,h:[],p:[],o:[],k:[]};
+                      if(legacy){delete view.bv;view.t[view.t.length-1]=old;}
+                      else view.bv=1;
+                      const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                      await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/#atlantis='+token,{waitUntil:'domcontentloaded'});
+                      // Hash-only navigation does not rerun startup restoration.
+                      await page.reload({waitUntil:'domcontentloaded'});
+                      await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:60000});
+                      const restored=await page.evaluate(()=>window.atlasShareAudit());
+                      assert.deepEqual(restored.t,trail,label+' '+mode+' path');
+                      assert.ok(restored.e.includes(trail.at(-1)));
+                      if(!legacy) assert.ok(!restored.e.includes(mode==='solo'?old:solo),'branches must expand independently');
+                      console.log('PASS',label,mode,legacy?'legacy shared URL':'new shared URL');
+                    }
                   }
                   assert.deepEqual(errors, [], label+' page exceptions');
                 } finally { await context.close(); }
