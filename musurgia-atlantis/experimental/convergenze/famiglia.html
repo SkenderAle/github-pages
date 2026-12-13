@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Musurgia Atlantis · Famiglia genealogica</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#07101c;color:#e5edf6}*{box-sizing:border-box}body{margin:0;padding:14px;max-width:1600px;margin:auto}h1{font-size:clamp(20px,4vw,30px);margin:8px 0}h2{font-size:18px;margin:12px 0}a{color:#8fcef5}button{font:inherit;color:inherit;background:#203449;border:1px solid #536e88;border-radius:8px;padding:8px 12px;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f5d485}header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px}#graph{position:relative;height:min(70vh,680px);min-height:320px;overflow:hidden;border:1px solid #33475b;background:#040910;border-radius:12px}#graph canvas{position:absolute;inset:0;width:100%;height:100%}.gl-stars,.gl-labels{pointer-events:none}.gl-scene{touch-action:none}#list{max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:7px}.row{display:block;text-align:left;width:100%}.row small{display:block;color:#a8bed1}#detail{border-top:1px solid #33475b;padding-top:10px;overflow-wrap:anywhere}#detail p{margin:6px 0}.hint{color:#abc0d2}.error{color:#ffc59e}@media(max-width:760px){.layout{grid-template-columns:1fr}#graph{height:55vh;min-height:260px}#list{max-height:45vh}}
+</style></head>
+<body><header><a id="back" href="./">← Convergenze</a><span>Musurgia Atlantis · Genealogie</span></header>
+<h1 id="title">Famiglia genealogica</h1><p id="status" role="status">Caricamento…</p>
+<div class="controls"><button id="plus">Zoom +</button><button id="minus">Zoom −</button><button id="reset">Ripristina</button><button id="orbit" aria-pressed="true">⏸ Rotazione lenta</button></div>
+<div class="layout"><div id="graph" aria-label="Famiglia tridimensionale"></div><section><h2>Derivazioni documentate</h2><p class="hint">Seleziona un collegamento per leggerne la fonte e la direzione.</p><div id="list"></div><div id="detail" aria-live="polite"></div></section></div>
+<script type="module">
+import {loadAtlantis} from "./adapter.mjs?v=works-r7-geoident001";
+import {drawNetwork} from "./network3d.mjs?v=GENEALOGIA007";
+import {genealogyRecords} from "./genealogy-data.mjs?v=GENEALOGIA006";
+import {projectWorkFamily} from "./family.mjs?v=GENEALOGIA007";
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const back=new URL("./",location.href);for(const k of ["a","b","depth","orbit"])if(q.has(k))back.searchParams.set(k,q.get(k));$("back").href=back.href;
+let net=null,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function setOrbit(v){auto=v;$("orbit").setAttribute("aria-pressed",String(v));$("orbit").textContent=v?"⏸ Rotazione lenta":"▶ Rotazione lenta";net?.auto(v)}
+$("plus").onclick=()=>net?.zoom(1.2);$("minus").onclick=()=>net?.zoom(1/1.2);$("reset").onclick=()=>net?.reset();$("orbit").onclick=()=>setOrbit(!auto);
+try{
+ const graph=await loadAtlantis();
+ const [br,lr]=await Promise.all([fetch("./convergence014-bindings.json?v=GENEALOGIA006"),fetch("./family-scope.json?v=GENEALOGIA007")]);
+ if(!br.ok||!lr.ok)throw Error("Registro non disponibile");
+ const bindings=new Map(Object.entries(await br.json())),scope=await lr.json();
+ const family=projectWorkFamily(graph,bindings,genealogyRecords,scope.records,q.get("work")||"n00130");
+ if(!family)throw Error("Opera non presente nelle genealogie documentate");
+ const names=new Map(family.nodes.map(n=>[n.id,n.name])),name=id=>names.get(id)||id;
+ $("title").textContent=name(family.roots[0]);
+ $("status").textContent=family.records.length+" derivazioni · "+family.workIds.length+" identità di opera o versione · "+family.roots.length+" radici";
+ function show(e){
+  const detail=$("detail");detail.replaceChildren(el("h3",name(e.source)+" → "+name(e.target)),el("p",e.label));
+  if(e.description)detail.append(el("p",e.description));
+  for(const u of e.sources||[]){try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))continue;const a=el("a",url.hostname+" · fonte");a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";const p=el("p","");p.append(a);detail.append(p)}catch{}}
+ }
+ for(const r of family.records){
+  const b=el("button",name(r.authorId));b.className="row";b.dataset.record=r.id;
+  b.append(el("small",r.edge.label+" · "+name(r.source)+" → "+name(r.target)));
+  b.onclick=()=>show(r.edge);$("list").append(b);
+ }
+ const root=family.roots[0],rootCredit=family.projection.edges.find(e=>e.kind==="relations"&&e.target===root);
+ net=drawNetwork($("graph"),family.projection,{a:root,b:rootCredit?.source||root,name,commonIds:new Set(family.workIds),familyRoot:root,onNode:id=>{
+  const r=family.records.find(r=>r.target===id||r.authorId===id);if(r)show(r.edge);else $("detail").replaceChildren(el("h3",name(id)));
+ },onEdge:e=>show(e.evidence?.[0]||e),onSummary:()=>{}});
+ net.filter({kinds:["genealogy","relations"],uncertain:true});setOrbit(auto);
+ window.atlasFamilyAudit=()=>({roots:family.roots,workIds:family.workIds,records:family.records,nodes:family.nodes,projection:family.projection,scene:net.audit()});
+}catch(e){$("status").textContent=e.message;$("status").classList.add("error");console.error(e)}
+</script></body></html>

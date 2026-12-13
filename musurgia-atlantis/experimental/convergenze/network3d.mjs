@@ -5,11 +5,11 @@ const colors={relations:[.25,.84,1],context:[.28,1,.76],documentary:[.78,.85,.96
 export function depthScale(relativeDepth,strength){const t=clamp((relativeDepth+.8)/3.2,0,1);return 1-strength*t*t*(3-2*t);}
 export function drawStarfield(c,w,h){const g=c.getContext("2d");g.fillStyle="#030711";g.fillRect(0,0,w,h);for(const [x,y,r,col] of [[.72,.38,.57,"rgba(16,54,94,.22)"],[.28,.19,.38,"rgba(26,41,82,.13)"],[.89,.8,.42,"rgba(10,38,72,.16)"]]){const v=g.createRadialGradient(w*x,h*y,0,w*x,h*y,Math.max(w,h)*r);v.addColorStop(0,col);v.addColorStop(1,"rgba(3,7,17,0)");g.fillStyle=v;g.fillRect(0,0,w,h);}let seed=81729;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const d=Math.min(2,window.devicePixelRatio||1);for(let i=0;i<Math.min(650,Math.round(w*h/(d*d*1700)));i++){const x=rand()*w,y=rand()*h,r=(.32+Math.pow(rand(),5)*1.1)*d,a=.12+rand()*.36;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle="rgba(182,211,255,"+a+")";g.fill();if(i%57===0){const v=g.createRadialGradient(x,y,0,x,y,5*d);v.addColorStop(0,"rgba(126,192,255,.25)");v.addColorStop(1,"rgba(126,192,255,0)");g.fillStyle=v;g.fillRect(x-5*d,y-5*d,10*d,10*d);}}}
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],length=a=>Math.hypot(...a),unit=a=>mul(a,1/(length(a)||1));
-export function layout3D(projection,a,b){
+export function layout3D(projection,a,b,familyRoot){
  const pos=new Map();const n=projection.ids.length;
  for(const [i,id] of projection.ids.entries()){
   const z=1-2*(i+.5)/Math.max(n,1),t=i*2.399963,rad=1.6+Math.sqrt(i)*.08;
-  pos.set(id,id===a?[-1.9,0,0]:id===b?[1.9,0,0]:[rad*Math.sqrt(1-z*z)*Math.cos(t),rad*z,rad*Math.sqrt(1-z*z)*Math.sin(t)]);
+  pos.set(id,id===familyRoot?[0,0,0]:id===a?[-1.9,0,0]:id===b?[1.9,0,0]:[rad*Math.sqrt(1-z*z)*Math.cos(t),rad*z,rad*Math.sqrt(1-z*z)*Math.sin(t)]);
  }
  const ps=[...pos.keys()];
  for(let step=0;step<110;step++){
@@ -22,14 +22,14 @@ export function layout3D(projection,a,b){
 }
 const VERT=`attribute vec3 aPos;attribute vec3 aColor;attribute vec3 aCenter;uniform float uShrink;uniform vec3 uRight,uUp,uForward,uTarget;uniform mediump float uDist;uniform float uAspect,uTan,uNear,uFar;varying vec3 vColor;varying mediump float vDepth;void main(){vec3 center=aCenter-uTarget;float rel=-dot(center,uForward);float shrink=1.0-uShrink*smoothstep(-.8,2.4,rel);vec3 p=center+(aPos-aCenter)*shrink;float z=uDist-dot(p,uForward);float x=dot(p,uRight);float y=dot(p,uUp);gl_Position=vec4(x/(uAspect*uTan),y/uTan,((uFar+uNear)/(uFar-uNear))*z-(2.0*uFar*uNear)/(uFar-uNear),z);vColor=aColor;vDepth=z;}`;
 const FRAG=`precision mediump float;varying vec3 vColor;varying mediump float vDepth;uniform mediump float uDist;uniform float uFog;void main(){float farMix=smoothstep(-2.8,3.8,vDepth-uDist)*uFog;gl_FragColor=vec4(mix(vColor,vec3(.012,.026,.055),farMix),1.0);}`;
-export function drawNetwork(host,projection,{a,b,name,commonIds,onNode,onEdge,onSummary}){
+export function drawNetwork(host,projection,{a,b,name,commonIds,onNode,onEdge,onSummary,familyRoot=null}){
  host._disposeNetwork?.();host.replaceChildren();
  const canvas=document.createElement("canvas"),labelsCanvas=document.createElement("canvas"),stars=document.createElement("canvas");stars.className="gl-stars";stars.setAttribute("aria-hidden","true");
  canvas.className="gl-scene";labelsCanvas.className="gl-labels";canvas.setAttribute("aria-label","Grafo tridimensionale WebGL");canvas.tabIndex=0;
  host.append(stars,canvas,labelsCanvas);
  const gl=canvas.getContext("webgl",{antialias:true,alpha:true,depth:true});if(!gl){host.textContent="WebGL non disponibile su questo dispositivo. Le convergenze e le fonti restano consultabili nell’elenco.";onSummary?.(projection.ids.length,projection.edges.length,projection.truncated);return {zoom(){},reset(){},labels(){},fade(){},filter(){},rotate(){},mode(){},auto(){},pause(){},audit(){return {webgl:false}}};}
  const ctx=labelsCanvas.getContext("2d");let disposed=false,frame=0,dirtyGeometry=true,yaw=.4,pitch=.24,dist=9,target=[0,0,0],edgeLabels=true,mode="rotate",pointer=null,hover=null,hoverEdge=null,selected=null,selectedEdge=null,depthFade=.82,filter={kinds:["relations","context","documentary","chronology","genre","genre_ensemble","works"],uncertain:true},visibleIds=new Set(projection.ids),visibleEdges=projection.edges;
- const pos=layout3D(projection,a,b),radius=id=>(id===a||id===b)?0.17:commonIds.has(id)?0.095:0.065;
+ const pos=layout3D(projection,a,b,familyRoot),radius=id=>(id===a||id===b)?0.17:commonIds.has(id)?0.095:0.065;
  const nodeColor=id=>id===a?[.22,.74,.98]:id===b?[.75,.52,.99]:commonIds.has(id)?[.98,.8,.25]:[.78,.84,.93];
  const shaders=[];function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));shaders.push(s);return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,VERT));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
