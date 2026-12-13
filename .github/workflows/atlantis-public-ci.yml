@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -198,6 +198,41 @@ jobs:
                       assert.ok(restored.e.includes(trail.at(-1)));
                       if(!legacy) assert.ok(!restored.e.includes(mode==='solo'?old:solo),'branches must expand independently');
                       console.log('PASS',label,mode,legacy?'legacy shared URL':'new shared URL');
+                    }
+                  }
+                  // Smetana: only public taxonomy fields, no private dossier or credentials.
+                  const smOwner='historical-n00186';
+                  const sm=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+smOwner+'.json','utf8'));
+                  const smPaths=[];
+                  function smWalk(n,p=[]) {
+                    const route=[...p,n];
+                    if(n.key.startsWith('dotint007:smetana:')) smPaths.push(route);
+                    for(const child of n.children||[])smWalk(child,route);
+                  }
+                  smWalk(sm.tree);
+                  if(smPaths.length) {
+                    assert.equal(smPaths.length,78);
+                    const ids=new Set(smPaths.map(p=>p.at(-1).graph_ref?.id||'m46:'+smOwner+':'+p.at(-1).key));
+                    assert.equal(ids.size,78);
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=smetana',{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                    await page.locator('#m16Search').press('Enter');
+                    await page.locator('#m16Query').fill('Smetana');
+                    const hit=page.locator('#m16Hits button[data-author-key="'+smOwner+'"]');
+                    await hit.waitFor({state:'visible',timeout:30000});
+                    if(opts.hasTouch) await hit.tap(); else await hit.click();
+                    await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='historical-n00186');
+                    const root=await page.evaluate(()=>window.atlasShareAudit());
+                    for(const p of smPaths) {
+                      const route=[root.t[0],'m44:'+smOwner+':forms',...p.slice(1).map(n=>n.graph_ref?.id||'m46:'+smOwner+':'+n.key)];
+                      const view={...root,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                      const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                      await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=smetana#atlantis='+token,{waitUntil:'domcontentloaded'});
+                      await page.reload({waitUntil:'domcontentloaded'});
+                      await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                      const restored=await page.evaluate(()=>window.atlasShareAudit());
+                      assert.deepEqual(restored.t,route,label+' Smetana '+p.at(-1).identifier);
+                      console.log('PASS',label,'Smetana',p.at(-1).identifier);
                     }
                   }
                   assert.deepEqual(errors, [], label+' page exceptions');
