@@ -1512,16 +1512,16 @@
     // QUADRI-MAIN001: use the already published genealogy registry, not a second catalogue.
     try{
       const [{projectWorkFamily},{genealogyRecords},{buildQuadriIndex},scope,bindings]=await Promise.all([
-        import(new URL('convergenze/family.mjs?v=GENEALOGIA008',location.href)),
+        import(new URL('convergenze/family.mjs?v=QUADRI-CENSUS002',location.href)),
         import(new URL('convergenze/genealogy-data.mjs?v=GENEALOGIA008',location.href)),
-        import(new URL('convergenze/quadri-search.mjs?v=GENEALOGIA009',location.href)),
-        fetch(new URL('convergenze/family-scope.json?v=GENEALOGIA007',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
+        import(new URL('convergenze/quadri-search.mjs?v=QUADRI-CENSUS002',location.href)),
+        fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS002',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
         fetch(new URL('convergenze/convergence014-bindings.json?v=GENEALOGIA006',location.href)).then(r=>{if(!r.ok)throw Error('Indice autori');return r.json()})
       ]);
       if(scope.schema!=='atlantis-family-scope-v1'||scope.root!=='n00130')throw Error('Registro inatteso');
       const records=genealogyRecords.filter(r=>r.source.graphId===scope.root);
-      const p=projectWorkFamily(D,new Map(Object.entries(bindings)),records,scope.records,scope.root);
-      if(!p||p.roots.length!==1||p.roots[0]!==scope.root||p.records.length!==17||p.workIds.length!==18||p.nodes.length!==36)throw Error('Famiglia incompleta');
+      const p=projectWorkFamily(D,new Map(Object.entries(bindings)),records,scope.records,scope.root,scope.additionalCredits||[]);
+      if(!p||p.roots.length!==1||p.roots[0]!==scope.root||p.records.length!==scope.records.length+2||p.workIds.length!==scope.records.length+3||p.nodes.length!==2*(scope.records.length+3)+(scope.additionalCredits||[]).length)throw Error('Famiglia incompleta');
       const index=buildQuadriIndex(D,new Map(Object.entries(bindings)),genealogyRecords,scope);
       qFamily={...p,byId:new Map(p.nodes.map(n=>[n.id,n])),works:new Set(p.workIds),edges:p.projection.edges.flatMap(e=>e.evidence),artists:new Set(index.credits.keys()),aliases:index.searchAliases};
     }catch(e){console.warn('QUADRI-MAIN001',e);}
