@@ -1,0 +1,23 @@
+name: Atlantis artist identity audit
+on:
+  push:
+    branches: [atlantis-ci-artist-registry-audit]
+    paths:
+      - '.github/workflows/atlantis-artist-identity-audit.yml'
+      - 'musurgia-atlantis/experimental/tools/artist-identity-audit.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Audit identities and existing works
+        run: node musurgia-atlantis/experimental/tools/artist-identity-audit.mjs
