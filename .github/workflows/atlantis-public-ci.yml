@@ -72,25 +72,37 @@ jobs:
           files = sorted((root / 'experimental').glob('taxonomy-m046-*.json'))
           assert files, 'No public taxonomy files'
           total = 0
+          shared = 0
+          conflicts = []
           for f in files:
               data = json.loads(f.read_text(encoding='utf-8'))
               assert data['schema'] == 'atlantis-m046-display-v1', f
-              keys = set()
-              def walk(n):
-                  global total
+              keys = {}
+              def walk(n, parent=()):
+                  global total, shared
                   key = n['key']
-                  assert key not in keys, (f.name, key)
-                  keys.add(key)
                   assert isinstance(n['label'], str) and n['label'].strip(), (f.name, key)
-                  if n['kind'] != 'branch':
+                  prior = keys.setdefault(key, [])
+                  if prior:
+                      # A leaf may be reached through multiple taxonomic paths.
+                      # Branch identity, conflicting payloads and repeated siblings remain errors.
+                      if n['kind'] != 'branch' and not n.get('children') and all(old == n and oldpath != parent for old, oldpath in prior):
+                          shared += 1
+                      else:
+                          conflicts.append((f.name, key, parent, [p for _, p in prior]))
+                  elif n['kind'] != 'branch':
                       total += 1
+                  prior.append((n, parent))
                   for child in n.get('children', []):
-                      walk(child)
+                      walk(child, parent + (key,))
               walk(data['tree'])
-          print('PASS taxonomy uniqueness:', len(files), 'files;', total, 'leaves')
+          print('Taxonomy:', len(files), 'files;', total, 'unique leaf keys;', shared, 'additional identical placements')
+          for conflict in conflicts:
+              print('CONFLICT', repr(conflict))
+          assert not conflicts, f'{len(conflicts)} conflicting or repeated taxonomy keys'
+          print('PASS taxonomy identity and multiple placements')
           PY
   browser-smoke:
-    needs: public-checks
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -136,7 +148,7 @@ jobs:
                       ? route.continue() : route.abort();
                   });
                   await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/', {waitUntil:'domcontentloaded'});
-                  await page.waitForFunction(() => typeof window.atlasM016Audit === 'function', {timeout:60000});
+                  await page.waitForFunction(() => typeof window.atlasM016Audit === 'function', null, {timeout:60000});
                   await page.locator('#m16Cloud').waitFor({state:'visible', timeout:60000});
                   for (const name of ['Mozart','Bach']) {
                     if (!(await page.locator('#m16Query').isVisible())) await page.locator('#m16Search').click();
