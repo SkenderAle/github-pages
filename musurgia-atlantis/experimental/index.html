@@ -1535,7 +1535,7 @@
         import(new URL('convergenze/family.mjs?v=QUADRI-CENSUS002',location.href)),
         import(new URL('convergenze/genealogy-data.mjs?v=GENEALOGY-ORGANICO001',location.href)),
         import(new URL('convergenze/quadri-search.mjs?v=QUADRI-CENSUS002',location.href)),
-        fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS002',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
+        fetch(new URL('convergenze/family-scope.json?v=QUADRI-CENSUS004',location.href)).then(r=>{if(!r.ok)throw Error('Registro famiglia');return r.json()}),
         fetch(new URL('convergenze/convergence014-bindings.json?v=GENEALOGIA006',location.href)).then(r=>{if(!r.ok)throw Error('Indice autori');return r.json()})
       ]);
       if(scope.schema!=='atlantis-family-scope-v1'||scope.root!=='n00130')throw Error('Registro inatteso');
@@ -1549,7 +1549,7 @@
     try{
       const [{buildArtistRegistry},registry]=await Promise.all([
         import(new URL('convergenze/artist-registry.mjs?v=GENREG005',location.href)),
-        fetch(new URL('convergenze/artist-registry.json?v=GENREG005',location.href)).then(r=>{if(!r.ok)throw Error('Registro artisti');return r.json()})
+        fetch(new URL('convergenze/artist-registry.json?v=QUADRI-CENSUS004',location.href)).then(r=>{if(!r.ok)throw Error('Registro artisti');return r.json()})
       ]);
       if(!qFamily)throw Error('Baseline Quadri non disponibile');
       const local=[...qFamily.artists].filter(id=>!N.has(id)).map(id=>qFamily.byId.get(id));
