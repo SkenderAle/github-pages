@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const E='musurgia-atlantis/experimental';
+const tree=JSON.parse(fs.readFileSync(E+'/taxonomy-m046-historical-n00186.json','utf8')).tree;
+const root=tree.children.find(n=>n.label==='Musica sinfonica e concertistica').children.find(n=>n.label==='Poema sinfonico');
+const cycle=root.children.find(n=>n.key==='bulk019:smetana:ma-vlast');
+const keys=['w-d8dee4abbd21a890cf07','w-c1189ee54b0f7ec3ee80','w-def81fb87b32723d3756','w-614f92df1e4130fb5f43','w-fc3c83382ea1a1083736','w-0286121b53f1cc653ff9'];
+const alias='w-a57089000b76dd6f8911';
+assert.equal(cycle.identifier,'JB 1:112');assert.equal(cycle.scope,'collection');assert.deepEqual(cycle.children.filter(n=>!n.display_alias_of).map(n=>n.key),keys);
+assert.ok(cycle.children.every(n=>n.key===alias||n.scope==='component'));assert.ok(cycle.children[0].legacy_keys.includes(alias));assert.equal(cycle.children.find(n=>n.key===alias).display_alias_of,keys[0]);
+assert.equal(root.children.filter(n=>keys.includes(n.key)||n.key===alias).length,0);
+const all=[];function walk(n){all.push(n);for(const c of n.children||[])walk(c);}walk(tree);assert.equal(new Set(all.map(n=>n.key)).size,all.length);assert.equal(all.filter(n=>!n.children?.length).length,237);
+const html=fs.readFileSync(E+'/index.html','utf8');assert.ok(html.includes('if(m45AuthorshipOnly(m,e))return [];'));assert.ok(html.includes('atlasAuthorshipAudit'));assert.ok(html.includes('?v=bulk019'));
+console.log('PASS BULK019 cycle: six visible components, one preserved alias, unchanged leaf count');
