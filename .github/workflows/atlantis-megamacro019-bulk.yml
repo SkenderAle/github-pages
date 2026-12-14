@@ -1,0 +1,107 @@
+name: Atlantis BULK019 - authorship and Ma vlast correction
+on:
+  push:
+    branches: [atlantis-ci-megamacro019-bulk]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-megamacro019-bulk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-bulk019
+  cancel-in-progress: false
+jobs:
+  chained-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: BULK019 static gate
+        run: node musurgia-atlantis/experimental/tools/megamacro019-bulk-static.mjs
+      - name: Cumulative static regressions
+        run: |
+          node musurgia-atlantis/experimental/tools/megamacro013-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro014-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro015-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro016-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro017-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro018-bulk-static.mjs
+      - name: Install Chromium once for all browser gates
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+          # Hosted runner already includes browser libraries. If a library is missing, install dependencies from the Ubuntu repositories.
+          browser="$("$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --dry-run chromium | sed -n "s/^  Install location: *//p" | head -n 1)"
+          node -e "const {chromium}=require(process.env.RUNNER_TEMP+'/quadri/node_modules/playwright'); (async()=>{const b=await chromium.launch();await b.close()})().catch(e=>{console.error(e);process.exit(1)})" || {
+            sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -iname "*microsoft*" -exec sh -c 'mv "$1" "$1.disabled"' _ {} \;
+            "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install-deps chromium
+          }
+      - name: Authorship audit and Ma vlast browser regression desktop and touch
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/bulk019-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/bulk019.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/');
+                await page.waitForFunction(()=>typeof atlasAuthorshipAudit==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                const audit=await page.evaluate(()=>atlasAuthorshipAudit());
+                assert.ok(audit.rows.some(r=>r.edge==='e05101'&&r.target.includes('Má vlast')));
+                assert.ok(audit.rows.every(r=>r.families.length===0&&!r.projected));
+                assert.ok(audit.controls.every(r=>r.present&&!r.authorship));
+                assert.ok(audit.controls.find(r=>r.id==='e04668').families.includes('reception'));
+                assert.ok(audit.controls.find(r=>r.id==='e04929').families.includes('reception'));
+                assert.ok(audit.controls.find(r=>r.id==='e04876').families.includes('collaboration'));
+                console.log('PASS explicit authorship edges',audit.rows.length,JSON.stringify(audit.rows.map(r=>[r.edge,r.author,r.target])));
+                await click(page.locator('#m21Live'));
+                const box=page.locator('#m16Query');
+                if(!await box.isVisible())await click(page.locator('#m16Search'));
+                await box.fill('Smetana');
+                const hit=page.locator('[data-author-key="historical-n00186"]');
+                await hit.waitFor({state:'visible',timeout:30000});
+                assert.equal(await hit.count(),1);
+                await click(hit);
+                await page.waitForFunction(()=>atlasM046Audit().loaded.includes('historical-n00186'),undefined,{timeout:30000});
+                const relations=await page.evaluate(()=>atlasM045Audit().families);
+                assert.ok(!relations.some(g=>g.nodes.some(n=>n.evidence?.some(e=>e.edge==='e05101'))));
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                for(const label of ['Generi e forme','Musica sinfonica e concertistica','Poema sinfonico','Má vlast (La mia patria)']){
+                  const matches=(await draw()).choices.filter(x=>x.label===label);
+                  assert.equal(matches.length,1,label);
+                  const n=matches[0];
+                  if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                  await click(page.locator('#branchPanel [data-atlas-center='+JSON.stringify(n.id)+']').filter({visible:true}).first());
+                  assert.equal((await draw()).trail.at(-1).id,n.id);
+                }
+                const choices=(await draw()).choices;
+                const keys=['w-d8dee4abbd21a890cf07','w-c1189ee54b0f7ec3ee80','w-def81fb87b32723d3756','w-614f92df1e4130fb5f43','w-fc3c83382ea1a1083736','w-0286121b53f1cc653ff9'];
+                assert.equal(choices.length,6,JSON.stringify(choices));
+                for(const key of keys)assert.equal(choices.filter(x=>x.id==='m46:historical-n00186:'+key).length,1,key);
+                assert.equal(choices.filter(x=>x.label==='Vyšehrad').length,1);
+                assert.deepEqual(errors,[]);
+                console.log('PASS Ma vlast',mobile?'touch':'desktop',choices.map(x=>x.label));
+                await ctx.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/bulk019.cjs"
+      - name: Report
+        run: echo "BULK019 - authorship guard and ordered Ma vlast, original graph retained" >> "$GITHUB_STEP_SUMMARY"
