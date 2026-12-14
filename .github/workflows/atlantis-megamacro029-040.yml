@@ -1,0 +1,106 @@
+name: Atlantis BULK029-040 - twelve sequential relation-density audits
+on:
+  push:
+    branches: [atlantis-ci-megamacro029-040]
+    paths:
+      - '.github/workflows/atlantis-megamacro029-040.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-bulk029-040
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Preserve published graph, repertoire and genealogy
+        run: |
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          git diff --exit-code 44beed8bb97132e2e3f09dadffb8981b8272f916 HEAD -- musurgia-atlantis
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+      - name: Sequential BULK029 through BULK040, disjoint authors and documentary candidates
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('musurgia-atlantis/experimental/index.html')
+          s=p.read_text()
+          mark='    window.atlasCtxInstAudit=()=>'
+          assert s.count(mark)==1
+          hook="""    window.atlasBulkDensityRawAudit=id=>(A.get(id)||[]).map(e=>{
+                const other=counterpart(e,id),n=N.get(other),m=mundiEvidence.get(e.id),h=historicalEvidence.get(e.id);
+                return {edge:e.id,source:e.source,target:e.target,other,name:n?.name,category:n?.category,person:personNode(other),active:e.active!==false,relation:e.relation,kind:m?.kind,classification:m?.class,forward:m?.forward,reverse:m?.reverse,families:m45Families(m,e),attested:m45Attested(e,m),sources:[...new Set([...(m?.sources||[]),...(h?.evidence_urls||[])])],shortcut:m30Shortcut(e),authorship:m45AuthorshipOnly(m,e)};
+              }).filter(e=>e.person);
+          """
+          p.write_text(s.replace(mark,hook+mark))
+          PY
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/bulk029-040-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/bulk029-040.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/';
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              let baseline=null;
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                await page.goto(url);
+                await page.waitForFunction(()=>typeof atlasRelationCoverage025==='function'&&typeof atlasBulkDensityRawAudit==='function',undefined,{timeout:60000});
+                const all=await page.evaluate(()=>atlasRelationCoverage025());
+                assert.equal(all.length,413);assert.equal(all.filter(x=>x.relations===0).length,0);
+                assert.equal(all.find(x=>x.id==='n13120').relations,32);
+                const low=all.filter(x=>x.relations>0&&x.relations<=2);
+                assert.equal(low.length,142);assert.equal(low.reduce((s,x)=>s+3-x.relations,0),213);
+                assert.equal(new Set(low.map(x=>x.id)).size,142);
+                if(baseline)assert.deepEqual(low,baseline);else baseline=low;
+                const visited=new Set(), totals=[];
+                for(let k=0;k<12;k++){
+                  const num=29+k, label='BULK'+String(num).padStart(3,'0');
+                  const batch=low.slice(Math.floor(k*low.length/12),Math.floor((k+1)*low.length/12));
+                  const result=await page.evaluate(ids=>ids.map(id=>{
+                    const families=atlasCtxInstAudit().relations(id);
+                    const projected=Object.entries(families).flatMap(([family,rows])=>rows.map(r=>({family,id:r.graphId,evidence:r.evidence})));
+                    const projectedIds=new Set(projected.map(r=>r.id));
+                    const raw=atlasBulkDensityRawAudit(id);
+                    const candidates=raw.filter(r=>r.active&&r.attested&&!r.shortcut&&!r.authorship&&r.sources.length&&!projectedIds.has(r.other));
+                    return {id,projected,raw,candidates};
+                  }),batch.map(x=>x.id));
+                  assert.equal(result.length,batch.length);
+                  for(let j=0;j<batch.length;j++){
+                    const author=batch[j],row=result[j];
+                    assert.equal(author.id,row.id);assert.ok(!visited.has(row.id));visited.add(row.id);
+                    for(const c of row.candidates){assert.notEqual(c.other,row.id);assert.ok(c.sources.length);assert.ok(!row.projected.some(p=>p.id===c.other));}
+                    const record={...author,missingToThree:3-author.relations,projected:row.projected.map(p=>({id:p.id,family:p.family,edges:p.evidence.map(e=>e.edge),sources:[...new Set(p.evidence.flatMap(e=>e.sources||[]))]})),rawPersonEdges:row.raw.length,candidates:row.candidates};
+                    if(!mobile)console.log(label+' AUTHOR '+JSON.stringify(record));
+                  }
+                  const stats={bulk:label,authors:batch.length,missingToThree:batch.reduce((s,x)=>s+3-x.relations,0),rawPersonEdges:result.reduce((s,x)=>s+x.raw.length,0),documentedUnprojectedCandidates:result.reduce((s,x)=>s+x.candidates.length,0)};
+                  totals.push(stats);console.log('PASS '+label+' '+(mobile?'touch':'desktop')+' '+JSON.stringify(stats));
+                }
+                assert.equal(visited.size,142);assert.equal(totals.reduce((s,x)=>s+x.missingToThree,0),213);
+                assert.deepEqual(errors,[]);
+                console.log('BULK029-040 TOTAL '+JSON.stringify({mobile,authors:visited.size,missingToThree:213,totals,publication:false,editorialVerificationRequired:true}));
+                await ctx.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/bulk029-040.cjs"
