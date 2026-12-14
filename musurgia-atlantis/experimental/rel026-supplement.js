@@ -798,7 +798,7 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel076:person:auguste-bazille",
