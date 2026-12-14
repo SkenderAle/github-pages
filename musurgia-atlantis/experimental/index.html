@@ -3180,6 +3180,18 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasM059Audit=()=>({authors:m59New.size,bindings:m59Index.bindings.length,root:m16Trail[0]?.graphId,trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({label:n.label,kind:n.kind})),});
     window.atlasM144Audit=()=>({alias:m144Alias,shared:[...m144Shared].map(([key,v])=>({key,groups:[...v]})),current:m16Trail.map(n=>({id:n.id,label:n.label}))});
     window.atlasM046Audit=()=>({loaded:[...m46Trees.keys()],choices:m16Next().map(n=>({label:n.label,kind:n.kind})),trail:m16Trail.map(n=>n.label)});
+    // BULK019 diagnostics: keep original evidence and endpoints, audit only projection.
+    window.atlasAuthorshipAudit=()=>{
+      const rows=D.links.flatMap(e=>{
+        const m=mundiEvidence.get(e.id);
+        if(!m45AuthorshipOnly(m,e)||!m?.sources?.length||!['genealogie','influenze'].includes(m.group))return [];
+        const anchor=personNode(e.source)?e.source:e.target;
+        const id=counterpart(e,anchor);
+        return [{edge:e.id,author:N.get(anchor)?.name,target:N.get(id)?.name,source:e.source,targetId:e.target,forward:m.forward,reverse:m.reverse,families:m45Families(m,e),projected:[...m22Relations({graphId:anchor}).values()].some(b=>[...b.values()].some(n=>n.evidence?.some(x=>x.edge===e.id)))}];
+      });
+      const controls=['e04668','e04929','e04876'].map(id=>{const e=D.links.find(x=>x.id===id),m=mundiEvidence.get(id);return {id,present:!!e&&!!m,authorship:m45AuthorshipOnly(m,e),families:e?m45Families(m,e):[]};});
+      return {rows,controls};
+    };
     window.atlasM045Audit=()=>({root:m16Trail[0]?.label||null,choices:m16Next().map(n=>({label:n.label,id:n.id})),history:m45History(m16Trail[0]||{}).map(n=>n.label),families:[...m22Relations(m16Trail[0]||{}).entries()].map(([key,v])=>({key,label:m22Families[key],nodes:[...v.values()].map(n=>({id:n.graphId,label:n.label,evidence:n.evidence}))})),satellites:m32Eligible().size});
     window.atlasM044Audit=()=>({manifest:!!m44Manifest,error:m44Error,groups:m44Groups.size,group:m16Trail[0]?.integratedGroup||null,loaded:[...m44Data.keys()],counts:m44Manifest?.counts||null,genres:m16Trail[0]?.integratedGroup?m44Tree(m16Trail[0].integratedGroup).map(n=>({label:n.label,genre:n.integratedGenre,catalogue:n.catalogueCount,authority:n.authorityCount})):[],trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({id:n.id,label:n.label})),terminal:m40End(m16Trail.at(-1))});
     window.atlasM043Audit=()=>({tooltip:$('m33Tip').hidden?null:$('m33Tip').textContent,kind:$('m33Tip').dataset.kind||null,nodeId:$('m33Tip').dataset.nodeId||null});
