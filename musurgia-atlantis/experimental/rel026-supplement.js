@@ -536,7 +536,7 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.elgarfoundation.org/biography.html"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel027:person:stockley",
@@ -562,7 +562,7 @@ window.atlasRel026Supplement={
       "sources": [
         "https://holstfoundation.org/imogen-holst/"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel027:person:nannerl",
@@ -576,7 +576,85 @@ window.atlasRel026Supplement={
         "https://blogs.loc.gov/music/2019/11/leopolds-turn-leopold-mozart-turns-300/",
         "https://mozarteum.at/en/wolfgang-amade-mozart"
       ],
-      "baseChecked": false
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:cesti",
+      "name": "Antonio Cesti",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-bonaventura-viviani/"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:zeno",
+      "name": "Apostolo Zeno",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/tomaso-albinoni_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:stanford",
+      "name": "Charles Villiers Stanford",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.rcm.ac.uk/upbeat/articles/leadfeature1holst150.aspx"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:richter-hans",
+      "name": "Hans Richter",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra (1843–1916)",
+      "sources": [
+        "https://www.elgarfoundation.org/biography.html"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:bach-ambrosius",
+      "name": "Johann Ambrosius Bach",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista (1645–1695)",
+      "sources": [
+        "https://www.nuremberg.museum/artist/show/267-pachelbel-johann"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel028:person:janequin",
+      "name": "Clément Janequin",
+      "category": "persone",
+      "layer": "rel028_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://victoria.uma.es/partituras.html"
+      ],
+      "baseChecked": true
     }
   ],
   "claims": [
@@ -1010,9 +1088,9 @@ window.atlasRel026Supplement={
       "id": "REL027-001",
       "anchor": "n00802",
       "name": "Antonio Cesti",
-      "category": "Influenza e ricezione",
+      "category": "Contesti documentati",
       "type": "Affinità stilistica",
-      "description": "Analogie stilistiche nelle opere teatrali; non si deduce un rapporto di maestro e allievo.",
+      "description": "Treccani accosta lo stile di Viviani a quello di Cesti: confronto stilistico, non prova di influenza diretta, incontro o formazione.",
       "period": "Seicento",
       "outward": false,
       "references": [
