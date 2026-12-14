@@ -655,6 +655,124 @@ window.atlasRel026Supplement={
         "https://victoria.uma.es/partituras.html"
       ],
       "baseChecked": true
+    },
+    {
+      "id": "rel066:person:frederick-bridge",
+      "name": "Frederick Bridge",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista e didatta",
+      "sources": [
+        "https://oxfordsong.org/composer/rebecca-clarke"
+      ],
+      "baseChecked": true
+    },
+    {
+      "id": "rel066:person:lionel-tertis",
+      "name": "Lionel Tertis",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violista e didatta",
+      "sources": [
+        "https://oxfordsong.org/composer/rebecca-clarke"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:orson-welles",
+      "name": "Orson Welles",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista e attore",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:brian-de-palma",
+      "name": "Brian De Palma",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:martin-scorsese",
+      "name": "Martin Scorsese",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:charles-auguste-de-beriot",
+      "name": "Charles-Auguste de Bériot",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista, compositore e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/henri-vieuxtemps_%28Enciclopedia-Italiana%29/",
+        "https://www.treccani.it/enciclopedia/charles-auguste-de-beriot_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:george-lucas",
+      "name": "George Lucas",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista e produttore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:oliver-stone",
+      "name": "Oliver Stone",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel066:person:lawrence-kasdan",
+      "name": "Lawrence Kasdan",
+      "category": "persone",
+      "layer": "rel066_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista e sceneggiatore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -1541,6 +1659,280 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.zti.hu/en/museum/exhibitions/exhibition-archive/583-the-beginnings-of-ethnomusicological-research-in-hungary-zoltan-kodaly-and-bela-bartok"
+      ]
+    },
+    {
+      "id": "REL066-001",
+      "anchor": "n00165",
+      "name": "Claudio Monteverdi",
+      "category": "Corrispondenza",
+      "type": "Lettera",
+      "description": "Banchieri informò Monteverdi della morte di Girolamo Giacobbi.",
+      "period": "1629",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/girolamo-giacobbi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL066-002",
+      "anchor": "n00165",
+      "name": "Carlo Gesualdo",
+      "category": "Influenza e ricezione",
+      "type": "Ricezione teorica",
+      "description": "Banchieri riproduce brani di Gesualdo come esempi didattici; non attesta un incontro personale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/adriano-banchieri_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL066-003",
+      "anchor": "n01024",
+      "name": "Stanislao Mattei",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Weinlig studiò contrappunto con Mattei a Bologna.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz84843.html"
+      ]
+    },
+    {
+      "id": "REL066-004",
+      "anchor": "n00236",
+      "name": "Ferdinando Saracinelli",
+      "category": "Collaborazione artistica",
+      "type": "Testo e musica",
+      "description": "Saracinelli scrisse il libretto della Liberazione di Ruggiero dall’isola di Alcina, musicata da Francesca Caccini.",
+      "period": "1625",
+      "outward": false,
+      "references": [
+        "https://www.uffizi.it/opere/acquaforte2-ruggiero"
+      ]
+    },
+    {
+      "id": "REL066-005",
+      "anchor": "n00273",
+      "name": "Daniel-François-Esprit Auber",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Auber impartì lezioni private a Hervé.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.bruzanemediabase.com/it/esplorazione/artisti/herve"
+      ]
+    },
+    {
+      "id": "REL066-006",
+      "anchor": "n00273",
+      "name": "Léo Delibes",
+      "category": "Concerti ed eventi",
+      "type": "Produzione teatrale",
+      "description": "Hervé presentò Deux sous de charbon di Delibes alle Folies-Nouvelles.",
+      "period": "1856",
+      "outward": true,
+      "references": [
+        "https://www.bruzanemediabase.com/it/esplorazione/artisti/herve"
+      ]
+    },
+    {
+      "id": "REL066-007",
+      "anchor": "n01376",
+      "name": "George Enescu",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Anderson studiò composizione con Enescu a Harvard.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.leroyanderson.com/biography.php"
+      ]
+    },
+    {
+      "id": "REL066-008",
+      "anchor": "n01324",
+      "name": "Charles Villiers Stanford",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Clarke studiò con Stanford al Royal College of Music.",
+      "period": "1908",
+      "outward": false,
+      "references": [
+        "https://oxfordsong.org/composer/rebecca-clarke"
+      ]
+    },
+    {
+      "id": "REL066-009",
+      "anchor": "n01324",
+      "name": "Frederick Bridge",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Clarke studiò contrappunto con Frederick Bridge, distinto da Frank Bridge.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://oxfordsong.org/composer/rebecca-clarke"
+      ]
+    },
+    {
+      "id": "REL066-010",
+      "anchor": "n01324",
+      "name": "Lionel Tertis",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Clarke studiò viola con Tertis al Royal College of Music.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://oxfordsong.org/composer/rebecca-clarke"
+      ]
+    },
+    {
+      "id": "REL066-011",
+      "anchor": "n00272",
+      "name": "Orson Welles",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Herrmann compose la musica di Citizen Kane, diretto da Welles.",
+      "period": "1941",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ]
+    },
+    {
+      "id": "REL066-012",
+      "anchor": "n00272",
+      "name": "Brian De Palma",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Herrmann compose la musica di Obsession, diretto da De Palma.",
+      "period": "1976",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ]
+    },
+    {
+      "id": "REL066-013",
+      "anchor": "n00272",
+      "name": "Martin Scorsese",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Herrmann compose la musica di Taxi Driver, diretto da Scorsese.",
+      "period": "1976",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/bernard-herrmann/workcourse"
+      ]
+    },
+    {
+      "id": "REL066-014",
+      "anchor": "n01430",
+      "name": "Anton Webern",
+      "category": "Formativa",
+      "type": "Insegnamento di composizione",
+      "description": "Eisler ricevette insegnamenti di composizione da Webern a Mödling; non equiparare durata o ruolo a Schönberg.",
+      "period": "1919–1923",
+      "outward": false,
+      "references": [
+        "https://www.hfm-berlin.de/en/school/about-the-school/hanns-eisler/"
+      ]
+    },
+    {
+      "id": "REL066-015",
+      "anchor": "n01340",
+      "name": "Anton Reicha",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Vieuxtemps studiò composizione con Reicha a Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/henri-vieuxtemps_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL066-016",
+      "anchor": "n01340",
+      "name": "Charles-Auguste de Bériot",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Vieuxtemps studiò violino con Bériot.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/henri-vieuxtemps_%28Enciclopedia-Italiana%29/",
+        "https://www.treccani.it/enciclopedia/charles-auguste-de-beriot_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL066-017",
+      "anchor": "n00288",
+      "name": "Steven Spielberg",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Williams compose le musiche di numerosi film di Spielberg, tra cui Schindler’s List.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL066-018",
+      "anchor": "n00288",
+      "name": "George Lucas",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Williams compose la musica di Star Wars, diretto da Lucas.",
+      "period": "1977",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL066-019",
+      "anchor": "n00288",
+      "name": "Oliver Stone",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Williams compose la musica di Born on the Fourth of July, diretto da Stone.",
+      "period": "1989",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL066-020",
+      "anchor": "n00288",
+      "name": "Lawrence Kasdan",
+      "category": "Collaborazione artistica",
+      "type": "Musica per film",
+      "description": "Williams compose la musica di The Accidental Tourist, diretto da Kasdan.",
+      "period": "1988",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL066-021",
+      "anchor": "n00896",
+      "name": "Francesco Durante",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Pietro Alessandro Guglielmi studiò con Durante a Napoli.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/pietro-alessandro-guglielmi_%28Enciclopedia-Italiana%29/"
       ]
     }
   ]
