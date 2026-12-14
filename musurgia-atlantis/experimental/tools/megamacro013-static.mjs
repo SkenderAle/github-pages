@@ -91,7 +91,7 @@ for(const [owner,slug,expected,oldCount] of [['historical-n13120','martucci',39,
  const all=current.filter(([n])=>n.kind!=='branch');
  const fresh=all.filter(([n])=>n.key.startsWith(slug==='martucci'?'dotint009:':'dotint010:'));
  assert.equal(new Set(current.map(([n])=>n.key)).size,current.length);
- assert.equal(all.length,oldCount+expected+(slug==='martucci'?62:142));assert.equal(fresh.length,expected);
+ assert.equal(all.length,oldCount+expected+(slug==='martucci'?74:142));assert.equal(fresh.length,expected);
  const cat=new Map([...(catalogues.get(owner)||[]),...(catalogues.get(slug)||[])]);
  const used=new Set();
  const op=s=>String(s||'').trim().toLowerCase().replace(/^op\.\s*/,'').replace(/\s+/g,'');
