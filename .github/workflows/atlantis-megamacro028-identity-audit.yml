@@ -1,0 +1,59 @@
+name: Atlantis BULK028 - identity reconciliation
+on:
+  push:
+    branches: [atlantis-ci-megamacro028-relations]
+    paths:
+      - '.github/workflows/atlantis-megamacro028-identity-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/preview
+            musurgia-atlantis/experimental
+      - name: Inventory actual graph identities without modifying the graph
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),zlib=require('node:zlib'),assert=require('node:assert/strict');
+          const base='musurgia-atlantis/',ctx={window:{__previewChunks:[]}};
+          for(const n of ['000','001','002'])vm.runInNewContext(fs.readFileSync(base+'preview/data-'+n+'.js','utf8'),ctx);
+          const graph=JSON.parse(zlib.gunzipSync(Buffer.from(ctx.window.__previewChunks.join(''),'base64')));
+          vm.runInNewContext(fs.readFileSync(base+'experimental/rel026-supplement.js','utf8'),ctx);
+          const supplement=ctx.window.atlasRel026Supplement;
+          assert.ok(Array.isArray(graph.nodes)&&Array.isArray(supplement.claims));
+          const holds=['REL027-001','REL027-012','REL027-017','REL027-018','REL027-019','REL027-020','REL027-022','REL027-024','REL027-027','REL027-029'];
+          const keys=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+          const sorted=s=>keys(s).sort().join('|');
+          const people=graph.nodes.filter(n=>['persone','persona','compositori'].includes(n.category));
+          const aliases={
+            'Antonio Cesti':['Pietro Antonio Cesti','Marc Antonio Cesti','Marcantonio Cesti'],
+            'Apostolo Zeno':['Zeno Apostolo'],
+            'Charles Villiers Stanford':['Charles V Stanford','Charles Stanford'],
+            'Imogen Holst':['Imogen Clare Holst'],
+            'Hans Richter':['Hans Richter direttore','Janos Richter'],
+            'Alice Roberts Elgar':['Caroline Alice Roberts','Alice Elgar','Caroline Alice Elgar'],
+            'Johann Ambrosius Bach':['Ambrosius Bach'],
+            'Maria Anna Mozart':['Maria Anna Walburga Ignatia Mozart','Nannerl','Maria Anna Mozart Nannerl'],
+            'Clément Janequin':['Clement Jannequin','Clement Jennequin','Clement Janequin']
+          };
+          const rows=holds.map(id=>{
+            const c=supplement.claims.find(x=>x.id===id);assert.ok(c,id);
+            const names=[c.name,...(aliases[c.name]||[])],tokens=new Set(names.flatMap(keys));
+            const exact=people.filter(n=>names.some(a=>sorted(a)===sorted(n.name)));
+            const candidates=people.filter(n=>keys(n.name).some(k=>tokens.has(k))&&keys(n.name).some(k=>keys(c.name).includes(k)));
+            const proposals=supplement.nodes.filter(n=>names.some(a=>sorted(a)===sorted(n.name)));
+            const shape=n=>({id:n.id,name:n.name,category:n.category,hold:n.hold??null,role:n.role??null,layer:n.layer??null});
+            return {claim:c.id,anchor:c.anchor,name:c.name,category:c.category,description:c.description,references:c.references,exact:exact.map(shape),candidates:candidates.map(shape),proposals:proposals.map(shape),decision:'manual_identity_review'};
+          });
+          assert.equal(new Set(rows.map(r=>r.claim)).size,10);
+          assert.equal(new Set(rows.map(r=>r.name)).size,9);
+          console.log('BULK028 IDENTITY AUDIT',JSON.stringify({graphPeople:people.length,rows}));
+          console.log('PASS inventory only; no identity approved, no publication');
+          JS
