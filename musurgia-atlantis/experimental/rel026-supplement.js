@@ -773,6 +773,164 @@ window.atlasRel026Supplement={
         "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel076:person:ignaz-moscheles",
+      "name": "Ignaz Moscheles",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e compositore",
+      "sources": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:aristide-farrenc",
+      "name": "Aristide Farrenc",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Flautista, compositore ed editore",
+      "sources": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:auguste-bazille",
+      "name": "Auguste Bazille",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista, compositore e docente",
+      "sources": [
+        "https://www.mel-bonis.com/FR/Biographie/",
+        "https://www.musicologie.org/Biographies/b/bonis_mel.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:charles-avison",
+      "name": "Charles Avison",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore, organista e teorico",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/charles-avison/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:giuseppe-antonio-vincenzo-aldrovandini",
+      "name": "Giuseppe Antonio Vincenzo Aldrovandini",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giuseppe-antonio-vincenzo-aldrovandini_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:filippo-tommaso-marinetti",
+      "name": "Filippo Tommaso Marinetti",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta e fondatore del futurismo",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:sergej-djagilev",
+      "name": "Sergej Djagilev",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Impresario e direttore artistico",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:julius-weiss",
+      "name": "Julius Weiss",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.tshaonline.org/handbook/entries/joplin-scott",
+        "https://www.tshaonline.org/handbook/entries/weiss-julius"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:john-stark",
+      "name": "John Stark",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Editore musicale",
+      "sources": [
+        "https://www.tshaonline.org/handbook/entries/joplin-scott"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:heinrich-von-stein",
+      "name": "Heinrich von Stein",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Filosofo e precettore",
+      "sources": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:clement-harris",
+      "name": "Clement Harris",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel076:person:felix-mottl",
+      "name": "Felix Mottl",
+      "category": "persone",
+      "layer": "rel076_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra e compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -1933,6 +2091,364 @@ window.atlasRel026Supplement={
       "outward": false,
       "references": [
         "https://www.treccani.it/enciclopedia/pietro-alessandro-guglielmi_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL076-001",
+      "anchor": "pellegrina:person:archilei-antonio",
+      "name": "Vittoria Archilei",
+      "category": "Familiari",
+      "type": "Matrimonio",
+      "description": "Antonio Archilei sposò Vittoria Concarini, detta la Romanina, nel 1578.",
+      "period": "1578",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/concarini-vittoria-detta-la-romanina_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-002",
+      "anchor": "n01107",
+      "name": "Charles Villiers Stanford",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Frank Bridge ottenne una borsa per studiare composizione con Stanford al Royal College of Music.",
+      "period": "1899–1903",
+      "outward": false,
+      "references": [
+        "https://www.rcm.ac.uk/research/archivedprojects/frankbridge/"
+      ]
+    },
+    {
+      "id": "REL076-003",
+      "anchor": "n00837",
+      "name": "Ignaz Moscheles",
+      "category": "Contesti documentati",
+      "type": "Consultazione pianistica",
+      "description": "Farrenc consultò Moscheles sulla tecnica pianistica; non risultano studi formali.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ]
+    },
+    {
+      "id": "REL076-004",
+      "anchor": "n00837",
+      "name": "Johann Nepomuk Hummel",
+      "category": "Contesti documentati",
+      "type": "Consultazione pianistica",
+      "description": "Farrenc consultò Hummel sulla tecnica pianistica; in seguito egli fu amico della famiglia e collega.",
+      "period": "anni 1820",
+      "outward": false,
+      "references": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ]
+    },
+    {
+      "id": "REL076-005",
+      "anchor": "n00837",
+      "name": "Aristide Farrenc",
+      "category": "Familiari",
+      "type": "Matrimonio e collaborazione",
+      "description": "Il flautista, compositore ed editore Aristide sposò Louise Farrenc nel 1821; fu suo collaboratore in progetti musicali.",
+      "period": "1821",
+      "outward": true,
+      "references": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ]
+    },
+    {
+      "id": "REL076-006",
+      "anchor": "n00837",
+      "name": "Fromental Halévy",
+      "category": "Istituzionale",
+      "type": "Raccomandazione",
+      "description": "Halévy raccomandò Farrenc per l'incarico di insegnante di pianoforte della duchessa d'Orléans.",
+      "period": "1842",
+      "outward": false,
+      "references": [
+        "https://www.musicologie.org/Biographies/f/farrenc.htm"
+      ]
+    },
+    {
+      "id": "REL076-007",
+      "anchor": "n01368",
+      "name": "Ernest Guiraud",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Mel Bonis studiò armonia con Guiraud al Conservatorio di Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://cso.org/experience/article/20968/remembering-the-legacy-of-19th-century-french",
+        "https://www.mel-bonis.com/FR/Biographie/"
+      ]
+    },
+    {
+      "id": "REL076-008",
+      "anchor": "n01368",
+      "name": "Auguste Bazille",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Mel Bonis seguì le lezioni di accompagnamento pianistico di Bazille.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.mel-bonis.com/FR/Biographie/",
+        "https://www.musicologie.org/Biographies/b/bonis_mel.html"
+      ]
+    },
+    {
+      "id": "REL076-009",
+      "anchor": "n01368",
+      "name": "Claude Debussy",
+      "category": "Contesti documentati",
+      "type": "Condiscepolato",
+      "description": "Mel Bonis e Debussy frequentarono il Conservatorio parigino negli stessi anni; non implica coautoria.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.mel-bonis.com/FR/Biographie/",
+        "https://cso.org/experience/article/20968/remembering-the-legacy-of-19th-century-french"
+      ]
+    },
+    {
+      "id": "REL076-010",
+      "anchor": "n01057",
+      "name": "Richard Wagner",
+      "category": "Influenza e ricezione",
+      "type": "Direzione musicale",
+      "description": "Kitzler diresse la prima rappresentazione di Tannhäuser a Linz, introducendo l'opera wagneriana in città.",
+      "period": "1863",
+      "outward": false,
+      "references": [
+        "https://www.biographien.ac.at/oebl/oebl_K/Kitzler_Otto_1834_1915.xml",
+        "https://abcd.acdh-dev.oeaw.ac.at/results/?ft_search=Kitzler&page=1&sort=date_written"
+      ]
+    },
+    {
+      "id": "REL076-011",
+      "anchor": "n01057",
+      "name": "Johannes Brahms",
+      "category": "Corrispondenza",
+      "type": "Lettere",
+      "description": "Le memorie musicali di Kitzler comprendono lettere di Brahms.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.biographien.ac.at/oebl/oebl_K/Kitzler_Otto_1834_1915.xml"
+      ]
+    },
+    {
+      "id": "REL076-012",
+      "anchor": "n01355",
+      "name": "Serge Koussevitzky",
+      "category": "Mecenatismo",
+      "type": "Commissione ed esecuzione",
+      "description": "Koussevitzky commissionò la Prima sinfonia di Martinů e ne diresse la prima a Boston.",
+      "period": "1942",
+      "outward": false,
+      "references": [
+        "https://www.berliner-philharmoniker.de/en/programme-notes/bohuslav-martinu-symphony-no-1/",
+        "https://www.cambridge.org/core/books/abs/martinu-and-the-symphony/first-symphony/7398409AE13DDE9C8254030542807A6E"
+      ]
+    },
+    {
+      "id": "REL076-013",
+      "anchor": "n01354",
+      "name": "Charles Avison",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Avison fu allievo e seguace di Geminiani.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/charles-avison/"
+      ]
+    },
+    {
+      "id": "REL076-014",
+      "anchor": "n01038",
+      "name": "Giuseppe Antonio Vincenzo Aldrovandini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Aldrovandini fu allievo di Perti e membro dell'Accademia Filarmonica bolognese.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giuseppe-antonio-vincenzo-aldrovandini_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-015",
+      "anchor": "n01346",
+      "name": "Manuel de Falla",
+      "category": "Mecenatismo",
+      "type": "Sostegno agli studi",
+      "description": "Con l'aiuto di de Falla, Rodrigo si trasferì a Parigi per perfezionarsi.",
+      "period": "1927",
+      "outward": false,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835"
+      ]
+    },
+    {
+      "id": "REL076-016",
+      "anchor": "n01311",
+      "name": "Michail Glinka",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Glinka ricevette lezioni private da John Field.",
+      "period": "1818–1822",
+      "outward": true,
+      "references": [
+        "https://www.mosconsv.ru/museum/english/glinka.html",
+        "https://encspb.ru/object/2804032847?dv=1000000000&lc=en"
+      ]
+    },
+    {
+      "id": "REL076-017",
+      "anchor": "n00852",
+      "name": "Filippo Tommaso Marinetti",
+      "category": "Concerti ed eventi",
+      "type": "Dimostrazione degli intonarumori",
+      "description": "Russolo presentò i suoi esperimenti sonori nella casa milanese di Marinetti.",
+      "period": "aprile 1915",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-018",
+      "anchor": "n00852",
+      "name": "Igor Stravinskij",
+      "category": "Concerti ed eventi",
+      "type": "Dimostrazione degli intonarumori",
+      "description": "Stravinskij assistette agli esperimenti di Russolo a casa Marinetti.",
+      "period": "aprile 1915",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-019",
+      "anchor": "n00852",
+      "name": "Sergej Djagilev",
+      "category": "Concerti ed eventi",
+      "type": "Dimostrazione degli intonarumori",
+      "description": "Djagilev assistette agli esperimenti di Russolo a casa Marinetti.",
+      "period": "aprile 1915",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-020",
+      "anchor": "n00852",
+      "name": "Léonide Massine",
+      "category": "Concerti ed eventi",
+      "type": "Dimostrazione degli intonarumori",
+      "description": "Massine assistette agli esperimenti di Russolo a casa Marinetti.",
+      "period": "aprile 1915",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL076-021",
+      "anchor": "n00817",
+      "name": "Monsieur de Sainte-Colombe",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Marin Marais studiò viola da gamba con Sainte-Colombe dall'età di sedici anni.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Marin_Marais/168959"
+      ]
+    },
+    {
+      "id": "REL076-022",
+      "anchor": "n00290",
+      "name": "Julius Weiss",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Weiss insegnò al giovane Joplin pianoforte, lettura e armonia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.tshaonline.org/handbook/entries/joplin-scott",
+        "https://www.tshaonline.org/handbook/entries/weiss-julius"
+      ]
+    },
+    {
+      "id": "REL076-023",
+      "anchor": "n00290",
+      "name": "John Stark",
+      "category": "Editoriale",
+      "type": "Editore",
+      "description": "Stark pubblicò e promosse la musica di Scott Joplin.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.tshaonline.org/handbook/entries/joplin-scott"
+      ]
+    },
+    {
+      "id": "REL076-024",
+      "anchor": "n00915",
+      "name": "Heinrich von Stein",
+      "category": "Formativa",
+      "type": "Precettore",
+      "description": "Heinrich von Stein fu precettore privato di Siegfried Wagner.",
+      "period": "dal 1879",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ]
+    },
+    {
+      "id": "REL076-025",
+      "anchor": "n00915",
+      "name": "Clement Harris",
+      "category": "Contesti documentati",
+      "type": "Amicizia e viaggio",
+      "description": "Siegfried Wagner e il musicista Clement Harris intrapresero un viaggio in Asia.",
+      "period": "1892",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ]
+    },
+    {
+      "id": "REL076-026",
+      "anchor": "n00915",
+      "name": "Hans Richter",
+      "category": "Concerti ed eventi",
+      "type": "Direzione al Festival di Bayreuth",
+      "description": "Richter e Siegfried Wagner diressero il ciclo del Ring al Festival di Bayreuth nel 1896.",
+      "period": "1896",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
+      ]
+    },
+    {
+      "id": "REL076-027",
+      "anchor": "n00915",
+      "name": "Felix Mottl",
+      "category": "Concerti ed eventi",
+      "type": "Direzione al Festival di Bayreuth",
+      "description": "Mottl e Siegfried Wagner diressero il ciclo del Ring al Festival di Bayreuth nel 1896.",
+      "period": "1896",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118628429.html"
       ]
     }
   ]
