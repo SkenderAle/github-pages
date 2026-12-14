@@ -562,3 +562,21 @@ assert.equal(count,46);assert.equal(fresh.filter(([k,v])=>v.r.scope==='fragment'
 assert.deepEqual(now.get('bulk024:clementi:op14n1').r.graph_ref,{id:'n11521',row:'n05392'});
 for(const id of ['f069929','f039505','f030474','f076030'])assert.ok(!witnesses.has(id),'documentary-only row promoted '+id);
 console.log('PASS BULK024 Clementi 12 accesses, 15 existing enrichments, 46 catalogue bindings, eight fragment or movement accesses');
+
+const html=fs.readFileSync('musurgia-atlantis/experimental/index.html','utf8');
+const readRefs=s=>JSON.parse(s.match(/const rep042Rows=new Map\((\[.*?\])\.map\(x=>\[x.owner\+'\|'\+x.key,x\]\)\);/s)[1]);
+const priorRefs=readRefs(execFileSync('git',['show',base+':musurgia-atlantis/experimental/index.html'],{encoding:'utf8',maxBuffer:20*1024*1024}));
+const refs=readRefs(html),ref=refs.find(x=>x.key==='bulk024:clementi:op14n1');
+assert.deepEqual(refs.filter(x=>x.key!=='bulk024:clementi:op14n1'),priorRefs);
+assert.equal(ref?.id,'n11521');assert.equal(ref?.row,'n05392');
+const {default:zlib}=await import('node:zlib');
+const {default:pathUtil}=await import('node:path');
+const chunks=[...html.matchAll(/<script src="([^"]*preview\/data-\d+\.js)"/g)].map(m=>pathUtil.resolve('musurgia-atlantis/experimental/',m[1]));
+assert.ok(chunks.length);
+const graph=JSON.parse(zlib.gunzipSync(Buffer.from(chunks.map(p=>fs.readFileSync(p,'utf8').match(/window\.__previewChunks\.push\("([A-Za-z0-9+/=]+)"\)/)[1]).join(''),'base64')));
+const record=graph.records.find(r=>r.id===ref.row),target=graph.nodes.find(n=>n.id===ref.id);
+console.log('BULK024 dormant record',JSON.stringify({record,target}));
+assert.ok(record&&target&&!record.hold&&!target.hold);
+for(const key of ['number','author','title'])assert.equal(record[key],ref[key],key);
+assert.deepEqual(record.targets,[ref.id]);assert.equal(target.name,ref.targetName);assert.equal(target.category,'opere');
+console.log('PASS BULK024 exact dormant graph identity; 108 prior references unchanged');
