@@ -610,7 +610,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(['historical-n00186','historical-n00834','historical-n00333'].includes(key)?'?v=bulk018':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='historical-n00186'?'?v=bulk019':['historical-n00834','historical-n00333'].includes(key)?'?v=bulk018':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
@@ -716,7 +716,7 @@
         {text:'Scheda-fonte · '+s.archiveTitle+' · '+s.row,source:[s.archiveUrl]}
       ]});
     }
-    const dotint006Pairs=[{"alias":"w-7fa3431487b027e6782d","keep":"w-0587068d653a5a72ed5c","label":"JB 1:87 — Braniboři v Čechách (I Brandeburghesi in Boemia)"},{"alias":"w-f0bbe28eabe5804ffaf1","keep":"w-b8480d6929a9a920caec","label":"JB 1:100 — Prodaná nevěsta (La sposa venduta)"},{"alias":"w-2b819e22de9ae82f0ff5","keep":"w-0ea15c6c494a0afd870f","label":"JB 1:102 — Libuše"},{"alias":"w-720d28a8628908818609","keep":"w-6910a2b9874c0010f090","label":"JB 1:108 — Dvě vdovy (Le due vedove)"},{"alias":"w-bebb1afd4b68ce7869ac","keep":"w-04b82c681605ea80096b","label":"JB 1:110 — Tajemství (Il segreto)"},{"alias":"w-d812d475515d2f437f2b","keep":"w-9b41dfa93b449c33711c","label":"JB 1:122 — Čertova stěna (Il muro del diavolo)"},{"alias":"w-3dd3b4e295e81a12e28f","keep":"w-3f68a1a605c7f8c2974a","label":"JB 2:48 — Viola (opera incompiuta)"},{"alias":"w-510fe93af6d06da0188a","keep":"w-8122aa6f1a59b6431d00","label":"JB 1:64 — Trio op. 15 in sol minore"},{"alias":"w-1117514119020a3adfc5","keep":"w-ac4d174efa7d375ea8ca","label":"JB 1:105 — Quartetto per archi n. 1 in mi minore (Dalla mia vita)"},{"alias":"w-f65b06fde29cc69c252e","keep":"w-3c04a4bbc41e12c1fe4c","label":"JB 1:124 — Quartetto per archi n. 2 in re minore"}];
+    const dotint006Pairs=[{"alias":"w-7fa3431487b027e6782d","keep":"w-0587068d653a5a72ed5c","label":"JB 1:87 — Braniboři v Čechách (I Brandeburghesi in Boemia)"},{"alias":"w-f0bbe28eabe5804ffaf1","keep":"w-b8480d6929a9a920caec","label":"JB 1:100 — Prodaná nevěsta (La sposa venduta)"},{"alias":"w-2b819e22de9ae82f0ff5","keep":"w-0ea15c6c494a0afd870f","label":"JB 1:102 — Libuše"},{"alias":"w-720d28a8628908818609","keep":"w-6910a2b9874c0010f090","label":"JB 1:108 — Dvě vdovy (Le due vedove)"},{"alias":"w-bebb1afd4b68ce7869ac","keep":"w-04b82c681605ea80096b","label":"JB 1:110 — Tajemství (Il segreto)"},{"alias":"w-d812d475515d2f437f2b","keep":"w-9b41dfa93b449c33711c","label":"JB 1:122 — Čertova stěna (Il muro del diavolo)"},{"alias":"w-3dd3b4e295e81a12e28f","keep":"w-3f68a1a605c7f8c2974a","label":"JB 2:48 — Viola (opera incompiuta)"},{"alias":"w-510fe93af6d06da0188a","keep":"w-8122aa6f1a59b6431d00","label":"JB 1:64 — Trio op. 15 in sol minore"},{"alias":"w-1117514119020a3adfc5","keep":"w-ac4d174efa7d375ea8ca","label":"JB 1:105 — Quartetto per archi n. 1 in mi minore (Dalla mia vita)"},{"alias":"w-f65b06fde29cc69c252e","keep":"w-3c04a4bbc41e12c1fe4c","label":"JB 1:124 — Quartetto per archi n. 2 in re minore"},{"alias":"w-a57089000b76dd6f8911","keep":"w-d8dee4abbd21a890cf07","label":"Vyšehrad"}];
 
     function dotint006Alias(key,r){
       if(key!=='historical-n00186'||!r.display_alias_of)return null;
@@ -730,8 +730,10 @@
     function dotint006Redirect(root,id){
       if(root?.integratedGroup!=='historical-n00186')return null;
       const p=dotint006Pairs.find(p=>id==='m46:historical-n00186:'+p.alias);
-      if(!p)return null;
-      const target='m46:historical-n00186:'+p.keep,found=[];
+      const cycleKeys=['w-d8dee4abbd21a890cf07','w-c1189ee54b0f7ec3ee80','w-def81fb87b32723d3756','w-614f92df1e4130fb5f43','w-fc3c83382ea1a1083736','w-0286121b53f1cc653ff9'];
+      const moved=cycleKeys.find(k=>id==='m46:historical-n00186:'+k);
+      if(!p&&!moved)return null;
+      const target='m46:historical-n00186:'+(p?.keep||moved),found=[];
       function visit(n,path,depth){if(depth>10)return;if(n.id===target){found.push(path);return;}if(n.kind==='catalogue_entry')return;
         for(const c of m16Children(n))if(c.integratedForms||c.kind==='taxonomy'||c.id===target)visit(c,[...path,c],depth+1);}
       visit(root,[root],0);
@@ -1248,8 +1250,20 @@
     function m22Family(m){
       return m45Families(m,null)[0];
     }
+    // BULK019: an explicit authorship pair is not reception, even when the imported
+    // editorial group is genealogie. Require one person and one non-person endpoint;
+    // do not infer authorship from the word "compose" in collaborative predicates.
+    function m45AuthorshipOnly(m,e){
+      if(!e||!N.has(e.source)||!N.has(e.target)||personNode(e.source)===personNode(e.target))return false;
+      if(authorRelation.test(e.relation))return true;
+      const a=norm(m?.forward).trim(),b=norm(m?.reverse).trim();
+      const written=/^(?:fu scritt[oa] da|fu compost[oa] da|documenta una composizione di)$/;
+      const composed=/^compose (?:il ciclo orchestrale|lo standard|il|la|opere rappresentate da)$/;
+      return written.test(a)&&composed.test(b)||written.test(b)&&composed.test(a);
+    }
     function m45Families(m,e){
       // Classify the predicate and its source descriptions, never the name of the endpoint.
+      if(m45AuthorshipOnly(m,e))return [];
       const k=norm([m?.kind,e?.relation,m?.forward,m?.reverse].filter(Boolean).join(' '));
       const group=m?.group||'', out=new Set();
       const add=(family,rx)=>{if(rx.test(k))out.add(family);};
