@@ -266,14 +266,15 @@ window.atlasRel026Supplement={
     },
     {
       "id": "rel026:person:teobaldo",
-      "name": "Teobaldo di Arezzo",
+      "name": "Tedaldo dei Canossa",
       "category": "persone",
       "layer": "rel026_editorial_supplement",
       "hold": false,
       "canonical_approved": false,
       "role": "Vescovo",
       "sources": [
-        "https://www.treccani.it/enciclopedia/guido-d-arezzo_(Enciclopedia-Italiana)/"
+        "https://www.treccani.it/enciclopedia/guido-d-arezzo_(Dizionario-Biografico)/",
+        "https://www.treccani.it/enciclopedia/teodaldo_(Dizionario-Biografico)/"
       ],
       "baseChecked": false
     },
@@ -417,6 +418,163 @@ window.atlasRel026Supplement={
       "role": "Drammaturgo e musicista",
       "sources": [
         "https://corpusdramaticum.com/en/playwrights/juan-del-encina.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:noris",
+      "name": "Matteo Noris",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:fattorini",
+      "name": "Tebaldo Fattorini",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:fineschi",
+      "name": "Antonio Fineschi",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:san-severino",
+      "name": "Carlo Sanseverino",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Principe di Bisignano, mecenate",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:ranieri",
+      "name": "Ranieri di Zaccaria da Orvieto",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Vicario generale in Romagna",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:roberto-angio",
+      "name": "Roberto d'Angiò",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Re di Napoli",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:prosdocimo",
+      "name": "Prosdocimo de' Beldomandi",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Teorico musicale",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Enciclopedia-Italiana)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:jaeger",
+      "name": "August Jaeger",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Editore musicale",
+      "sources": [
+        "https://www.elgarfoundation.org/biography.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:alice-elgar",
+      "name": "Alice Roberts Elgar",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittrice e collaboratrice",
+      "sources": [
+        "https://www.elgarfoundation.org/biography.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:stockley",
+      "name": "William Stockley",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra",
+      "sources": [
+        "https://www.elgarfoundation.org/biography.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:imogen-holst",
+      "name": "Imogen Holst",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositrice, direttrice ed editrice",
+      "sources": [
+        "https://holstfoundation.org/imogen-holst/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel027:person:nannerl",
+      "name": "Maria Anna Mozart",
+      "category": "persone",
+      "layer": "rel027_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Clavicembalista e pianista",
+      "sources": [
+        "https://blogs.loc.gov/music/2019/11/leopolds-turn-leopold-mozart-turns-300/",
+        "https://mozarteum.at/en/wolfgang-amade-mozart"
       ],
       "baseChecked": false
     }
@@ -587,14 +745,15 @@ window.atlasRel026Supplement={
     {
       "id": "REL026B-013",
       "anchor": "n00265",
-      "name": "Teobaldo di Arezzo",
+      "name": "Tedaldo dei Canossa",
       "category": "Mecenatismo",
       "type": "Patrocinio",
-      "description": "Vescovo destinatario del Micrologus.",
-      "period": "",
+      "description": "Vescovo di Arezzo (1023–1036), committente e dedicatario del Micrologus; noto anche come Teodaldo.",
+      "period": "circa 1030",
       "outward": false,
       "references": [
-        "https://www.treccani.it/enciclopedia/guido-d-arezzo_(Enciclopedia-Italiana)/"
+        "https://www.treccani.it/enciclopedia/guido-d-arezzo_(Dizionario-Biografico)/",
+        "https://www.treccani.it/enciclopedia/teodaldo_(Dizionario-Biografico)/"
       ]
     },
     {
@@ -845,6 +1004,465 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.treccani.it/enciclopedia/emilio-de-cavalieri_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-001",
+      "anchor": "n00802",
+      "name": "Antonio Cesti",
+      "category": "Influenza e ricezione",
+      "type": "Affinità stilistica",
+      "description": "Analogie stilistiche nelle opere teatrali; non si deduce un rapporto di maestro e allievo.",
+      "period": "Seicento",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-bonaventura-viviani/"
+      ]
+    },
+    {
+      "id": "REL027-002",
+      "anchor": "n00802",
+      "name": "Francesco Cavalli",
+      "category": "Influenza e ricezione",
+      "type": "Adattamento operistico",
+      "description": "Rielaborò lo Scipione affricano di Cavalli per Venezia.",
+      "period": "1678",
+      "outward": false,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ]
+    },
+    {
+      "id": "REL027-003",
+      "anchor": "n00802",
+      "name": "Matteo Noris",
+      "category": "Collaborazione artistica",
+      "type": "Libretto e musica",
+      "description": "Noris scrisse il testo dell'Astiage.",
+      "period": "1677",
+      "outward": false,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ]
+    },
+    {
+      "id": "REL027-004",
+      "anchor": "n00802",
+      "name": "Tebaldo Fattorini",
+      "category": "Collaborazione artistica",
+      "type": "Libretto e musica",
+      "description": "Testo associato alla rielaborazione dello Scipione affricano.",
+      "period": "1678",
+      "outward": false,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ]
+    },
+    {
+      "id": "REL027-005",
+      "anchor": "n00802",
+      "name": "Antonio Fineschi",
+      "category": "Collaborazione artistica",
+      "type": "Libretto e musica",
+      "description": "Testo dell'oratorio Le nozze di Tobia.",
+      "period": "1692",
+      "outward": false,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ]
+    },
+    {
+      "id": "REL027-006",
+      "anchor": "n00802",
+      "name": "Carlo Sanseverino",
+      "category": "Mecenatismo",
+      "type": "Servizio musicale",
+      "description": "Viviani fu maestro di cappella del principe di Bisignano.",
+      "period": "1686",
+      "outward": false,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_V/Viviani_Familie.html"
+      ]
+    },
+    {
+      "id": "REL027-007",
+      "anchor": "medieval-person-marchetto",
+      "name": "Ranieri di Zaccaria da Orvieto",
+      "category": "Mecenatismo",
+      "type": "Dedica",
+      "description": "Dedicatario del Lucidarium.",
+      "period": "1317–1318",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-008",
+      "anchor": "medieval-person-marchetto",
+      "name": "Roberto d'Angiò",
+      "category": "Mecenatismo",
+      "type": "Dedica e servizio",
+      "description": "Dedicatario del Pomerium; Marchetto fu al servizio del sovrano angioino.",
+      "period": "XIV secolo",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-009",
+      "anchor": "medieval-person-marchetto",
+      "name": "Prosdocimo de' Beldomandi",
+      "category": "Influenza e ricezione",
+      "type": "Discussione teorica",
+      "description": "Criticò la parte speculativa del Lucidarium nel proprio Opusculum.",
+      "period": "1410",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/marchetto-da-padova_(Enciclopedia-Italiana)/"
+      ]
+    },
+    {
+      "id": "REL027-010",
+      "anchor": "n00804",
+      "name": "Arcangelo Corelli",
+      "category": "Influenza e ricezione",
+      "type": "Modello stilistico",
+      "description": "Derivazione corelliana delle sonate a tre op. 1.",
+      "period": "1694",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/tomaso-albinoni_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-011",
+      "anchor": "n00804",
+      "name": "Johann Sebastian Bach",
+      "category": "Influenza e ricezione",
+      "type": "Rielaborazione tematica",
+      "description": "Temi dai secondi movimenti delle sonate op. 1 nn. 3 e 8 impiegati in fughe per tastiera.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/tomaso-albinoni_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-012",
+      "anchor": "n00804",
+      "name": "Apostolo Zeno",
+      "category": "Collaborazione artistica",
+      "type": "Libretto e musica",
+      "description": "Zeno autore del libretto di Griselda rappresentata a Firenze.",
+      "period": "1703",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/tomaso-albinoni_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-013",
+      "anchor": "n01354",
+      "name": "Arcangelo Corelli",
+      "category": "Influenza e ricezione",
+      "type": "Modello compositivo",
+      "description": "I concerti grossi riprendono e sviluppano i modelli formali corelliani.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-xaverio-geminiani_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL027-014",
+      "anchor": "n01354",
+      "name": "Alessandro Scarlatti",
+      "category": "Formativa",
+      "type": "Formazione documentaria",
+      "description": "Secondo Burney studiò contrappunto con Scarlatti durante il soggiorno romano.",
+      "period": "1705–1707",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-xaverio-geminiani_(Dizionario-Biografico)/",
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/580474131"
+      ]
+    },
+    {
+      "id": "REL027-015",
+      "anchor": "n01354",
+      "name": "Arcangelo Corelli",
+      "category": "Formativa",
+      "type": "Formazione documentaria",
+      "description": "Burney riferisce studi violinistici con Corelli a Roma.",
+      "period": "1705–1707",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-xaverio-geminiani_(Dizionario-Biografico)/",
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/580474131"
+      ]
+    },
+    {
+      "id": "REL027-016",
+      "anchor": "n01335",
+      "name": "Ralph Vaughan Williams",
+      "category": "Collaborazione artistica",
+      "type": "Dialogo artistico",
+      "description": "Amicizia duratura e confronto reciproco sui lavori in composizione.",
+      "period": "dal 1895",
+      "outward": true,
+      "references": [
+        "https://www.rcm.ac.uk/upbeat/articles/leadfeature1holst150.aspx"
+      ]
+    },
+    {
+      "id": "REL027-017",
+      "anchor": "n01335",
+      "name": "Charles Villiers Stanford",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Holst frequentò le lezioni di Stanford al Royal College of Music.",
+      "period": "anni 1890",
+      "outward": false,
+      "references": [
+        "https://www.rcm.ac.uk/upbeat/articles/leadfeature1holst150.aspx"
+      ]
+    },
+    {
+      "id": "REL027-018",
+      "anchor": "n01335",
+      "name": "Imogen Holst",
+      "category": "Editoriale",
+      "type": "Edizioni e catalogo tematico",
+      "description": "Curò edizioni critiche, registrazioni e catalogo tematico delle musiche del padre.",
+      "period": "dal 1964",
+      "outward": false,
+      "references": [
+        "https://holstfoundation.org/imogen-holst/"
+      ]
+    },
+    {
+      "id": "REL027-019",
+      "anchor": "n01335",
+      "name": "Imogen Holst",
+      "category": "Familiari",
+      "type": "Padre→figlia",
+      "description": "Gustav Holst era padre di Imogen, compositrice e direttrice.",
+      "period": "1907–1934",
+      "outward": true,
+      "references": [
+        "https://holstfoundation.org/imogen-holst/"
+      ]
+    },
+    {
+      "id": "REL027-020",
+      "anchor": "n01326",
+      "name": "Hans Richter",
+      "category": "Collaborazione artistica",
+      "type": "Prima esecuzione",
+      "description": "Diresse la prima delle Enigma Variations.",
+      "period": "1899",
+      "outward": false,
+      "references": [
+        "https://www.elgarfoundation.org/biography.html"
+      ]
+    },
+    {
+      "id": "REL027-021",
+      "anchor": "n01326",
+      "name": "August Jaeger",
+      "category": "Collaborazione artistica",
+      "type": "Sostegno artistico",
+      "description": "Amico e sostenitore di Elgar durante la fase di affermazione.",
+      "period": "anni 1890",
+      "outward": false,
+      "references": [
+        "https://www.elgarfoundation.org/biography.html"
+      ]
+    },
+    {
+      "id": "REL027-022",
+      "anchor": "n01326",
+      "name": "Alice Roberts Elgar",
+      "category": "Familiari",
+      "type": "Coniugi",
+      "description": "Alice sposò Elgar e sostenne attivamente la sua carriera.",
+      "period": "dal 1889",
+      "outward": true,
+      "references": [
+        "https://www.elgarfoundation.org/biography.html"
+      ]
+    },
+    {
+      "id": "REL027-023",
+      "anchor": "n01326",
+      "name": "William Stockley",
+      "category": "Collaborazione artistica",
+      "type": "Attività orchestrale",
+      "description": "Elgar suonò come violinista nella sua orchestra a Birmingham.",
+      "period": "1882–1889",
+      "outward": true,
+      "references": [
+        "https://www.elgarfoundation.org/biography.html"
+      ]
+    },
+    {
+      "id": "REL027-024",
+      "anchor": "n00814",
+      "name": "Johann Ambrosius Bach",
+      "category": "Collaborazione artistica",
+      "type": "Amicizia documentata",
+      "description": "Rapporti amichevoli con la famiglia Bach; padrino di Johanna Juditha, figlia di Ambrosius.",
+      "period": "1680",
+      "outward": true,
+      "references": [
+        "https://www.nuremberg.museum/artist/show/267-pachelbel-johann"
+      ]
+    },
+    {
+      "id": "REL027-025",
+      "anchor": "n00814",
+      "name": "Johann Christoph Bach (1671–1721)",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Formazione di Johann Christoph, fratello maggiore di Johann Sebastian, a Erfurt.",
+      "period": "1685–1688",
+      "outward": true,
+      "references": [
+        "https://www.nuremberg.museum/artist/show/267-pachelbel-johann"
+      ]
+    },
+    {
+      "id": "REL027-026",
+      "anchor": "n00916",
+      "name": "Wolfgang Amadeus Mozart",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Educazione musicale, esercizi e sostegno delle prime composizioni.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://blogs.loc.gov/music/2019/11/leopolds-turn-leopold-mozart-turns-300/",
+        "https://mozarteum.at/en/wolfgang-amade-mozart"
+      ]
+    },
+    {
+      "id": "REL027-027",
+      "anchor": "n00916",
+      "name": "Maria Anna Mozart",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Educazione musicale e organizzazione delle tournée con il fratello.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://blogs.loc.gov/music/2019/11/leopolds-turn-leopold-mozart-turns-300/"
+      ]
+    },
+    {
+      "id": "REL027-028",
+      "anchor": "n00393",
+      "name": "Cristóbal de Morales",
+      "category": "Influenza e ricezione",
+      "type": "Modello di messa",
+      "description": "Missa Gaudeamus basata sul mottetto Jubilate Deo del 1538.",
+      "period": "1576",
+      "outward": false,
+      "references": [
+        "https://victoria.uma.es/partituras.html"
+      ]
+    },
+    {
+      "id": "REL027-029",
+      "anchor": "n00393",
+      "name": "Clément Janequin",
+      "category": "Influenza e ricezione",
+      "type": "Modello di messa",
+      "description": "Missa pro Victoria basata sulla chanson La Guerre.",
+      "period": "1600",
+      "outward": false,
+      "references": [
+        "https://victoria.uma.es/partituras.html"
+      ]
+    },
+    {
+      "id": "REL027-030",
+      "anchor": "n00393",
+      "name": "Giovanni Pierluigi da Palestrina",
+      "category": "Influenza e ricezione",
+      "type": "Modello di messa",
+      "description": "Missa Surge propera basata sul mottetto omonimo a quattro voci.",
+      "period": "1583",
+      "outward": false,
+      "references": [
+        "https://victoria.uma.es/partituras.html"
+      ]
+    },
+    {
+      "id": "REL027-031",
+      "anchor": "n01107",
+      "name": "Benjamin Britten",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lezioni private di composizione e rapporto di mentoring.",
+      "period": "dal 1928",
+      "outward": true,
+      "references": [
+        "https://www.brittenpearsarts.org/benjamin-britten"
+      ]
+    },
+    {
+      "id": "REL027-032",
+      "anchor": "n01107",
+      "name": "Benjamin Britten",
+      "category": "Influenza e ricezione",
+      "type": "Omaggio compositivo",
+      "description": "Variations on a Theme of Frank Bridge, omaggio del suo allievo.",
+      "period": "1937",
+      "outward": true,
+      "references": [
+        "https://www.brittenpearsarts.org/news/work-of-the-week-17-variations-on-a-theme-of-frank-bridge"
+      ]
+    },
+    {
+      "id": "REL027-033",
+      "anchor": "n00186",
+      "name": "Franz Liszt",
+      "category": "Collaborazione artistica",
+      "type": "Dedica",
+      "description": "Dedicatario dei Six morceaux caractéristiques op. 1.",
+      "period": "1850",
+      "outward": true,
+      "references": [
+        "https://bedrichsmetana.nm.cz/en/work/detail/six-morceaux-caracteristiques/55",
+        "https://www.classical-music.com/features/composers/smetana-bedrich"
+      ]
+    },
+    {
+      "id": "REL027-034",
+      "anchor": "n00186",
+      "name": "Franz Liszt",
+      "category": "Editoriale",
+      "type": "Sostegno editoriale",
+      "description": "Raccomandò la pubblicazione dell'op. 1 di Smetana.",
+      "period": "1850",
+      "outward": false,
+      "references": [
+        "https://bedrichsmetana.nm.cz/en/work/detail/six-morceaux-caracteristiques/55"
+      ]
+    },
+    {
+      "id": "REL027-035",
+      "anchor": "n00864",
+      "name": "Béla Bartók",
+      "category": "Collaborazione artistica",
+      "type": "Ricerca etnomusicologica",
+      "description": "Collaborazione nella raccolta e nello studio delle musiche popolari.",
+      "period": "dal 1905",
+      "outward": true,
+      "references": [
+        "https://www.zti.hu/en/museum/exhibitions/exhibition-archive/583-the-beginnings-of-ethnomusicological-research-in-hungary-zoltan-kodaly-and-bela-bartok"
       ]
     }
   ]
