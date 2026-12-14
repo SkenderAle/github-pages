@@ -610,7 +610,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(['historical-n00843','historical-n00186'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(['historical-n00186','historical-n00834','historical-n00333'].includes(key)?'?v=bulk018':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
