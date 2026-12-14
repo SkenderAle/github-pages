@@ -131,7 +131,7 @@ for(const [owner,slug,expected,collections,rowsExpected] of [['historical-n13120
  console.log('PASS '+slug+' expansion',expected,'new leaves,',collections,'collections,',used.size,'catalogue witnesses');
 }
 
-for(const [owner,slug,expected,total] of [['historical-n13120','martucci',14,113],['historical-n01348','castelnuovo',49,197]]){
+for(const [owner,slug,expected,total] of [['historical-n13120','martucci',14,125],['historical-n01348','castelnuovo',49,197]]){
  const current=walk(read('taxonomy-m046-'+owner+'.json').tree);
  const fresh=current.filter(([n])=>n.key.startsWith(slug==='martucci'?'dotint009c:':'dotint010c:'));
  const cat=new Map([...(catalogues.get(owner)||[]),...(catalogues.get(slug)||[])]);
@@ -157,7 +157,7 @@ for(const [owner,slug,expected,total] of [['historical-n13120','martucci',14,113
  console.log('PASS '+slug+' versions and repertoire',expected,'new entries,',used.size,'catalogue witnesses');
 }
 
-for(const [owner,slug,expected,total] of [['historical-n13120','martucci',6,113],['historical-n01348','castelnuovo',23,197]]){
+for(const [owner,slug,expected,total] of [['historical-n13120','martucci',6,125],['historical-n01348','castelnuovo',23,197]]){
  const current=walk(read('taxonomy-m046-'+owner+'.json').tree);
  const fresh=current.filter(([n])=>n.key.startsWith(slug==='martucci'?'dotint009d:':'dotint010d:'));
  const cat=new Map([...(catalogues.get(owner)||[]),...(catalogues.get(slug)||[])]);
