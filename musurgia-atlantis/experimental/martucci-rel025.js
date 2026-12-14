@@ -18,11 +18,12 @@ window.atlasMartucci025=[
     "name": "Paolo Serrao",
     "category": "Formativa",
     "type": "Maestro→allievo",
-    "description": "Serrao, maestro di composizione.",
+    "description": "Serrao insegnò contrappunto a Martucci nel collegio musicale di Napoli.",
     "period": "",
     "outward": false,
     "references": [
-      "https://mahlerfoundation.org/mahler/contemporaries/giuseppe-martucci/"
+      "https://mahlerfoundation.org/mahler/contemporaries/giuseppe-martucci/",
+      "https://www.treccani.it/enciclopedia/paolo-serrao_(Dizionario-Biografico)/"
     ]
   },
   {
@@ -47,7 +48,8 @@ window.atlasMartucci025=[
     "period": "",
     "outward": true,
     "references": [
-      "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1900/grande_serata_di_piano_con_martucci"
+      "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1900/grande_serata_di_piano_con_martucci",
+      "https://www.treccani.it/enciclopedia/guido-alberto-fano_(Dizionario-Biografico)/"
     ]
   },
   {
@@ -60,7 +62,8 @@ window.atlasMartucci025=[
     "outward": true,
     "references": [
       "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1900/grande_serata_di_piano_con_martucci",
-      "https://www.mugellinifestival.it/bruno-mugellini/"
+      "https://www.mugellinifestival.it/bruno-mugellini/",
+      "https://www.treccani.it/enciclopedia/bruno-mugellini_(Dizionario-Biografico)/"
     ]
   },
   {
@@ -72,7 +75,8 @@ window.atlasMartucci025=[
     "period": "",
     "outward": true,
     "references": [
-      "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1900/grande_serata_di_piano_con_martucci"
+      "https://www.bibliotecasalaborsa.it/bolognaonline/lang/it/cronologia-di-bologna/1900/grande_serata_di_piano_con_martucci",
+      "https://www.dmi.it/dizionario/pagine/002286_Ivaldi_Filippo.html"
     ]
   },
   {
@@ -347,7 +351,7 @@ window.atlasMartucci025=[
     "name": "Giosuè Carducci",
     "category": "Collaborazione artistica",
     "type": "Testo e musica",
-    "description": "Poesie utilizzate nelle liriche op. 84.",
+    "description": "Tre pezzi op. 84 su poesie di Carducci; rapporto testo-musica, non incontro o coautoria personale.",
     "period": "1906",
     "outward": false,
     "references": [
@@ -359,7 +363,7 @@ window.atlasMartucci025=[
     "name": "Lauro Rossi",
     "category": "Formativa",
     "type": "Maestro→allievo",
-    "description": "Frequentazione formativa protratta dopo gli studi.",
+    "description": "Rossi mantenne rapporti formativi con Martucci dopo l'uscita dal conservatorio.",
     "period": "",
     "outward": false,
     "references": [
