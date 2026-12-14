@@ -1,0 +1,143 @@
+name: Atlantis BULK024 - Clementi residual works and documents
+on:
+  push:
+    branches: [atlantis-ci-megamacro024-bulk]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-megamacro024-bulk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-bulk024
+  cancel-in-progress: false
+jobs:
+  chained-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: BULK024 static and authorship coverage audit
+        run: |
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+      - name: Cumulative historical gates plus candidate preservation
+        shell: bash
+        run: |
+          martucci=musurgia-atlantis/experimental/taxonomy-m046-historical-n13120.json
+          clementi=musurgia-atlantis/experimental/taxonomy-m046-historical-n00213.json
+          cp "$martucci" "$RUNNER_TEMP/martucci-024.json"
+          cp "$clementi" "$RUNNER_TEMP/clementi-024.json"
+          trap 'cp "$RUNNER_TEMP/martucci-024.json" "$martucci"; cp "$RUNNER_TEMP/clementi-024.json" "$clementi"' EXIT
+          git show 873605be2319b4366e78d52c024f6600d927113c:"$martucci" > "$martucci"
+          git show 99d1294b18afde67291056f84673041309a6effc:"$clementi" > "$clementi"
+          node musurgia-atlantis/experimental/tools/megamacro013-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro014-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro015-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro016-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro017-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro018-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro019-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro021-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro022-bulk-static.mjs
+          cp "$RUNNER_TEMP/martucci-024.json" "$martucci"
+          node musurgia-atlantis/experimental/tools/megamacro023-bulk-static.mjs
+          cp "$RUNNER_TEMP/clementi-024.json" "$clementi"
+          trap - EXIT
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+      - name: Install Chromium once for all browser gates
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+          # Hosted runner already includes browser libraries. If a library is missing, install dependencies from the Ubuntu repositories.
+          browser="$("$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install --dry-run chromium | sed -n "s/^  Install location: *//p" | head -n 1)"
+          node -e "const {chromium}=require(process.env.RUNNER_TEMP+'/quadri/node_modules/playwright'); (async()=>{const b=await chromium.launch();await b.close()})().catch(e=>{console.error(e);process.exit(1)})" || {
+            sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -iname "*microsoft*" -exec sh -c 'mv "$1" "$1.disabled"' _ {} \;
+            "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install-deps chromium
+          }
+      - name: BULK024 - navigate all new routes and representative enriched routes on desktop and touch
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/bulk024-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/bulk024.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          const {pathToFileURL}=require('node:url');
+          const path=require('node:path');
+          const base='http://127.0.0.1:8765/musurgia-atlantis/experimental/';
+          const display=s=>s.charAt(0).toUpperCase()+s.slice(1);
+          (async()=>{
+            const {specs}=await import(pathToFileURL(path.resolve('musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs')).href);
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                await page.goto(base);
+                await page.waitForFunction(()=>typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                await click(page.locator('#m21Live'));
+                for(const s of specs){
+                  const owner=s.owner;
+                  const targets=s.targets.filter(t=>t.new);
+                  targets.push(...s.targets.filter(t=>!t.new&&!t.alias));
+                  const groups=new Map();
+                  for(const t of targets){const k=JSON.stringify(t.path);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t);}
+                  let seen=0;
+                  for(const [k,ds] of groups){
+                    const box=page.locator('#m16Query');
+                    if(!await box.isVisible())await click(page.locator('#m16Search'));
+                    const hit=page.locator('[data-author-key="'+owner+'"]');
+                    const alternatives=owner==='historical-n00779'?['Bingen','Hildegard','Ildegarda']:owner==='strauss'?['Strauss','Richard Strauss']:owner==='historical-n00902'?['Young','La Monte Young']:owner==='historical-n00200'?['Cage','John Cage']:[s.query];
+                    for(const q of alternatives){await box.fill(q);try{await hit.waitFor({state:'visible',timeout:6000});break;}catch{}}
+                    await hit.waitFor({state:'visible',timeout:20000});assert.equal(await hit.count(),1,owner);
+                    await click(hit);
+                    await page.waitForFunction(k=>atlasM046Audit().loaded.includes(k),owner,{timeout:30000});
+                    for(const label of JSON.parse(k)){
+                      const ns=(await draw()).choices.filter(x=>x.label===display(label));
+                      assert.equal(ns.length,1,owner+' unique route '+label);
+                      const n=ns[0];
+                      if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                      await click(page.locator('#branchPanel [data-atlas-center='+JSON.stringify(n.id)+']').filter({visible:true}).first());
+                      assert.equal((await draw()).trail.at(-1).id,n.id);
+                    }
+                    const {choices,points,trail}=await draw();
+                    if(owner==='historical-n00294')assert.ok(!choices.some(x=>x.id==='m46:historical-n00294:w-4f42fd1d809c7250b6cc'),'legacy duplicate visible');
+                    const labels=await page.evaluate(()=>atlasLabelHierarchyAudit());
+                    const focus=labels.find(x=>x.id===trail.at(-1).id);
+                    assert.ok(focus&&focus.role==='focus'&&focus.color==='#ffe29a',JSON.stringify(labels));
+                    assert.ok(labels.filter(x=>x.role==='child').every(x=>x.size<focus.size&&x.color!==focus.color),'label hierarchy');
+                    assert.ok(labels.filter(x=>x.role==='ancestor').every(x=>x.size<focus.size),'ancestor hierarchy');
+                    for(const t of ds){
+                      const hits=choices.filter(x=>x.label===display(t.label));
+                      assert.equal(hits.length,1,t.key+' '+t.label);
+                      const id=hits[0].id;
+                      if(t.new)assert.equal(id,t.key==='bulk024:clementi:op14n1'?'n11521':'m46:'+owner+':'+t.key);
+                      assert.equal(points.filter(x=>x.id===id).length,1,id+' drawing');
+                      seen++;
+                    }
+                  }
+                  assert.equal(seen,targets.length,s.slug);
+                  console.log('PASS BULK024',mobile?'touch':'desktop',s.slug,seen,'routes');
+                }
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/bulk024.cjs"
+      - name: Report
+        run: echo "BULK024 12 accesses, 15 enrichments, 46 catalogue bindings; cumulative regression and desktop/touch" >> "$GITHUB_STEP_SUMMARY"
