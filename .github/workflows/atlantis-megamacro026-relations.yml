@@ -1,0 +1,50 @@
+name: Atlantis BULK026 - identity reconciliation and isolated-person audit
+on:
+  push:
+    branches: [atlantis-ci-megamacro026-relations]
+    paths:
+      - '.github/workflows/atlantis-megamacro026-relations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/preview
+            musurgia-atlantis/experimental
+      - name: Audit full preview identities including non-person and held nodes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import zlib from 'node:zlib';
+          import assert from 'node:assert/strict';
+          const p='musurgia-atlantis/preview/',e='musurgia-atlantis/experimental/';
+          const window={__previewChunks:[]},ctx=vm.createContext({window});
+          for(const file of fs.readdirSync(p).filter(x=>/^data-\d+\.js$/.test(x)).sort())vm.runInContext(fs.readFileSync(p+file,'utf8'),ctx);
+          const graph=JSON.parse(zlib.gunzipSync(Buffer.from(window.__previewChunks.join(''),'base64')).toString());
+          vm.runInContext(fs.readFileSync(e+'martucci-rel025.js','utf8'),ctx);
+          const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+          const tokens=s=>norm(s).match(/[\p{L}\p{N}]+/gu)||[];
+          const key=s=>tokens(s).sort().join('|');
+          const names=['Beniamino Cesi','Paolo Serrao','Guido Alberto Fano','Bruno Mugellini','Filippo Ivaldi','Luisa Cognetti','Paolo Martucci','Arturo Toscanini','Alfredo Piatti','Giulio Briccialdi','Gaetano Braga','Pietro Platania','Giosuè Carducci','Giovanni Anfossi','Rocco Emanuele Pagliara','Alice Barbi','Arrigo Boito','Ernesto Consolo','Felix Weingartner','Eugen d’Albert','Salomea Krusceniski'];
+          const persons=graph.nodes.filter(n=>['persone','persona','compositori'].includes(n.category));
+          const rows=names.map(name=>{
+            const surname=tokens(name).at(-1);
+            const matches=graph.nodes.filter(n=>tokens(n.name).includes(surname)).map(n=>({id:n.id,name:n.name,category:n.category,hold:n.hold??null,exact:key(n.name)===key(name)}));
+            return {name,matches};
+          });
+          console.log('BULK026 IDENTITY REVIEW',JSON.stringify({nodes:graph.nodes.length,persons:persons.length,rows}));
+          assert.ok(persons.some(n=>n.id==='n13120'),'Martucci anchor');
+          assert.equal(rows.length,names.length);
+          const ids=['pellegrina:person:archilei-antonio','pellegrina:person:malvezzi','pellegrina:person:cavalieri','n00802','n00255','n00265','n00779','n00878','n01381','n00800','medieval-person-piero','medieval-person-marchetto'];
+          const result=ids.map(id=>({id,name:graph.nodes.find(n=>n.id===id)?.name??null,edges:graph.links.filter(x=>x.source===id||x.target===id).map(x=>{const target=x.source===id?x.target:x.source;const n=graph.nodes.find(y=>y.id===target);return {id:x.id,target,name:n?.name,category:n?.category,relation:x.relation};})}));
+          console.log('BULK026 ISOLATED BASE GRAPH',JSON.stringify(result));
+          console.log('PASS BULK026 read-only audit; supplement identities require separate reconciliation');
+          JS
