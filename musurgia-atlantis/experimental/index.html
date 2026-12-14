@@ -2515,21 +2515,30 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       }
       return null;
     }
-    // LABEL001: semantic hue belongs to nodes and links, never to the foreground text.
-    function atlasLabelInk(g,text,x,y,scale=1){
+    // LABEL002: typography encodes navigation hierarchy, not musicological categories.
+    function atlasLabelStyle(n,lower,current){
+      const active=n.id===current?.id||gvSamePerson(n,current);
+      const ancestor=m16Trail.some(t=>t.id===n.id);
+      const expanded=m16Expanded.has(n.id);
+      if(active)return {role:'focus',size:lower?17:19,weight:750,color:'#ffe29a',priority:3};
+      if(expanded)return {role:'expanded',size:lower?15:16,weight:700,color:'#a8e7ff',priority:2};
+      if(ancestor)return {role:'ancestor',size:lower?14:15,weight:650,color:'#a7e8d0',priority:1};
+      return {role:'child',size:lower?12:13,weight:600,color:'#f8fafc',priority:0};
+    }
+    function atlasLabelInk(g,text,x,y,scale=1,color='#f8fafc'){
       g.save();g.globalAlpha=1;g.lineJoin='round';g.miterLimit=2;
       g.strokeStyle='#080e1b';g.lineWidth=3.5*scale;g.strokeText(text,x,y);
-      g.fillStyle='#f8fafc';g.fillText(text,x,y);g.restore();
+      g.fillStyle=color;g.fillText(text,x,y);g.restore();
     }
     function m38DrawLabels(g,w,h,hits,lower,current){
       const labels=g.canvas._m38Labels||[],edges=g.canvas._m33Edges||[];
-      const sorted=hits.filter(p=>p.show||m38Pins.has(p.n.id)||m16Selected===p.n.id).sort((a,b)=>Number(b.n===current)-Number(a.n===current)||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id))||Number(m16Trail.includes(b.n))-Number(m16Trail.includes(a.n)));
+      const sorted=hits.filter(p=>p.show||atlasLabelStyle(p.n,lower,current).priority>0||m38Pins.has(p.n.id)||m16Selected===p.n.id).sort((a,b)=>atlasLabelStyle(b.n,lower,current).priority-atlasLabelStyle(a.n,lower,current).priority||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id)));
       let omitted=0;
       for(const p of sorted){
-        g.font=(p.n===current?'600 ':'')+(lower?'12':'13')+'px system-ui';const text=p.n.label;let label=text;while(label.length>3&&g.measureText(label).width>Math.min(220,w*.32))label=label.slice(0,-1);if(label!==text)label=label.slice(0,-1)+'…';
-        const tw=g.measureText(label).width+8,th=18,rect=m38LabelRect(g,w,h,p,tw,th,hits,labels,edges);if(!rect){omitted++;continue;}
-        labels.push(rect);g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(Math.max(rect.x,Math.min(rect.x+rect.w,p.x)),Math.max(rect.y,Math.min(rect.y+rect.h,p.y)));g.stroke();
-        g.textAlign='left';atlasLabelInk(g,label,rect.x+4,rect.y+13);
+        const style=atlasLabelStyle(p.n,lower,current);g.font=style.weight+' '+style.size+'px system-ui';const text=p.n.label;let label=text;while(label.length>3&&g.measureText(label).width>Math.min(style.priority?300:220,w*(style.priority?.65:.32)))label=label.slice(0,-1);if(label!==text)label=label.slice(0,-1)+'…';
+        const tw=g.measureText(label).width+8,th=style.size+6;let rect=m38LabelRect(g,w,h,p,tw,th,hits,labels,edges);if(!rect&&style.priority){rect={x:Math.max(6,Math.min(w-tw-6,p.x-tw/2)),y:Math.max(6,Math.min(h-th-6,p.y-p.r-th-8)),w:tw,h:th};for(let i=0;labels.some(b=>rect.x<b.x+b.w&&rect.x+rect.w>b.x&&rect.y<b.y+b.h&&rect.y+rect.h>b.y)&&i<64;i++)rect.y+=th+4;}if(!rect){omitted++;continue;}
+        Object.assign(rect,{nodeId:p.n.id,nodeLabel:p.n.label,role:style.role,size:style.size,color:style.color});labels.push(rect);g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(Math.max(rect.x,Math.min(rect.x+rect.w,p.x)),Math.max(rect.y,Math.min(rect.y+rect.h,p.y)));g.stroke();
+        g.textAlign='left';atlasLabelInk(g,label,rect.x+4,rect.y+style.size,1,style.color);
       }
       g.canvas.dataset.omittedLabels=String(omitted);g.canvas.dataset.labels=String(labels.length);
     }
@@ -2538,9 +2547,9 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
 
     // M039: reserve the label footprint BEFORE laying out nodes.
     // The hexagonal lattice has equal nearest-neighbour spacing in world coordinates.
-    function m39Text(g,n,lower){
-      const size=lower?12:13;g.font='600 '+size+'px system-ui';
-      const text=String(n.label||''),max=lower?140:190,lines=[];let line='';
+    function m39Text(g,n,lower,current){
+      const style=atlasLabelStyle(n,lower,current),size=style.size;g.font=style.weight+' '+size+'px system-ui';
+      const text=String(n.label||''),max=style.priority?(lower?175:240):(lower?140:190),lines=[];let line='';
       for(const word of text.split(/\s+/)){
         const candidate=line?line+' '+word:word;
         if(line&&g.measureText(candidate).width>max){lines.push(line);line='';}
@@ -2549,7 +2558,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         line=part;
       }
       if(line||!lines.length)lines.push(line);
-      return {lines,w:Math.ceil(Math.max(0,...lines.map(x=>g.measureText(x).width)))+10,h:lines.length*(size+3)+6,size};
+      return {lines,w:Math.ceil(Math.max(0,...lines.map(x=>g.measureText(x).width)))+10,h:lines.length*(size+3)+6,size,style};
     }
     // Explicit expansions only: preserve the root and sibling branches; stop cycles.
     function atlasVisibleNodes(kids,project=false){
@@ -2565,7 +2574,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     function gvHit(hits,n){return hits.find(v=>v.n.id===n.id||gvSamePerson(v.n,n));}
     function m39Layout(g,w,h,lower,trail,kids,current){
       const nodes=lower?[current,...kids]:[...trail,...atlasSceneNodes(kids)];
-      const unique=[];for(const n of nodes)if(!unique.some(x=>x.id===n.id||gvSamePerson(x,n)))unique.push(n);const metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower)]));
+      const unique=[];for(const n of nodes)if(!unique.some(x=>x.id===n.id||gvSamePerson(x,n)))unique.push(n);const metrics=new Map(unique.map(n=>[n.id,m39Text(g,n,lower,current)]));
       const maxW=Math.max(32,...[...metrics.values()].map(m=>m.w)),maxH=Math.max(22,...[...metrics.values()].map(m=>m.h));
       const step=Math.max(maxW+20,(maxH+39+Math.max(0,15*(vfSize-1)))/.8660254037844386)*(m16Spread?1.18:1);
       const ox=w/2,oy=h*.46,points=new Map(),fixed=[];
@@ -2593,16 +2602,16 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     }
     function m39DrawLabels(g,w,h,hits,lower,current,layout){
       const labels=g.canvas._m38Labels||[],fit=layout.fit;
-      const ordered=hits.slice().sort((a,b)=>Number(b.n===current)-Number(a.n===current)||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id)));
+      const ordered=hits.slice().sort((a,b)=>atlasLabelStyle(b.n,lower,current).priority-atlasLabelStyle(a.n,lower,current).priority||Number(m38Pins.has(b.n.id))-Number(m38Pins.has(a.n.id)));
       const overlap=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
       for(const p of ordered){
-        const m=layout.metrics.get(p.n.id)||m39Text(g,p.n,lower),tw=m.w*fit,th=m.h*fit;let rect={x:p.x-tw/2,y:p.y+Math.max(19*fit,p.r+4),w:tw,h:th};
+        const m=layout.metrics.get(p.n.id)||m39Text(g,p.n,lower,current),tw=m.w*fit,th=m.h*fit;let rect={x:p.x-tw/2,y:p.y+Math.max(19*fit,p.r+4),w:tw,h:th};
         // Manually placed nodes keep their exact position. If necessary, move only their label.
         for(let i=0;labels.some(b=>overlap(rect,b));i++){rect.y=p.y+Math.max(19*fit,p.r+4)+(i+1)*(th+6);}
-        rect.nodeId=p.n.id;rect.nodeLabel=p.n.label;labels.push(rect);
-        g.font='600 '+(m.size*fit)+'px system-ui';g.textAlign='center';
+        Object.assign(rect,{nodeId:p.n.id,nodeLabel:p.n.label,role:m.style.role,size:m.size*fit,color:m.style.color});labels.push(rect);
+        g.font=m.style.weight+' '+(m.size*fit)+'px system-ui';g.textAlign='center';
         if(rect.y>p.y+20*fit){g.strokeStyle='rgba(185,204,225,.46)';g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x,rect.y);g.stroke();}
-        m.lines.forEach((line,i)=>atlasLabelInk(g,line,rect.x+tw/2,rect.y+(m.size+3)*(i+1)*fit,fit));
+        m.lines.forEach((line,i)=>atlasLabelInk(g,line,rect.x+tw/2,rect.y+(m.size+3)*(i+1)*fit,fit,m.style.color));
       }
       g.canvas.dataset.omittedLabels='0';g.canvas.dataset.labels=String(labels.length);
       g.canvas.dataset.spacing=String(layout.step*fit);
@@ -3129,6 +3138,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasExpandAudit=()=>({branches:m16Next().filter(atlasExpandable).map(n=>({id:n.id,label:n.label,count:m16Children(n).filter(m40NodeAllowed).length})),focus:id=>{const n=m16Next().find(n=>n.id===id);if(n)atlasCenter(n);}});
     window.atlasWorkKeepAudit=()=>({root:workKeepRoot,works:[...workKeepPaths].map(([id,path])=>({id,path})),visible:($("m16Cloud")._m16Hits||[]).filter(p=>workKeepPaths.has(p.n.id)).map(p=>p.n.id)});
     window.atlasPellegrinaAudit=()=>pellegrina?({work:pellegrina.work,genre:pellegrina.genre,people:pellegrina.people,parts:pellegrina.parts,edges:pellegrina.edges,graphNodes:D.nodes.length,graphEdges:D.links.length,graphWorkCount:D.nodes.filter(n=>n.id===pellegrina.work).length}):null;
+    window.atlasLabelHierarchyAudit=()=>($('m16Cloud')._m38Labels||[]).map(r=>({id:r.nodeId,label:r.nodeLabel,role:r.role,size:r.size,color:r.color}));
     window.atlasM016Audit=()=>({trail:m16Trail.map(n=>({id:n.id,label:n.label})),choices:m16Next().map(n=>({id:n.id,label:n.label})),explode:m16Spread,rotation:{yaw:m17Yaw,pitch:m17Pitch},zoom:m17Zoom,expanded:[...m16Expanded],points:($('m16Cloud')._m16Hits||[]).map(p=>({id:p.n.id,...m31Screen(p.x,p.y,m17Canvas.clientWidth,m17Canvas.clientHeight),via:p.via?.id||null}))});
     $('m21Live').onclick=()=>{m32Remember('Animazione');m21Live=!m21Live;$('m21Live').setAttribute('aria-pressed',String(m21Live));if(m21Live){m21Last=0;requestAnimationFrame(m21Animate)}m16Draw()};
     function m21Animate(t){if(!m21Live)return;if(!document.hidden&&t-m21Last>100){m21Time=t;m21Last=t;m16Paint($('m16Cloud'),false)}requestAnimationFrame(m21Animate)}
