@@ -31,7 +31,7 @@ for(const [n] of added){
 }
 const html=fs.readFileSync(E+'/index.html','utf8');
 const refs=JSON.parse(html.match(/const rep042Rows=new Map\((\[.*?\])\.map\(x=>\[x.owner\+'\|'\+x.key,x\]\)\);/s)[1]);
-assert.equal(refs.length,108);
+assert.equal(refs.length,109);
 const ref=refs.find(r=>r.owner==='historical-n00843'&&r.key==='dotint008:milhaud:81');
 assert.equal(ref?.id,'n14330');
 assert.ok(refs.some(r=>r.id==='n14937'));
