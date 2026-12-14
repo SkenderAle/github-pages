@@ -10,7 +10,7 @@ const tree=read('taxonomy-m046-historical-n00843.json').tree;
 const walk=(n,parents=[])=>[[n,parents],...(n.children||[]).flatMap(c=>walk(c,[...parents,n.label]))];
 const rows=walk(tree),leaves=rows.filter(([n])=>n.kind!=='branch');
 assert.equal(new Set(rows.map(([n])=>n.key)).size,rows.length);
-assert.equal(leaves.length,419);
+assert.equal(leaves.length,431);
 const byKey=new Map(leaves.map(([n,p])=>[n.key,{n,p}]));
 const added=leaves.filter(([n])=>n.key.startsWith('dotint008:milhaud:'));
 assert.equal(added.length,62);
