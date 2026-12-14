@@ -1,0 +1,99 @@
+name: Atlantis BULK025 - Martucci relations and coverage
+on:
+  push:
+    branches: [atlantis-ci-megamacro025-bulk]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-megamacro025-bulk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-bulk025
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Protected repertoire and genealogy gate
+        run: |
+          git diff --name-only c340bb2673b1700eb95681c562d4458626eddada HEAD
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          git diff --exit-code c340bb2673b1700eb95681c562d4458626eddada HEAD -- 'musurgia-atlantis/experimental/taxonomy-*' 'musurgia-atlantis/experimental/convergenze' 'musurgia-atlantis/preview'
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+      - name: Exact identity resolution, reciprocal GUI and relation coverage
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/bulk025-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/bulk025.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/';
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                await page.goto(url);
+                await page.waitForFunction(()=>typeof atlasMartucci025Audit==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                const audit=await page.evaluate(()=>atlasMartucci025Audit());
+                console.log('BULK025 IDENTITY',JSON.stringify(audit));
+                assert.equal(audit.resolved.length+audit.held.length,30);
+                assert.equal(new Set(audit.resolved.map(x=>x.id)).size,audit.resolved.length);
+                for(const name of ['Ottorino Respighi','Johannes Brahms','Robert Schumann','Richard Wagner','Franz Liszt','Claude Debussy']) assert.ok(audit.resolved.some(x=>x.name===name),'missing core '+name);
+                const families=await page.evaluate(()=>atlasCtxInstAudit().relations('n13120'));
+                for(const c of audit.resolved){
+                  const expected={'Formativa':'formation','Concerti ed eventi':'encounter','Influenza e ricezione':'reception','Collaborazione artistica':'collaboration','Istituzionale':'institution'}[c.category];
+                  const direct=families[expected].filter(x=>x.graphId===c.target);
+                  assert.equal(direct.length,1,c.name+' family '+expected);
+                  assert.ok(direct[0].evidence.some(e=>e.edge===c.id&&e.sources.length>0),c.id+' direct');
+                  const reverse=await page.evaluate(({target,expected})=>atlasCtxInstAudit().relations(target)[expected],{target:c.target,expected});
+                  assert.equal(reverse.filter(x=>x.graphId==='n13120'&&x.evidence.some(e=>e.edge===c.id)).length,1,c.id+' reverse');
+                }
+                await click(page.locator('#m21Live'));
+                const box=page.locator('#m16Query');
+                if(!await box.isVisible())await click(page.locator('#m16Search'));
+                await box.fill('Martucci');
+                const hit=page.locator('[data-author-key="historical-n13120"]');
+                await hit.waitFor({state:'visible',timeout:20000});
+                assert.equal(await hit.count(),1);
+                await click(hit);
+                await page.waitForFunction(()=>atlasM046Audit().loaded.includes('historical-n13120'),undefined,{timeout:30000});
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                const rel=(await draw()).choices.filter(x=>x.label==='Relazioni');
+                assert.equal(rel.length,1,'Martucci Relazioni');
+                if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                await click(page.locator('#branchPanel [data-atlas-center='+JSON.stringify(rel[0].id)+']').filter({visible:true}).first());
+                assert.equal((await draw()).trail.at(-1).id,rel[0].id);
+                const choice=(await draw()).choices;
+                console.log('BULK025 GUI',mobile?'touch':'desktop',JSON.stringify(choice));
+                assert.ok(choice.length>=3,'relation categories visible');
+                const data=await page.evaluate(()=>atlasRelationCoverage025());
+                console.log('BULK025 COVERAGE',JSON.stringify({mapped:data.length,zero:data.filter(x=>x.relations===0).length,low:data.filter(x=>x.relations>0&&x.relations<=2).length,isolated:data.filter(x=>x.relations===0),lowRows:data.filter(x=>x.relations>0&&x.relations<=2),martucci:data.find(x=>x.id==='n13120')}));
+                assert.ok(data.some(x=>x.id==='n13120'&&x.relations>=6));
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+                console.log('PASS BULK025',mobile?'touch':'desktop',audit.resolved.length,'reciprocal claims');
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/bulk025.cjs"
