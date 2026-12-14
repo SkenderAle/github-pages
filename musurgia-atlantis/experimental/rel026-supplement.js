@@ -746,7 +746,7 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/john-williams_%28Enciclopedia-del-Cinema%29/"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel066:person:oliver-stone",
