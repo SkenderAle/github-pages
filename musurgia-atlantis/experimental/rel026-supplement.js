@@ -1285,6 +1285,514 @@ window.atlasRel026Supplement={
         "https://www.loc.gov/item/n50039880/scott-joplin-1868-1917/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel096:person:olga-babasyan",
+      "name": "Olga Babasyan",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:sergei-barkhudaryan",
+      "name": "Sergei Barkhudaryan",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:vardges-talyan",
+      "name": "Vardges Talyan",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:genrikh-litinsky",
+      "name": "Genrikh Litinsky",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:percy-sherwood",
+      "name": "Percy Sherwood",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:henri-petri",
+      "name": "Henri Petri",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:walter-courvoisier",
+      "name": "Walter Courvoisier",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:karl-kraus",
+      "name": "Karl Kraus",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Autore letterario",
+      "sources": [
+        "https://mic.hr/en/dora-pejacevic/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:rainer-maria-rilke",
+      "name": "Rainer Maria Rilke",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Autore letterario",
+      "sources": [
+        "https://mic.hr/en/dora-pejacevic/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:gaetano-veneziano",
+      "name": "Gaetano Veneziano",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:gaetano-greco",
+      "name": "Gaetano Greco",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:nicola-fago",
+      "name": "Nicola Fago",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:andrea-perrucci",
+      "name": "Andrea Perrucci",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:francesco-antonio-paolella",
+      "name": "Francesco Antonio Paolella",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:elizabeth-sprague-coolidge",
+      "name": "Elizabeth Sprague Coolidge",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Mecenate",
+      "sources": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:henry-wood",
+      "name": "Henry Wood",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Personalità documentata",
+      "sources": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:marjorie-hayward",
+      "name": "Marjorie Hayward",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Personalità documentata",
+      "sources": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:eugene-weigel",
+      "name": "Eugene Weigel",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://findingaids.loc.gov/repositories/15/resources/1295"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:ross-lee-finney",
+      "name": "Ross Lee Finney",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/george-crumb/biography"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:boris-blacher",
+      "name": "Boris Blacher",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/george-crumb/biography"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:ernst-ellberg",
+      "name": "Ernst Ellberg",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:olallo-morales",
+      "name": "Olallo Morales",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:fritz-reuter",
+      "name": "Fritz Reuter",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:axel-gade",
+      "name": "Axel Gade",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:ludolf-nielsen",
+      "name": "Ludolf Nielsen",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:peder-moller",
+      "name": "Peder Møller",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Personalità documentata",
+      "sources": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:julius-albert-jahn",
+      "name": "Julius Albert Jahn",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://findingaids.loc.gov/repositories/15/resources/1197"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:hugo-kaun",
+      "name": "Hugo Kaun",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://findingaids.loc.gov/repositories/15/resources/1197",
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:paul-juon",
+      "name": "Paul Juon",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:wilhelm-klatte",
+      "name": "Wilhelm Klatte",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:filippo-neri",
+      "name": "Filippo Neri",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sacerdote, fondatore dell'Oratorio",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-animuccia/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:paolo-animuccia",
+      "name": "Paolo Animuccia",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/paolo-animuccia/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:luigi-rossi-contrabbassista",
+      "name": "Luigi Rossi (contrabbassista)",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Contrabbassista e docente al Conservatorio di Milano",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:nicola-vaccai",
+      "name": "Nicola Vaccai",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:francesco-basili",
+      "name": "Francesco Basili",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:claude-jacquet",
+      "name": "Claude Jacquet",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/%C3%89lisabeth_Jacquet_de_La_Guerre/168470"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:marin-de-la-guerre",
+      "name": "Marin de La Guerre",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/personnage/%C3%89lisabeth_Claude_Jacquet/125497"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:luigi-xiv-di-francia",
+      "name": "Luigi XIV di Francia",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrano",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/%C3%89lisabeth_Jacquet_de_La_Guerre/168470"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel096:person:andy-kirk",
+      "name": "Andy Kirk",
+      "category": "persone",
+      "layer": "rel096_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Personalità documentata",
+      "sources": [
+        "https://folkways.si.edu/artists/mary-lou-williams"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -3193,6 +3701,526 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.loc.gov/item/n50039880/scott-joplin-1868-1917/"
+      ]
+    },
+    {
+      "id": "REL096-001",
+      "anchor": "n01360",
+      "name": "Olga Babasyan",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio del pianoforte presso il conservatorio di Erevan.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ]
+    },
+    {
+      "id": "REL096-002",
+      "anchor": "n01360",
+      "name": "Sergei Barkhudaryan",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio della composizione a Erevan.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ]
+    },
+    {
+      "id": "REL096-003",
+      "anchor": "n01360",
+      "name": "Vardges Talyan",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio della composizione a Erevan.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ]
+    },
+    {
+      "id": "REL096-004",
+      "anchor": "n01360",
+      "name": "Genrikh Litinsky",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio della composizione a Mosca, 1946–1948.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://anmmedia.am/musician/alexander-arutiunian/85"
+      ]
+    },
+    {
+      "id": "REL096-005",
+      "anchor": "n01323",
+      "name": "Percy Sherwood",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lezioni di composizione a Dresda.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ]
+    },
+    {
+      "id": "REL096-006",
+      "anchor": "n01323",
+      "name": "Henri Petri",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lezioni di violino a Dresda.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ]
+    },
+    {
+      "id": "REL096-007",
+      "anchor": "n01323",
+      "name": "Walter Courvoisier",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio della composizione a Monaco.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://enciklopedija.hr/clanak/pejacevic-dora"
+      ]
+    },
+    {
+      "id": "REL096-008",
+      "anchor": "n01323",
+      "name": "Karl Kraus",
+      "category": "Influenza e ricezione",
+      "type": "Testi poetici intonati e contatti intellettuali",
+      "description": "Pejačević ebbe contatti intellettuali con Karl Kraus e ne intonò testi poetici; nessuna coautoria musicale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://mic.hr/en/dora-pejacevic/"
+      ]
+    },
+    {
+      "id": "REL096-009",
+      "anchor": "n01323",
+      "name": "Rainer Maria Rilke",
+      "category": "Influenza e ricezione",
+      "type": "Testi poetici intonati e contatti intellettuali",
+      "description": "Pejačević ebbe contatti intellettuali con Rainer Maria Rilke e ne intonò testi poetici; nessuna coautoria musicale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://mic.hr/en/dora-pejacevic/"
+      ]
+    },
+    {
+      "id": "REL096-010",
+      "anchor": "n01449",
+      "name": "Gaetano Veneziano",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Allievo e copista del manoscritto dello Schiavo di sua moglie.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL096-011",
+      "anchor": "n01449",
+      "name": "Gaetano Greco",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Discepolo e collaboratore istituzionale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL096-012",
+      "anchor": "n01449",
+      "name": "Nicola Fago",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Discepolo, successore al Conservatorio dei Turchini.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL096-013",
+      "anchor": "n01449",
+      "name": "Andrea Perrucci",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Librettista della Stellidaura vendicante.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL096-014",
+      "anchor": "n01449",
+      "name": "Francesco Antonio Paolella",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Librettista dello Schiavo di sua moglie.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL096-015",
+      "anchor": "n01107",
+      "name": "Elizabeth Sprague Coolidge",
+      "category": "Mecenatismo",
+      "type": "Sostegno artistico",
+      "description": "Sostegno alla carriera compositiva.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ]
+    },
+    {
+      "id": "REL096-016",
+      "anchor": "n01107",
+      "name": "Henry Wood",
+      "category": "Istituzionale",
+      "type": "Sostituzione nella direzione",
+      "description": "Bridge svolse occasionalmente le funzioni di direttore in sostituzione di Henry Wood.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ]
+    },
+    {
+      "id": "REL096-017",
+      "anchor": "n01107",
+      "name": "Marjorie Hayward",
+      "category": "Collaborazione artistica",
+      "type": "Colleghi di quartetto",
+      "description": "Collega nell'English String Quartet.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://ehms.lib.umn.edu/frank-bridge/"
+      ]
+    },
+    {
+      "id": "REL096-018",
+      "anchor": "n01334",
+      "name": "Eugene Weigel",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi di composizione all'Università dell'Illinois.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://findingaids.loc.gov/repositories/15/resources/1295"
+      ]
+    },
+    {
+      "id": "REL096-019",
+      "anchor": "n01334",
+      "name": "Ross Lee Finney",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi di composizione all'Università del Michigan.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/george-crumb/biography"
+      ]
+    },
+    {
+      "id": "REL096-020",
+      "anchor": "n01334",
+      "name": "Boris Blacher",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studio a Berlino nel 1955–1956.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/george-crumb/biography"
+      ]
+    },
+    {
+      "id": "REL096-021",
+      "anchor": "n01350",
+      "name": "Ernst Ellberg",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Composizione a Stoccolma",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ]
+    },
+    {
+      "id": "REL096-022",
+      "anchor": "n01350",
+      "name": "Olallo Morales",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Direzione a Stoccolma",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ]
+    },
+    {
+      "id": "REL096-023",
+      "anchor": "n01350",
+      "name": "Fritz Reuter",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi a Lipsia, 1929–1930",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
+      ]
+    },
+    {
+      "id": "REL096-024",
+      "anchor": "n01361",
+      "name": "Axel Gade",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi di violino",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ]
+    },
+    {
+      "id": "REL096-025",
+      "anchor": "n01361",
+      "name": "Ludolf Nielsen",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi di composizione",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ]
+    },
+    {
+      "id": "REL096-026",
+      "anchor": "n01361",
+      "name": "Peder Møller",
+      "category": "Collaborazione artistica",
+      "type": "Prima esecuzione",
+      "description": "Prime esecuzioni del quartetto e del concerto per violino",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
+      ]
+    },
+    {
+      "id": "REL096-027",
+      "anchor": "n01031",
+      "name": "Julius Albert Jahn",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi musicali prima dell'attività professionale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://findingaids.loc.gov/repositories/15/resources/1197"
+      ]
+    },
+    {
+      "id": "REL096-028",
+      "anchor": "n01031",
+      "name": "Hugo Kaun",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi musicali prima dell'attività professionale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://findingaids.loc.gov/repositories/15/resources/1197"
+      ]
+    },
+    {
+      "id": "REL096-029",
+      "anchor": "n01131",
+      "name": "Hugo Kaun",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi musicali a Berlino.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ]
+    },
+    {
+      "id": "REL096-030",
+      "anchor": "n01131",
+      "name": "Paul Juon",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi musicali a Berlino.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ]
+    },
+    {
+      "id": "REL096-031",
+      "anchor": "n01131",
+      "name": "Wilhelm Klatte",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Studi musicali a Berlino.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/pnd118776614.html"
+      ]
+    },
+    {
+      "id": "REL096-032",
+      "anchor": "n00879",
+      "name": "Filippo Neri",
+      "category": "Collaborazione artistica",
+      "type": "Laudi per l'oratorio",
+      "description": "Amicizia e composizione di laudi per le riunioni oratoriali.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-animuccia/"
+      ]
+    },
+    {
+      "id": "REL096-033",
+      "anchor": "n00879",
+      "name": "Paolo Animuccia",
+      "category": "Familiari",
+      "type": "Fratelli",
+      "description": "Paolo Animuccia, musicista, era fratello di Giovanni.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/paolo-animuccia/"
+      ]
+    },
+    {
+      "id": "REL096-034",
+      "anchor": "n01365",
+      "name": "Luigi Rossi (contrabbassista)",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Maestro di contrabbasso al Conservatorio di Milano, distinto dal compositore seicentesco.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL096-035",
+      "anchor": "n01365",
+      "name": "Nicola Vaccai",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Maestro di composizione a Milano.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL096-036",
+      "anchor": "n01365",
+      "name": "Francesco Basili",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Maestro di composizione a Milano.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-bottesini_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL096-037",
+      "anchor": "n00816",
+      "name": "Claude Jacquet",
+      "category": "Familiari",
+      "type": "Padre–figlia",
+      "description": "Claude Jacquet, organista, era il padre di Élisabeth.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/%C3%89lisabeth_Jacquet_de_La_Guerre/168470"
+      ]
+    },
+    {
+      "id": "REL096-038",
+      "anchor": "n00816",
+      "name": "Marin de La Guerre",
+      "category": "Familiari",
+      "type": "Matrimonio",
+      "description": "Matrimonio nel 1684.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/personnage/%C3%89lisabeth_Claude_Jacquet/125497"
+      ]
+    },
+    {
+      "id": "REL096-039",
+      "anchor": "n00816",
+      "name": "Luigi XIV di Francia",
+      "category": "Concerti ed eventi",
+      "type": "Esibizione a corte",
+      "description": "Da bambina Élisabeth suonò il clavicembalo davanti a Luigi XIV.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/%C3%89lisabeth_Jacquet_de_La_Guerre/168470"
+      ]
+    },
+    {
+      "id": "REL096-040",
+      "anchor": "n01380",
+      "name": "Andy Kirk",
+      "category": "Collaborazione artistica",
+      "type": "Attività in orchestra",
+      "description": "Attività nell'orchestra Clouds of Joy, 1929–1942",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://folkways.si.edu/artists/mary-lou-williams"
       ]
     }
   ]
