@@ -1,0 +1,129 @@
+name: Atlantis MEDIEVAL006 C1-C3e cumulative gate
+on:
+  push:
+    branches: [atlantis-ci-medieval006-c1-c3e]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-medieval006-c1-c3e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-medieval006-c1-c3e
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/med" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/med/node_modules/.bin/playwright" install chromium
+      - name: Exact static and runtime candidate gate
+        shell: bash
+        run: |
+          git diff --exit-code 4dad69be90a4824d79fa6b20f1100901abac37f6 HEAD -- musurgia-atlantis/experimental/index.html musurgia-atlantis/experimental/rel026-supplement.js musurgia-atlantis/experimental/rel013-overlay.js musurgia-atlantis/preview
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/med-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/med/audit.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const cp=require('node:child_process');
+          const {chromium,devices}=require('playwright');
+          const config=[{"author":"historical-n00784","baseline":"aed2157f86de4ec0a622ea45393e600163ef5560","expected":"f7fc44710ee08d1bab6a569a3e862bb1e5f8cc95","old":3,"added":15,"query":"Gherardello"},{"author":"historical-n00785","baseline":"37da7f58af6102f81d8fb238c24ad85578aae39d","expected":"a605ce42114a4e545c2910a07892cbfe9ea3f2c3","old":5,"added":12,"query":"Giovanni da Cascia"},{"author":"historical-n00783","baseline":"875f85943c446fb3679da3fdde7cad364431cdae","expected":"4737d4a304ec5c12dcd94b4d9c292b97785d8dcb","old":6,"added":26,"query":"Jacopo da Bologna"},{"author":"historical-n00299","baseline":"80e7fafc2db44e9765aa3dd996fc6d801c392581","expected":"bbc13acb3dd382d8bf382c0f867a4e0ec73b2e55","old":6,"added":142,"query":"Landini"}];
+          const base='4dad69be90a4824d79fa6b20f1100901abac37f6',dir='musurgia-atlantis/experimental/';
+          const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
+          const leaves=n=>n.children?.length?n.children.flatMap(leaves):[n];
+          for(const d of config){
+            const path=dir+'taxonomy-m046-'+d.author+'.json';
+            assert.equal(git('rev-parse',base+':'+path),d.baseline);
+            assert.equal(git('hash-object',path),d.expected);
+            const old=JSON.parse(git('show',base+':'+path)),current=JSON.parse(fs.readFileSync(path,'utf8'));
+            assert.equal(current.author,d.author);
+            const a=leaves(old.tree),b=leaves(current.tree);
+            assert.equal(a.length,d.old);
+            assert.equal(b.length,a.length+d.added);
+            assert.equal(new Set(b.map(x=>x.key)).size,b.length);
+            for(const x of a)assert.deepEqual(b.find(y=>y.key===x.key),x,'preserve '+x.key);
+            d.addedSet=new Set(b.filter(x=>!a.some(y=>y.key===x.key)).map(x=>x.key));
+            for(const x of b.filter(x=>d.addedSet.has(x.key))){
+              assert.equal(x.kind,'candidate');
+              assert.ok(x.links.length>0&&x.links.every(u=>/^https?:\/\//.test(u)),'source links '+x.key);
+            }
+            d.tree=current.tree;
+            console.log('MED006 STATIC',d.author,d.old,d.added);
+          }
+          assert.equal(config.reduce((s,x)=>s+x.added,0),195);
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                const start=async d=>{
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/');
+                  await page.waitForFunction(()=>typeof atlasM046Audit==='function'&&typeof atlasRel026Audit==='function',undefined,{timeout:60000});
+                  assert.equal(await page.evaluate(()=>atlasRel026Audit().resolved.length),436);
+                  await click(page.locator('#m21Live'));
+                  const box=page.locator('#m16Query');
+                  if(!await box.isVisible())await click(page.locator('#m16Search'));
+                  await box.fill(d.query);
+                  const hit=page.locator('[data-author-key="'+d.author+'"]');
+                  await hit.waitFor({state:'visible',timeout:20000});
+                  assert.equal(await hit.count(),1);
+                  await click(hit);
+                  await page.waitForFunction(key=>atlasM046Audit().loaded.includes(key),d.author,{timeout:30000});
+                };
+                const go=async choice=>{
+                  if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                  const btn=page.locator('#branchPanel [data-atlas-center='+JSON.stringify(choice.id)+']').filter({visible:true}).first();
+                  await click(btn);
+                  assert.equal((await draw()).trail.at(-1).id,choice.id);
+                };
+                for(const d of config){
+                  const paths=[];
+                  const walk=(n,parents)=>{if(!n.children)return;const here=[...parents,n];const direct=n.children.filter(x=>d.addedSet.has(x.key));if(direct.length)paths.push({nodes:here,direct});for(const child of n.children)if(child.children)walk(child,here)};
+                  walk(d.tree,[]);
+                  let checked=0;
+                  for(const path of paths){
+                    await start(d);
+                    for(const n of path.nodes){
+                      const label=n.label.charAt(0).toUpperCase()+n.label.slice(1);
+                      const found=(await draw()).choices.filter(x=>x.label===label);
+                      assert.equal(found.length,1,d.author+' branch '+label);
+                      await go(found[0]);
+                    }
+                    const choices=(await draw()).choices;
+                    for(const r of path.direct){
+                      const id='m46:'+d.author+':'+r.key,label=r.label.charAt(0).toUpperCase()+r.label.slice(1);
+                      assert.equal(choices.filter(x=>x.id===id&&x.label===label).length,1,d.author+' visible '+r.key);
+                      assert.equal(choices.filter(x=>x.label===label).length,1,'duplicate visible label '+label);
+                      checked++;
+                    }
+                  }
+                  assert.equal(checked,d.added);
+                  console.log('MED006 RUNTIME',mobile?'touch':'desktop',d.author,checked);
+                }
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+                console.log('PASS MED006',mobile?'touch':'desktop',195);
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/med/audit.cjs"
