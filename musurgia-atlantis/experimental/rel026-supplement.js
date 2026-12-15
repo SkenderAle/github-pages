@@ -2351,6 +2351,259 @@ window.atlasRel026Supplement={
         "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel116:person:francesco-corteccia",
+      "name": "Francesco Corteccia",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e maestro di cappella",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/cristoforo-malvezzi_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:giovanni-bernardino-nanino",
+      "name": "Giovanni Bernardino Nanino",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e maestro",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giovanni-maria-nanino_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": true,
+      "identityReview": "Distinto da Giovanni Maria Nanino n00880, suo fratello, come attestato dal DBI."
+    },
+    {
+      "id": "rel116:person:paolo-agostini",
+      "name": "Paolo Agostini",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:antonio-cifra",
+      "name": "Antonio Cifra",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:pier-francesco-valentini",
+      "name": "Pier Francesco Valentini",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:giovanni-di-lussemburgo",
+      "name": "Giovanni di Lussemburgo",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Re di Boemia",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:bonne-di-lussemburgo",
+      "name": "Bonne di Lussemburgo",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Principessa",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:carlo-ii-di-navarra",
+      "name": "Carlo II di Navarra",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Re di Navarra",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904",
+        "https://www.larousse.fr/encyclopedie/litterature/Guillaume_de_Machaut/173742"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:giovanni-duca-di-berry",
+      "name": "Giovanni duca di Berry",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Duca di Berry",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904",
+        "https://www.larousse.fr/encyclopedie/litterature/Guillaume_de_Machaut/173742"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:charles-burney",
+      "name": "Charles Burney",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicografo",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/manna_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:francesco-pareja",
+      "name": "Francesco Pareja",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e violoncellista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/isabella-angela-colbran_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:girolamo-crescentini",
+      "name": "Girolamo Crescentini",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cantante e didatta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/isabella-angela-colbran_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:sigismondo-iii-di-polonia",
+      "name": "Sigismondo III di Polonia",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Re di Polonia",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-francesco-anerio_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:francesco-petrarca",
+      "name": "Francesco Petrarca",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/jacopo-da-bologna_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:luchino-visconti",
+      "name": "Luchino Visconti",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Signore di Milano",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giovanni-da-cascia_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:christian-ehregott-weinlig",
+      "name": "Christian Ehregott Weinlig",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz84843.html"
+      ],
+      "baseChecked": true,
+      "identityReview": "Zio distinto da Christian Theodor n01024; Deutsche Biographie documenta il rapporto."
+    },
+    {
+      "id": "rel116:person:giovanni-battista-polledro",
+      "name": "Giovanni Battista Polledro",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:antonio-palomba",
+      "name": "Antonio Palomba",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/antonio-palomba_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel116:person:maria-maddalena-d-austria",
+      "name": "Maria Maddalena d'Austria",
+      "category": "persone",
+      "layer": "rel116_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Arciduchessa",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/ferdinando-saracinelli_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": true,
+      "identityReview": "Maria Maddalena d'Austria (1589–1631) distinta da Maria d'Austria (1528–1603), Maria Teresa (1717–1780) e Rodolfo."
     }
   ],
   "claims": [
@@ -5352,6 +5605,310 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-001",
+      "anchor": "pellegrina:person:malvezzi",
+      "name": "Francesco Corteccia",
+      "category": "Istituzionale",
+      "type": "Successione alla cappella",
+      "description": "Malvezzi succedette a Francesco Corteccia nella cappella di San Lorenzo a Firenze.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/cristoforo-malvezzi_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL116-002",
+      "anchor": "pellegrina:person:malvezzi",
+      "name": "Luca Marenzio",
+      "category": "Collaborazione artistica",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Malvezzi e Marenzio contribuirono agli intermedi fiorentini del 1589 con numeri musicali distinti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/cristofano-malvezzi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-003",
+      "anchor": "pellegrina:person:malvezzi",
+      "name": "Jacopo Peri",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Malvezzi introdusse il suo allievo Jacopo Peri nell'ambiente della corte medicea.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/cristofano-malvezzi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-004",
+      "anchor": "n00885",
+      "name": "Giovanni Bernardino Nanino",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Giovanni Bernardino Nanino insegnò ad Allegri nella scuola di San Luigi dei Francesi insieme al fratello Giovanni Maria.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giovanni-maria-nanino_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-005",
+      "anchor": "n00885",
+      "name": "Paolo Agostini",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Agostini e Allegri furono condiscepoli a San Luigi dei Francesi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-006",
+      "anchor": "n00885",
+      "name": "Antonio Cifra",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Cifra e Allegri furono condiscepoli a San Luigi dei Francesi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-007",
+      "anchor": "n00885",
+      "name": "Pier Francesco Valentini",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Valentini e Allegri furono condiscepoli a San Luigi dei Francesi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gregorio-allegri_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-008",
+      "anchor": "n00312",
+      "name": "Giovanni di Lussemburgo",
+      "category": "Istituzionale",
+      "type": "Servizio come segretario",
+      "description": "Machaut fu segretario di Giovanni di Lussemburgo fino al 1346.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
+      ]
+    },
+    {
+      "id": "REL116-009",
+      "anchor": "n00312",
+      "name": "Bonne di Lussemburgo",
+      "category": "Mecenatismo",
+      "type": "Servizio di corte",
+      "description": "Dopo la morte di Giovanni di Lussemburgo, Machaut entrò al servizio della figlia Bonne.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
+      ]
+    },
+    {
+      "id": "REL116-010",
+      "anchor": "n00312",
+      "name": "Carlo II di Navarra",
+      "category": "Contesti documentati",
+      "type": "Dedica letteraria",
+      "description": "Machaut dedicò il Confort d'ami (1357) a Carlo II di Navarra.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904",
+        "https://www.larousse.fr/encyclopedie/litterature/Guillaume_de_Machaut/173742"
+      ]
+    },
+    {
+      "id": "REL116-011",
+      "anchor": "n00312",
+      "name": "Giovanni duca di Berry",
+      "category": "Contesti documentati",
+      "type": "Dedica letteraria",
+      "description": "La Fontaine amoureuse è dedicata a Giovanni duca di Berry.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904",
+        "https://www.larousse.fr/encyclopedie/litterature/Guillaume_de_Machaut/173742"
+      ]
+    },
+    {
+      "id": "REL116-012",
+      "anchor": "n01049",
+      "name": "Charles Burney",
+      "category": "Concerti ed eventi",
+      "type": "Testimonianza di esecuzione",
+      "description": "Il 17 ottobre 1770 Burney annotò nel diario l'esecuzione di una composizione diretta da Gennaro Manna a Napoli.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/manna_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-013",
+      "anchor": "n00926",
+      "name": "Francesco Pareja",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Colbran studiò con Francesco Pareja.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/isabella-angela-colbran_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-014",
+      "anchor": "n00926",
+      "name": "Girolamo Crescentini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Colbran studiò canto con Girolamo Crescentini.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/isabella-angela-colbran_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-015",
+      "anchor": "n00882",
+      "name": "Sigismondo III di Polonia",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Anerio operò alla corte polacca di Sigismondo III nell'ultimo periodo della propria vita.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-francesco-anerio_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-016",
+      "anchor": "n00783",
+      "name": "Francesco Petrarca",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione poetica",
+      "description": "Jacopo intonò Non al suo amante più Diana piacque di Petrarca; un incontro personale resta soltanto possibile.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/jacopo-da-bologna_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-017",
+      "anchor": "n00785",
+      "name": "Luchino Visconti",
+      "category": "Mecenatismo",
+      "type": "Servizio di corte",
+      "description": "Intorno al 1340 Giovanni fu attivo per qualche tempo alla corte milanese di Luchino Visconti.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-da-cascia_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-018",
+      "anchor": "n01024",
+      "name": "Christian Ehregott Weinlig",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Christian Theodor Weinlig ricevette lezioni di musica dallo zio Christian Ehregott.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz84843.html"
+      ]
+    },
+    {
+      "id": "REL116-019",
+      "anchor": "n00818",
+      "name": "Pietro Antonio Locatelli",
+      "category": "Concerti ed eventi",
+      "type": "Incontro documentato",
+      "description": "Leclair incontrò Pietro Antonio Locatelli; la voce Treccani su Leclair colloca un incontro all'Aia nel 1740. Non fu un rapporto didattico.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/jean-marie-leclair_%28Enciclopedia-Italiana%29/",
+        "https://www.treccani.it/enciclopedia/pietro-antonio-locatelli_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-020",
+      "anchor": "n01037",
+      "name": "Cipriano de Rore",
+      "category": "Influenza e ricezione",
+      "type": "Modello stilistico e contatto documentato",
+      "description": "La produzione madrigalistica di Ingegneri manifesta il modello di Rore e i suoi legami con l'ambiente parmense; non si assume un apprendistato formale certo.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/marc-antonio-ingegneri_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/cipriano-de-rore_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-021",
+      "anchor": "n01315",
+      "name": "Giovanni Battista Polledro",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Giovanni Battista Polledro fu allievo di Pugnani.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-022",
+      "anchor": "n00892",
+      "name": "Antonio Palomba",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Antonio Palomba scrisse il libretto del Creduto infedele, intonato da Logroscino.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/antonio-palomba_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL116-023",
+      "anchor": "n00236",
+      "name": "Maria Maddalena d'Austria",
+      "category": "Contesti documentati",
+      "type": "Dedica della partitura",
+      "description": "Francesca Caccini dedicò la partitura della Liberazione di Ruggiero dall'isola di Alcina (1625) a Maria Maddalena d'Austria.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/ferdinando-saracinelli_%28Dizionario-Biografico%29/"
       ]
     }
   ]
