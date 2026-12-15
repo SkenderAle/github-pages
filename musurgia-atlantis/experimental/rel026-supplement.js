@@ -2712,7 +2712,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/francisco-guerrero_%28Enciclopedia-Italiana%29/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Pedro Guerrero, fratello maggiore e primo maestro di Francisco Guerrero (n00799); due persone distinte secondo la voce Treccani Francisco Guerrero."
     },
     {
       "id": "rel136:person:federico-garcia-lorca",
