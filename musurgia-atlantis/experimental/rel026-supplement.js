@@ -2906,9 +2906,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Compositore e didatta",
       "sources": [
-        "https://www.deutsche-biographie.de/sfz41222.html"
+        "https://www.deutsche-biographie.de/sfz41222.html",
+        "https://www.deutsche-biographie.de/gnd104141786.html?language=en"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Ernst Julius Otto, cantore e direttore musicale a Dresda (1804–1877), identificato dalla Deutsche Biographie gnd104141786; il Kitzler DBI identifica il docente come Julius Otto. Distinto da Kitzler, Harbach e Luening."
     },
     {
       "id": "rel146:person:giovanni-gherardi-da-prato",
@@ -2934,9 +2936,11 @@ window.atlasRel026Supplement={
       "role": "Letterato e ospite",
       "sources": [
         "https://www.treccani.it/enciclopedia/francesco-landini_%28Dizionario-Biografico%29/",
-        "https://www.treccani.it/enciclopedia/antonio-alberti_%28Dizionario-Biografico%29/"
+        "https://www.treccani.it/enciclopedia/antonio-alberti_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/antonio-degli-alberti/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Antonio degli Alberti, proprietario della villa Paradiso nel Trecento, è distinto da Giuseppe Matteo Alberti, violinista bolognese del periodo barocco; DBI alle rispettive voci."
     },
     {
       "id": "rel146:person:franz-pokorny",
@@ -2973,9 +2977,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Compositore",
       "sources": [
-        "https://www.cambridge.org/core/books/abs/martinu-and-the-symphony/1920s-in-paris/D1E6B472E655EECB35E5349CA682C5C6"
+        "https://www.cambridge.org/core/books/abs/martinu-and-the-symphony/1920s-in-paris/D1E6B472E655EECB35E5349CA682C5C6",
+        "https://www.treccani.it/enciclopedia/bohuslav-martinu_%28Enciclopedia-Italiana%29/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Albert Roussel (1869–1937), compositore e docente di Martinů a Parigi nel Novecento, distinto da Louise Roussel, moglie di Leclair nel Settecento."
     },
     {
       "id": "rel146:person:stanis-aw-moniuszko",
@@ -3103,9 +3109,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Musicista e didatta",
       "sources": [
-        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir",
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/160892"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Eduardo López-Chávarri Marco (1871–1970), compositore e docente valenciano, è identificato dall'autorità archivistica PARES 160892, che attesta anche Rodrigo quale suo allievo. Le corrispondenze parziali sul cognome materno Marco non sono equivalenze anagrafiche."
     },
     {
       "id": "rel146:person:victoria-kamhi",
@@ -7590,7 +7598,8 @@ window.atlasRel026Supplement={
       "period": "",
       "outward": false,
       "references": [
-        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir",
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/160892"
       ]
     },
     {
