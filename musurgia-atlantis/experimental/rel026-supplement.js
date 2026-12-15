@@ -1570,7 +1570,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.swedishmusicalheritage.com/composers/larsson-lars-erik/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n00798 Cristóbal de Morales; Swedish Musical Heritage attests Larsson's conducting teacher"
     },
     {
       "id": "rel096:person:fritz-reuter",
@@ -1596,7 +1597,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n01382 Niels Wilhelm Gade; Dansk Biografisk Leksikon names Axel as violin teacher"
     },
     {
       "id": "rel096:person:ludolf-nielsen",
@@ -1609,7 +1611,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://biografiskleksikon.lex.dk/Launy_Gr%C3%B8ndahl"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n01325 Carl Nielsen; Dansk Biografisk Leksikon names Ludolf as composition teacher"
     },
     {
       "id": "rel096:person:peder-moller",
@@ -1701,7 +1704,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/paolo-animuccia/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n00879 Giovanni Animuccia; Treccani identifies Paolo as brother"
     },
     {
       "id": "rel096:person:luigi-rossi-contrabbassista",
@@ -1753,7 +1757,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.larousse.fr/encyclopedie/musdico/%C3%89lisabeth_Jacquet_de_La_Guerre/168470"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n00816 Élisabeth Jacquet de La Guerre; Larousse identifies Claude as father"
     },
     {
       "id": "rel096:person:marin-de-la-guerre",
@@ -1766,7 +1771,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.larousse.fr/encyclopedie/personnage/%C3%89lisabeth_Claude_Jacquet/125497"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n00816 Élisabeth Jacquet de La Guerre; Larousse identifies Marin as husband"
     },
     {
       "id": "rel096:person:luigi-xiv-di-francia",
