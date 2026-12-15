@@ -3413,9 +3413,11 @@ window.atlasRel026Supplement={
       "role": "Trombettista e direttore",
       "sources": [
         "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol",
-        "https://www.ebsco.com/research-starters/biography/juan-tizol/"
+        "https://www.ebsco.com/research-starters/biography/juan-tizol/",
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570445786"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Harry Haag James (1916–1983), trombettista e direttore statunitense, identificato dall'American National Biography; non James Lapine n01239 né altri omonimi parziali."
     },
     {
       "id": "rel166:person:willie-smith",
@@ -3426,9 +3428,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Sassofonista",
       "sources": [
-        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol"
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol",
+        "https://sova.si.edu/record/nmah.ac.0382?i=885&n=10&q=Photographs+--+1910-1920&s=880&t=A"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Willie Smith (1910–1967), sassofonista contralto e arrangiatore, identificato dall'archivio Smithsonian NMAH.AC.0382. Non il pianista Willie 'The Lion' Smith."
     },
     {
       "id": "rel166:person:louie-bellson",
@@ -3534,7 +3538,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.loc.gov/item/n81018433/amy-beach/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Henry Harris Aubrey Beach (1843–1910), medico, marito della compositrice Amy Beach n01321; distinto secondo LOC."
     },
     {
       "id": "rel166:person:anibal-troilo",
@@ -3587,9 +3592,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Pontefice",
       "sources": [
-        "https://www.treccani.it/enciclopedia/costanzo-festa_%28Dizionario-Biografico%29/"
+        "https://www.treccani.it/enciclopedia/costanzo-festa_%28Dizionario-Biografico%29/",
+        "https://www.vatican.va/content/vatican/it/holy-father/paolo-iii.html"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Paolo III, Alessandro Farnese (1468–1549), pontefice identificato dal sito della Santa Sede, distinto da Sigismondo III di Polonia."
     },
     {
       "id": "rel166:person:carl-baermann",
@@ -3666,9 +3673,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Compositore e direttore",
       "sources": [
-        "https://guides.loc.gov/feminism-french-women-history/famous/lili-boulanger"
+        "https://guides.loc.gov/feminism-french-women-history/famous/lili-boulanger",
+        "https://catalogue.bnf.fr/ark%3A/12148/cb14846403h"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Henri Alexandre Ernest Boulanger (1815–1900), padre di Nadia n01027 e Lili n01320, identificato dall'autorità BnF."
     },
     {
       "id": "rel166:person:francesco-balilla-pratella",
@@ -3760,7 +3769,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://waltontrust.org/musica/opere-principali"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Osbert Sitwell, scrittore e autore del libretto di Belshazzar's Feast, distinto da Edith Sitwell, autrice dei testi di Façade; Walton Trust."
     }
   ],
   "claims": [
