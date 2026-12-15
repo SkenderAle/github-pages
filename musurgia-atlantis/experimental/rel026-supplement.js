@@ -3969,6 +3969,266 @@ window.atlasRel026Supplement={
         "https://masterworksbroadway.com/artist/luther-henderson/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel215:person:renzo-rossellini",
+      "name": "Renzo Rossellini",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/renzo-rossellini_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:antonio-chies",
+      "name": "Antonio Chies",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cantore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:luigi-malerbi",
+      "name": "Luigi Malerbi",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:gabriel-pomerand",
+      "name": "Gabriel Pomerand",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:jean-carteret",
+      "name": "Jean Carteret",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta e pensatore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:vieri-tosatti",
+      "name": "Vieri Tosatti",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:felix-mendelssohn-bartholdy",
+      "name": "Felix Mendelssohn Bartholdy",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.breitkopf.com/Joachim-Raff"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:joseph-joachim",
+      "name": "Joseph Joachim",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://www.raff.org/biography/biography_weimar.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:seth-calvisius",
+      "name": "Seth Calvisius",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e teorico",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118754408.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:johann-ernst-di-sassonia-weimar",
+      "name": "Johann Ernst di Sassonia-Weimar",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Duca",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118754408.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:matthias-weckmann",
+      "name": "Matthias Weckmann",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e organista",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:constantin-huygens",
+      "name": "Constantin Huygens",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Diplomatico e compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:sibylla-di-wurttemberg",
+      "name": "Sibylla di Württemberg",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Duchessa",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:louis-lully",
+      "name": "Louis Lully",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:michel-richard-de-lalande",
+      "name": "Michel-Richard de Lalande",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:virgilio-mazzocchi",
+      "name": "Virgilio Mazzocchi",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://corago.unibo.it/libretto/DRT0004425"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:estella-bonds",
+      "name": "Estella Bonds",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:gerald-cook",
+      "name": "Gerald Cook",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:ned-rorem",
+      "name": "Ned Rorem",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel215:person:johann-baptist-thurn-valsassina-und-taxis",
+      "name": "Johann Baptist Thurn-Valsassina und Taxis",
+      "category": "persone",
+      "layer": "rel215_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Conte",
+      "sources": [
+        "https://www.aso.org/composer/detail/leopold-mozart"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -9052,6 +9312,266 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://masterworksbroadway.com/artist/luther-henderson/"
+      ]
+    },
+    {
+      "id": "REL215-001",
+      "anchor": "n01062",
+      "name": "Renzo Rossellini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Sallustio gli impartì lezioni private di pianoforte prima dell'ingresso in conservatorio.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/renzo-rossellini_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-002",
+      "anchor": "n00917",
+      "name": "Antonio Chies",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Chies, poi cantore della Cappella Sistina, fu allievo di Giuseppe Malerbi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-003",
+      "anchor": "n00917",
+      "name": "Luigi Malerbi",
+      "category": "Familiari",
+      "type": "Fratelli",
+      "description": "Luigi e Giuseppe Malerbi erano fratelli musicisti, le cui musiche sono conservate nel fondo Malerbi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-004",
+      "anchor": "n00856",
+      "name": "Gabriel Pomerand",
+      "category": "Contesti documentati",
+      "type": "Rapporti con il lettrismo",
+      "description": "Scelsi frequentò Pomerand nel contesto lettrista; tali rapporti influirono sul testo di La Nascita del Verbo.",
+      "period": "anni Quaranta",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-005",
+      "anchor": "n00856",
+      "name": "Jean Carteret",
+      "category": "Contesti documentati",
+      "type": "Rapporti con il lettrismo",
+      "description": "Scelsi intrattenne rapporti assidui con Carteret nel periodo in cui maturò La Nascita del Verbo.",
+      "period": "anni Quaranta",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-006",
+      "anchor": "n00856",
+      "name": "Vieri Tosatti",
+      "category": "Collaborazione artistica",
+      "type": "Elaborazione musicale",
+      "description": "Tosatti partecipò all'elaborazione di La Nascita del Verbo e rielaborò bozze di Scelsi; il sodalizio durò fino al 1974.",
+      "period": "1947–1974",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacinto-francesco-maria-scelsi_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL215-007",
+      "anchor": "n01332",
+      "name": "Felix Mendelssohn Bartholdy",
+      "category": "Editoriale",
+      "type": "Raccomandazione editoriale",
+      "description": "Mendelssohn raccomandò le composizioni pianistiche di Raff a Breitkopf & Härtel, che le pubblicò dal 1844.",
+      "period": "1844",
+      "outward": false,
+      "references": [
+        "https://www.breitkopf.com/Joachim-Raff"
+      ]
+    },
+    {
+      "id": "REL215-008",
+      "anchor": "n01332",
+      "name": "Joseph Joachim",
+      "category": "Contesti documentati",
+      "type": "Amicizia",
+      "description": "Raff strinse amicizia con Joachim durante il soggiorno a Weimar.",
+      "period": "1850–1856",
+      "outward": true,
+      "references": [
+        "https://www.raff.org/biography/biography_weimar.html"
+      ]
+    },
+    {
+      "id": "REL215-009",
+      "anchor": "n00889",
+      "name": "Seth Calvisius",
+      "category": "Istituzionale",
+      "type": "Successione nell'incarico",
+      "description": "Nel 1616 Schein succedette a Calvisius come Thomaskantor a Lipsia; non si tratta di un rapporto di alunnato.",
+      "period": "1616",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118754408.html"
+      ]
+    },
+    {
+      "id": "REL215-010",
+      "anchor": "n00889",
+      "name": "Johann Ernst di Sassonia-Weimar",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Schein fu maestro di cappella presso Johann Ernst il Giovane a Weimar.",
+      "period": "1615",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118754408.html"
+      ]
+    },
+    {
+      "id": "REL215-011",
+      "anchor": "n01000",
+      "name": "Matthias Weckmann",
+      "category": "Contesti documentati",
+      "type": "Amicizia",
+      "description": "Un confronto musicale a Dresda condusse a una stretta amicizia tra Froberger e Weckmann.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ]
+    },
+    {
+      "id": "REL215-012",
+      "anchor": "n01000",
+      "name": "Constantin Huygens",
+      "category": "Contesti documentati",
+      "type": "Rapporti personali",
+      "description": "I rapporti di Froberger con Huygens iniziarono nel 1649 a Vienna e si approfondirono negli anni successivi.",
+      "period": "dal 1649",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ]
+    },
+    {
+      "id": "REL215-013",
+      "anchor": "n01000",
+      "name": "Sibylla di Württemberg",
+      "category": "Mecenatismo",
+      "type": "Ospitalità",
+      "description": "Froberger trascorse gli ultimi anni presso la duchessa vedova Sibylla a Héricourt.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118536249.html"
+      ]
+    },
+    {
+      "id": "REL215-014",
+      "anchor": "n00817",
+      "name": "Louis Lully",
+      "category": "Collaborazione artistica",
+      "type": "Co-composizione",
+      "description": "Marais e Louis Lully composero insieme Alcide, rappresentata nel 1693.",
+      "period": "1693",
+      "outward": true,
+      "references": [
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+      ]
+    },
+    {
+      "id": "REL215-015",
+      "anchor": "n00817",
+      "name": "Michel-Richard de Lalande",
+      "category": "Contesti documentati",
+      "type": "Condiscepolato corale",
+      "description": "Marais e Lalande furono compagni nella maîtrise di Saint-Germain-l'Auxerrois a Parigi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+      ]
+    },
+    {
+      "id": "REL215-016",
+      "anchor": "n01445",
+      "name": "Virgilio Mazzocchi",
+      "category": "Collaborazione artistica",
+      "type": "Co-composizione",
+      "description": "Corago accredita Mazzocchi e Marazzoli quali compositori di Chi soffre speri; la ripartizione delle musiche non è qui determinata.",
+      "period": "1637–1639",
+      "outward": true,
+      "references": [
+        "https://corago.unibo.it/libretto/DRT0004425"
+      ]
+    },
+    {
+      "id": "REL215-017",
+      "anchor": "n01128",
+      "name": "Estella Bonds",
+      "category": "Familiari",
+      "type": "Madre e figlia",
+      "description": "La madre Estella contribuì alla formazione musicale di Margaret e animò un centro di incontri artistici nella propria casa.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ]
+    },
+    {
+      "id": "REL215-018",
+      "anchor": "n01128",
+      "name": "Gerald Cook",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Gerald Cook fu allievo di Bonds a Chicago e mantenne in seguito contatti con lei.",
+      "period": "anni Trenta",
+      "outward": true,
+      "references": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ]
+    },
+    {
+      "id": "REL215-019",
+      "anchor": "n01128",
+      "name": "Ned Rorem",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Ned Rorem fu allievo di Bonds a Chicago; la corrispondenza conservata testimonia la continuità dei rapporti.",
+      "period": "anni Trenta",
+      "outward": true,
+      "references": [
+        "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
+      ]
+    },
+    {
+      "id": "REL215-020",
+      "anchor": "n00916",
+      "name": "Johann Baptist Thurn-Valsassina und Taxis",
+      "category": "Istituzionale",
+      "type": "Servizio musicale",
+      "description": "Leopold Mozart entrò al servizio del conte come valletto e musicista alla fine degli anni Trenta del Settecento.",
+      "period": "fine anni Trenta del Settecento",
+      "outward": false,
+      "references": [
+        "https://www.aso.org/composer/detail/leopold-mozart"
       ]
     }
   ]
