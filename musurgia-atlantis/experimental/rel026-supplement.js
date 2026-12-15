@@ -931,6 +931,360 @@ window.atlasRel026Supplement={
         "https://www.deutsche-biographie.de/pnd118628429.html"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel086:person:jose-de-nebra",
+      "name": "José de Nebra",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore, organista e docente",
+      "sources": [
+        "https://cvc.cervantes.es/el_rinconete/anteriores/abril_17/05042017_01.htm"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:johann-adam-hiller",
+      "name": "Johann Adam Hiller",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz70874.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:andrea-lucchesi",
+      "name": "Andrea Lucchesi",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e maestro di cappella",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz70874.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:francois-antoine-habeneck",
+      "name": "François-Antoine Habeneck",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista e direttore",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/edouard-lalo"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:julius-schulhoff",
+      "name": "Julius Schulhoff",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e compositore",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/edouard-lalo"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:johann-heinrich-clasing",
+      "name": "Johann Heinrich Clasing",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:ignaz-von-seyfried",
+      "name": "Ignaz von Seyfried",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:carl-maria-von-bocklet",
+      "name": "Carl Maria von Bocklet",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e docente",
+      "sources": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:charles-broche",
+      "name": "Charles Broche",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista e maestro di cappella",
+      "sources": [
+        "https://pop.culture.gouv.fr/notice/joconde/07290021915"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:eugene-scribe",
+      "name": "Eugène Scribe",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Drammaturgo e librettista",
+      "sources": [
+        "https://corago.unibo.it/opera/Z000001515"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:etienne-nicolas-mehul",
+      "name": "Étienne-Nicolas Méhul",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.academiedesbeauxarts.fr/francois-boieldieu"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:charles-silver",
+      "name": "Charles Silver",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:georges-caussade",
+      "name": "Georges Caussade",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore, teorico e docente",
+      "sources": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en",
+        "https://nac-cna.ca/en/bio/lili-boulanger"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:paul-vidal",
+      "name": "Paul Vidal",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en",
+        "https://nac-cna.ca/en/bio/lili-boulanger"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:philippe-gaubert",
+      "name": "Philippe Gaubert",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Flautista, compositore e direttore",
+      "sources": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:louise-roussel",
+      "name": "Louise Roussel",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e incisora di musica",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/jean-marie-leclair_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:guy-bolton",
+      "name": "Guy Bolton",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista e drammaturgo",
+      "sources": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:p-g-wodehouse",
+      "name": "P. G. Wodehouse",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore e paroliere",
+      "sources": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:otto-harbach",
+      "name": "Otto Harbach",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista e paroliere",
+      "sources": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:josef-rheinberger",
+      "name": "Josef Rheinberger",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.artsandletters.org/tributes/frederick-shepherd-converse",
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:seth-bingham",
+      "name": "Seth Bingham",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e organista",
+      "sources": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:quincy-porter",
+      "name": "Quincy Porter",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e violista",
+      "sources": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:roger-sessions",
+      "name": "Roger Sessions",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:henry-mancini",
+      "name": "Henry Mancini",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e arrangiatore",
+      "sources": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:jerry-goldsmith",
+      "name": "Jerry Goldsmith",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:nelson-riddle",
+      "name": "Nelson Riddle",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e arrangiatore",
+      "sources": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel086:person:joseph-lamb",
+      "name": "Joseph Lamb",
+      "category": "persone",
+      "layer": "rel086_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e pianista",
+      "sources": [
+        "https://www.loc.gov/item/n50039880/scott-joplin-1868-1917/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -2449,6 +2803,396 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.deutsche-biographie.de/pnd118628429.html"
+      ]
+    },
+    {
+      "id": "REL086-001",
+      "anchor": "n00975",
+      "name": "José de Nebra",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Soler studiò organo con José de Nebra, autore anche di un prologo alla Llave de la modulación.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://cvc.cervantes.es/el_rinconete/anteriores/abril_17/05042017_01.htm"
+      ]
+    },
+    {
+      "id": "REL086-002",
+      "anchor": "n00998",
+      "name": "Johann Adam Hiller",
+      "category": "Formativa",
+      "type": "Consigli e formazione",
+      "description": "Hiller sostenne la formazione musicale di Neefe a Lipsia e lo coinvolse nella composizione teatrale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz70874.html"
+      ]
+    },
+    {
+      "id": "REL086-003",
+      "anchor": "n00998",
+      "name": "Andrea Lucchesi",
+      "category": "Istituzionale",
+      "type": "Sostituzione alla cappella",
+      "description": "Neefe sostituì il maestro di cappella Lucchesi a Bonn nel 1783–84.",
+      "period": "1783–84",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz70874.html"
+      ]
+    },
+    {
+      "id": "REL086-004",
+      "anchor": "n01341",
+      "name": "François-Antoine Habeneck",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lalo seguì lezioni di violino con Habeneck a Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/edouard-lalo"
+      ]
+    },
+    {
+      "id": "REL086-005",
+      "anchor": "n01341",
+      "name": "Julius Schulhoff",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lalo perfezionò la composizione con Schulhoff.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/edouard-lalo"
+      ]
+    },
+    {
+      "id": "REL086-006",
+      "anchor": "n01043",
+      "name": "Johann Heinrich Clasing",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Marxsen studiò con Clasing.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ]
+    },
+    {
+      "id": "REL086-007",
+      "anchor": "n01043",
+      "name": "Ignaz von Seyfried",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Marxsen studiò con Seyfried a Vienna dal 1830.",
+      "period": "dal 1830",
+      "outward": false,
+      "references": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ]
+    },
+    {
+      "id": "REL086-008",
+      "anchor": "n01043",
+      "name": "Carl Maria von Bocklet",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Marxsen studiò con Bocklet a Vienna dal 1830.",
+      "period": "dal 1830",
+      "outward": false,
+      "references": [
+        "https://data.onb.ac.at/nlv/nlv_lex/perslex/M/Marxsen_Eduard.htm"
+      ]
+    },
+    {
+      "id": "REL086-009",
+      "anchor": "n01375",
+      "name": "Charles Broche",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Broche fu il primo maestro di Boieldieu.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://pop.culture.gouv.fr/notice/joconde/07290021915"
+      ]
+    },
+    {
+      "id": "REL086-010",
+      "anchor": "n01375",
+      "name": "Eugène Scribe",
+      "category": "Collaborazione artistica",
+      "type": "Testo e musica",
+      "description": "Scribe scrisse il libretto della Dame blanche, musicata da Boieldieu.",
+      "period": "1825",
+      "outward": false,
+      "references": [
+        "https://corago.unibo.it/opera/Z000001515"
+      ]
+    },
+    {
+      "id": "REL086-011",
+      "anchor": "n01375",
+      "name": "Étienne-Nicolas Méhul",
+      "category": "Istituzionale",
+      "type": "Successione accademica",
+      "description": "Boieldieu fu eletto nel 1817 al seggio di Méhul nell'Académie des beaux-arts; non è un rapporto formativo.",
+      "period": "1817",
+      "outward": false,
+      "references": [
+        "https://www.academiedesbeauxarts.fr/francois-boieldieu"
+      ]
+    },
+    {
+      "id": "REL086-012",
+      "anchor": "n01359",
+      "name": "Charles Silver",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Tomasi studiò armonia con Silver al Conservatorio di Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ]
+    },
+    {
+      "id": "REL086-013",
+      "anchor": "n01359",
+      "name": "Georges Caussade",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Tomasi studiò contrappunto e fuga con Caussade.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ]
+    },
+    {
+      "id": "REL086-014",
+      "anchor": "n01359",
+      "name": "Paul Vidal",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Tomasi studiò composizione con Vidal.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ]
+    },
+    {
+      "id": "REL086-015",
+      "anchor": "n01359",
+      "name": "Philippe Gaubert",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Tomasi studiò direzione d'orchestra con Gaubert.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.henri-tomasi.fr/biography-from-the-editions-alphonse-leduc/?lang=en"
+      ]
+    },
+    {
+      "id": "REL086-016",
+      "anchor": "n00818",
+      "name": "Louise Roussel",
+      "category": "Editoriale",
+      "type": "Incisione delle partiture",
+      "description": "Louise Roussel incise su rame le opere di Leclair, suo marito.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/jean-marie-leclair_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL086-017",
+      "anchor": "n00296",
+      "name": "Guy Bolton",
+      "category": "Collaborazione artistica",
+      "type": "Teatro musicale",
+      "description": "Kern e Bolton collaborarono ai musical del Princess Theatre.",
+      "period": "dal 1915",
+      "outward": true,
+      "references": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ]
+    },
+    {
+      "id": "REL086-018",
+      "anchor": "n00296",
+      "name": "P. G. Wodehouse",
+      "category": "Collaborazione artistica",
+      "type": "Testi per teatro musicale",
+      "description": "Wodehouse scrisse testi per i musical di Kern, tra cui la prima stesura del testo di Bill.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ]
+    },
+    {
+      "id": "REL086-019",
+      "anchor": "n00296",
+      "name": "Otto Harbach",
+      "category": "Collaborazione artistica",
+      "type": "Testi per teatro musicale",
+      "description": "Harbach firmò i testi di Roberta, musicato da Kern.",
+      "period": "1933",
+      "outward": false,
+      "references": [
+        "https://www.songhall.org/profiles/jerome-kern"
+      ]
+    },
+    {
+      "id": "REL086-020",
+      "anchor": "n01033",
+      "name": "Josef Rheinberger",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Converse si perfezionò con Rheinberger all'Accademia musicale di Monaco.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.artsandletters.org/tributes/frederick-shepherd-converse"
+      ]
+    },
+    {
+      "id": "REL086-021",
+      "anchor": "n01133",
+      "name": "Josef Rheinberger",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Parker studiò composizione con Rheinberger a Monaco.",
+      "period": "1882–1885",
+      "outward": false,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL086-022",
+      "anchor": "n01133",
+      "name": "Seth Bingham",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Bingham fu allievo di Parker a Yale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL086-023",
+      "anchor": "n01133",
+      "name": "Quincy Porter",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Porter fu allievo di Parker a Yale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL086-024",
+      "anchor": "n01133",
+      "name": "Roger Sessions",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Sessions fu allievo di Parker a Yale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL086-025",
+      "anchor": "n01320",
+      "name": "Paul Vidal",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lili Boulanger fu ammessa alla classe di composizione di Vidal al Conservatorio di Parigi nel 1912.",
+      "period": "1912",
+      "outward": false,
+      "references": [
+        "https://nac-cna.ca/en/bio/lili-boulanger"
+      ]
+    },
+    {
+      "id": "REL086-026",
+      "anchor": "n01320",
+      "name": "Georges Caussade",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Lili Boulanger studiò privatamente composizione con Caussade.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://nac-cna.ca/en/bio/lili-boulanger"
+      ]
+    },
+    {
+      "id": "REL086-027",
+      "anchor": "n01348",
+      "name": "Henry Mancini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Mancini fu allievo di Castelnuovo-Tedesco negli Stati Uniti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ]
+    },
+    {
+      "id": "REL086-028",
+      "anchor": "n01348",
+      "name": "Jerry Goldsmith",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Goldsmith fu allievo di Castelnuovo-Tedesco negli Stati Uniti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ]
+    },
+    {
+      "id": "REL086-029",
+      "anchor": "n01348",
+      "name": "Nelson Riddle",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Riddle fu allievo di Castelnuovo-Tedesco negli Stati Uniti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://mariocastelnuovotedesco.com/it/biography/"
+      ]
+    },
+    {
+      "id": "REL086-030",
+      "anchor": "n00290",
+      "name": "Joseph Lamb",
+      "category": "Formativa",
+      "type": "Mentore",
+      "description": "Joplin conobbe e sostenne il giovane compositore di ragtime Joseph Lamb a New York.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n50039880/scott-joplin-1868-1917/"
       ]
     }
   ]
