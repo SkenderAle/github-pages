@@ -1,0 +1,147 @@
+name: Atlantis BULK185 - identity supplement and relation clusters
+on:
+  push:
+    branches: [atlantis-ci-megamacro167-185-relations]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-megamacro185-integrated.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-bulk185-integrated
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Preserve prior repertoire, genealogy and compressed graph
+        run: |
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          git diff --exit-code 5d34a77da2c464ddb1a8e80070f50b0cea18ff09 HEAD -- 'musurgia-atlantis/experimental/taxonomy-*' 'musurgia-atlantis/experimental/convergenze' 'musurgia-atlantis/preview'
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quadri" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/quadri/node_modules/.bin/playwright" install chromium
+      - name: Exact identity resolution and reciprocal relation clusters
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/bulk185-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/quadri/bulk185.cjs" <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/';
+          const map={'Formativa':'formation','Concerti ed eventi':'encounter','Influenza e ricezione':'reception','Collaborazione artistica':'collaboration','Istituzionale':'institution','Corrispondenza':'correspondence','Mecenatismo':'patronage','Editoriale':'editorial','Contesti documentati':'context','Familiari':'family'};
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin==='http://127.0.0.1:8765'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click();
+                await page.goto(url);
+                await page.waitForFunction(()=>typeof atlasRel026Audit==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                const audit=await page.evaluate(()=>atlasRel026Audit());
+                console.log('BULK185 RESULT',JSON.stringify(audit));
+                assert.equal(audit.people.added.length+audit.people.reused.length+audit.people.held.length,300);
+                assert.equal(audit.people.held.length,0);
+                assert.equal(audit.held.length,0);
+                assert.equal(audit.resolved.length,417);
+                assert.equal(new Set(audit.resolved.filter(x=>['REL027-001','REL027-012','REL027-017','REL027-018','REL027-019','REL027-020','REL027-022','REL027-024','REL027-027','REL027-029'].includes(x.id)).map(x=>x.target)).size,9);
+                assert.equal(audit.resolved.length+audit.held.length,417);
+                assert.equal(new Set(audit.resolved.map(x=>x.id)).size,audit.resolved.length);
+                assert.equal(new Set(audit.people.added.map(x=>x.id)).size,audit.people.added.length);
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('MARTREL025-')).length,30);
+                assert.ok(audit.resolved.some(x=>x.id==='REL026B-013'),'Tedaldo identity');
+                for(let i=1;i<=32;i++)assert.ok(audit.resolved.some(x=>x.id==='REL026B-'+String(i).padStart(3,'0')),'prior REL026 claim '+i);
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL086-')).length,30,'preserve prior claims');
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL096-')).length,40,'preserve prior source-checked attestations');
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL106-')).length,44,'preserve prior attestations');
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL116-')).length,23,'new attestations');
+                for(let i=1;i<=23;i++)assert.ok(audit.resolved.some(x=>x.id==='REL116-'+String(i).padStart(3,'0')),'new claim '+i);
+                assert.equal(audit.resolved.find(x=>x.id==='REL116-002').target,'n00786','reuse Marenzio');
+                assert.equal(audit.resolved.find(x=>x.id==='REL116-003').target,'n00281','reuse Peri');
+                assert.equal(audit.resolved.find(x=>x.id==='REL116-019').target,'n01352','reuse Locatelli');
+                assert.equal(audit.resolved.find(x=>x.id==='REL116-020').target,'n00788','reuse Rore');
+                for(let i=1;i<=44;i++)assert.ok(audit.resolved.some(x=>x.id==='REL106-'+String(i).padStart(3,'0')),'new claim '+i);
+                assert.equal(audit.resolved.find(x=>x.id==='REL106-023').target,'n00787','reuse Gesualdo');
+                assert.equal(audit.resolved.find(x=>x.id==='REL106-034').target,'rel086:person:otto-harbach','reuse Harbach');
+                for(let i=1;i<=40;i++)assert.ok(audit.resolved.some(x=>x.id==='REL096-'+String(i).padStart(3,'0')),'new claim '+i);
+                assert.equal(audit.resolved.find(x=>x.id==='REL096-028').target,audit.resolved.find(x=>x.id==='REL096-029').target,'shared Hugo Kaun identity');
+                assert.notEqual(audit.resolved.find(x=>x.id==='REL096-034').target,'n01444','distinct Luigi Rossi contrabbassista');
+                assert.equal(audit.people.added.length+audit.people.reused.length,300,'identity resolution');
+                for(let i=1;i<=30;i++)assert.ok(audit.resolved.some(x=>x.id==='REL086-'+String(i).padStart(3,'0')),'new claim '+i);
+                const old=['003','009','010','011','012','013','016','017','018','021','022','023','024','025','028','030'];
+                for(const id of old)assert.ok(audit.resolved.some(x=>x.id==='MARTREL025-'+id),'prior claim '+id);
+                const expected126={"REL126-001":"n00257","REL126-002":"n00281","REL126-003":"n01048","REL126-004":"n01411","REL126-005":"n00921","REL126-006":"n00830","REL126-007":"n01382","REL126-008":"n00179","REL126-009":"rel126:person:jan-kubelik","REL126-010":"rel126:person:josef-jiranek","REL126-011":"n00300","REL126-012":"n01057","REL126-013":"rel126:person:guido-adler","REL126-014":"n00377","REL126-015":"n00191","REL126-016":"rel126:person:edouard-manet","REL126-017":"n01373","REL126-018":"n00834","REL126-019":"pellegrina:person:malvezzi","REL126-020":"pellegrina:person:cavalieri","REL126-021":"n00281","REL126-022":"n00786","REL126-023":"n00853","REL126-024":"n00872","REL126-025":"n01356","REL126-026":"n00184","REL126-027":"n00864"};
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL126-')).length,27);
+                for(const [id,target] of Object.entries(expected126))assert.equal(audit.resolved.find(x=>x.id===id)?.target,target,id+' exact identity');
+                const expected136={"REL136-001":"rel136:person:girolamo-giacobbi","REL136-002":"rel136:person:lena-horne","REL136-003":"rel136:person:ranuccio-i-farnese","REL136-004":"n00170","REL136-005":"rel136:person:pedro-guerrero","REL136-006":"rel136:person:federico-garcia-lorca","REL136-007":"rel136:person:hector-cremieux","REL136-008":"rel136:person:adolphe-jaime","REL136-009":"n00287","REL136-010":"n00801","REL136-011":"n00881","REL136-012":"n00890","REL136-013":"n00812","REL136-014":"n00179","REL136-015":"rel096:person:boris-blacher"};
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL136-')).length,15);
+                for(const [id,target] of Object.entries(expected136))assert.equal(audit.resolved.find(x=>x.id===id)?.target,target,id+' exact identity');
+                const expected146={"REL146-001":"n01048","REL146-002":"rel146:person:francesco-antonio-pistocchi","REL146-003":"rel146:person:giuseppe-matteo-alberti","REL146-004":"rel146:person:giacomo-goccini","REL146-005":"rel146:person:pietro-paolo-laurenti","REL146-006":"rel146:person:vincenzo-manfredini","REL146-007":"rel146:person:domenico-francesco-maria-micheletti","REL146-008":"rel146:person:luca-antonio-predieri","REL146-009":"rel146:person:jan-bia-ob-ocki","REL146-010":"rel146:person:dominik-dziewanowski","REL146-011":"rel146:person:tytus-woyciechowski","REL146-012":"rel146:person:johann-gottlob-schneider","REL146-013":"rel146:person:ernst-julius-otto","REL146-014":"rel146:person:giovanni-gherardi-da-prato","REL146-015":"rel146:person:antonio-di-niccolo-degli-alberti","REL146-016":"rel146:person:franz-pokorny","REL146-017":"rel146:person:josef-proksch","REL146-018":"rel146:person:albert-roussel","REL146-019":"rel146:person:stanis-aw-moniuszko","REL146-020":"rel146:person:hans-koessler","REL146-021":"rel146:person:hans-koessler","REL146-022":"rel146:person:albert-siklos","REL146-023":"rel146:person:albert-szirmai","REL146-024":"rel146:person:viktor-jacobi","REL146-025":"rel146:person:john-orth","REL146-026":"rel146:person:stephen-emery","REL146-027":"rel146:person:francisco-antich","REL146-028":"rel146:person:enrique-goma","REL146-029":"rel146:person:eduardo-lopez-chavarri-marco","REL146-030":"rel146:person:victoria-kamhi","REL146-031":"rel146:person:regino-sainz-de-la-maza","REL146-032":"rel146:person:cesar-mendoza-lasalle","REL146-033":"rel146:person:franciszek-sko-yszewski","REL146-034":"rel146:person:artur-malawski","REL146-035":"rel146:person:stanis-aw-wiechowicz","REL146-036":"rel146:person:theodor-w-adorno","REL146-037":"rel146:person:victor-trivas","REL146-038":"rel146:person:jean-gilbert-max-winterfeld","REL146-039":"rel146:person:otto-klemperer","REL146-040":"rel146:person:anton-kohlmann","REL146-041":"rel146:person:joseph-drechsler","REL146-042":"rel146:person:anton-bennewitz","REL146-043":"rel146:person:otilie-dvorakova","REL146-044":"rel146:person:oskar-nedbal","REL146-045":"rel146:person:julius-zeyer","REL146-046":"rel146:person:francois-joseph-gossec","REL146-047":"rel146:person:constant-lambert","REL146-048":"rel146:person:frederick-ashton"};
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL146-')).length,48);
+                for(const [id,target] of Object.entries(expected146))assert.equal(audit.resolved.find(x=>x.id===id)?.target,target,id+' exact identity');
+                const expected166={"REL166-001":"rel166:person:gabriel-de-borbon","REL166-002":"rel166:person:jehan-de-grieviler","REL166-003":"rel166:person:hans-von-bulow","REL166-004":"rel166:person:harry-james","REL166-005":"rel166:person:willie-smith","REL166-006":"rel166:person:louie-bellson","REL166-007":"rel166:person:rued-langgaard","REL166-008":"rel166:person:gabriel-pierne","REL166-009":"rel166:person:adolf-riis-magnussen","REL166-010":"rel166:person:federico-ii-di-svevia","REL166-011":"rel166:person:reinmar-der-alte","REL166-012":"rel166:person:wilhelm-gericke","REL166-013":"rel166:person:henry-harris-aubrey-beach","REL166-014":"rel166:person:anibal-troilo","REL166-015":"rel166:person:nicolo-fontei","REL166-016":"rel166:person:giovan-francesco-loredan","REL166-017":"rel166:person:paolo-iii","REL166-018":"rel166:person:carl-baermann","REL166-019":"rel166:person:bernardo-saddumene","REL166-020":"rel166:person:giovanni-fischietti","REL166-021":"rel166:person:pavel-krizkovsky","REL166-022":"rel166:person:max-brod","REL166-023":"rel166:person:ernest-boulanger","REL166-024":"rel166:person:francesco-balilla-pratella","REL166-025":"rel166:person:edoardo-sonzogno","REL166-026":"rel166:person:nikolai-peiko","REL166-027":"rel166:person:ercole-pasquini","REL166-028":"rel166:person:ippolito-bentivoglio","REL166-029":"rel166:person:edith-sitwell","REL166-030":"rel166:person:osbert-sitwell"};
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL166-')).length,30);
+                for(const [id,target] of Object.entries(expected166))assert.equal(audit.resolved.find(x=>x.id===id)?.target,target,id+' exact identity');
+                const expected185={"REL185-001":"rel185:person:clemens-brentano","REL185-002":"rel185:person:ludwig-tieck","REL185-003":"rel185:person:fadrique-alvarez-de-toledo","REL185-004":"rel185:person:jean-rousseau","REL185-005":"rel185:person:sieur-de-danoville","REL185-006":"rel185:person:anonimo-iv","REL185-007":"rel185:person:richard-heuberger","REL185-008":"rel185:person:alexander-dargomyzhsky","REL185-009":"rel185:person:ferdinand-franzl","REL185-010":"rel185:person:carlo-malatesta","REL185-011":"rel185:person:louis-aleman","REL185-012":"rel185:person:giacomo-i-d-inghilterra","REL185-013":"rel185:person:camillo-cibo","REL185-014":"rel185:person:girolamo-michiel-lini","REL185-015":"rel185:person:luther-henderson"};
+                assert.equal(audit.resolved.filter(x=>x.id.startsWith('REL185-')).length,15);
+                for(const [id,target] of Object.entries(expected185))assert.equal(audit.resolved.find(x=>x.id===id)?.target,target,id+' exact identity');
+                for(const c of audit.resolved){
+                  const expected=map[c.category];
+                  assert.ok(expected,c.category);
+                  const f=await page.evaluate(({anchor,expected})=>atlasCtxInstAudit().relations(anchor)[expected]||[],{anchor:c.anchor,expected});
+                  assert.equal(f.filter(x=>x.graphId===c.target&&x.evidence.some(e=>e.edge===c.id&&e.sources.length>0)).length,1,c.id+' direct');
+                  const g=await page.evaluate(({target,expected})=>atlasCtxInstAudit().relations(target)[expected]||[],{target:c.target,expected});
+                  assert.equal(g.filter(x=>x.graphId===c.anchor&&x.evidence.some(e=>e.edge===c.id)).length,1,c.id+' reverse');
+                }
+                await click(page.locator('#m21Live'));
+                const box=page.locator('#m16Query');
+                if(!await box.isVisible())await click(page.locator('#m16Search'));
+                await box.fill('Martucci');
+                const hit=page.locator('[data-author-key="historical-n13120"]');
+                await hit.waitFor({state:'visible',timeout:20000});
+                assert.equal(await hit.count(),1);
+                await click(hit);
+                await page.waitForFunction(()=>atlasM046Audit().loaded.includes('historical-n13120'),undefined,{timeout:30000});
+                const draw=()=>page.evaluate(()=>atlasM016Audit());
+                const rel=(await draw()).choices.filter(x=>x.label==='Relazioni');
+                assert.equal(rel.length,1,'Martucci Relazioni');
+                if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));
+                await click(page.locator('#branchPanel [data-atlas-center='+JSON.stringify(rel[0].id)+']').filter({visible:true}).first());
+                assert.equal((await draw()).trail.at(-1).id,rel[0].id);
+                const choice=(await draw()).choices;
+                console.log('BULK185 GUI',mobile?'touch':'desktop',JSON.stringify(choice));
+                assert.ok(choice.length>=6,'Martucci expanded relation families');
+                for(const anchor of ['n00779','n00265','n00878','n01381','n00800','n00255','medieval-person-piero','pellegrina:person:cavalieri','pellegrina:person:archilei-antonio','pellegrina:person:malvezzi','n00802','medieval-person-marchetto']){
+                  const res=await page.evaluate(id=>atlasCtxInstAudit().relations(id),anchor);
+                  const claims=Object.values(res).flat().filter(x=>x.evidence.some(e=>/^(REL026B-|REL027-)/.test(String(e.edge))));
+                  console.log('BULK185 CLUSTER',anchor,claims.length);
+                  assert.ok(claims.length>=1,'isolated anchor '+anchor);
+                }
+                const data=await page.evaluate(()=>atlasRelationCoverage025());
+                console.log('BULK185 COVERAGE',JSON.stringify({mapped:data.length,zero:data.filter(x=>x.relations===0).length,low:data.filter(x=>x.relations>0&&x.relations<=2).length,isolated:data.filter(x=>x.relations===0),lowRows:data.filter(x=>x.relations>0&&x.relations<=2),martucci:data.find(x=>x.id==='n13120')}));
+                assert.ok(data.some(x=>x.id==='n13120'&&x.relations>=32));
+                assert.equal(data.filter(x=>x.relations===0).length,0,'no isolated repertory authors');
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+                console.log('PASS BULK185',mobile?'touch':'desktop',audit.resolved.length,'reciprocal claims');
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/quadri/bulk185.cjs"
