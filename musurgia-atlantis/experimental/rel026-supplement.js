@@ -2659,6 +2659,99 @@ window.atlasRel026Supplement={
         "https://musicpreserved.org.uk/composers/chabrier-emmanuel/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel136:person:girolamo-giacobbi",
+      "name": "Girolamo Giacobbi",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e maestro di cappella",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/adriano-banchieri_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/girolamo-giacobbi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:lena-horne",
+      "name": "Lena Horne",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cantante e attrice",
+      "sources": [
+        "https://www.ncpedia.org/biography/strayhorn-billy"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:ranuccio-i-farnese",
+      "name": "Ranuccio I Farnese",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Duca di Parma",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/simone-verovio_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/ranuccio-i-farnese-duca-di-parma-e-piacenza/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:pedro-guerrero",
+      "name": "Pedro Guerrero",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francisco-guerrero_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:federico-garcia-lorca",
+      "name": "Federico García Lorca",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta e drammaturgo",
+      "sources": [
+        "https://www.georgecrumb.net/recordings"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:hector-cremieux",
+      "name": "Hector Crémieux",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://bru-zane.com/en/stagione-2025-2026/evento/le-petit-faust/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel136:person:adolphe-jaime",
+      "name": "Adolphe Jaime",
+      "category": "persone",
+      "layer": "rel136_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://bru-zane.com/en/stagione-2025-2026/evento/le-petit-faust/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -6320,6 +6413,203 @@ window.atlasRel026Supplement={
       "references": [
         "https://www.deutsche-biographie.de/gnd118559605.html",
         "https://music.ubc.ca/news/emmerich-kalman-rediscovered/"
+      ]
+    },
+    {
+      "id": "REL136-001",
+      "anchor": "n00165",
+      "name": "Girolamo Giacobbi",
+      "category": "Istituzionale",
+      "type": "Successione e ricostituzione accademica",
+      "description": "Giacobbi, amico di Banchieri, guidò la ricostituzione dei Floridi come Accademia dei Filomusi intorno al 1623.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/adriano-banchieri_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/girolamo-giacobbi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL136-002",
+      "anchor": "n01030",
+      "name": "Lena Horne",
+      "category": "Formativa",
+      "type": "Educazione musicale informale",
+      "description": "Lena Horne riconobbe il contributo di Strayhorn alla propria formazione musicale, specialmente classica; non un alunnato istituzionale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.ncpedia.org/biography/strayhorn-billy"
+      ]
+    },
+    {
+      "id": "REL136-003",
+      "anchor": "n00886",
+      "name": "Ranuccio I Farnese",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Merulo fu organista del duca Ranuccio Farnese; non si attribuisce a Ranuccio l'assunzione nel 1586.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/simone-verovio_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/ranuccio-i-farnese-duca-di-parma-e-piacenza/"
+      ]
+    },
+    {
+      "id": "REL136-004",
+      "anchor": "n01449",
+      "name": "Alessandro Scarlatti",
+      "category": "Istituzionale",
+      "type": "Conflitto per una nomina",
+      "description": "Nel 1684 la nomina di Alessandro Scarlatti alla Real Cappella suscitò la protesta di Provenzale, punita con il licenziamento.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-antonio-provenzale_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL136-005",
+      "anchor": "n00799",
+      "name": "Pedro Guerrero",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Pedro Guerrero, fratello maggiore di Francisco, ne curò la prima educazione musicale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francisco-guerrero_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL136-006",
+      "anchor": "n01334",
+      "name": "Federico García Lorca",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione poetica",
+      "description": "Crumb mise in musica testi poetici di Federico García Lorca, tra cui poesie del Poema del cante jondo.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.georgecrumb.net/recordings"
+      ]
+    },
+    {
+      "id": "REL136-007",
+      "anchor": "n00273",
+      "name": "Hector Crémieux",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Crémieux firmò con Adolphe Jaime il libretto del Petit Faust di Hervé (1869).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://bru-zane.com/en/stagione-2025-2026/evento/le-petit-faust/"
+      ]
+    },
+    {
+      "id": "REL136-008",
+      "anchor": "n00273",
+      "name": "Adolphe Jaime",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Jaime firmò con Hector Crémieux il libretto del Petit Faust di Hervé (1869).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://bru-zane.com/en/stagione-2025-2026/evento/le-petit-faust/"
+      ]
+    },
+    {
+      "id": "REL136-009",
+      "anchor": "n01318",
+      "name": "Johann Wolfgang von Goethe",
+      "category": "Corrispondenza",
+      "type": "Lettera documentata",
+      "description": "È conservata una lettera di Reichardt a Goethe del 23 giugno 1803, distinta dalle intonazioni di testi poetici.",
+      "period": "23 giugno 1803",
+      "outward": true,
+      "references": [
+        "https://ores.klassik-stiftung.de/ords/f?p=401%3A2%3A%3A%3A%3A%3AP2_ID%3A6879"
+      ]
+    },
+    {
+      "id": "REL136-010",
+      "anchor": "n01351",
+      "name": "Giuseppe Tartini",
+      "category": "Influenza e ricezione",
+      "type": "Influenza esecutiva",
+      "description": "Secondo la tradizione biografica Tartini fu colpito dall'arte violinistica di Veracini ascoltato a Venezia, e rinnovò la propria tecnica.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-maria-veracini_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL136-011",
+      "anchor": "n00882",
+      "name": "Felice Anerio",
+      "category": "Familiari",
+      "type": "Fratelli",
+      "description": "Felice Anerio era il fratello maggiore di Giovanni Francesco Anerio.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giovanni-francesco-anerio_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL136-012",
+      "anchor": "n00889",
+      "name": "Samuel Scheidt",
+      "category": "Contesti documentati",
+      "type": "Amicizia",
+      "description": "Schein e Scheidt erano amici, come documenta la Neue Deutsche Biographie.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz64615.html"
+      ]
+    },
+    {
+      "id": "REL136-013",
+      "anchor": "n00889",
+      "name": "Heinrich Schütz",
+      "category": "Contesti documentati",
+      "type": "Amicizia",
+      "description": "Schütz fu amico di Schein e compose su sua richiesta il mottetto funebre Das ist je gewißlich wahr.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz64615.html"
+      ]
+    },
+    {
+      "id": "REL136-014",
+      "anchor": "n00283",
+      "name": "Antonín Dvořák",
+      "category": "Contesti documentati",
+      "type": "Amicizia",
+      "description": "Janáček e Dvořák strinsero amicizia, attestata nella cronologia biografica di Dvořák.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.antonin-dvorak.cz/en/life/important-dates-in-the-life-of-antonin-dvorak/"
+      ]
+    },
+    {
+      "id": "REL136-015",
+      "anchor": "n00910",
+      "name": "Boris Blacher",
+      "category": "Contesti documentati",
+      "type": "Rapporti documentati",
+      "description": "IRCAM documenta i rapporti di Paul Dessau con Boris Blacher senza attribuire una specifica collaborazione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
       ]
     }
   ]
