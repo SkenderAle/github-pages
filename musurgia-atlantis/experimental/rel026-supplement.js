@@ -3771,6 +3771,204 @@ window.atlasRel026Supplement={
       ],
       "baseChecked": true,
       "identityReview": "Osbert Sitwell, scrittore e autore del libretto di Belshazzar's Feast, distinto da Edith Sitwell, autrice dei testi di Façade; Walton Trust."
+    },
+    {
+      "id": "rel185:person:clemens-brentano",
+      "name": "Clemens Brentano",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta e scrittore",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_R/Reichardt_Johann.html",
+        "https://www.deutsche-biographie.de/sfz6758.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:ludwig-tieck",
+      "name": "Ludwig Tieck",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore",
+      "sources": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_R/Reichardt_Johann.html",
+        "https://www.deutsche-biographie.de/sfz6758.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:fadrique-alvarez-de-toledo",
+      "name": "Fadrique Álvarez de Toledo",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Duca d'Alba",
+      "sources": [
+        "https://publishing.cdlib.org/ucpressebooks/public/book/orphans-of-petrarch-poetry-and-theory-in-the-spanish-renaissance.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:jean-rousseau",
+      "name": "Jean Rousseau",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violista e teorico",
+      "sources": [
+        "https://www.academia.edu/93399669/Ornamentation_in_Marin_Marais_Pieces_de_Viole"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:sieur-de-danoville",
+      "name": "Sieur de Danoville",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violista e teorico",
+      "sources": [
+        "https://musicologie.org/Biographies/d/danovile.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:anonimo-iv",
+      "name": "Anonimo IV",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Teorico medievale",
+      "sources": [
+        "https://academic.oup.com/reference/62384/reference-article-abstract/555063369?login=false"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:richard-heuberger",
+      "name": "Richard Heuberger",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570532849"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:alexander-dargomyzhsky",
+      "name": "Alexander Dargomyzhsky",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://en.tchaikovsky-research.net/pages/Aleksandr_Dargomyzhsky"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:ferdinand-franzl",
+      "name": "Ferdinand Fränzl",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista e compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz105623.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:carlo-malatesta",
+      "name": "Carlo Malatesta",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Signore di Rimini",
+      "sources": [
+        "https://ricercardatalab.cesr.univ-tours.fr/en/people/1318/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:louis-aleman",
+      "name": "Louis Aleman",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cardinale",
+      "sources": [
+        "https://ricercardatalab.cesr.univ-tours.fr/en/people/1318/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:giacomo-i-d-inghilterra",
+      "name": "Giacomo I d'Inghilterra",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrano",
+      "sources": [
+        "https://momh.org.uk/exhibitions/orlando-gibbons-1583-1625/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:camillo-cibo",
+      "name": "Camillo Cibo",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cardinale",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/pietro-antonio-locatelli_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:girolamo-michiel-lini",
+      "name": "Girolamo Michiel Lini",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Patrizio veneziano",
+      "sources": [
+        "https://liberliber.it/autori/autori-l/pietro-locatelli/page/7/",
+        "https://www.treccani.it/enciclopedia/pietro-antonio-locatelli_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel185:person:luther-henderson",
+      "name": "Luther Henderson",
+      "category": "persone",
+      "layer": "rel185_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Arrangiatore e orchestratore",
+      "sources": [
+        "https://masterworksbroadway.com/artist/luther-henderson/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -8656,6 +8854,204 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://waltontrust.org/musica/opere-principali"
+      ]
+    },
+    {
+      "id": "REL185-001",
+      "anchor": "n01318",
+      "name": "Clemens Brentano",
+      "category": "Contesti documentati",
+      "type": "Cerchia intellettuale",
+      "description": "Clemens Brentano frequentò il cenacolo romantico di Giebichenstein, nella dimora di Reichardt.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_R/Reichardt_Johann.html",
+        "https://www.deutsche-biographie.de/sfz6758.html"
+      ]
+    },
+    {
+      "id": "REL185-002",
+      "anchor": "n01318",
+      "name": "Ludwig Tieck",
+      "category": "Contesti documentati",
+      "type": "Cerchia intellettuale",
+      "description": "Ludwig Tieck frequentò il cenacolo romantico di Giebichenstein, nella dimora di Reichardt.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://oeml.acdh-dev.oeaw.ac.at/musik_R/Reichardt_Johann.html",
+        "https://www.deutsche-biographie.de/sfz6758.html"
+      ]
+    },
+    {
+      "id": "REL185-003",
+      "anchor": "n00800",
+      "name": "Fadrique Álvarez de Toledo",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Nel 1492 Encina entrò al servizio di Fadrique Álvarez de Toledo, secondo duca d'Alba, nell'ambito delle attività poetiche e teatrali di corte.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://publishing.cdlib.org/ucpressebooks/public/book/orphans-of-petrarch-poetry-and-theory-in-the-spanish-renaissance.html"
+      ]
+    },
+    {
+      "id": "REL185-004",
+      "anchor": "n01011",
+      "name": "Jean Rousseau",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Jean Rousseau studiò la viola da gamba con Sainte-Colombe a Parigi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.academia.edu/93399669/Ornamentation_in_Marin_Marais_Pieces_de_Viole"
+      ]
+    },
+    {
+      "id": "REL185-005",
+      "anchor": "n01011",
+      "name": "Sieur de Danoville",
+      "category": "Influenza e ricezione",
+      "type": "Testimonianza teorica",
+      "description": "Danoville nel suo trattato esprime ammirazione per Sainte-Colombe; non si deduce un alunnato certo.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://musicologie.org/Biographies/d/danovile.html"
+      ]
+    },
+    {
+      "id": "REL185-006",
+      "anchor": "n00354",
+      "name": "Anonimo IV",
+      "category": "Contesti documentati",
+      "type": "Testimonianza teorica",
+      "description": "Il teorico noto come Anonimo IV attribuisce a Pérotin specifiche composizioni della scuola di Notre-Dame; testimonianza, non incontro personale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/reference/62384/reference-article-abstract/555063369?login=false"
+      ]
+    },
+    {
+      "id": "REL185-007",
+      "anchor": "n00372",
+      "name": "Richard Heuberger",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Sigmund Romberg ricevette lezioni di musica da Richard Heuberger.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570532849"
+      ]
+    },
+    {
+      "id": "REL185-008",
+      "anchor": "n00938",
+      "name": "Alexander Dargomyzhsky",
+      "category": "Contesti documentati",
+      "type": "Incontro documentato",
+      "description": "Cui e Balakirev visitarono Dargomyžskij nel 1856; la fonte non fa ancora risalire a quella visita la loro amicizia.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://en.tchaikovsky-research.net/pages/Aleksandr_Dargomyzhsky"
+      ]
+    },
+    {
+      "id": "REL185-009",
+      "anchor": "n00899",
+      "name": "Ferdinand Fränzl",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Ferdinand Fränzl è documentato come allievo di Franz Xaver Richter a Strasburgo.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz105623.html"
+      ]
+    },
+    {
+      "id": "REL185-010",
+      "anchor": "n00225",
+      "name": "Carlo Malatesta",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Du Fay operò al servizio di Carlo Malatesta da Rimini dal 1420 circa; compose anche musica per le sue nozze del 1423.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://ricercardatalab.cesr.univ-tours.fr/en/people/1318/"
+      ]
+    },
+    {
+      "id": "REL185-011",
+      "anchor": "n00225",
+      "name": "Louis Aleman",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Du Fay fu al seguito del cardinale Louis Aleman a Bologna tra il 1426 e il 1428.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://ricercardatalab.cesr.univ-tours.fr/en/people/1318/"
+      ]
+    },
+    {
+      "id": "REL185-012",
+      "anchor": "n00796",
+      "name": "Giacomo I d'Inghilterra",
+      "category": "Istituzionale",
+      "type": "Servizio di corte",
+      "description": "Un documento del 19 maggio 1603 attesta il servizio di Orlando Gibbons presso Giacomo I.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://momh.org.uk/exhibitions/orlando-gibbons-1583-1625/"
+      ]
+    },
+    {
+      "id": "REL185-013",
+      "anchor": "n01352",
+      "name": "Camillo Cibo",
+      "category": "Contesti documentati",
+      "type": "Dedica editoriale",
+      "description": "Camillo Cibo, poi cardinale, è il dedicatario della prima opera a stampa di Locatelli del 1721; l'incarico stabile non è documentato.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/pietro-antonio-locatelli_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL185-014",
+      "anchor": "n01352",
+      "name": "Girolamo Michiel Lini",
+      "category": "Contesti documentati",
+      "type": "Dedica editoriale",
+      "description": "L'Arte del violino op. 3 di Locatelli reca la dedica a Girolamo Michiel Lini.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://liberliber.it/autori/autori-l/pietro-locatelli/page/7/",
+        "https://www.treccani.it/enciclopedia/pietro-antonio-locatelli_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL185-015",
+      "anchor": "n01030",
+      "name": "Luther Henderson",
+      "category": "Collaborazione artistica",
+      "type": "Orchestrazione teatrale",
+      "description": "Henderson e Billy Strayhorn collaborarono all'orchestrazione di Beggar's Holiday (1946).",
+      "period": "1946",
+      "outward": true,
+      "references": [
+        "https://masterworksbroadway.com/artist/luther-henderson/"
       ]
     }
   ]
