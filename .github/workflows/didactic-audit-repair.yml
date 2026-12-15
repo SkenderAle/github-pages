@@ -1,0 +1,43 @@
+name: Didactic audit repair - browser and menu
+on:
+  push:
+    branches: [fix-didactic-audits-bulk185]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preserve Atlantis BULK185
+        run: git diff --exit-code f8f9d556a5869f7a8b3aaaaf518b5092e5908eb1 HEAD -- musurgia-atlantis/
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install chromium
+      - name: Desktop and mobile menu and audio smoke
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mm-repair-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi; sleep 1; done
+          status=0
+          node scripts/audit-menu-unificato.cjs || status=1
+          node tools/browser-smoke.mjs || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: didactic-audits
+          path: |
+            audit-menu-report.json
+            audit-browser-artifacts/
+          if-no-files-found: ignore
