@@ -2753,6 +2753,607 @@ window.atlasRel026Supplement={
         "https://bru-zane.com/en/stagione-2025-2026/evento/le-petit-faust/"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel146:person:francesco-antonio-pistocchi",
+      "name": "Francesco Antonio Pistocchi",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cantante e compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:giuseppe-matteo-alberti",
+      "name": "Giuseppe Matteo Alberti",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e violinista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:giacomo-goccini",
+      "name": "Giacomo Goccini",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:pietro-paolo-laurenti",
+      "name": "Pietro Paolo Laurenti",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:vincenzo-manfredini",
+      "name": "Vincenzo Manfredini",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:domenico-francesco-maria-micheletti",
+      "name": "Domenico Francesco Maria Micheletti",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:luca-antonio-predieri",
+      "name": "Luca Antonio Predieri",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:jan-bia-ob-ocki",
+      "name": "Jan Białobłocki",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Allievo di pianoforte",
+      "sources": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:dominik-dziewanowski",
+      "name": "Dominik Dziewanowski",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Allievo di pianoforte",
+      "sources": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:tytus-woyciechowski",
+      "name": "Tytus Woyciechowski",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Allievo di pianoforte",
+      "sources": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:johann-gottlob-schneider",
+      "name": "Johann Gottlob Schneider",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz41222.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:ernst-julius-otto",
+      "name": "Ernst Julius Otto",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz41222.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:giovanni-gherardi-da-prato",
+      "name": "Giovanni Gherardi da Prato",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-landini_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giovanni-gherardi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:antonio-di-niccolo-degli-alberti",
+      "name": "Antonio di Niccolò degli Alberti",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Letterato e ospite",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/francesco-landini_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/antonio-alberti_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:franz-pokorny",
+      "name": "Franz Pokorny",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore teatrale",
+      "sources": [
+        "https://sofiaphilharmonic.com/en/artists/franz-von-suppe"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:josef-proksch",
+      "name": "Josef Proksch",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://prague.eu/en/bedrich-smetana/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:albert-roussel",
+      "name": "Albert Roussel",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.cambridge.org/core/books/abs/martinu-and-the-symphony/1920s-in-paris/D1E6B472E655EECB35E5349CA682C5C6"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:stanis-aw-moniuszko",
+      "name": "Stanisław Moniuszko",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/cezar-antonovic-cui/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:hans-koessler",
+      "name": "Hans Koessler",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://www.umpclassicsandscreen.com/en-GB/Composers/K/Kodaly-Zoltan.aspx"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:albert-siklos",
+      "name": "Albert Siklós",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:albert-szirmai",
+      "name": "Albert Szirmai",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:viktor-jacobi",
+      "name": "Viktor Jacobi",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:john-orth",
+      "name": "John Orth",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e didatta",
+      "sources": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:stephen-emery",
+      "name": "Stephen Emery",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Teorico e didatta",
+      "sources": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:francisco-antich",
+      "name": "Francisco Antich",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:enrique-goma",
+      "name": "Enrique Gomá",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:eduardo-lopez-chavarri-marco",
+      "name": "Eduardo López-Chavarri Marco",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista e didatta",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:victoria-kamhi",
+      "name": "Victoria Kamhi",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:regino-sainz-de-la-maza",
+      "name": "Regino Sainz de la Maza",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Chitarrista",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:cesar-mendoza-lasalle",
+      "name": "César Mendoza Lasalle",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:franciszek-sko-yszewski",
+      "name": "Franciszek Skołyszewski",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:artur-malawski",
+      "name": "Artur Malawski",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:stanis-aw-wiechowicz",
+      "name": "Stanisław Wiechowicz",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:theodor-w-adorno",
+      "name": "Theodor W. Adorno",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Filosofo e musicologo",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/hanns-eisler_%28Enciclopedia-del-Cinema%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:victor-trivas",
+      "name": "Victor Trivas",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Regista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/hanns-eisler_%28Enciclopedia-del-Cinema%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:jean-gilbert-max-winterfeld",
+      "name": "Jean Gilbert (Max Winterfeld)",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:otto-klemperer",
+      "name": "Otto Klemperer",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra",
+      "sources": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:anton-kohlmann",
+      "name": "Anton Kohlmann",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://www.johann-strauss.at/en/forschung/biografien/jss/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:joseph-drechsler",
+      "name": "Joseph Drechsler",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e teorico",
+      "sources": [
+        "https://www.johann-strauss.at/en/forschung/biografien/jss/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:anton-bennewitz",
+      "name": "Anton Bennewitz",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista e didatta",
+      "sources": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:otilie-dvorakova",
+      "name": "Otilie Dvořáková",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicista",
+      "sources": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175",
+        "https://www.antonin-dvorak.cz/en/life/family/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:oskar-nedbal",
+      "name": "Oskar Nedbal",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violista e compositore",
+      "sources": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:julius-zeyer",
+      "name": "Julius Zeyer",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore e drammaturgo",
+      "sources": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:francois-joseph-gossec",
+      "name": "François-Joseph Gossec",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giuseppe-maria-cambini_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:constant-lambert",
+      "name": "Constant Lambert",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel146:person:frederick-ashton",
+      "name": "Frederick Ashton",
+      "category": "persone",
+      "layer": "rel146_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Coreografo",
+      "sources": [
+        "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -6611,6 +7212,633 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL146-001",
+      "anchor": "n01038",
+      "name": "Giovanni Battista Martini",
+      "category": "Formativa",
+      "type": "Consigli di composizione",
+      "description": "Perti offrì a padre Martini indicazioni formative, senza che ciò implichi un regolare corso di studi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-002",
+      "anchor": "n01038",
+      "name": "Francesco Antonio Pistocchi",
+      "category": "Formativa",
+      "type": "Consigli musicali",
+      "description": "Perti diede consigli musicali al suo amico Francesco Antonio Pistocchi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-003",
+      "anchor": "n01038",
+      "name": "Giuseppe Matteo Alberti",
+      "category": "Formativa",
+      "type": "Consigli musicali",
+      "description": "Giuseppe Matteo Alberti ricevette indicazioni formative da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-004",
+      "anchor": "n01038",
+      "name": "Giacomo Goccini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Il DBI annovera questo musicista tra gli allievi formati da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-005",
+      "anchor": "n01038",
+      "name": "Pietro Paolo Laurenti",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Il DBI annovera questo musicista tra gli allievi formati da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-006",
+      "anchor": "n01038",
+      "name": "Vincenzo Manfredini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Il DBI annovera questo musicista tra gli allievi formati da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-007",
+      "anchor": "n01038",
+      "name": "Domenico Francesco Maria Micheletti",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Il DBI annovera questo musicista tra gli allievi formati da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-008",
+      "anchor": "n01038",
+      "name": "Luca Antonio Predieri",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Il DBI annovera questo musicista tra gli allievi formati da Perti.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giacomo-antonio-perti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-009",
+      "anchor": "n01021",
+      "name": "Jan Białobłocki",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'Istituto nazionale Fryderyk Chopin documenta le lezioni di pianoforte ricevute da Żywny.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ]
+    },
+    {
+      "id": "REL146-010",
+      "anchor": "n01021",
+      "name": "Dominik Dziewanowski",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'Istituto nazionale Fryderyk Chopin documenta le lezioni di pianoforte ricevute da Żywny.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ]
+    },
+    {
+      "id": "REL146-011",
+      "anchor": "n01021",
+      "name": "Tytus Woyciechowski",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'Istituto nazionale Fryderyk Chopin documenta le lezioni di pianoforte ricevute da Żywny.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://greatcomposers.nifc.pl/en/chopin/catalogs/persons/6302_wojciech-zywny"
+      ]
+    },
+    {
+      "id": "REL146-012",
+      "anchor": "n01057",
+      "name": "Johann Gottlob Schneider",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Kitzler ricevette da Schneider lezioni di canto, pianoforte e teoria a Dresda.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz41222.html"
+      ]
+    },
+    {
+      "id": "REL146-013",
+      "anchor": "n01057",
+      "name": "Ernst Julius Otto",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Nel 1850 Kitzler proseguì gli studi di teoria musicale con Julius Otto.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/sfz41222.html"
+      ]
+    },
+    {
+      "id": "REL146-014",
+      "anchor": "n00299",
+      "name": "Giovanni Gherardi da Prato",
+      "category": "Influenza e ricezione",
+      "type": "Rappresentazione letteraria",
+      "description": "Il Paradiso degli Alberti di Gherardi raffigura Landini nel mondo intellettuale fiorentino; testimonianza letteraria posteriore.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-landini_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giovanni-gherardi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-015",
+      "anchor": "n00299",
+      "name": "Antonio di Niccolò degli Alberti",
+      "category": "Contesti documentati",
+      "type": "Cerchia intellettuale",
+      "description": "La villa Paradiso di Antonio degli Alberti è il luogo delle riunioni della cerchia in cui Gherardi raffigura Landini; non si presume committenza.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/francesco-landini_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/antonio-alberti_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-016",
+      "anchor": "n00241",
+      "name": "Franz Pokorny",
+      "category": "Istituzionale",
+      "type": "Attività teatrale",
+      "description": "Dal 1840 Suppé lavorò come compositore e direttore nei teatri diretti da Pokorny.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://sofiaphilharmonic.com/en/artists/franz-von-suppe"
+      ]
+    },
+    {
+      "id": "REL146-017",
+      "anchor": "n00186",
+      "name": "Josef Proksch",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Smetana studiò teoria e composizione con Proksch a Praga.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://prague.eu/en/bedrich-smetana/"
+      ]
+    },
+    {
+      "id": "REL146-018",
+      "anchor": "n01355",
+      "name": "Albert Roussel",
+      "category": "Formativa",
+      "type": "Consigli e lezioni informali",
+      "description": "Martinů si rivolse a Roussel per consigli e insegnamento informale durante gli anni parigini.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.cambridge.org/core/books/abs/martinu-and-the-symphony/1920s-in-paris/D1E6B472E655EECB35E5349CA682C5C6"
+      ]
+    },
+    {
+      "id": "REL146-019",
+      "anchor": "n00938",
+      "name": "Stanisław Moniuszko",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Cui ricevette insegnamento musicale da Moniuszko.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/cezar-antonovic-cui/"
+      ]
+    },
+    {
+      "id": "REL146-020",
+      "anchor": "n00864",
+      "name": "Hans Koessler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Kodály studiò composizione con Hans Koessler all'Accademia musicale di Budapest.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.umpclassicsandscreen.com/en-GB/Composers/K/Kodaly-Zoltan.aspx"
+      ]
+    },
+    {
+      "id": "REL146-021",
+      "anchor": "n00227",
+      "name": "Hans Koessler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Kálmán studiò composizione e teoria musicale con Hans Koessler a Budapest.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ]
+    },
+    {
+      "id": "REL146-022",
+      "anchor": "n00227",
+      "name": "Albert Siklós",
+      "category": "Formativa",
+      "type": "Studi preliminari",
+      "description": "Kálmán si formò inizialmente con Albert Siklós.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ]
+    },
+    {
+      "id": "REL146-023",
+      "anchor": "n00227",
+      "name": "Albert Szirmai",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Kálmán e Szirmai furono compagni di studi all'Accademia musicale di Budapest.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ]
+    },
+    {
+      "id": "REL146-024",
+      "anchor": "n00227",
+      "name": "Viktor Jacobi",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Kálmán e Jacobi furono compagni di studi all'Accademia musicale di Budapest.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html"
+      ]
+    },
+    {
+      "id": "REL146-025",
+      "anchor": "n01133",
+      "name": "John Orth",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Parker studiò pianoforte con John Orth.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL146-026",
+      "anchor": "n01133",
+      "name": "Stephen Emery",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Parker studiò teoria con Stephen Emery.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.loc.gov/item/n50050336/horatio-w-parker/"
+      ]
+    },
+    {
+      "id": "REL146-027",
+      "anchor": "n01346",
+      "name": "Francisco Antich",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'archivio statale spagnolo PARES documenta la formazione di Rodrigo presso questo maestro a Valencia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-028",
+      "anchor": "n01346",
+      "name": "Enrique Gomá",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'archivio statale spagnolo PARES documenta la formazione di Rodrigo presso questo maestro a Valencia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-029",
+      "anchor": "n01346",
+      "name": "Eduardo López-Chavarri Marco",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L'archivio statale spagnolo PARES documenta la formazione di Rodrigo presso questo maestro a Valencia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-030",
+      "anchor": "n01346",
+      "name": "Victoria Kamhi",
+      "category": "Familiari",
+      "type": "Coniugi",
+      "description": "Rodrigo sposò nel 1933 la pianista Victoria Kamhi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-031",
+      "anchor": "n01346",
+      "name": "Regino Sainz de la Maza",
+      "category": "Concerti ed eventi",
+      "type": "Prima esecuzione",
+      "description": "Sainz de la Maza fu il solista nella prima del Concierto de Aranjuez, a Barcellona il 9 novembre 1940.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-032",
+      "anchor": "n01346",
+      "name": "César Mendoza Lasalle",
+      "category": "Concerti ed eventi",
+      "type": "Prima esecuzione",
+      "description": "Mendoza Lasalle diresse la prima del Concierto de Aranjuez a Barcellona nel 1940.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/157835/imprimir"
+      ]
+    },
+    {
+      "id": "REL146-033",
+      "anchor": "n00868",
+      "name": "Franciszek Skołyszewski",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Penderecki studiò composizione privatamente con Skołyszewski.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ]
+    },
+    {
+      "id": "REL146-034",
+      "anchor": "n00868",
+      "name": "Artur Malawski",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Penderecki studiò composizione con questo maestro presso l'istituto superiore di musica di Cracovia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ]
+    },
+    {
+      "id": "REL146-035",
+      "anchor": "n00868",
+      "name": "Stanisław Wiechowicz",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Penderecki studiò composizione con questo maestro presso l'istituto superiore di musica di Cracovia.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://polishmusic.usc.edu/research/composers/krzysztof-penderecki/"
+      ]
+    },
+    {
+      "id": "REL146-036",
+      "anchor": "n01430",
+      "name": "Theodor W. Adorno",
+      "category": "Collaborazione artistica",
+      "type": "Coautori di uno studio teorico",
+      "description": "Eisler e Adorno scrissero insieme una monografia sulla musica cinematografica.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/hanns-eisler_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL146-037",
+      "anchor": "n01430",
+      "name": "Victor Trivas",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–regista",
+      "description": "Eisler compose la musica del film Niemandsland di Victor Trivas (1931).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/hanns-eisler_%28Enciclopedia-del-Cinema%29/"
+      ]
+    },
+    {
+      "id": "REL146-038",
+      "anchor": "n00910",
+      "name": "Jean Gilbert (Max Winterfeld)",
+      "category": "Familiari",
+      "type": "Cugini",
+      "description": "Max Winterfeld, conosciuto come Jean Gilbert, era cugino di Paul Dessau.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL146-039",
+      "anchor": "n00910",
+      "name": "Otto Klemperer",
+      "category": "Istituzionale",
+      "type": "Attività direttoriale",
+      "description": "Dessau lavorò nell'ambiente direttoriale di Klemperer a Colonia dal 1919 al 1923.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL146-040",
+      "anchor": "n00386",
+      "name": "Anton Kohlmann",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Johann Strauss figlio perfezionò il violino con Anton Kohlmann.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.johann-strauss.at/en/forschung/biografien/jss/"
+      ]
+    },
+    {
+      "id": "REL146-041",
+      "anchor": "n00386",
+      "name": "Joseph Drechsler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Johann Strauss figlio ricevette lezioni di basso continuo da Joseph Drechsler.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.johann-strauss.at/en/forschung/biografien/jss/"
+      ]
+    },
+    {
+      "id": "REL146-042",
+      "anchor": "n00927",
+      "name": "Anton Bennewitz",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Josef Suk studiò violino al Conservatorio di Praga con Anton Bennewitz.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ]
+    },
+    {
+      "id": "REL146-043",
+      "anchor": "n00927",
+      "name": "Otilie Dvořáková",
+      "category": "Familiari",
+      "type": "Coniugi",
+      "description": "Josef Suk sposò Otilie Dvořáková, figlia di Antonín Dvořák, nel 1898.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175",
+        "https://www.antonin-dvorak.cz/en/life/family/"
+      ]
+    },
+    {
+      "id": "REL146-044",
+      "anchor": "n00927",
+      "name": "Oskar Nedbal",
+      "category": "Collaborazione artistica",
+      "type": "Musica da camera",
+      "description": "Suk e Oskar Nedbal suonarono insieme nel Quartetto boemo, rispettivamente secondo violino e viola.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ]
+    },
+    {
+      "id": "REL146-045",
+      "anchor": "n00927",
+      "name": "Julius Zeyer",
+      "category": "Collaborazione artistica",
+      "type": "Autore teatrale–compositore",
+      "description": "Suk compose le musiche di scena per Radúz a Mahulena di Julius Zeyer.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.cambridge.org/core/books/abs/czech-music-around-1900/josef-suk-dvoraks-favorite-pupil/5DDD21E0ED59F5DCBE109CDDC7631175"
+      ]
+    },
+    {
+      "id": "REL146-046",
+      "anchor": "n01015",
+      "name": "François-Joseph Gossec",
+      "category": "Concerti ed eventi",
+      "type": "Promozione di esecuzioni",
+      "description": "Gossec favorì l'esecuzione di opere di Cambini nei concerti parigini.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/giuseppe-maria-cambini_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL146-047",
+      "anchor": "n01336",
+      "name": "Constant Lambert",
+      "category": "Influenza e ricezione",
+      "type": "Trascrizione musicale",
+      "description": "Constant Lambert realizzò una riduzione per pianoforte a quattro mani della prima suite di Façade.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
+      ]
+    },
+    {
+      "id": "REL146-048",
+      "anchor": "n01336",
+      "name": "Frederick Ashton",
+      "category": "Collaborazione artistica",
+      "type": "Coreografo–compositore",
+      "description": "Frederick Ashton firmò la coreografia del balletto tratto da Façade.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
       ]
     }
   ]
