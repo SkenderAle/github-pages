@@ -2441,9 +2441,11 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Principessa",
       "sources": [
-        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
+        "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904",
+        "https://academic.oup.com/jhc/article/33/1/1/5897665"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Bonne (1315–1349), daughter of Giovanni di Lussemburgo (1296–1346) and wife of the future Jean II, is a distinct person; Larousse Machaut confirms successive service, Oxford Journal of the History of Collections confirms dates and marriage."
     },
     {
       "id": "rel116:person:carlo-ii-di-navarra",
@@ -5716,10 +5718,10 @@ window.atlasRel026Supplement={
       "id": "REL116-009",
       "anchor": "n00312",
       "name": "Bonne di Lussemburgo",
-      "category": "Mecenatismo",
+      "category": "Istituzionale",
       "type": "Servizio di corte",
       "description": "Dopo la morte di Giovanni di Lussemburgo, Machaut entrò al servizio della figlia Bonne.",
-      "period": "",
+      "period": "1346–1349",
       "outward": false,
       "references": [
         "https://www.larousse.fr/encyclopedie/musdico/Guillaume_de_Machaut/168904"
