@@ -3362,6 +3362,405 @@ window.atlasRel026Supplement={
         "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel166:person:gabriel-de-borbon",
+      "name": "Gabriel de Borbón",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Infante di Spagna",
+      "sources": [
+        "https://academic.oup.com/reference/62400/reference-article-abstract/555400774"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:jehan-de-grieviler",
+      "name": "Jehan de Grieviler",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Troviero",
+      "sources": [
+        "https://textus-et-musica.edel.univ-poitiers.fr/index.php?id=831"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:hans-von-bulow",
+      "name": "Hans von Bülow",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e direttore",
+      "sources": [
+        "https://www.raff.org/biography/biography_sketch.html",
+        "https://www.treccani.it/enciclopedia/joseph-joachim-raff_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:harry-james",
+      "name": "Harry James",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Trombettista e direttore",
+      "sources": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol",
+        "https://www.ebsco.com/research-starters/biography/juan-tizol/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:willie-smith",
+      "name": "Willie Smith",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sassofonista",
+      "sources": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:louie-bellson",
+      "name": "Louie Bellson",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Batterista",
+      "sources": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:rued-langgaard",
+      "name": "Rued Langgaard",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://langgaard.dk/opslag/disko/listedise.htm"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:gabriel-pierne",
+      "name": "Gabriel Pierné",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://www.mel-bonis.com/EN/Biographie/",
+        "https://cso.org/experience/article/20968/remembering-the-legacy-of-19th-century-french"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:adolf-riis-magnussen",
+      "name": "Adolf Riis-Magnussen",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://biografiskleksikon.lex.dk/Adolf_Riis-Magnussen",
+        "https://runeberg.org/salmonsen/2/20/0205.html"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:federico-ii-di-svevia",
+      "name": "Federico II di Svevia",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Imperatore",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118628976.html?language=de"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:reinmar-der-alte",
+      "name": "Reinmar der Alte",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Minnesänger",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd118628976.html?language=de"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:wilhelm-gericke",
+      "name": "Wilhelm Gericke",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d'orchestra",
+      "sources": [
+        "https://www.loc.gov/item/n81018433/amy-beach/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:henry-harris-aubrey-beach",
+      "name": "Henry Harris Aubrey Beach",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Medico",
+      "sources": [
+        "https://www.loc.gov/item/n81018433/amy-beach/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:anibal-troilo",
+      "name": "Aníbal Troilo",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Bandoneonista e direttore",
+      "sources": [
+        "https://academic.oup.com/reference/62400/reference-article-abstract/555399122",
+        "https://www.argentina.gob.ar/node/431575"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:nicolo-fontei",
+      "name": "Nicolò Fontei",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/barbara-strozzi_%28Dizionario-Biografico%29/",
+        "https://enciclopediadelledonne.it/edd.nsf/biografie/barbara-strozzi/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:giovan-francesco-loredan",
+      "name": "Giovan Francesco Loredan",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Letterato",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/barbara-strozzi_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giulio-strozzi_%2528Dizionario-Biografico%2529/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:paolo-iii",
+      "name": "Paolo III",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pontefice",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/costanzo-festa_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:carl-baermann",
+      "name": "Carl Baermann",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e didatta",
+      "sources": [
+        "https://www.artsandletters.org/tributes/frederick-shepherd-converse"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:bernardo-saddumene",
+      "name": "Bernardo Saddùmene",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/bio-saddumene-bernardo_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/leonardo-vinci_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:giovanni-fischietti",
+      "name": "Giovanni Fischietti",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e impresario",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/bio-saddumene-bernardo_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:pavel-krizkovsky",
+      "name": "Pavel Křížkovský",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://janacek-nadace.cz/zivot-leose-janacka/zivotopis-leose-janacka/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:max-brod",
+      "name": "Max Brod",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore e traduttore",
+      "sources": [
+        "https://janacek-nadace.cz/zivot-leose-janacka/zivotopis-leose-janacka/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:ernest-boulanger",
+      "name": "Ernest Boulanger",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e direttore",
+      "sources": [
+        "https://guides.loc.gov/feminism-french-women-history/famous/lili-boulanger"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:francesco-balilla-pratella",
+      "name": "Francesco Balilla Pratella",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:edoardo-sonzogno",
+      "name": "Edoardo Sonzogno",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Editore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/sonzogno/",
+        "https://www.treccani.it/enciclopedia/sonzogno_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:nikolai-peiko",
+      "name": "Nikolai Peïko",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e didatta",
+      "sources": [
+        "https://brahms.ircam.fr/en/sofia-goubaidoulina"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:ercole-pasquini",
+      "name": "Ercole Pasquini",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e organista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/ercole-pasquini_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:ippolito-bentivoglio",
+      "name": "Ippolito Bentivoglio",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Dedicatario",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/ercole-pasquini_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:edith-sitwell",
+      "name": "Edith Sitwell",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poetessa",
+      "sources": [
+        "https://waltontrust.org/musica/opere-principali"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel166:person:osbert-sitwell",
+      "name": "Osbert Sitwell",
+      "category": "persone",
+      "layer": "rel166_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Scrittore",
+      "sources": [
+        "https://waltontrust.org/musica/opere-principali"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -7848,6 +8247,405 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://waltontrust.org/en/music/catalog/orchestral/facade-first-suite-for-orchestra-1926-36"
+      ]
+    },
+    {
+      "id": "REL166-001",
+      "anchor": "n00975",
+      "name": "Gabriel de Borbón",
+      "category": "Mecenatismo",
+      "type": "Incoraggiamento alla composizione",
+      "description": "L'infante Gabriel di Borbone, figlio di Carlo III, incoraggiò la produzione musicale di Antonio Soler.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/reference/62400/reference-article-abstract/555400774"
+      ]
+    },
+    {
+      "id": "REL166-002",
+      "anchor": "n01001",
+      "name": "Jehan de Grieviler",
+      "category": "Collaborazione artistica",
+      "type": "Interlocutori nel jeu-parti",
+      "description": "Jehan Bretel e Jehan de Grieviler sono interlocutori nel jeu-parti Jehan Bretel, une jolie dame (Lkr 139,9).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://textus-et-musica.edel.univ-poitiers.fr/index.php?id=831"
+      ]
+    },
+    {
+      "id": "REL166-003",
+      "anchor": "n01332",
+      "name": "Hans von Bülow",
+      "category": "Concerti ed eventi",
+      "type": "Promozione del repertorio",
+      "description": "Hans von Bülow sostenne Raff anche eseguendone musiche in concerto.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.raff.org/biography/biography_sketch.html",
+        "https://www.treccani.it/enciclopedia/joseph-joachim-raff_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL166-004",
+      "anchor": "n01139",
+      "name": "Harry James",
+      "category": "Collaborazione artistica",
+      "type": "Attività orchestrale",
+      "description": "Tizol suonò nell'orchestra di Harry James dopo il 1944.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol",
+        "https://www.ebsco.com/research-starters/biography/juan-tizol/"
+      ]
+    },
+    {
+      "id": "REL166-005",
+      "anchor": "n01139",
+      "name": "Willie Smith",
+      "category": "Collaborazione artistica",
+      "type": "Attività orchestrale",
+      "description": "Tizol e il sassofonista Willie Smith suonarono nella formazione di James e tornarono nella formazione di Ellington.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol"
+      ]
+    },
+    {
+      "id": "REL166-006",
+      "anchor": "n01139",
+      "name": "Louie Bellson",
+      "category": "Collaborazione artistica",
+      "type": "Attività orchestrale",
+      "description": "Tizol e Louie Bellson suonarono insieme nelle formazioni di James ed Ellington.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.jazz.com/encyclopedia/tizol-juan-juan-vincente-martinez-tizol"
+      ]
+    },
+    {
+      "id": "REL166-007",
+      "anchor": "n01361",
+      "name": "Rued Langgaard",
+      "category": "Influenza e ricezione",
+      "type": "Esecuzione del repertorio",
+      "description": "Grøndahl diresse opere di Langgaard, come documenta la discografia storica del compositore.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://langgaard.dk/opslag/disko/listedise.htm"
+      ]
+    },
+    {
+      "id": "REL166-008",
+      "anchor": "n01368",
+      "name": "Gabriel Pierné",
+      "category": "Contesti documentati",
+      "type": "Condiscepolato",
+      "description": "Mel Bonis e Gabriel Pierné frequentarono insieme le classi del Conservatorio di Parigi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.mel-bonis.com/EN/Biographie/",
+        "https://cso.org/experience/article/20968/remembering-the-legacy-of-19th-century-french"
+      ]
+    },
+    {
+      "id": "REL166-009",
+      "anchor": "n01383",
+      "name": "Adolf Riis-Magnussen",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Adolf Riis-Magnussen fu allievo di Orla Rosenhoff, che lo incoraggiò a dedicarsi alla musica.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://biografiskleksikon.lex.dk/Adolf_Riis-Magnussen",
+        "https://runeberg.org/salmonsen/2/20/0205.html"
+      ]
+    },
+    {
+      "id": "REL166-010",
+      "anchor": "n00399",
+      "name": "Federico II di Svevia",
+      "category": "Mecenatismo",
+      "type": "Concessione di un feudo",
+      "description": "Federico II assegnò a Walther un feudo intorno al 1220.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118628976.html?language=de"
+      ]
+    },
+    {
+      "id": "REL166-011",
+      "anchor": "n00399",
+      "name": "Reinmar der Alte",
+      "category": "Contesti documentati",
+      "type": "Polemica poetica",
+      "description": "La polemica poetica con Reinmar è attestata; l'incontro personale rimane ipotetico.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118628976.html?language=de"
+      ]
+    },
+    {
+      "id": "REL166-012",
+      "anchor": "n01321",
+      "name": "Wilhelm Gericke",
+      "category": "Concerti ed eventi",
+      "type": "Direzione del concerto",
+      "description": "Gericke diresse il debutto di Beach con la Boston Symphony nel 1885, nel concerto in fa minore di Chopin.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n81018433/amy-beach/"
+      ]
+    },
+    {
+      "id": "REL166-013",
+      "anchor": "n01321",
+      "name": "Henry Harris Aubrey Beach",
+      "category": "Familiari",
+      "type": "Coniugi",
+      "description": "Nel 1885 Amy Beach sposò Henry Harris Aubrey Beach, medico e cantante dilettante.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.loc.gov/item/n81018433/amy-beach/"
+      ]
+    },
+    {
+      "id": "REL166-014",
+      "anchor": "n01391",
+      "name": "Aníbal Troilo",
+      "category": "Collaborazione artistica",
+      "type": "Attività orchestrale",
+      "description": "Piazzolla suonò il bandoneon e lavorò come arrangiatore nell'orchestra di Troilo dal 1939 al 1944.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://academic.oup.com/reference/62400/reference-article-abstract/555399122",
+        "https://www.argentina.gob.ar/node/431575"
+      ]
+    },
+    {
+      "id": "REL166-015",
+      "anchor": "n00388",
+      "name": "Nicolò Fontei",
+      "category": "Influenza e ricezione",
+      "type": "Dedica e ispirazione vocale",
+      "description": "Le Bizzarrie poetiche di Nicolò Fontei furono dedicate a Barbara Strozzi, la cui arte vocale ispirò il compositore.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/barbara-strozzi_%28Dizionario-Biografico%29/",
+        "https://enciclopediadelledonne.it/edd.nsf/biografie/barbara-strozzi/"
+      ]
+    },
+    {
+      "id": "REL166-016",
+      "anchor": "n00388",
+      "name": "Giovan Francesco Loredan",
+      "category": "Contesti documentati",
+      "type": "Ambiente accademico",
+      "description": "Le esibizioni di Barbara Strozzi si svolsero nella cerchia veneziana degli Unisoni, legata agli Incogniti di Giovan Francesco Loredan.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/barbara-strozzi_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/giulio-strozzi_%2528Dizionario-Biografico%2529/"
+      ]
+    },
+    {
+      "id": "REL166-017",
+      "anchor": "n00884",
+      "name": "Paolo III",
+      "category": "Istituzionale",
+      "type": "Servizio alla cappella pontificia",
+      "description": "Costanzo Festa fu cantore della Sistina anche sotto Paolo III, senza presumere mecenatismo personale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/costanzo-festa_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-018",
+      "anchor": "n01033",
+      "name": "Carl Baermann",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Frederick Converse studiò con il pianista Carl Baermann a Boston.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.artsandletters.org/tributes/frederick-shepherd-converse"
+      ]
+    },
+    {
+      "id": "REL166-019",
+      "anchor": "n00893",
+      "name": "Bernardo Saddùmene",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Bernardo Saddumene scrisse il libretto di Li zite ngalera, intonato da Leonardo Vinci nel 1722.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bio-saddumene-bernardo_%28Dizionario-Biografico%29/",
+        "https://www.treccani.it/enciclopedia/leonardo-vinci_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-020",
+      "anchor": "n00893",
+      "name": "Giovanni Fischietti",
+      "category": "Influenza e ricezione",
+      "type": "Rielaborazione teatrale",
+      "description": "Fischietti rielaborò per La costanza (1729) materiale degli Zite ngalera, conservando anche arie di Vinci e Leo; non coautore dell'originale.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bio-saddumene-bernardo_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-021",
+      "anchor": "n00283",
+      "name": "Pavel Křížkovský",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Pavel Křížkovský fu maestro di Janáček e lo sostenne nel completamento degli studi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://janacek-nadace.cz/zivot-leose-janacka/zivotopis-leose-janacka/"
+      ]
+    },
+    {
+      "id": "REL166-022",
+      "anchor": "n00283",
+      "name": "Max Brod",
+      "category": "Collaborazione artistica",
+      "type": "Traduzione e diffusione teatrale",
+      "description": "Max Brod tradusse Jenůfa in tedesco, contribuendo alla sua diffusione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://janacek-nadace.cz/zivot-leose-janacka/zivotopis-leose-janacka/"
+      ]
+    },
+    {
+      "id": "REL166-023",
+      "anchor": "n01320",
+      "name": "Ernest Boulanger",
+      "category": "Familiari",
+      "type": "Padre–figlia",
+      "description": "Ernest Boulanger, compositore e direttore, era padre di Lili.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://guides.loc.gov/feminism-french-women-history/famous/lili-boulanger"
+      ]
+    },
+    {
+      "id": "REL166-024",
+      "anchor": "n00852",
+      "name": "Francesco Balilla Pratella",
+      "category": "Influenza e ricezione",
+      "type": "Impiego degli intonarumori",
+      "description": "La partitura dell'Aviatore Dro di Pratella impiegava gli intonarumori ideati da Russolo.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-carlo-filippo-russolo_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-025",
+      "anchor": "n00302",
+      "name": "Edoardo Sonzogno",
+      "category": "Editoriale",
+      "type": "Editore–compositore",
+      "description": "La Casa musicale fondata da Edoardo Sonzogno pubblicò e promosse le opere di Leoncavallo.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/sonzogno/",
+        "https://www.treccani.it/enciclopedia/sonzogno_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-026",
+      "anchor": "n01333",
+      "name": "Nikolai Peïko",
+      "category": "Formativa",
+      "type": "Introduzione al repertorio",
+      "description": "Nikolai Peïko introdusse Gubaidulina alle musiche di Mahler, Schönberg e Stravinskij.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://brahms.ircam.fr/en/sofia-goubaidoulina"
+      ]
+    },
+    {
+      "id": "REL166-027",
+      "anchor": "n00792",
+      "name": "Ercole Pasquini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "La dedica del padre di Vittoria Aleotti del 1593 attesta il suo discepolato presso Ercole Pasquini.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/ercole-pasquini_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-028",
+      "anchor": "n00792",
+      "name": "Ippolito Bentivoglio",
+      "category": "Contesti documentati",
+      "type": "Dedica editoriale",
+      "description": "Il padre di Vittoria Aleotti dedicò a Ippolito Bentivoglio il libro di madrigali del 1593.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/ercole-pasquini_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL166-029",
+      "anchor": "n01336",
+      "name": "Edith Sitwell",
+      "category": "Collaborazione artistica",
+      "type": "Testi poetici–musica",
+      "description": "Walton compose Façade per accompagnare la serie poetica di Edith Sitwell.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://waltontrust.org/musica/opere-principali"
+      ]
+    },
+    {
+      "id": "REL166-030",
+      "anchor": "n01336",
+      "name": "Osbert Sitwell",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Osbert Sitwell elaborò su testi biblici il libretto di Belshazzar's Feast di Walton.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://waltontrust.org/musica/opere-principali"
       ]
     }
   ]
