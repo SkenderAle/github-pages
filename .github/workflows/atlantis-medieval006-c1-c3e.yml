@@ -43,7 +43,7 @@ jobs:
           const {chromium,devices}=require('playwright');
           const config=[{"author":"historical-n00784","baseline":"aed2157f86de4ec0a622ea45393e600163ef5560","expected":"f7fc44710ee08d1bab6a569a3e862bb1e5f8cc95","old":3,"added":15,"query":"Gherardello"},{"author":"historical-n00785","baseline":"37da7f58af6102f81d8fb238c24ad85578aae39d","expected":"a605ce42114a4e545c2910a07892cbfe9ea3f2c3","old":5,"added":12,"query":"Giovanni da Cascia"},{"author":"historical-n00783","baseline":"875f85943c446fb3679da3fdde7cad364431cdae","expected":"4737d4a304ec5c12dcd94b4d9c292b97785d8dcb","old":6,"added":26,"query":"Jacopo da Bologna"},{"author":"historical-n00299","baseline":"80e7fafc2db44e9765aa3dd996fc6d801c392581","expected":"bbc13acb3dd382d8bf382c0f867a4e0ec73b2e55","old":6,"added":142,"query":"Landini"}];
           const base='4dad69be90a4824d79fa6b20f1100901abac37f6',dir='musurgia-atlantis/experimental/';
-          const oldIndex=cp.execFileSync('git',['show',base+':'+dir+'index.html'],{encoding:'utf8'});
+          const oldIndex=cp.execFileSync('git',['show',base+':'+dir+'index.html'],{encoding:'utf8',maxBuffer:16*1024*1024});
           assert.equal(oldIndex.split("key==='historical-n00213'?'?v=bulk024':").length,2);
           assert.equal(fs.readFileSync(dir+'index.html','utf8'), oldIndex.replace("key==='historical-n00213'?'?v=bulk024':","['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':"),'only exact cache version change');
           const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
