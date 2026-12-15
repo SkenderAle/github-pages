@@ -1838,7 +1838,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/sermisy-claude-de_%28Enciclopedia-Italiana%29/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "Luigi XII (1462–1515), distinct from Louis XIV (1638–1715); Treccani Sermisy confirms admission to private chapel in 1508."
     },
     {
       "id": "rel106:person:clement-marot",
@@ -1864,7 +1865,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "François I (1494–1547), distinct from Louis XIV; Treccani Sermisy confirms travel to Italy in his entourage in 1515."
     },
     {
       "id": "rel106:person:annibale-padovano",
@@ -1890,7 +1892,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/claudio-merulo_%28Enciclopedia-Italiana%29/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n00803 Giuseppe Torelli (1658–1709) is distinct from the poet Pomponio (1539–1608), attested in Treccani Merulo and Torelli."
     },
     {
       "id": "rel106:person:gottfried-kirchhoff",
@@ -2320,7 +2323,8 @@ window.atlasRel026Supplement={
       "sources": [
         "https://www.treccani.it/enciclopedia/antonio-veracini/"
       ],
-      "baseChecked": false
+      "baseChecked": true,
+      "identityReview": "n01351 Francesco Maria Veracini is nephew and pupil of Antonio, distinct people per Treccani entries for both."
     },
     {
       "id": "rel106:person:luigi-borghi",
@@ -4833,13 +4837,13 @@ window.atlasRel026Supplement={
       "id": "REL106-005",
       "anchor": "n01317",
       "name": "François I di Francia",
-      "category": "Influenza e ricezione",
-      "type": "Intonazione di testi poetici",
-      "description": "Intonò poesie di Francesco I; nessuna commissione specifica dedotta.",
-      "period": "",
+      "category": "Istituzionale",
+      "type": "Servizio e viaggio al seguito del sovrano",
+      "description": "Nel 1515 Sermisy viaggiò in Italia al seguito di Francesco I.",
+      "period": "1515",
       "outward": false,
       "references": [
-        "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
+        "https://www.treccani.it/enciclopedia/sermisy-claude-de_%28Enciclopedia-Italiana%29/"
       ]
     },
     {
@@ -5081,8 +5085,8 @@ window.atlasRel026Supplement={
       "id": "REL106-024",
       "anchor": "n00810",
       "name": "Maria Teresa d'Austria (1717–1780)",
-      "category": "Mecenatismo",
-      "type": "Dedica documentata",
+      "category": "Contesti documentati",
+      "type": "Dedica documentata (non commissione)",
       "description": "Un libro di composizioni vocali fu dedicato all’imperatrice Maria Teresa; la dedica non dimostra una commissione.",
       "period": "",
       "outward": true,
@@ -5094,8 +5098,8 @@ window.atlasRel026Supplement={
       "id": "REL106-025",
       "anchor": "n00810",
       "name": "Maria Giuseppina d’Austria (elettrice di Sassonia)",
-      "category": "Mecenatismo",
-      "type": "Dedica documentata",
+      "category": "Contesti documentati",
+      "type": "Dedica documentata (non commissione)",
       "description": "Diverse composizioni vocali furono dedicate all’elettrice di Sassonia Maria Giuseppina.",
       "period": "",
       "outward": true,
