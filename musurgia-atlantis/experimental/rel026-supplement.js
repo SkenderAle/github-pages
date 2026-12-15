@@ -4005,9 +4005,10 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Compositore",
       "sources": [
-        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/",
+        "https://www.bassaromagnamia.it/poitofintrests/villa-malerbi/"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel215:person:gabriel-pomerand",
@@ -4050,7 +4051,7 @@ window.atlasRel026Supplement={
     },
     {
       "id": "rel215:person:felix-mendelssohn-bartholdy",
-      "name": "Felix Mendelssohn Bartholdy",
+      "name": "Felix Mendelssohn",
       "category": "persone",
       "layer": "rel215_editorial_supplement",
       "hold": false,
@@ -4148,9 +4149,10 @@ window.atlasRel026Supplement={
       "canonical_approved": false,
       "role": "Compositore",
       "sources": [
-        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais",
+        "https://philidor.cmbv.fr/content/download/493793/5340325/file/CMBV-2006-Biographie%20de%20Marin%20Marais.pdf#page=18"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel215:person:michel-richard-de-lalande",
@@ -4189,7 +4191,7 @@ window.atlasRel026Supplement={
       "sources": [
         "https://library.georgetown.edu/exhibition/margaret-bonds-composer-and-activist"
       ],
-      "baseChecked": false
+      "baseChecked": true
     },
     {
       "id": "rel215:person:gerald-cook",
@@ -9350,7 +9352,8 @@ window.atlasRel026Supplement={
       "period": "",
       "outward": true,
       "references": [
-        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/"
+        "https://www.treccani.it/enciclopedia/giuseppe-malerbi_(Dizionario-Biografico)/",
+        "https://www.bassaromagnamia.it/poitofintrests/villa-malerbi/"
       ]
     },
     {
@@ -9395,7 +9398,7 @@ window.atlasRel026Supplement={
     {
       "id": "REL215-007",
       "anchor": "n01332",
-      "name": "Felix Mendelssohn Bartholdy",
+      "name": "Felix Mendelssohn",
       "category": "Editoriale",
       "type": "Raccomandazione editoriale",
       "description": "Mendelssohn raccomandò le composizioni pianistiche di Raff a Breitkopf & Härtel, che le pubblicò dal 1844.",
@@ -9493,7 +9496,8 @@ window.atlasRel026Supplement={
       "period": "1693",
       "outward": true,
       "references": [
-        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
+        "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais",
+        "https://philidor.cmbv.fr/content/download/493793/5340325/file/CMBV-2006-Biographie%20de%20Marin%20Marais.pdf#page=18"
       ]
     },
     {
