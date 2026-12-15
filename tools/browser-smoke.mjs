@@ -165,8 +165,13 @@ try {
     const { page, context } = await makePage(desktop);
     try {
       await visit(page, 'da-fidelio-a-turandot/');
+      await page.waitForURL(new URL('opera-lirica/', root).href, {timeout: 15000});
       const cards = page.locator('[data-mm-clips]');
-      assert(await cards.count() === 8, 'Fidelio–Turandot: mancano laboratori di ascolto');
+      assert(await cards.count() >= 10, 'Opera lirica: mancano laboratori di ascolto (almeno 10 attesi)');
+      const labels = await cards.evaluateAll(els => els.map(el => el.getAttribute('aria-label') || ''));
+      for (const expected of ['Beethoven: il coro dei prigionieri', 'Rossini: commedia, Maometto II, La donna del lago e Semiramide', 'Bellini: il tempo sospeso', 'Bizet: la libertà di Carmen', 'Operetta ottocentesca: Offenbach e Johann Strauss a confronto', 'Wagner e Verdi: due idee di dramma', 'Musorgskij: la folla e il potere', 'Mascagni: la scena tace', "Liù e l'incompiutezza di Turandot", 'Dal bel canto al dramma romantico']) {
+        assert(labels.includes(expected), 'Opera lirica: laboratorio assente: ' + expected);
+      }
       assert(await page.locator('iframe').count() === 0,
         'Fidelio–Turandot: un iframe risulta caricato prima del clic');
       const first = cards.first();
@@ -198,7 +203,11 @@ try {
       await item.waitFor({ timeout: 15000 });
       assert(await page.locator('iframe[src*="youtube-nocookie.com"]').count() === 0,
         'Sinfonica: player video caricato prima del clic');
-      await item.locator('button[data-load="chabrier-048"]').click();
+      const preview = item.locator('.stage[data-stage="chabrier-048"] > button.mm-site-preview');
+      await preview.waitFor({state:'visible', timeout:15000});
+      assert(await item.locator('button[data-load="chabrier-048"]').isHidden(),
+        'Sinfonica: controllo precedente non sostituito dalla copertina');
+      await preview.click();
       const iframe = item.locator('iframe');
       await iframe.waitFor();
       const src = await iframe.getAttribute('src');
@@ -209,6 +218,7 @@ try {
       await item.locator('button[data-stop="chabrier-048"]').click();
       assert(await item.locator('iframe').count() === 0,
         'Sinfonica: iframe non rimosso dopo Ferma');
+      await preview.waitFor({state:'visible', timeout:15000});
     } catch (e) { errors.push('Sinfonica, avvio manuale: ' + e.message); }
     finally { await context.close(); }
   }
