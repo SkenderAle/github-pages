@@ -2606,6 +2606,59 @@ window.atlasRel026Supplement={
       ],
       "baseChecked": true,
       "identityReview": "Maria Maddalena d'Austria (1589–1631) distinta da Maria d'Austria (1528–1603), Maria Teresa (1717–1780) e Rodolfo."
+    },
+    {
+      "id": "rel126:person:jan-kubelik",
+      "name": "Jan Kubelík",
+      "category": "persone",
+      "layer": "rel126_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://www.songhall.org/profiles/rudolf-friml",
+        "https://rme.rilm.org/articles/tpa00131/1.0/tpa00131"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel126:person:josef-jiranek",
+      "name": "Josef Jiránek",
+      "category": "persone",
+      "layer": "rel126_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e didatta",
+      "sources": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570378894"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel126:person:guido-adler",
+      "name": "Guido Adler",
+      "category": "persone",
+      "layer": "rel126_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Musicologo",
+      "sources": [
+        "https://musiklexikon.ac.at/ml/musik_K/Klein_Walther.xml"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel126:person:edouard-manet",
+      "name": "Édouard Manet",
+      "category": "persone",
+      "layer": "rel126_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pittore",
+      "sources": [
+        "https://musicpreserved.org.uk/composers/chabrier-emmanuel/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -5911,6 +5964,362 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://www.treccani.it/enciclopedia/ferdinando-saracinelli_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL126-001",
+      "anchor": "pellegrina:person:archilei-antonio",
+      "name": "Giulio Caccini",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Archilei e Caccini contribuirono con numeri musicali distinti agli intermedi fiorentini del 1589.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/emilio-de-cavalieri_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-002",
+      "anchor": "pellegrina:person:archilei-antonio",
+      "name": "Jacopo Peri",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Archilei e Peri contribuirono con numeri musicali distinti agli intermedi fiorentini del 1589.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/emilio-de-cavalieri_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-003",
+      "anchor": "n00975",
+      "name": "Giovanni Battista Martini",
+      "category": "Contesti documentati",
+      "type": "Contatti musicologici",
+      "description": "Soler ebbe contatti rilevanti con padre Martini, secondo Oxford Bibliographies; non è attestato qui un alunnato.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://academic.oup.com/reference/62400/reference-article-abstract/555400774"
+      ]
+    },
+    {
+      "id": "REL126-004",
+      "anchor": "n01412",
+      "name": "Arthur Marshall",
+      "category": "Influenza e ricezione",
+      "type": "Condiscepolato e influenza musicale",
+      "description": "Marshall e Hayden furono compagni di scuola a Sedalia e allievi di Joplin; Hayden fu influenzato da Marshall. Non si presume coautoria.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570421802",
+        "https://historicmissourians.shsmo.org/arthur-marshall/",
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570474207"
+      ]
+    },
+    {
+      "id": "REL126-005",
+      "anchor": "n00837",
+      "name": "Daniel-François-Esprit Auber",
+      "category": "Istituzionale",
+      "type": "Raccomandazione professionale",
+      "description": "Auber e Halévy raccomandarono Farrenc per l'insegnamento alla duchessa d'Orléans nel 1841.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.cambridge.org/core/books/louise-farrenc-nonet-for-winds-and-strings/introduction-to-the-life-and-career-of-louise-farrenc/227B95E72E7DA4175453C04FC16170D7"
+      ]
+    },
+    {
+      "id": "REL126-006",
+      "anchor": "n00892",
+      "name": "Niccolò Piccinni",
+      "category": "Influenza e ricezione",
+      "type": "Riuso musicale documentato",
+      "description": "Due arie e un terzetto di Logroscino furono riutilizzati nella Furba burlata di Piccinni (1760). Non si presume coautoria o si identificano i brani senza collazione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/nicola-logroscino_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-007",
+      "anchor": "n01383",
+      "name": "Niels Wilhelm Gade",
+      "category": "Istituzionale",
+      "type": "Incarico al conservatorio",
+      "description": "Gade affidò a Rosenhoff l'incarico di assistente per il pianoforte nei primi due anni del conservatorio fondato nel 1867; ne aveva curato la formazione dal 1859.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://runeberg.org/dbl/14/0187.html"
+      ]
+    },
+    {
+      "id": "REL126-008",
+      "anchor": "n00244",
+      "name": "Antonín Dvořák",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Friml studiò composizione con Dvořák al Conservatorio di Praga.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570378894"
+      ]
+    },
+    {
+      "id": "REL126-009",
+      "anchor": "n00244",
+      "name": "Jan Kubelík",
+      "category": "Collaborazione artistica",
+      "type": "Duo in tournée",
+      "description": "Friml accompagnò al pianoforte il violinista Jan Kubelík in tournée europee e statunitensi.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.songhall.org/profiles/rudolf-friml",
+        "https://rme.rilm.org/articles/tpa00131/1.0/tpa00131"
+      ]
+    },
+    {
+      "id": "REL126-010",
+      "anchor": "n00244",
+      "name": "Josef Jiránek",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Friml studiò pianoforte con Josef Jiránek al Conservatorio di Praga.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570378894"
+      ]
+    },
+    {
+      "id": "REL126-011",
+      "anchor": "n00372",
+      "name": "Franz Lehár",
+      "category": "Contesti documentati",
+      "type": "Amicizia documentata",
+      "description": "Romberg conobbe e strinse amicizia con Lehár durante il periodo viennese.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570532849"
+      ]
+    },
+    {
+      "id": "REL126-012",
+      "anchor": "n01063",
+      "name": "Otto Kitzler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Wilhelm Walther Klein studiò musica con Otto Kitzler prima del trasferimento a Vienna nel 1900.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://musiklexikon.ac.at/ml/musik_K/Klein_Walther.xml"
+      ]
+    },
+    {
+      "id": "REL126-013",
+      "anchor": "n01063",
+      "name": "Guido Adler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Klein studiò all'università di Vienna con Guido Adler.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://musiklexikon.ac.at/ml/musik_K/Klein_Walther.xml"
+      ]
+    },
+    {
+      "id": "REL126-014",
+      "anchor": "n01063",
+      "name": "Arnold Schönberg",
+      "category": "Influenza e ricezione",
+      "type": "Affinità estetica e teorica",
+      "description": "Klein aderì inizialmente a orientamenti di Schönberg come compositore e teorico; non è qui attestato un rapporto didattico.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://musiklexikon.ac.at/ml/musik_K/Klein_Walther.xml"
+      ]
+    },
+    {
+      "id": "REL126-015",
+      "anchor": "n01345",
+      "name": "Leonard Bernstein",
+      "category": "Influenza e ricezione",
+      "type": "Promozione del repertorio",
+      "description": "Bernstein contribuì alla diffusione della musica di Ginastera presso il pubblico statunitense.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.boosey.com/pages/focus/?url=%2Ffocus%2Fginasteracentennial.htm"
+      ]
+    },
+    {
+      "id": "REL126-016",
+      "anchor": "n01367",
+      "name": "Édouard Manet",
+      "category": "Contesti documentati",
+      "type": "Amicizia documentata",
+      "description": "Manet e Chabrier furono amici nella cerchia artistica parigina.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://musicpreserved.org.uk/composers/chabrier-emmanuel/"
+      ]
+    },
+    {
+      "id": "REL126-017",
+      "anchor": "n01367",
+      "name": "Paul Verlaine",
+      "category": "Contesti documentati",
+      "type": "Amicizia documentata",
+      "description": "Verlaine e Chabrier furono amici nella cerchia artistica parigina.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://musicpreserved.org.uk/composers/chabrier-emmanuel/"
+      ]
+    },
+    {
+      "id": "REL126-018",
+      "anchor": "n01367",
+      "name": "Gabriel Fauré",
+      "category": "Contesti documentati",
+      "type": "Amicizia documentata",
+      "description": "Fauré e Chabrier furono amici nella cerchia artistica parigina.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://musicpreserved.org.uk/composers/chabrier-emmanuel/"
+      ]
+    },
+    {
+      "id": "REL126-019",
+      "anchor": "n00255",
+      "name": "Cristofano Malvezzi",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Bardi ideò gli intermedi del 1589; Malvezzi contribuì alla musica. Non si presume coautoria dei singoli numeri.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bardi-giovanni-maria-dei-conti-di-vernio_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-020",
+      "anchor": "n00255",
+      "name": "Emilio de’ Cavalieri",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Bardi ideò gli intermedi del 1589; Cavalieri contribuì alla musica. Non si presume coautoria dei singoli numeri.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bardi-giovanni-maria-dei-conti-di-vernio_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-021",
+      "anchor": "n00255",
+      "name": "Jacopo Peri",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Bardi ideò gli intermedi del 1589; Peri contribuì alla musica. Non si presume coautoria dei singoli numeri.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bardi-giovanni-maria-dei-conti-di-vernio_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-022",
+      "anchor": "n00255",
+      "name": "Luca Marenzio",
+      "category": "Contesti documentati",
+      "type": "Contributi distinti allo stesso spettacolo",
+      "description": "Bardi ideò gli intermedi del 1589; Marenzio contribuì alla musica. Non si presume coautoria dei singoli numeri.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/bardi-giovanni-maria-dei-conti-di-vernio_(Dizionario-Biografico)/"
+      ]
+    },
+    {
+      "id": "REL126-023",
+      "anchor": "n00910",
+      "name": "Luigi Nono",
+      "category": "Contesti documentati",
+      "type": "Legame documentato",
+      "description": "IRCAM documenta i rapporti di Dessau con Luigi Nono senza precisare qui una specifica collaborazione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL126-024",
+      "anchor": "n00910",
+      "name": "Hans Werner Henze",
+      "category": "Contesti documentati",
+      "type": "Legame documentato",
+      "description": "IRCAM documenta i rapporti di Dessau con Hans Werner Henze senza precisare qui una specifica collaborazione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL126-025",
+      "anchor": "n00910",
+      "name": "Alfred Schnittke",
+      "category": "Contesti documentati",
+      "type": "Legame documentato",
+      "description": "IRCAM documenta i rapporti di Dessau con Alfred Schnittke senza precisare qui una specifica collaborazione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://brahms.ircam.fr/en/composer/paul-dessau/biography"
+      ]
+    },
+    {
+      "id": "REL126-026",
+      "anchor": "n00227",
+      "name": "Béla Bartók",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Kálmán e Bartók studiarono presso l'Accademia musicale di Budapest.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html",
+        "https://music.ubc.ca/news/emmerich-kalman-rediscovered/"
+      ]
+    },
+    {
+      "id": "REL126-027",
+      "anchor": "n00227",
+      "name": "Zoltán Kodály",
+      "category": "Formativa",
+      "type": "Condiscepolato",
+      "description": "Kálmán e Kodály studiarono presso l'Accademia musicale di Budapest.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.deutsche-biographie.de/gnd118559605.html",
+        "https://music.ubc.ca/news/emmerich-kalman-rediscovered/"
       ]
     }
   ]
