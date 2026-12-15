@@ -4168,19 +4168,6 @@ window.atlasRel026Supplement={
       "baseChecked": false
     },
     {
-      "id": "rel215:person:virgilio-mazzocchi",
-      "name": "Virgilio Mazzocchi",
-      "category": "persone",
-      "layer": "rel215_editorial_supplement",
-      "hold": false,
-      "canonical_approved": false,
-      "role": "Compositore",
-      "sources": [
-        "https://corago.unibo.it/libretto/DRT0004425"
-      ],
-      "baseChecked": false
-    },
-    {
       "id": "rel215:person:estella-bonds",
       "name": "Estella Bonds",
       "category": "persone",
@@ -9511,19 +9498,6 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://expodcast.cmbv.fr/fr/musique-et-musiciens-a-la-chapelle-royale-de-versailles/marin-marais"
-      ]
-    },
-    {
-      "id": "REL215-016",
-      "anchor": "n01445",
-      "name": "Virgilio Mazzocchi",
-      "category": "Collaborazione artistica",
-      "type": "Co-composizione",
-      "description": "Corago accredita Mazzocchi e Marazzoli quali compositori di Chi soffre speri; la ripartizione delle musiche non è qui determinata.",
-      "period": "1637–1639",
-      "outward": true,
-      "references": [
-        "https://corago.unibo.it/libretto/DRT0004425"
       ]
     },
     {
