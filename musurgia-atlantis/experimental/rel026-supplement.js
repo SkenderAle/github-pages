@@ -1799,6 +1799,554 @@ window.atlasRel026Supplement={
         "https://folkways.si.edu/artists/mary-lou-williams"
       ],
       "baseChecked": false
+    },
+    {
+      "id": "rel106:person:roberto-ii-d-artois",
+      "name": "Roberto II d'Artois",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Conte",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/adam-de-la-halle_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:carlo-i-d-angio",
+      "name": "Carlo I d'Angiò",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrano",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/adam-de-la-halle_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": true,
+      "identityReview": "Carlo I d'Angiò (1226–1285) is distinct from Roberto d'Angiò (1277–1343)."
+    },
+    {
+      "id": "rel106:person:luigi-xii-di-francia",
+      "name": "Luigi XII di Francia",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrano",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/sermisy-claude-de_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:clement-marot",
+      "name": "Clément Marot",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:francois-i-di-francia",
+      "name": "François I di Francia",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrano e autore di testi",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:annibale-padovano",
+      "name": "Annibale Padovano",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/claudio-merulo_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:pomponio-torelli",
+      "name": "Pomponio Torelli",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Letterato",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/claudio-merulo_%28Enciclopedia-Italiana%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:gottfried-kirchhoff",
+      "name": "Gottfried Kirchhoff",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista e compositore",
+      "sources": [
+        "https://www.buergerstiftung-halle.de/projekte/bildung-im-voruebergehen/strasse/zachowstrasse/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:johann-gotthilf-ziegler",
+      "name": "Johann Gotthilf Ziegler",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Organista",
+      "sources": [
+        "https://www.buergerstiftung-halle.de/projekte/bildung-im-voruebergehen/strasse/zachowstrasse/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:franco-sacchetti",
+      "name": "Franco Sacchetti",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gherardello-da-firenze_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:francesco-di-simone-peruzzi",
+      "name": "Francesco di Simone Peruzzi",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gherardello-da-firenze_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:william-croft",
+      "name": "William Croft",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e organista",
+      "sources": [
+        "https://www.westminster-abbey.org/abbey-commemorations/commemorations/william-croft"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:otto-luening",
+      "name": "Otto Luening",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:vittorio-giannini",
+      "name": "Vittorio Giannini",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:joshua-bell",
+      "name": "Joshua Bell",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:ignacy-feliks-dobrzynski",
+      "name": "Ignacy Feliks Dobrzyński",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:julian-fontana",
+      "name": "Julian Fontana",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e compositore",
+      "sources": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:jozef-stefani",
+      "name": "Józef Stefani",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:walter-piston",
+      "name": "Walter Piston",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.leroyanderson.com/biography.php"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:arthur-fiedler",
+      "name": "Arthur Fiedler",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Direttore d’orchestra",
+      "sources": [
+        "https://www.leroyanderson.com/biography.php"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:giovanni-de-macque",
+      "name": "Giovanni de Macque",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/luigi-rossi/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:antonio-barberini",
+      "name": "Antonio Barberini",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Cardinale",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/luigi-rossi/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:maria-teresa-d-austria-1717-1780",
+      "name": "Maria Teresa d'Austria (1717–1780)",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Sovrana",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/maria-teresa-agnesi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": true,
+      "identityReview": "Maria Teresa (1717–1780) distinct from Maria d'Austria (1528–1603) and arciduca Rodolfo."
+    },
+    {
+      "id": "rel106:person:maria-giuseppina-d-austria-elettrice-di-sassonia",
+      "name": "Maria Giuseppina d’Austria (elettrice di Sassonia)",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Elettrice di Sassonia",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/maria-teresa-agnesi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:dizzy-gillespie",
+      "name": "Dizzy Gillespie",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Trombettista e direttore",
+      "sources": [
+        "https://folkways.si.edu/artists/mary-lou-williams"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:giovanni-battista-guarini",
+      "name": "Giovanni Battista Guarini",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:torquato-tasso",
+      "name": "Torquato Tasso",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:giambattista-marino",
+      "name": "Giambattista Marino",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Poeta",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:irwin-swack",
+      "name": "Irwin Swack",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:alvin-singleton",
+      "name": "Alvin Singleton",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:elliott-schwartz",
+      "name": "Elliott Schwartz",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore",
+      "sources": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:dorothy-donnelly",
+      "name": "Dorothy Donnelly",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.songhall.org/profiles/sigmund-romberg"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:pierre-joseph-guillaume-zimmerman",
+      "name": "Pierre-Joseph-Guillaume Zimmerman",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Pianista e docente",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:victor-dourlen",
+      "name": "Victor Dourlen",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:jean-francois-le-sueur",
+      "name": "Jean-François Le Sueur",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:theodore-dubois",
+      "name": "Théodore Dubois",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:paul-le-flem",
+      "name": "Paul Le Flem",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Compositore e docente",
+      "sources": [
+        "https://brahms.ircam.fr/en/andre-jolivet"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:charles-simon-favart",
+      "name": "Charles-Simon Favart",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/egidio-romualdo-duni_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:jean-galli-de-bibbiena",
+      "name": "Jean Galli de Bibbiena",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Librettista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/egidio-romualdo-duni_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:antonio-veracini",
+      "name": "Antonio Veracini",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista e compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/antonio-veracini/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:luigi-borghi",
+      "name": "Luigi Borghi",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
+    },
+    {
+      "id": "rel106:person:antonio-bartolomeo-bruni",
+      "name": "Antonio Bartolomeo Bruni",
+      "category": "persone",
+      "layer": "rel106_editorial_supplement",
+      "hold": false,
+      "canonical_approved": false,
+      "role": "Violinista e compositore",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ],
+      "baseChecked": false
     }
   ],
   "claims": [
@@ -4227,6 +4775,579 @@ window.atlasRel026Supplement={
       "outward": true,
       "references": [
         "https://folkways.si.edu/artists/mary-lou-williams"
+      ]
+    },
+    {
+      "id": "REL106-001",
+      "anchor": "n00781",
+      "name": "Roberto II d'Artois",
+      "category": "Mecenatismo",
+      "type": "Rapporto di servizio",
+      "description": "Seguì Roberto II d’Artois a Napoli nel 1283, probabilmente come menestrello.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/adam-de-la-halle_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-002",
+      "anchor": "n00781",
+      "name": "Carlo I d'Angiò",
+      "category": "Contesti documentati",
+      "type": "Presenza a corte",
+      "description": "Nel 1283 seguì Roberto II d’Artois alla corte napoletana di Carlo I d’Angiò; non è attestata qui una specifica commissione.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/adam-de-la-halle_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-003",
+      "anchor": "n01317",
+      "name": "Luigi XII di Francia",
+      "category": "Istituzionale",
+      "type": "Ammissione alla cappella",
+      "description": "Luigi XII lo ammise fra i cantori chierici della propria cappella privata.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/sermisy-claude-de_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-004",
+      "anchor": "n01317",
+      "name": "Clément Marot",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione di testi poetici",
+      "description": "Compose chansons su poesie di Clément Marot; ciò non implica un incontro personale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
+      ]
+    },
+    {
+      "id": "REL106-005",
+      "anchor": "n01317",
+      "name": "François I di Francia",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione di testi poetici",
+      "description": "Intonò poesie di Francesco I; nessuna commissione specifica dedotta.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.larousse.fr/encyclopedie/musdico/Claudin_de_Sermisy/168155"
+      ]
+    },
+    {
+      "id": "REL106-006",
+      "anchor": "n00886",
+      "name": "Annibale Padovano",
+      "category": "Istituzionale",
+      "type": "Sostituzione temporanea",
+      "description": "Nel 1566 ricevette una gratificazione per aver sostituito Annibale Padovano a San Marco.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/claudio-merulo_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-007",
+      "anchor": "n00886",
+      "name": "Pomponio Torelli",
+      "category": "Contesti documentati",
+      "type": "Rapporto di stima",
+      "description": "A Parma si guadagnò l’affezione del conte Pomponio Torelli; non è dimostrata una collaborazione compositiva.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/claudio-merulo_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-008",
+      "anchor": "n01009",
+      "name": "Gottfried Kirchhoff",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Gottfried Kirchhoff fu allievo di Zachow e gli succedette nel 1712 alla Marienkirche di Halle.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.buergerstiftung-halle.de/projekte/bildung-im-voruebergehen/strasse/zachowstrasse/"
+      ]
+    },
+    {
+      "id": "REL106-009",
+      "anchor": "n01009",
+      "name": "Johann Gotthilf Ziegler",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Johann Gotthilf Ziegler fu allievo di Zachow e successivamente di Bach.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.buergerstiftung-halle.de/projekte/bildung-im-voruebergehen/strasse/zachowstrasse/"
+      ]
+    },
+    {
+      "id": "REL106-010",
+      "anchor": "n00784",
+      "name": "Franco Sacchetti",
+      "category": "Influenza e ricezione",
+      "type": "Commemorazione poetica",
+      "description": "Sacchetti rispose in versi al sonetto di Peruzzi sulla morte di Gherardello.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gherardello-da-firenze_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-011",
+      "anchor": "n00784",
+      "name": "Francesco di Simone Peruzzi",
+      "category": "Influenza e ricezione",
+      "type": "Commemorazione poetica",
+      "description": "Peruzzi scrisse il sonetto sulla morte di Gherardello indirizzato a Franco Sacchetti.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gherardello-da-firenze_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-012",
+      "anchor": "n00819",
+      "name": "William Croft",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "L’iscrizione funeraria di Croft a Westminster attesta il debito della sua formazione musicale nei confronti di John Blow.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.westminster-abbey.org/abbey-commemorations/commemorations/william-croft"
+      ]
+    },
+    {
+      "id": "REL106-013",
+      "anchor": "n01415",
+      "name": "Otto Luening",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Corigliano studiò con Otto Luening al Columbia College (1955–1959).",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ]
+    },
+    {
+      "id": "REL106-014",
+      "anchor": "n01415",
+      "name": "Vittorio Giannini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Corigliano studiò con Vittorio Giannini alla Manhattan School of Music.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ]
+    },
+    {
+      "id": "REL106-015",
+      "anchor": "n01415",
+      "name": "Joshua Bell",
+      "category": "Collaborazione artistica",
+      "type": "Composizione per interprete",
+      "description": "Corigliano scrisse il concerto per violino per Joshua Bell, già interprete della musica del film The Red Violin.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://chambermusicsociety.org/about-the-music/composers/john-corigliano"
+      ]
+    },
+    {
+      "id": "REL106-016",
+      "anchor": "n01022",
+      "name": "Ignacy Feliks Dobrzyński",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Ignacy Feliks Dobrzyński è annoverato fra gli allievi di Elsner.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ]
+    },
+    {
+      "id": "REL106-017",
+      "anchor": "n01022",
+      "name": "Julian Fontana",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Julian Fontana è annoverato fra gli allievi di Elsner.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ]
+    },
+    {
+      "id": "REL106-018",
+      "anchor": "n01022",
+      "name": "Józef Stefani",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Józef Stefani figura fra gli allievi di Elsner nella ricostruzione storica pubblicata dal Polish Music Center.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://polishmusic.usc.edu/research/publications/polish-music-journal/vol5no2/poles-in-music/"
+      ]
+    },
+    {
+      "id": "REL106-019",
+      "anchor": "n01376",
+      "name": "Walter Piston",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Anderson studiò composizione con Walter Piston a Harvard.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.leroyanderson.com/biography.php"
+      ]
+    },
+    {
+      "id": "REL106-020",
+      "anchor": "n01376",
+      "name": "Arthur Fiedler",
+      "category": "Collaborazione artistica",
+      "type": "Prime esecuzioni",
+      "description": "Fiedler diresse prime esecuzioni di lavori di Anderson, fra cui Sleigh Ride.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.leroyanderson.com/biography.php"
+      ]
+    },
+    {
+      "id": "REL106-021",
+      "anchor": "n01444",
+      "name": "Giovanni de Macque",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Secondo la voce enciclopedica di Treccani, Rossi studiò a Napoli con Giovanni de Macque; il DBI presenta questo studio come ricostruzione biografica.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-rossi/",
+        "https://www.treccani.it/enciclopedia/luigi-rossi_res-af426cde-a51d-11e7-adb0-00271042e8d9_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-022",
+      "anchor": "n01444",
+      "name": "Antonio Barberini",
+      "category": "Mecenatismo",
+      "type": "Servizio e protezione",
+      "description": "Dal 1641 Rossi fu presso il cardinale Antonio Barberini, per il cui ambiente teatrale compose.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-rossi/"
+      ]
+    },
+    {
+      "id": "REL106-023",
+      "anchor": "n01444",
+      "name": "Carlo Gesualdo",
+      "category": "Influenza e ricezione",
+      "type": "Influenza stilistica",
+      "description": "La voce enciclopedica ravvisa l’influenza di Gesualdo nelle composizioni di Luigi Rossi; non è un rapporto personale.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/luigi-rossi_%28Enciclopedia-Italiana%29/"
+      ]
+    },
+    {
+      "id": "REL106-024",
+      "anchor": "n00810",
+      "name": "Maria Teresa d'Austria (1717–1780)",
+      "category": "Mecenatismo",
+      "type": "Dedica documentata",
+      "description": "Un libro di composizioni vocali fu dedicato all’imperatrice Maria Teresa; la dedica non dimostra una commissione.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/maria-teresa-agnesi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-025",
+      "anchor": "n00810",
+      "name": "Maria Giuseppina d’Austria (elettrice di Sassonia)",
+      "category": "Mecenatismo",
+      "type": "Dedica documentata",
+      "description": "Diverse composizioni vocali furono dedicate all’elettrice di Sassonia Maria Giuseppina.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/maria-teresa-agnesi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-026",
+      "anchor": "n01380",
+      "name": "Dizzy Gillespie",
+      "category": "Collaborazione artistica",
+      "type": "Composizione per orchestra",
+      "description": "Nel 1949 Williams compose In the Land of Oo Bla Dee per la big band di Dizzy Gillespie.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://folkways.si.edu/artists/mary-lou-williams"
+      ]
+    },
+    {
+      "id": "REL106-027",
+      "anchor": "n00343",
+      "name": "Giovanni Battista Guarini",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione di testi poetici",
+      "description": "Guarini figura fra gli autori letterari scelti da Vecchi per madrigali e canzonette.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-028",
+      "anchor": "n00343",
+      "name": "Torquato Tasso",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione di testi poetici",
+      "description": "Tasso figura fra gli autori letterari intonati da Vecchi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-029",
+      "anchor": "n00343",
+      "name": "Giambattista Marino",
+      "category": "Influenza e ricezione",
+      "type": "Intonazione di testi poetici",
+      "description": "Marino figura fra i poeti coevi dei quali Vecchi intonò versi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/orazio-tiberio-vecchi_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-030",
+      "anchor": "n01362",
+      "name": "Irwin Swack",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Irwin Swack è indicato fra gli allievi di Creston.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ]
+    },
+    {
+      "id": "REL106-031",
+      "anchor": "n01362",
+      "name": "Alvin Singleton",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Alvin Singleton è indicato fra gli allievi di Creston.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ]
+    },
+    {
+      "id": "REL106-032",
+      "anchor": "n01362",
+      "name": "Elliott Schwartz",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Elliott Schwartz è indicato fra gli allievi di Creston.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://sofiaphilharmonic.com/en/artists/paul-creston-en"
+      ]
+    },
+    {
+      "id": "REL106-033",
+      "anchor": "n00372",
+      "name": "Dorothy Donnelly",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Dorothy Donnelly firmò libretto e testi di Blossom Time (1921), con adattamento musicale di Romberg.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.songhall.org/profiles/sigmund-romberg"
+      ]
+    },
+    {
+      "id": "REL106-034",
+      "anchor": "n00372",
+      "name": "Otto Harbach",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Harbach collaborò con Romberg e Oscar Hammerstein II a The Desert Song (1926).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.songhall.org/profiles/sigmund-romberg"
+      ]
+    },
+    {
+      "id": "REL106-035",
+      "anchor": "n00911",
+      "name": "Pierre-Joseph-Guillaume Zimmerman",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Thomas studiò pianoforte con Zimmerman al Conservatorio di Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ]
+    },
+    {
+      "id": "REL106-036",
+      "anchor": "n00911",
+      "name": "Victor Dourlen",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Thomas studiò armonia con Dourlen al Conservatorio di Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ]
+    },
+    {
+      "id": "REL106-037",
+      "anchor": "n00911",
+      "name": "Jean-François Le Sueur",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Thomas studiò composizione con Le Sueur al Conservatorio di Parigi.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ]
+    },
+    {
+      "id": "REL106-038",
+      "anchor": "n00911",
+      "name": "Théodore Dubois",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Théodore Dubois fu allievo di Ambroise Thomas.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.operadeparis.fr/en/artists/ambroise-thomas"
+      ]
+    },
+    {
+      "id": "REL106-039",
+      "anchor": "n01344",
+      "name": "Paul Le Flem",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Jolivet studiò scrittura e orchestrazione con Paul Le Flem (1927–1932).",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://brahms.ircam.fr/en/andre-jolivet"
+      ]
+    },
+    {
+      "id": "REL106-040",
+      "anchor": "n00895",
+      "name": "Charles-Simon Favart",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Favart firmò il libretto di La fée Urgèle (1765).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/egidio-romualdo-duni_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-041",
+      "anchor": "n00895",
+      "name": "Jean Galli de Bibbiena",
+      "category": "Collaborazione artistica",
+      "type": "Compositore–librettista",
+      "description": "Jean Galli de Bibbiena firmò il libretto di La nouvelle Italie (1762).",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/egidio-romualdo-duni_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-042",
+      "anchor": "n01351",
+      "name": "Antonio Veracini",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Antonio Veracini fu zio e maestro di Francesco Maria.",
+      "period": "",
+      "outward": false,
+      "references": [
+        "https://www.treccani.it/enciclopedia/antonio-veracini/"
+      ]
+    },
+    {
+      "id": "REL106-043",
+      "anchor": "n01315",
+      "name": "Luigi Borghi",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Luigi Borghi fu allievo di Gaetano Pugnani.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
+      ]
+    },
+    {
+      "id": "REL106-044",
+      "anchor": "n01315",
+      "name": "Antonio Bartolomeo Bruni",
+      "category": "Formativa",
+      "type": "Maestro→allievo",
+      "description": "Antonio Bartolomeo Bruni fu allievo di Gaetano Pugnani.",
+      "period": "",
+      "outward": true,
+      "references": [
+        "https://www.treccani.it/enciclopedia/gaetano-pugnani_%28Dizionario-Biografico%29/"
       ]
     }
   ]
