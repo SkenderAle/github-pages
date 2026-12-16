@@ -1,0 +1,74 @@
+name: Atlantis MED006 F2-F5 cumulative identity and repertory gate
+on:
+  push:
+    branches: [atlantis-ci-med006-f2f5]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-med006-f2f5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-med006-f2f5
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/med" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/med/node_modules/.bin/playwright" install chromium
+      - name: Static and exact browser audit of 43 routes
+        shell: bash
+        run: |
+          git diff --exit-code e60936346b41a1c88ea1f97cf8c4c7d25e504350 HEAD -- musurgia-atlantis/experimental/rel026-supplement.js musurgia-atlantis/experimental/rel013-overlay.js musurgia-atlantis/preview
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/med-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/med/audit.cjs" <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+          const {chromium,devices}=require('playwright');
+          const base="e60936346b41a1c88ea1f97cf8c4c7d25e504350",dir='musurgia-atlantis/experimental/',expected={"musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-egardus.json":"ace29123be59d5128c36448beaab591a68f372fa","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-bartholomeus-da-bologna.json":"c2cf53c38dbefed76f2d1f34f568143a045a0f3c","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-antonius-romanus.json":"ca3a6f0a16a9dd9a93626b671e21bf21ad2e6e90","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-christoforus-de-monte.json":"57c3f936ff58ecd57af687d1966b38f449e731a7","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-bartolomeo-brollo.json":"bf031f11140378ec0b524799d983b2024cf0bf76","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-p-rosso-p-rubeus.json":"fa8de2dc797f125ba7c3a77bf60d916ec29c15ea","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-rentius-de-ponte-curvo.json":"655daaef70c6f1bf71038c3244ca891b4ff0fe8b","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-zaninus-de-peraga-de-padua.json":"35df6fd7c4f09246180a3ddc617e2b7a1c6cb994","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-rosso-da-collegrano.json":"71ffc90b62851bdeff5a626ad32db2e04b2d4261","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-guilielmus-de-francia.json":"24ef324d579c80839911e0a45fcffd3fad880ac0","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-bonaiuto-corsini.json":"13aab0d656a4d2d689d542024bc35049d57cd8c0","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-andrea-stefani.json":"90efa50d69d2165952734fca1d71def7cb0c7c47","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-ser-feo.json":"c5b424e898bb0720ebe5174fefb6ab37c30bc28a","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-jacopo-pianelaio.json":"1c7e2e944aa2222c73db1deebdc8329e02070ce3","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-gian-toscano.json":"ae39f789836aaafb9e33d523d18a8d0e52459d19","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-gratiosus-de-padua.json":"c37c65dc67c213c8f3f01b4f4b723473f7e9f932","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-johannes-fulginatis.json":"65daacdaaa66a53069a208e7a4536008201789ba","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-johannes-bacus-correcarius-de-bononia.json":"f576c5f9b9fe82c2e11d4fc0b3f0a6fc95822974","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-franciscus-reynaldus.json":"89e9aca55f51b4b9432ec2b322e2d992b174d6c6","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-nicholaus-zacharie.json":"417c4295628be8452f6acf2ad4558463fa5a43a3","musurgia-atlantis/experimental/index.html":"8bd988f42e49b2f09a118df0ca64ad7cb5a14e61","musurgia-atlantis/experimental/index-m059.json":"549d010adec7c443b5d1c637f8a519af8067050f"},people=[{"id":"medieval-person-egardus","key":"historical-medieval-person-egardus","name":"Egardus","count":3,"geo":[]},{"id":"medieval-person-bartholomeus-da-bologna","key":"historical-medieval-person-bartholomeus-da-bologna","name":"Bartholomeus da Bologna","count":4,"geo":[]},{"id":"medieval-person-antonius-romanus","key":"historical-medieval-person-antonius-romanus","name":"Antonius Romanus","count":5,"geo":[]},{"id":"medieval-person-christoforus-de-monte","key":"historical-medieval-person-christoforus-de-monte","name":"Christoforus de Monte","count":2,"geo":[]},{"id":"medieval-person-bartolomeo-brollo","key":"historical-medieval-person-bartolomeo-brollo","name":"Bartolomeo Brollo","count":4,"geo":[]},{"id":"medieval-person-p-rosso-p-rubeus","key":"historical-medieval-person-p-rosso-p-rubeus","name":"P. Rosso / P. Rubeus","count":4,"geo":[]},{"id":"medieval-person-rentius-de-ponte-curvo","key":"historical-medieval-person-rentius-de-ponte-curvo","name":"Rentius de Ponte Curvo","count":1,"geo":[]},{"id":"medieval-person-zaninus-de-peraga-de-padua","key":"historical-medieval-person-zaninus-de-peraga-de-padua","name":"Zaninus de Peraga de Padua","count":1,"geo":[]},{"id":"medieval-person-rosso-da-collegrano","key":"historical-medieval-person-rosso-da-collegrano","name":"Rosso da Collegrano","count":1,"geo":[]},{"id":"medieval-person-guilielmus-de-francia","key":"historical-medieval-person-guilielmus-de-francia","name":"Guilielmus de Francia","count":3,"geo":[]},{"id":"medieval-person-bonaiuto-corsini","key":"historical-medieval-person-bonaiuto-corsini","name":"Bonaiuto Corsini","count":2,"geo":[]},{"id":"medieval-person-andrea-stefani","key":"historical-medieval-person-andrea-stefani","name":"Andrea Stefani","count":3,"geo":[]},{"id":"medieval-person-ser-feo","key":"historical-medieval-person-ser-feo","name":"Ser Feo","count":1,"geo":[]},{"id":"medieval-person-jacopo-pianelaio","key":"historical-medieval-person-jacopo-pianelaio","name":"Jacopo Pianelaio","count":1,"geo":[]},{"id":"medieval-person-gian-toscano","key":"historical-medieval-person-gian-toscano","name":"Gian Toscano","count":1,"geo":[]},{"id":"medieval-person-gratiosus-de-padua","key":"historical-medieval-person-gratiosus-de-padua","name":"Gratiosus de Padua","count":2,"geo":[]},{"id":"medieval-person-johannes-fulginatis","key":"historical-medieval-person-johannes-fulginatis","name":"Johannes Fulginatis","count":1,"geo":[]},{"id":"medieval-person-johannes-bacus-correcarius-de-bononia","key":"historical-medieval-person-johannes-bacus-correcarius-de-bononia","name":"Johannes Baçus Correçarius de Bononia","count":1,"geo":[]},{"id":"medieval-person-franciscus-reynaldus","key":"historical-medieval-person-franciscus-reynaldus","name":"Franciscus Reynaldus","count":1,"geo":[]},{"id":"medieval-person-nicholaus-zacharie","key":"historical-medieval-person-nicholaus-zacharie","name":"Nicholaus Zacharie","count":2,"geo":[]}],workflow=".github/workflows/atlantis-med006-f2f5.yml";
+          const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:24*1024*1024}).trim();
+          for(const [path,sha] of Object.entries(expected))assert.equal(git('hash-object',path),sha,path);
+          assert.deepEqual(git('diff','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[...Object.keys(expected),workflow].sort(),'only candidate files and gate');
+          const baselineIndex=git('show',base+':'+dir+'index.html'),baselineM59=git('show',base+':'+dir+'index-m059.json');
+          const old=JSON.parse(baselineM59),now=JSON.parse(fs.readFileSync(dir+'index-m059.json','utf8'));
+          assert.equal(old.target,409);assert.equal(now.target,old.target);assert.deepEqual(now.bindings,old.bindings);assert.deepEqual(now.authors.slice(0,old.authors.length),old.authors);assert.equal(now.authors.length,old.authors.length+20);
+          const keys=new Set(),locators=new Set(),leaves=n=>n.children?.length?n.children.flatMap(leaves):[n];
+          for(const p of people){const d=JSON.parse(fs.readFileSync(dir+'taxonomy-m046-'+p.key+'.json','utf8'));assert.equal(d.author,p.key);p.tree=d.tree;const ls=leaves(d.tree);assert.equal(ls.length,p.count);
+            for(const l of ls){assert.equal(l.kind,'candidate');assert.ok(l.links.length&&l.links.every(u=>/^https?:\/\//.test(u)));assert.match(l.identifier,/^DIAMM:\d+$/);assert.ok(!keys.has(l.key));assert.ok(!locators.has(l.identifier));keys.add(l.key);locators.add(l.identifier);}}
+          assert.equal(keys.size,43);assert.equal(locators.size,43);
+          const url='http://127.0.0.1:8765/'+dir;
+          (async()=>{const browser=await chromium.launch();try{
+            const ref=await browser.newPage();await ref.route('**/*',r=>{const u=new URL(r.request().url()),root=new URL(url);if(u.origin!==root.origin&&!['data:','blob:'].includes(u.protocol))return r.abort();if(u.pathname===root.pathname||u.pathname===new URL(url+'index.html').pathname)return r.fulfill({contentType:'text/html',body:baselineIndex});if(u.pathname===new URL(url+'index-m059.json').pathname)return r.fulfill({contentType:'application/json',body:baselineM59});return r.continue()});
+            await ref.goto(url);await ref.waitForFunction(()=>typeof atlasRelationCoverage025==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+            const oldClaims=await ref.evaluate(()=>atlasRel026Audit().resolved),oldCoverage=await ref.evaluate(()=>atlasRelationCoverage025());assert.equal(oldClaims.length,436);assert.equal(oldCoverage.length,430);await ref.close();
+            for(const mobile of [false,true]){
+              const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===new URL(url).origin||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+              const click=l=>mobile?l.tap():l.click(),draw=()=>page.evaluate(()=>atlasM016Audit());
+              await page.goto(url);await page.waitForFunction(()=>typeof atlasMed006F2F5Audit==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+              const audit=await page.evaluate(()=>atlasMed006F2F5Audit());assert.equal(audit.rosterTarget,409);assert.deepEqual(audit.people,people.map(p=>({id:p.id,name:p.name,count:p.count,group:p.key,sameName:1,epoch:true,geo:[]})));
+              assert.deepEqual(await page.evaluate(()=>atlasRel026Audit().resolved),oldClaims);const cov=await page.evaluate(()=>atlasRelationCoverage025());assert.deepEqual(cov.filter(r=>!people.some(p=>p.id===r.id)),oldCoverage);assert.equal(cov.length,450);
+              const start=async p=>{await page.goto(url);await page.waitForFunction(()=>typeof atlasM046Audit==='function',undefined,{timeout:60000});await click(page.locator('#m21Live'));const box=page.locator('#m16Query');if(!await box.isVisible())await click(page.locator('#m16Search'));await box.fill(p.name);const hit=page.locator('[data-author-key="'+p.key+'"]');await hit.waitFor({state:'visible',timeout:20000});assert.equal(await hit.count(),1);await click(hit);await page.waitForFunction(key=>atlasM046Audit().loaded.includes(key),p.key,{timeout:30000});assert.equal((await draw()).trail[0].id,p.id);};
+              const go=async choice=>{if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));const btn=page.locator('#branchPanel [data-atlas-center='+JSON.stringify(choice.id)+']').filter({visible:true}).first();await click(btn);assert.equal((await draw()).trail.at(-1).id,choice.id);};
+              for(const p of people){const paths=[];const walk=(n,parents)=>{if(!n.children)return;const here=[...parents,n];const direct=n.children.filter(x=>x.kind!=='branch');if(direct.length)paths.push({nodes:here,direct});for(const child of n.children)if(child.children)walk(child,here)};walk(p.tree,[]);let checked=0;
+                for(const path of paths){await start(p);for(const n of path.nodes){const label=n.label.charAt(0).toUpperCase()+n.label.slice(1),found=(await draw()).choices.filter(x=>x.label===label);assert.equal(found.length,1,p.name+' branch '+label);await go(found[0]);}const choices=(await draw()).choices;for(const r of path.direct){const id='m46:'+p.key+':'+r.key,label=r.label.charAt(0).toUpperCase()+r.label.slice(1);assert.equal(choices.filter(x=>x.id===id&&x.label===label).length,1,p.name+' '+r.key);assert.equal(choices.filter(x=>x.label===label).length,1,p.name+' duplicate '+label);checked++;}}
+                assert.equal(checked,p.count);console.log('MED006 F2F5 RUNTIME',mobile?'touch':'desktop',p.name,checked);}
+              assert.deepEqual(errors,[]);console.log('PASS MED006 F2F5',mobile?'touch':'desktop',43,'prior identities',oldCoverage.length,'twenty addenda');await ctx.close();
+            }
+          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/med/audit.cjs"
