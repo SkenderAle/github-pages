@@ -626,7 +626,7 @@
       return node._m44Pages;
     }
     const m46Trees=new Map(),m46Pending=new Map(),m47Authors=new Set(["albeniz", "albinoni", "alfano", "auber", "bach", "bachc", "bachfriedrich", "barber", "bartok", "beach", "beethoven", "bellini", "berg", "berlioz", "bizet", "bloch", "boccherini", "bononcini", "borodin", "bossi", "bottesini", "brahms", "britten", "bruch", "bruckner", "busoni", "buxtehude", "cajkovskij", "caldara", "carulli", "casella", "catalani", "chaminade", "charpentier", "chausson", "cherubini", "chopin", "cimarosa", "clara", "copland", "corelli", "dallapiccola", "debussy", "defalla", "donizetti", "dvorak", "elgar", "enescu", "franck", "frescobaldi", "geminiani", "glazunov", "glinka", "gluck", "gounod", "grieg", "guglielmi", "handel", "hasse", "haydn", "haydnm", "hensel", "hindemith", "holst", "honegger", "hummel", "indy", "janacek", "kodaly", "lalo", "leo", "liszt", "lully", "mahler", "malipiero", "marcello", "marenzio", "martinu", "massenet", "mayr", "mendelssohn", "mercadante", "messiaen", "meyerbeer", "molter", "monteverdi", "mozart", "nielsen", "pachelbel", "paganini", "paisiello", "palestrina", "pergolesi", "pilati", "pizzetti", "ponchielli", "poulenc", "prokofiev", "puccini", "purcell", "rachmaninov", "rameau", "ravel", "recli", "reger", "respighi", "rieti", "rimskij", "rossini", "saintsaens", "salieri", "sarasate", "satie", "scarlatti", "scarlattialessandro", "schoenberg", "schubert", "schumann", "sgambati", "shostakovich", "sibelius", "sinigaglia", "skrjabin", "smareglia", "spohr", "stradella", "strauss", "stravinskij", "szymanowski", "tartini", "telemann", "torelli", "tosatti", "trocchia", "verdi", "vinci", "vivaldi", "wagner", "weber", "webern", "zemlinsky"]);
-    const m59Index=await fetch(new URL('index-m059.json?v=gui107-166',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
+    const m59Index=await fetch(new URL('index-m059.json?v=gui167-226',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
     const m59New=new Set(),m59Superseded=new Map();
     for(const a of m59Index.authors){if(!N.has(a.id)||!personNode(a.id)||N.get(a.id).name!==a.label)throw Error('Identità M059 non conforme');if(m44GraphGroup.has(a.id)&&m47Authors.has(m44GraphGroup.get(a.id)))throw Error("Specialist identity conflict "+a.id);const prior=m44GraphGroup.get(a.id);if(prior){m59Superseded.set(prior,a.key);m44GroupGraph.delete(prior);}m44Groups.set(a.key,{key:a.key,label:a.label,parts:[],catalogue_count:0,authority_count:0});m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);m47Authors.add(a.key);m59New.add(a.key);}
     for(const a of m59Index.bindings){if(N.has(a.id)&&m44Groups.has(a.key)&&!m44GraphGroup.has(a.id)&&!m44GroupGraph.has(a.key)){m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);}}
@@ -638,7 +638,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='historical-n00166'?'?v=gui107-166':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='historical-n00166'?'?v=gui167-226':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
@@ -797,6 +797,20 @@
         for(const c of m16Children(n))if(c.integratedForms||c.kind==='taxonomy'||c.id===target)visit(c,[...path,c],depth+1);}
       visit(root,[root],0);return found.length===1?found[0]:null;
     }
+    const gui170WillaertPair={alias:'w-9f8fad937a7bfbd69c2d',keep:'w-821ff47c3f90ff1cd8b7',label:"Missa Gaude Barbara"};
+    function gui170WillaertAlias(key,r){
+      if(key!=='historical-n00166'||r.key!==gui170WillaertPair.alias||r.display_alias_of!==gui170WillaertPair.keep)return null;
+      const hits=[];function visit(n){if(n.key===gui170WillaertPair.keep)hits.push(n);for(const c of n.children||[])visit(c);}
+      const tree=m46Trees.get(key);if(tree)visit(tree);
+      return hits.length===1&&hits[0].label===gui170WillaertPair.label&&hits[0].legacy_keys?.includes(r.key)?gui170WillaertPair:null;
+    }
+    function gui170WillaertRedirect(root,id){
+      if(root?.integratedGroup!=='historical-n00166'||id!=='m46:historical-n00166:'+gui170WillaertPair.alias)return null;
+      const target='m46:historical-n00166:'+gui170WillaertPair.keep,found=[];
+      function visit(n,path,depth){if(depth>10)return;if(n.id===target){found.push(path);return;}if(n.kind==='catalogue_entry')return;
+        for(const c of m16Children(n))if(c.integratedForms||c.kind==='taxonomy'||c.id===target)visit(c,[...path,c],depth+1);}
+      visit(root,[root],0);return found.length===1?found[0]:null;
+    }
     const dotint008Pairs=[{"alias":"w-d66d42a673c1e70baa35","keep":"w-940cfa8186311237f597","label":"L’Homme et son désir (op. 48)"},{"alias":"w-f09d32e8c004d31c2a07","keep":"w-c10807b7bdd4f2c7c0ca","label":"Le Bœuf sur le toit (op. 58)"},{"alias":"w-3df1508f92d5c704946d","keep":"w-07712b434edd1dca338a","label":"Le pauvre matelot (op. 92)"},{"alias":"w-c937e0a553e848d96220","keep":"w-b611f61f3d842a7def02","label":"L’Abandon d’Ariane (op. 98)"},{"alias":"w-cfdd9ad5ac6af7f1006e","keep":"w-affa88ffa217aba334ec","label":"La Délivrance de Thésée (op. 99)"},{"alias":"w-ed49d1581a6e9619a44c","keep":"w-715e0302a17e4bf3ffa6","label":"Christophe Colomb (op. 102)"}];
     function dotint008Alias(key,r){
       if(key!=='historical-n00843'||!r.display_alias_of)return null;
@@ -840,7 +854,7 @@
     function dup010Children(key,children){
       const seen=new Set(),out=[],ives=rep061Pairs(key,children);
       for(const r of children){
-        if(dotint006Alias(key,r)||dotint008Alias(key,r)||mega012Alias(key,r)||bulk020FaureAlias(key,r)||bulk021JosquinAlias(key,r))continue;
+        if(dotint006Alias(key,r)||dotint008Alias(key,r)||mega012Alias(key,r)||bulk020FaureAlias(key,r)||bulk021JosquinAlias(key,r)||gui170WillaertAlias(key,r))continue;
         const pel=key==='marenzio'&&pellegrina004ByKey.get(r.key);
         if(pel&&!pellegrina004Exact(pel,r))continue;
         const iv=ives?.get(r.key);
@@ -3429,7 +3443,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         $('m16Filter').value=d.q;$('geoMode').value=d.g;$('geoMode').hidden=typeof d.gh==='boolean'?d.gh:d.q!=='geography';sfRestore(null);m16Trail=[root];m16Maps=new Map();m16Expanded=new Set();$('m16Within').value='';
         const geoAuthors=[...new Set([...path,...expanded].filter(id=>personNode(id)&&m44GraphGroup.has(id)))];
         for(let i=0;i<geoAuthors.length;i+=8)await Promise.all(geoAuthors.slice(i,i+8).map(geoLoadAuthor));
-        for(const id of path.slice(1)){const n=m16Children(m16Trail.at(-1)).find(n=>n.id===id);if(!n&&id===path.at(-1)){const redirect=dotint006Redirect(root,id)||dotint008Redirect(root,id)||mega012Redirect(root,id)||bulk020FaureRedirect(root,id)||bulk021JosquinRedirect(root,id);if(redirect){m16Trail=redirect;break;}}if(!n||!m40NodeAllowed(n))throw Error('Il percorso condiviso non è più disponibile: '+id);m16Trail.push(n);}
+        for(const id of path.slice(1)){const n=m16Children(m16Trail.at(-1)).find(n=>n.id===id);if(!n&&id===path.at(-1)){const redirect=dotint006Redirect(root,id)||dotint008Redirect(root,id)||mega012Redirect(root,id)||bulk020FaureRedirect(root,id)||bulk021JosquinRedirect(root,id)||gui170WillaertRedirect(root,id);if(redirect){m16Trail=redirect;break;}}if(!n||!m40NodeAllowed(n))throw Error('Il percorso condiviso non è più disponibile: '+id);m16Trail.push(n);}
         const canvas=$('m16Cloud'),[yaw,pitch,zoom,px,py]=camera,[spread,rotate,live,auto]=d.b;
         const view={...before,trail:[...m16Trail],maps:new Map(),expanded:new Set(expanded),selected:shareString(d.s)?d.s:null,inspect:shareString(d.i)&&N.has(d.i)?d.i:null,spread,pins,yaw,pitch,zoom,x:px*canvas.clientWidth,y:py*canvas.clientHeight,rotate,within:d.w,live,edgePanel:null,hiddenLabels:new Set(hiddenLabels),foregroundPins,auto,subfilter:filters,workKeepRoot:root.id,workKeepPaths:keep};
         $('vfOpacity').value=String(Math.round(aspect[0]*100));$('vfNodeSize').value=String(Math.round(aspect[1]*100));vfEdge=aspect[0];vfSize=aspect[1];$('vfOpacityValue').value=Math.round(vfEdge*100)+'%';$('vfSizeValue').value=Math.round(vfSize*100)+'%';
