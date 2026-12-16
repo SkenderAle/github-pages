@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -28,6 +28,7 @@ jobs:
           node musurgia-atlantis/experimental/tools/gui001-compare-regression.mjs
           node musurgia-atlantis/experimental/tools/gui002-genealogy-regression.mjs
           node musurgia-atlantis/experimental/tools/gui007-026-regression.mjs
+          node musurgia-atlantis/experimental/tools/gui028-066-integrate.mjs
       - name: Validate published graph, taxonomy and JavaScript
         shell: bash
         run: |
@@ -205,6 +206,37 @@ jobs:
                       console.log('PASS',label,mode,legacy?'legacy shared URL':'new shared URL');
                     }
                   }
+                  // GUI028–066: check Willaert search, genre path and actual source links on desktop and touch.
+                  const willOwner='historical-n00166';
+                  const willTax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+willOwner+'.json','utf8'));
+                  const wanted=new Set(['repcross1563:willaert:993100431','repcross1565:willaert:993112037','repcross1554:willaert:p5','repcross1578:willaert:qual-anima:a5','repcross1554:willaert:p24']);
+                  const chosen=[];
+                  function willWalk(n,p=[]){const a=[...p,n];if(wanted.has(n.key))chosen.push(a);for(const c of n.children||[])willWalk(c,a);}
+                  willWalk(willTax.tree);assert.equal(chosen.length,wanted.size);
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=willaert',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                  await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill('Willaert');
+                  const willHit=page.locator('#m16Hits button[data-author-key="'+willOwner+'"]');
+                  await willHit.waitFor({state:'visible',timeout:30000});
+                  if(opts.hasTouch) await willHit.tap();else await willHit.click();
+                  await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='historical-n00166');
+                  const willRoot=await page.evaluate(()=>window.atlasShareAudit());
+                  for(const p of chosen){
+                    const route=[willRoot.t[0],'m44:'+willOwner+':forms',...p.slice(1).map(n=>'m46:'+willOwner+':'+n.key)];
+                    const view={...willRoot,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=willaert#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    await page.reload({waitUntil:'domcontentloaded'});
+                    await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                    const restored=await page.evaluate(()=>window.atlasShareAudit());
+                    assert.deepEqual(restored.t,route,label+' Willaert '+p.at(-1).label);
+                    await page.locator('#m40Info').evaluate(el=>el.click());
+                    await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+                    const refs=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+                    for(const href of p.at(-1).links)assert.ok(refs.includes(href),'Missing displayed source '+href);
+                    console.log('PASS',label,'Willaert card and sources',p.at(-1).label);
+                  }
                   // Smetana: only public taxonomy fields, no private dossier or credentials.
                   const smOwner='historical-n00186';
                   const sm=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+smOwner+'.json','utf8'));
@@ -247,3 +279,22 @@ jobs:
           })().catch(e => { console.error(e); process.exitCode = 1; });
           JS
           node "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
+
+  publish-gui028-066:
+    if: github.ref == 'refs/heads/atlantis-ci-gui028-066' && github.event_name == 'push'
+    needs: [public-checks, browser-smoke]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Publish only the tested candidate by fast-forward
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/main:refs/remotes/origin/main --depth=1
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD^)"
+          git push origin HEAD:refs/heads/main
