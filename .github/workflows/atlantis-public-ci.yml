@@ -23,6 +23,10 @@ jobs:
           sparse-checkout: |
             musurgia-atlantis/experimental
             musurgia-atlantis/preview
+      - name: Convergence and genealogy regression suite
+        run: |
+          node musurgia-atlantis/experimental/tools/gui001-compare-regression.mjs
+          node musurgia-atlantis/experimental/tools/gui002-genealogy-regression.mjs
       - name: Validate published graph, taxonomy and JavaScript
         shell: bash
         run: |
