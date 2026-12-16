@@ -1,0 +1,95 @@
+name: Atlantis MED006 A-D1 cumulative identity and repertory gate
+on:
+  push:
+    branches: [atlantis-ci-med006-ad1]
+    paths:
+      - 'musurgia-atlantis/experimental/**'
+      - '.github/workflows/atlantis-med006-ad1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlantis-med006-ad1
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/med" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/med/node_modules/.bin/playwright" install chromium
+      - name: Static and exact browser audit of 136 routes
+        shell: bash
+        run: |
+          git diff --exit-code dd0d50571de5ea254f83969498646a59a7078e83 HEAD -- musurgia-atlantis/experimental/rel026-supplement.js musurgia-atlantis/experimental/rel013-overlay.js musurgia-atlantis/preview
+          node musurgia-atlantis/experimental/tools/megamacro024-bulk-static.mjs
+          node musurgia-atlantis/experimental/tools/megamacro020-authorship-audit.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/med-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > "$RUNNER_TEMP/med/audit.cjs" <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+          const {chromium,devices}=require('playwright');
+          const base="dd0d50571de5ea254f83969498646a59a7078e83",dir='musurgia-atlantis/experimental/';
+          const expected={"musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-vincenzo-da-rimini.json":"922e56a85b9fcc70fb3f499a77f5caa6ecedaa90","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-bartolino-da-padova.json":"a50641a21274283a327bf261e0ec40ec4dd4e05b","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-lorenzo-da-firenze.json":"cb9d3120d5adc3a45aec9ca605a1fd4b4a28786c","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-donato-da-cascia.json":"a646ce20a067e806c621270617c761ed46e4c1f2","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-niccolo-da-perugia.json":"ad77c143025d41b14826d757392591ba6b4e2ee8","musurgia-atlantis/experimental/taxonomy-m046-historical-medieval-person-andrea-da-firenze.json":"dd15c95f62a033ee9311ca8fd814a23efda74d4f","musurgia-atlantis/experimental/index.html":"c7c7797b2d9f4ec7b56e6db93f70f0ced056b5da","musurgia-atlantis/experimental/index-m059.json":"46dc330c9c35e3f7e277acf7727141435b8eae1b"},people=[{"id":"medieval-person-vincenzo-da-rimini","key":"historical-medieval-person-vincenzo-da-rimini","name":"Vincenzo da Rimini","count":5},{"id":"medieval-person-bartolino-da-padova","key":"historical-medieval-person-bartolino-da-padova","name":"Bartolino da Padova","count":33},{"id":"medieval-person-lorenzo-da-firenze","key":"historical-medieval-person-lorenzo-da-firenze","name":"Lorenzo da Firenze","count":15},{"id":"medieval-person-donato-da-cascia","key":"historical-medieval-person-donato-da-cascia","name":"Donato da Cascia","count":14},{"id":"medieval-person-niccolo-da-perugia","key":"historical-medieval-person-niccolo-da-perugia","name":"Niccolò da Perugia","count":39},{"id":"medieval-person-andrea-da-firenze","key":"historical-medieval-person-andrea-da-firenze","name":"Andrea da Firenze","count":30}];
+          const prior=[{"id":"historical-n00784","sha":"f7fc44710ee08d1bab6a569a3e862bb1e5f8cc95"},{"id":"historical-n00785","sha":"a605ce42114a4e545c2910a07892cbfe9ea3f2c3"},{"id":"historical-n00783","sha":"4737d4a304ec5c12dcd94b4d9c292b97785d8dcb"},{"id":"historical-n00299","sha":"bbc13acb3dd382d8bf382c0f867a4e0ec73b2e55"},{"id":"historical-n00265","sha":"7d8ab3dda95c62d9397bcf03690cce4e1372b127"},{"id":"historical-medieval-person-piero","sha":"75bd6fbc015b579241d571e61f506d7dc750c7a0"},{"id":"historical-medieval-person-marchetto","sha":"a69bde38be91f6c11074db4a845c761bd980e14c"}];
+          const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024}).trim();
+          for(const [path,sha] of Object.entries(expected))assert.equal(git('hash-object',path),sha,path);
+          for(const p of prior)assert.equal(git('hash-object',dir+'taxonomy-m046-'+p.id+'.json'),p.sha);
+          const baselineIndex=git('show',base+':'+dir+'index.html'),baselineM59=git('show',base+':'+dir+'index-m059.json');
+          const old=JSON.parse(baselineM59),now=JSON.parse(fs.readFileSync(dir+'index-m059.json','utf8'));
+          assert.equal(old.target,409);assert.equal(now.target,old.target);assert.deepEqual(now.bindings,old.bindings);assert.deepEqual(now.authors.slice(0,old.authors.length),old.authors);
+          assert.equal(now.authors.length,old.authors.length+6);
+          const locators=new Set(),keys=new Set();
+          const leaves=n=>n.children?.length?n.children.flatMap(leaves):[n];
+          for(const p of people){
+            const d=JSON.parse(fs.readFileSync(dir+'taxonomy-m046-'+p.key+'.json','utf8'));
+            assert.equal(d.author,p.key);p.tree=d.tree;
+            const ls=leaves(d.tree);assert.equal(ls.length,p.count);
+            for(const l of ls){assert.equal(l.kind,'candidate');assert.ok(l.links.length&&l.links.every(u=>/^https?:\/\//.test(u)));assert.ok(!keys.has(l.key));keys.add(l.key);for(const id of l.identifier.split(' · ')){assert.ok(!locators.has(id),id);locators.add(id);}}
+          }
+          assert.equal(keys.size,136);
+          const url='http://127.0.0.1:8765/'+dir;
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              const ref=await browser.newPage();await ref.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==new URL(url).origin&&!['data:','blob:'].includes(u.protocol))return r.abort();if(u.pathname===new URL(url).pathname||u.pathname===new URL(url+'index.html').pathname)return r.fulfill({contentType:'text/html',body:baselineIndex});if(u.pathname===new URL(url+'index-m059.json').pathname)return r.fulfill({contentType:'application/json',body:baselineM59});return r.continue()});
+              await ref.goto(url);await ref.waitForFunction(()=>typeof atlasRelationCoverage025==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+              const oldClaims=await ref.evaluate(()=>atlasRel026Audit().resolved),oldCoverage=await ref.evaluate(()=>atlasRelationCoverage025());assert.equal(oldClaims.length,436);await ref.close();
+              for(const mobile of [false,true]){
+                const ctx=await browser.newContext(mobile?devices['Pixel 7']:{viewport:{width:1440,height:950}});
+                const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+                await page.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===new URL(url).origin||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+                const click=l=>mobile?l.tap():l.click(),draw=()=>page.evaluate(()=>atlasM016Audit());
+                await page.goto(url);await page.waitForFunction(()=>typeof atlasMed006AD1Audit==='function'&&typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                const audit=await page.evaluate(()=>atlasMed006AD1Audit());
+                assert.equal(audit.rosterTarget,409);assert.deepEqual(audit.people,people.map(p=>({id:p.id,name:p.name,count:p.count,group:p.key,sameName:1,epoch:true,geo:true})));
+                assert.deepEqual(await page.evaluate(()=>atlasRel026Audit().resolved),oldClaims);
+                const cov=await page.evaluate(()=>atlasRelationCoverage025());assert.deepEqual(cov.filter(r=>!people.some(p=>p.id===r.id)),oldCoverage);assert.equal(cov.length,oldCoverage.length+6);
+                const italy=await page.evaluate(()=>atlasGeoAudit().members('Italia').map(p=>p.identity_id));for(const p of people)assert.equal(italy.filter(id=>id===p.id).length,1);
+                const start=async p=>{
+                  await page.goto(url);await page.waitForFunction(()=>typeof atlasM046Audit==='function',undefined,{timeout:60000});
+                  await click(page.locator('#m21Live'));const box=page.locator('#m16Query');if(!await box.isVisible())await click(page.locator('#m16Search'));
+                  await box.fill(p.name);const hit=page.locator('[data-author-key="'+p.key+'"]');await hit.waitFor({state:'visible',timeout:20000});assert.equal(await hit.count(),1);await click(hit);
+                  await page.waitForFunction(key=>atlasM046Audit().loaded.includes(key),p.key,{timeout:30000});assert.equal((await draw()).trail[0].id,p.id);
+                };
+                const go=async choice=>{if(!await page.locator('#branchPanel').isVisible())await click(page.locator('#branchTab'));const btn=page.locator('#branchPanel [data-atlas-center='+JSON.stringify(choice.id)+']').filter({visible:true}).first();await click(btn);assert.equal((await draw()).trail.at(-1).id,choice.id);};
+                for(const p of people){const paths=[];const walk=(n,parents)=>{if(!n.children)return;const here=[...parents,n];const direct=n.children.filter(x=>x.kind!=='branch');if(direct.length)paths.push({nodes:here,direct});for(const child of n.children)if(child.children)walk(child,here)};walk(p.tree,[]);let checked=0;
+                  for(const path of paths){await start(p);for(const n of path.nodes){const label=n.label.charAt(0).toUpperCase()+n.label.slice(1),found=(await draw()).choices.filter(x=>x.label===label);assert.equal(found.length,1,p.name+' '+label);await go(found[0]);}const choices=(await draw()).choices;for(const r of path.direct){const id='m46:'+p.key+':'+r.key,label=r.label.charAt(0).toUpperCase()+r.label.slice(1);assert.equal(choices.filter(x=>x.id===id&&x.label===label).length,1,p.name+' '+r.key);assert.equal(choices.filter(x=>x.label===label).length,1,label);checked++;}}
+                  assert.equal(checked,p.count);console.log('MED006 AD1 RUNTIME',mobile?'touch':'desktop',p.name,checked);
+                }
+                assert.deepEqual(errors,[]);console.log('PASS MED006 AD1',mobile?'touch':'desktop',136,'prior identities',oldCoverage.length,'six addenda');await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/med/audit.cjs"
