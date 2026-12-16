@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -30,6 +30,7 @@ jobs:
           node musurgia-atlantis/experimental/tools/gui007-026-regression.mjs
           node musurgia-atlantis/experimental/tools/gui028-066-integrate.mjs
           node musurgia-atlantis/experimental/tools/gui067-106-regression.mjs
+          node musurgia-atlantis/experimental/tools/gui107-166-regression.mjs
       - name: Validate published graph, taxonomy and JavaScript
         shell: bash
         run: |
@@ -210,7 +211,7 @@ jobs:
                   // GUI028–066: check Willaert search, genre path and actual source links on desktop and touch.
                   const willOwner='historical-n00166';
                   const willTax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+willOwner+'.json','utf8'));
-                  const wanted=new Set(['repcross1563:willaert:993100431','repcross1565:willaert:993112037','repcross1554:willaert:p5','repcross1578:willaert:qual-anima:a5','repcross1554:willaert:p24','repcross1566:willaert:intavolatura:2']);
+                  const wanted=new Set(['repcross1563:willaert:993100431','repcross1565:willaert:993112037','repcross1554:willaert:p5','repcross1578:willaert:qual-anima:a5','repcross1554:willaert:p24','repcross1566:willaert:intavolatura:2','repcross1541:willaert:musica-nova:5','repcross1541:willaert:musica-nova:49','repcross1541:willaert:musica-nova:52','repcross1586:willaert:cingari-simo:a4']);
                   const chosen=[];
                   function willWalk(n,p=[]){const a=[...p,n];if(wanted.has(n.key))chosen.push(a);for(const c of n.children||[])willWalk(c,a);}
                   willWalk(willTax.tree);assert.equal(chosen.length,wanted.size);
@@ -277,7 +278,11 @@ jobs:
                   for(const [a,b,model,expected] of [
                     ['artist:reception:verdelot','n00166','reception:verdelot:madrigal:1536-',22],
                     ['artist:reception:verdelot','n00344','reception:verdelot:model:ultimi-sospiri-a6',1],
-                    ['n00166','artist:reception:pisador','reception:willaert:model:pater-ave-a4',1]
+                    ['n00166','artist:reception:pisador','reception:willaert:model:pater-ave-a4',1],
+                    ['n00166','artist:reception:berchem','reception:willaert:model:mort-ou-mercy-family',1],
+                    ['artist:reception:van-wilder','artist:reception:cabezon','reception:van-wilder:model:je-file-a5',1],
+                    ['artist:reception:berchem','artist:reception:pisador','reception:berchem:model:vostra-fui-a4',1],
+                    ['artist:reception:giovanni-domenico-da-nola','n00166','reception:nola:model:',2]
                   ]){
                     await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/convergenze/?a='+encodeURIComponent(a)+'&b='+encodeURIComponent(b),{waitUntil:'domcontentloaded'});
                     await page.waitForFunction(()=>typeof window.atlasConvergenzeAudit==='function'&&window.atlasConvergenzeAudit().result?.receptionCount>0,null,{timeout:60000});
@@ -315,6 +320,25 @@ jobs:
 
   publish-gui067-106:
     if: github.ref == 'refs/heads/atlantis-ci-gui067-106' && github.event_name == 'push'
+    needs: [public-checks, browser-smoke]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Publish only the tested candidate by fast-forward
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/main:refs/remotes/origin/main --depth=1
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD^)"
+          git push origin HEAD:refs/heads/main
+
+  publish-gui107-166:
+    if: github.ref == 'refs/heads/atlantis-ci-gui107-166' && github.event_name == 'push'
     needs: [public-checks, browser-smoke]
     permissions:
       contents: write
