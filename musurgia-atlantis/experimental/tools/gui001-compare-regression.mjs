@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {compareGraph} from '../convergenze/compare-core.mjs';
+const nodes=['a','b','c','d','e','h'].map(id=>({id,hold:id==='h'}));
+const edge=(id,source,target,extra={})=>({id,source,target,kind:'relations',...extra});
+const edges=[edge('1','a','b'),edge('2','a','c'),edge('3','b','c'),edge('4','c','d'),edge('5','b','e',{uncertain:true}),edge('6','a','e'),edge('7','a','h'),edge('8','b','h'),edge('9','a','b',{kind:'genealogy'})];
+const r=compareGraph(nodes,edges,'a','b');
+assert.deepEqual(r.direct.map(e=>e.id),['1']);
+assert.deepEqual(r.shared.map(e=>e.id),['c']);
+assert.equal(r.shortestIndirect,2);
+assert.equal(r.common.some(e=>e.id==='h'),false);
+assert.equal(compareGraph(nodes,edges,'a','b',{depth:2}).common.some(e=>e.id==='d'),true);
+assert.equal(compareGraph(nodes,edges,'a','b',{includeUncertain:true}).shared.some(e=>e.id==='e'),true);
+assert.deepEqual(compareGraph(nodes,edges,'a','b',{mode:'genealogy'}).direct.map(e=>e.id),['9']);
+assert.throws(()=>compareGraph(nodes,edges,'a','a'));
+assert.throws(()=>compareGraph(nodes,edges,'a','h'));
+assert.equal(r.shared[0].pathA.steps[0].againstOriginal,false);
+assert.deepEqual(compareGraph(nodes,[...edges].reverse(),'a','b'),r);
+console.log('GUI001 compare-core regression PASS');
