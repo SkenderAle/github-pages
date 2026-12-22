@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -249,6 +249,46 @@ jobs:
                   await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
                   assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,canonical,label+' Gaude Barbara alias redirect');
                   console.log('PASS',label,'Gaude Barbara legacy link');
+                  // GUI227–232: repaired titles and genre paths, same work identities.
+                  const repairs=[{"owner":"honegger","key":"honegger-third-profile:fc51fa2b2db476a13dc7c016fc","label":"Le journal tombe à cinq heures","oldParent":null,"newParent":null},{"owner":"honegger","key":"honegger-third-profile:0aea4454f2de5ed8ddba731391","label":"Le roi de Camargue","oldParent":null,"newParent":null},{"owner":"chaminade","key":"chaminade-third-profile:4960472c0abdd76cd87f245ce5","label":"Auprès de ma mie","oldParent":null,"newParent":null},{"owner":"chaminade","key":"chaminade-third-profile:1dac1037236472f425044e3cbc","label":"Duo Symphonique","oldParent":"tax:c776cd6dc5e52f3f40b7a582","newParent":"gui227:chaminade:deux-pianos"},{"owner":"historical-n00977","key":"w-5cc0542a8fe4f963d911","label":"Chanson et danses","oldParent":"n00977:Musica vocale profana:Lieder e canti","newParent":"n00977:Musica da camera:Settetto di fiati"},{"owner":"historical-n00977","key":"w-e60319f95ab4dcc9c83e","label":"Wallenstein","oldParent":"n00977:Musica sinfonica e concertistica:Sinfonia","newParent":"n00977:Musica sinfonica e concertistica:Ouverture"}];
+                  for(const owner of [...new Set(repairs.map(r=>r.owner))]){
+                    const tax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8'));
+                    const rows=repairs.filter(r=>r.owner===owner);
+                    const map=new Map();
+                    function collect(n,p=[]){const a=[...p,n];assert.ok(!map.has(n.key),'Duplicate taxonomy key '+n.key);map.set(n.key,a);for(const c of n.children||[])collect(c,a);}
+                    collect(tax.tree);
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui227-'+owner,{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                    await page.locator('#m16Search').press('Enter');
+                    await page.locator('#m16Query').fill(owner==='historical-n00977'?'Indy':owner);
+                    const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');
+                    await hit.waitFor({state:'visible',timeout:30000});
+                    if(opts.hasTouch) await hit.tap();else await hit.click();
+                    await page.waitForFunction(owner=>window.atlasShareAudit().r[1]===owner,owner);
+                    const root=await page.evaluate(()=>window.atlasShareAudit());
+                    for(const r of rows){
+                      const p=map.get(r.key);assert.ok(p);assert.equal(p.at(-1).label,r.label);
+                      if(r.newParent)assert.equal(p.at(-2).key,r.newParent);
+                      const route=[root.t[0],'m44:'+owner+':forms',...p.slice(1).map(n=>'m46:'+owner+':'+n.key)];
+                      const open=async route=>{
+                        const view={...root,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                        const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                        await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui227-'+owner+'#atlantis='+token,{waitUntil:'domcontentloaded'});
+                        await page.reload({waitUntil:'domcontentloaded'});
+                        await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                        return await page.evaluate(()=>window.atlasShareAudit());
+                      };
+                      assert.deepEqual((await open(route)).t,route,label+' repaired route '+r.label);
+                      if(r.oldParent){
+                        const old=map.get(r.oldParent);
+                        assert.ok(old,'Old branch retained for compatibility check');
+                        const legacy=[root.t[0],'m44:'+owner+':forms',...old.slice(1).map(n=>'m46:'+owner+':'+n.key),'m46:'+owner+':'+r.key];
+                        const restored=await open(legacy);
+                        assert.equal(restored.t.at(-1),route.at(-1),label+' old shared URL must still resolve '+r.label);
+                      }
+                      console.log('PASS',label,'GUI227–232',r.label);
+                    }
+                  }
                   // Smetana: only public taxonomy fields, no private dossier or credentials.
                   const smOwner='historical-n00186';
                   const sm=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+smOwner+'.json','utf8'));
