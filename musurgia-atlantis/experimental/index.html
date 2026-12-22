@@ -3430,6 +3430,21 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         if(d.s===old&&d.t?.includes(solo))d.s=solo;
         if(Array.isArray(d.k))d.k=d.k.map(row=>Array.isArray(row)&&row.length===2?[row[0],route(row[1])]:row);
       }
+      // GUI227–232: exact legacy paths of three works reclassified without changing their identities.
+      if(d.r?.[0]==='author'){
+        const moves=[{"owner":"chaminade","from":["m44:chaminade:forms","m46:chaminade:tax:549ead5d4f6dcadddfe6ba08","m46:chaminade:tax:23500626dddf362220b3f8fb","m46:chaminade:tax:c776cd6dc5e52f3f40b7a582","m46:chaminade:chaminade-third-profile:1dac1037236472f425044e3cbc"],"to":["m44:chaminade:forms","m46:chaminade:tax:549ead5d4f6dcadddfe6ba08","m46:chaminade:gui227:chaminade:deux-pianos","m46:chaminade:chaminade-third-profile:1dac1037236472f425044e3cbc"]},{"owner":"historical-n00977","from":["m44:historical-n00977:forms","m46:historical-n00977:n00977:Musica vocale profana","m46:historical-n00977:n00977:Musica vocale profana:Lieder e canti","m46:historical-n00977:w-5cc0542a8fe4f963d911"],"to":["m44:historical-n00977:forms","m46:historical-n00977:n00977:Musica da camera","m46:historical-n00977:n00977:Musica da camera:Settetto di fiati","m46:historical-n00977:w-5cc0542a8fe4f963d911"]},{"owner":"historical-n00977","from":["m44:historical-n00977:forms","m46:historical-n00977:n00977:Musica sinfonica e concertistica","m46:historical-n00977:n00977:Musica sinfonica e concertistica:Sinfonia","m46:historical-n00977:w-e60319f95ab4dcc9c83e"],"to":["m44:historical-n00977:forms","m46:historical-n00977:n00977:Musica sinfonica e concertistica","m46:historical-n00977:n00977:Musica sinfonica e concertistica:Ouverture","m46:historical-n00977:w-e60319f95ab4dcc9c83e"]}];
+        const fix=ids=>{
+          if(!Array.isArray(ids))return ids;
+          for(const m of moves){
+            if(d.r[1]!==m.owner||ids.length<m.from.length)continue;
+            const start=ids.length-m.from.length;
+            if(m.from.every((id,i)=>ids[start+i]===id))return [...ids.slice(0,start),...m.to];
+          }
+          return ids;
+        };
+        d.t=fix(d.t);
+        if(Array.isArray(d.k))d.k=d.k.map(row=>Array.isArray(row)&&row.length===2?[row[0],fix(row[1])]:row);
+      }
       const path=shareList(d.t,128),expanded=shareList(d.e),hiddenLabels=shareList(d.h),pins=sharePins(d.p),foregroundPins=sharePins(d.o);
       if(!path.length||path.length!==d.t.length||!d.f||!Array.isArray(d.z)||d.z.length!==5||!Array.isArray(d.b)||d.b.length!==4||!d.b.every(x=>typeof x==='boolean')||!Array.isArray(d.a)||d.a.length!==2||!shareString(d.w)||!['all','culture','stay'].includes(d.g)||!Array.from($('m16Filter').options).some(o=>o.value===d.q))throw Error('Stato condiviso non valido.');
       const filters={epochs:shareList(d.f.epochs),types:shareList(d.f.types),sceneTypes:shareList(d.f.sceneTypes),hidden:shareList(d.f.hidden),unknown:d.f.unknown===true,quiet:d.f.quiet===true,openOnly:d.f.openOnly===true};
