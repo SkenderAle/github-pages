@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273, atlantis-ci-gui274-quantz]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273, atlantis-ci-gui274-quantz, atlantis-ci-gui275-276]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -328,7 +328,7 @@ jobs:
                     function scan(n,p=[]){const a=[...p,n];assert.ok(!entries.has(n.key),'Duplicate taxonomy key '+n.key);entries.set(n.key,a);for(const c of n.children||[])scan(c,a);}
                     scan(tax.tree);
                     if(owner==='albeniz'){assert.ok(!entries.has('repcross3041:albeniz:T101'),'Do not duplicate existing Cantos graph identity');assert.ok(!entries.has('repcross3041:albeniz:T113'),'Version must not become independent work');}
-                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?108:139);
+                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?109:139);
                     await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui252-'+owner,{waitUntil:'domcontentloaded'});
                     await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
                     await page.locator('#m16Search').press('Enter');
@@ -353,6 +353,35 @@ jobs:
                       for(const href of r.links)assert.ok(refs.includes(href),'Missing displayed source '+href);
                       console.log('PASS',label,'GUI252–273',r.label);
                     }
+                  }
+                  // GUI275–276: reuse existing graph collection and component IDs, never mint parallel works.
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui275',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(()=>typeof window.atlasCantosAudit==='function',null,{timeout:60000});
+                  await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill('Albeniz');
+                  const cantosHit=page.locator('#m16Hits button[data-author-key="albeniz"]');
+                  await cantosHit.waitFor({state:'visible',timeout:30000});
+                  if(opts.hasTouch)await cantosHit.tap();else await cantosHit.click();
+                  await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='albeniz');
+                  const cantosRoot=await page.evaluate(()=>window.atlasShareAudit());
+                  assert.equal(cantosRoot.t[0],'n00278');
+                  assert.equal((await page.evaluate(()=>window.atlasCantosAudit())).valid,true);
+                  const cantosRoute=['n00278','m44:albeniz:forms',...["m46:albeniz:tax:fcbff0cbe82ab4987c43e6de","m46:albeniz:tax:6f4a346681056085f7010675","m46:albeniz:tax:7922746d3c64c09d2bef7fcb"],'n02096'];
+                  for(const child of [false,true]){
+                    const route=child?[...cantosRoute,'n02094']:cantosRoute;
+                    const view={...cantosRoot,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui275#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    await page.reload({waitUntil:'domcontentloaded'});
+                    await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                    assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,route);
+                    if(!child)assert.deepEqual((await page.evaluate(()=>window.atlasCantosAudit())).choices,['n02094']);
+                    await page.locator('#m40Info').evaluate(el=>el.click());
+                    await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+                    const refs=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+                    for(const href of ["https://www.flaminioonline.it/Biografie/Albeniz-catalogo.html","https://catalogue.bnf.fr/ark:/12148/cb13907696b","https://catalogue.bnf.fr/ark:/12148/cb13907709v"])assert.ok(refs.includes(href),'Missing Cantos source '+href);
+                    assert.ok((await page.locator('#m33Details').innerText()).includes(child?'Op. 232 n. 4':'T.101 / Op. 232'));
+                    console.log('PASS',label,'GUI275–276',route.at(-1));
                   }
                   // GUI274 Quantz: existing treatise identity gains repertoire; no second search author.
                   await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui274-quantz',{waitUntil:'domcontentloaded'});
