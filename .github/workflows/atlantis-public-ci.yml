@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -287,6 +287,38 @@ jobs:
                         assert.equal(restored.t.at(-1),route.at(-1),label+' old shared URL must still resolve '+r.label);
                       }
                       console.log('PASS',label,'GUI227–232',r.label);
+                    }
+                  }
+                  // GUI233–251 qualified documentary access candidates: route, unique ID, displayed evidence.
+                  const additions={"holst":[{"key":"repcross2884:holst:H60","label":"The Youth's Choice","links":["https://www.bpacatalogue.org/view/2273087"]},{"key":"repcross2884:holst:H89","label":"Sita","links":["https://www.bpacatalogue.org/view/2273118"]},{"key":"repcross2884:holst:H96","label":"Sāvitri","links":["https://www.bpacatalogue.org/view/2273123"]},{"key":"repcross2884:holst:H150","label":"The Perfect Fool","links":["https://www.bpacatalogue.org/view/2273146"]},{"key":"repcross2884:holst:H156","label":"At the Boar's Head","links":["https://www.bpacatalogue.org/view/2273148"]},{"key":"repcross2884:holst:H176","label":"The Wandering Scholar","links":["https://www.bpacatalogue.org/view/2273175"]}],"elgar":[{"key":"repcross2917:elgar:op:2","label":"Tre mottetti op. 2","links":["https://elgar.org/3church.htm","https://www.elgar.org/9vol12.htm","https://elgar.org/9vol02b.htm","https://www.elgar.org/3parts1.htm"]},{"key":"repcross2917:elgar:op:4","label":"Tre pezzi op. 4","links":["https://elgarsociety.org/the-music/chronology-of-major-works/"]},{"key":"repcross2917:elgar:op:13","label":"Due pezzi per violino e pianoforte op. 13","links":["https://elgarsociety.org/the-music/chronology-of-major-works/"]},{"key":"repcross2917:elgar:op:15","label":"Chanson de nuit, Chanson de matin op. 15","links":["https://www.henle.de/en/Chanson-de-nuit-Chanson-de-matin-op.-15-for-Violin-and-Piano/HN-1477","https://www.henle.de/Chanson-de-nuit-Chanson-de-matin-op.-15-for-Violoncello-and-Piano/HN-1478"]},{"key":"repcross2917:elgar:op:26","label":"2 Partsongs op. 26","links":["https://elgar.org/9vol02b.htm","https://www.elgar.org/3parts1.htm"]},{"key":"repcross2917:elgar:op:27","label":"Scenes from the Bavarian Highlands op. 27","links":["https://www.elgar.org/3bavaria.htm","https://searcharchives.bl.uk/catalog/040-002000199"]},{"key":"repcross2917:elgar:op:28","label":"Sonata in sol maggiore per organo op. 28","links":["https://searcharchives.bl.uk/catalog/040-002000200","https://searcharchives.bl.uk/catalog/040-004282451","https://www.elgar.org/3organ.htm"]},{"key":"repcross2917:elgar:op:31","label":"Two songs op. 31","links":["https://elgar.org/9vol15.htm","https://www.flaminioonline.it/Biografie/Elgar-catalogo.html"]},{"key":"repcross2917:elgar:op:41","label":"Two Song op. 41","links":["https://searcharchives.bl.uk/catalog/040-002000224","https://searcharchives.bl.uk/catalog/040-002000228","https://elgar.org/9vol16.htm"]},{"key":"repcross2917:elgar:op:53","label":"Quattro Part-Songs op. 53","links":["https://elgar.org/9vol13.htm","https://www.elgar.org/3parts1.htm","https://www.elgarsociety.org/wp-content/uploads/2022/03/Vol.18-No.6-December-2014-Part-2-Compressed.pdf","https://searcharchives.bl.uk/catalog/040-002104341"]},{"key":"repcross2917:elgar:op:60","label":"Two Song op. 60","links":["https://searcharchives.bl.uk/catalog/037-002000242","https://searcharchives.bl.uk/catalog/040-002000243","https://searcharchives.bl.uk/catalog/040-002000244","https://searcharchives.bl.uk/catalog/040-002000245","https://elgar.org/9vol16.htm"]},{"key":"repcross2917:elgar:op:71","label":"Two Choral Songs op. 71","links":["https://elgar.org/9vol13.htm","https://searcharchives.bl.uk/catalog/040-002000257","https://www.elgar.org/3parts2.htm"]},{"key":"repcross2917:elgar:op:73","label":"Two Choral Songs op. 73","links":["https://elgar.org/9vol13.htm","https://searcharchives.bl.uk/catalog/040-002000257","https://s9.imslp.org/files/imglnks/usimg/e/e1/IMSLP522917-PMLP612408-elgar-op-73-1-loves-tempest_%28etc%29.pdf"]}]};
+                  for(const owner of Object.keys(additions)){
+                    const tax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8')), entries=new Map();
+                    function scan(n,p=[]){const a=[...p,n];assert.ok(!entries.has(n.key),'Duplicate taxonomy key '+n.key);entries.set(n.key,a);for(const c of n.children||[])scan(c,a);}
+                    scan(tax.tree);
+                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='holst'?198:104);
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui233-'+owner,{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                    await page.locator('#m16Search').press('Enter');
+                    await page.locator('#m16Query').fill(owner);
+                    const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');
+                    await hit.waitFor({state:'visible',timeout:30000});
+                    if(opts.hasTouch) await hit.tap();else await hit.click();
+                    await page.waitForFunction(owner=>window.atlasShareAudit().r[1]===owner,owner);
+                    const root=await page.evaluate(()=>window.atlasShareAudit());
+                    for(const r of additions[owner]){
+                      const p=entries.get(r.key);assert.ok(p);assert.equal(p.at(-1).label,r.label);assert.deepEqual(p.at(-1).links,r.links);
+                      const route=[root.t[0],'m44:'+owner+':forms',...p.slice(1).map(n=>'m46:'+owner+':'+n.key)];
+                      const view={...root,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                      const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                      await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui233-'+owner+'#atlantis='+token,{waitUntil:'domcontentloaded'});
+                      await page.reload({waitUntil:'domcontentloaded'});
+                      await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                      assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,route,label+' access '+r.label);
+                      await page.locator('#m40Info').evaluate(el=>el.click());
+                      await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+                      const refs=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+                      for(const href of r.links)assert.ok(refs.includes(href),'Missing displayed source '+href);
+                      console.log('PASS',label,'GUI233–251',r.label);
                     }
                   }
                   // Smetana: only public taxonomy fields, no private dossier or credentials.
