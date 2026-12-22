@@ -638,7 +638,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(['albeniz','historical-n01347'].includes(key)?'?v=gui252-273':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='albeniz'?'?v=gui275-276':key==='historical-n01347'?'?v=gui252-273':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
@@ -859,6 +859,7 @@
         if(pel&&!pellegrina004Exact(pel,r))continue;
         const iv=ives?.get(r.key);
         if(iv){if(!seen.has(iv.id)){out.push(rep061Node(key,iv));seen.add(iv.id);}continue;}
+        if(r.gui275_collection&&!gui275CollectionValid(key,r))continue;
         if((r.collection_ref||rep057ByKey.has(r.key))&&!rep057Collection(key,r))continue;
         if((r.graph_ref||rep042Rows.has(key+'|'+r.key))&&!rep042WorkRef(key,r))continue;
         const n=m46Node(key,r);
@@ -1055,7 +1056,18 @@
     function pellegrinaNode(key=null,r=null){
       return m16Node(pellegrina.work,N.get(pellegrina.work).name,'taxonomy',{graphId:pellegrina.work,integratedGroupKey:key||undefined,m46Record:r||undefined,relation:'Opera collettiva, sei parti'});
     }
+    // GUI275–276: reuse the already attested Cantos collection and its exact fourth component.
+    const gui275Record={"key":"albeniz:collection:232","kind":"candidate","label":"Chants d’Espagne / Cantos de España, op. 232","identifier":"T.101 / Op. 232","state":"Raccolta documentata, identità esistente n02096. Cinque posizioni: 1. Prélude, 2. Orientale, 3. Sous le Palmier, 4. Córdoba, 5. Seguidillas. Córdoba già collegata nel grafo; altre posizioni non promosse a nuove identità. Prélude/Asturias e Seguidillas/Castilla: riusi da riconciliare con Suite Española op.47.","links":["https://www.flaminioonline.it/Biografie/Albeniz-catalogo.html","https://catalogue.bnf.fr/ark:/12148/cb13907696b","https://catalogue.bnf.fr/ark:/12148/cb13907709v","https://www.henle.de/media/bb/31/2c/1697725863/0800-1697725863-sync.pdf#page=2"],"gui275_collection":"n02096"};
+    function gui275CollectionValid(key,r){
+      if(key!=='albeniz'||!r||r.kind!=='candidate'||r.key!==gui275Record.key||r.identifier!==gui275Record.identifier||r.label!==gui275Record.label||r.gui275_collection!=='n02096'||JSON.stringify(r.links)!==JSON.stringify(gui275Record.links))return false;
+      const a=N.get('n00278'),c=N.get('n02096'),w=N.get('n02094'),source=R.get('n01486');
+      const edge=(id,s,t,k)=>D.links.some(e=>e.id===id&&e.source===s&&e.target===t&&e.relation===k&&e.layer==='existing_graph');
+      return a?.name==='Isaac Albéniz'&&c?.name==='Chants d’Espagne, op. 232'&&w?.name==='Córdoba'&&[c,w].every(n=>n.category==='opere'&&n.hold===false)&&source?.hold===false&&source.author==='ALBÉNIZ, Isaac'&&source.title==='4. Córdoba'&&source.targets?.length===1&&source.targets[0]==='n02094'&&edge('e06739','n00278','n02096','compone_raccolta')&&edge('e06738','n02096','n02094','contiene_numero_4')&&edge('e06735','n00278','n02094','compone_la_musica_di')&&edge('e06734','n01486','n02094','documenta_opera_identificata');
+    }
+    function gui275CollectionNode(r){return m16Node('n02096',r.label,'taxonomy',{graphId:'n02096',integratedGroupKey:'albeniz',m46Record:r,gui275Collection:true,relation:'Raccolta documentata · cinque numeri, un nodo componente già attestato'});}
+    function gui275Child(){return m16Node('n02094','4. Córdoba','catalogue_entry',{graphId:'n02094',integratedGroupKey:'albeniz',m46Record:{key:'albeniz:collection:232:4',kind:'candidate',label:'Córdoba',identifier:'Op. 232 n. 4',state:'Identità grafica esistente n02094 · fonte n01486 (F-00022) · arco e06738: quarto numero della raccolta.',links:gui275Record.links.slice(0,3)},relation:'Componente già attestato'});}
     function m46Node(key,r){
+      if(r.gui275_collection&&gui275CollectionValid(key,r))return gui275CollectionNode(r);
       const pel=key==='marenzio'&&pellegrina004ByKey.get(r.key);
       if(pel&&pellegrina004Exact(pel,r))return pellegrina004Node(pel,key);
       const collection=rep057Collection(key,r);if(collection)return rep057Node(key,collection);
@@ -1803,7 +1815,7 @@
 
     // M040: ordinary works are terminal; documented families are explicit exceptions.
     function m40Work(n){return !!n&&(!!qFamilyId(n)||n.kind==='catalogue_entry'||!!n.sourceRecord||!!n.graphId&&(workNode(n.graphId)||R.has(n.graphId)));}
-    function m40End(n){return m40Work(n)&&!qFamilyId(n)&&n.graphId!==pellegrina?.work&&!n.rep057Collection&&!pellegrina004Parts.has(n.graphId)&&!pelWitnessByPart.has(n.graphId);}
+    function m40End(n){return m40Work(n)&&!qFamilyId(n)&&n.graphId!==pellegrina?.work&&!n.rep057Collection&&!n.gui275Collection&&!pellegrina004Parts.has(n.graphId)&&!pelWitnessByPart.has(n.graphId);}
     function m40Inspection(n){return !!n&&(n.workInfo||n.sourceInfo||m40Work(n)&&n.kind==='root');}
     function m40Author(){
       // The author of the current repertoire route is not replaced by a related person.
@@ -2262,6 +2274,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     function m16Children(node){return m16ChildrenRaw(node).map(c=>node?geoScopeChild(node,c):c);}
     function m16ChildrenRaw(node){
       const family=qFamilyChildren(node);if(family!==null)return family;if(node?.qFamilyCredit)return [];
+      if(node?.gui275Collection)return gui275CollectionValid('albeniz',node.m46Record)?[gui275Child()]:[];
       if(node?.rep057Collection)return node.rep057Collection.members.map(r=>m46Node(node.integratedGroupKey,r));
       if(pellegrina&&node?.graphId===pellegrina.work)return pellegrina.parts.map(pellegrina004Part);
       if(pellegrina004Parts.has(node?.graphId)||pelWitnessByPart.has(node?.graphId))return pelWitnessChoices(node.graphId);
@@ -3481,6 +3494,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
     window.atlasGeoHistoryAudit=()=>{const c=$('m16Cloud');return {trail:m16Trail.map(n=>({id:n.id,label:n.label})),expanded:[...m16Expanded],openOnly:sf.openOnly,points:(c._m16Hits||[]).map(p=>({id:p.n.id,label:p.n.label,person:personNode(p.n.graphId)||!!p.n.geoOpen,area:p.n.geoArea||p.n.ghHistoryArea||null,epoch:p.n.ghKey||null,membership:p.n.ghMembership||null,owner:p.n.geoScopedAuthor||null,kind:p.n.kind,parents:p.parents||[],via:p.via?.id||null,...m31Screen(p.x,p.y,c.clientWidth,c.clientHeight)}))};};
     window.atlasGeoHistoryMembers=(area,key)=>area?ghAreaIds(area).filter(id=>ghMatches(id,key)):ghHistoryIds(key);
     window.atlasRelScopeAudit=()=>{const c=$('m16Cloud');return {structural:ghStructuralView(),satellites:[...m32Eligible().keys()],backgroundEdges:icBackdropProjection().edges.length,edges:(c._m33Edges||[]).map(e=>({from:e.from,to:e.to,label:e.label,cross:!!e.cross,relations:(e.relations||[]).map(r=>({edgeId:r.edgeId,text:r.text}))}))};};
+    window.atlasCantosAudit=()=>({valid:gui275CollectionValid('albeniz',gui275Record),choices:m16Next().map(n=>n.id),root:m16Trail[0]?.id});
     window.atlasQuantzAudit=()=>({identity:quantzIdentity,people:trattData.people.filter(p=>p.id===quantzIdentity).map(p=>({id:p.id,role:p.role})),docs:trattData.documents.filter(d=>d.author.id===quantzIdentity).map(d=>d.id),relations:trattRelations.filter(r=>r.a===quantzIdentity||r.b===quantzIdentity).map(r=>r.id),geo:geoBranch(quantzIdentity)?.id,choices:m16Trail[0]?.trattPerson===quantzIdentity?m16Children(m16Trail[0]).filter(m40NodeAllowed).map(n=>n.id):[],tree:quantzTree});
     window.atlasShareAudit=()=>shareCapture();
     window.atlasBranchPanelAudit=()=>({open:branchOpen,hidden:branchRail.hidden,canvasHeight:$('m16Cloud').clientHeight});
