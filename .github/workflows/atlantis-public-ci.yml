@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273, atlantis-ci-gui274-quantz, atlantis-ci-gui275-276]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273, atlantis-ci-gui274-quantz, atlantis-ci-gui275-276, atlantis-ci-gui277-285]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -328,7 +328,7 @@ jobs:
                     function scan(n,p=[]){const a=[...p,n];assert.ok(!entries.has(n.key),'Duplicate taxonomy key '+n.key);entries.set(n.key,a);for(const c of n.children||[])scan(c,a);}
                     scan(tax.tree);
                     if(owner==='albeniz'){assert.ok(!entries.has('repcross3041:albeniz:T101'),'Do not duplicate existing Cantos graph identity');assert.ok(!entries.has('repcross3041:albeniz:T113'),'Version must not become independent work');}
-                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?109:139);
+                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?109:144);
                     await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui252-'+owner,{waitUntil:'domcontentloaded'});
                     await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
                     await page.locator('#m16Search').press('Enter');
@@ -353,6 +353,38 @@ jobs:
                       for(const href of r.links)assert.ok(refs.includes(href),'Missing displayed source '+href);
                       console.log('PASS',label,'GUI252–273',r.label);
                     }
+                  }
+                  // GUI277–285: five documented M057 access routes plus four stable existing M046 cards.
+                  const v285=[{"key":"w-85370dba65b2b01da65a","identifier":"W513","links":["https://imslp.org/wiki/Alvorada_na_floresta_tropical%2C_W513_%28Villa-Lobos%2C_Heitor%29","https://abmusica.org.br/edicoes-abm/obra/alvorada-na-floresta-tropical/","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=2514016EDCDF33ECC83BB7EF10A052567E410A8E&la=en-GB#page=34","https://museuvillalobos.acervos.museus.gov.br/partituras/alvorada-na-floresta-tropical/"],"path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:n01347:Musica sinfonica e concertistica:Ouverture"],"m057":["imslp:1134499"]},{"key":"w-cf59320415b9f9c46505","identifier":"W265","links":["https://www.wikidata.org/wiki/Q109242480","https://museuvillalobos.acervos.museus.gov.br/partituras/caixinha-de-boas-festas/","https://catalog.freelibrary.org/Record/773495","https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=46"],"path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:n01347:Musica sinfonica e concertistica:Poema sinfonico"],"m057":["wikidata:Q109242480"]},{"key":"imslp:1129644","identifier":"W495","links":["https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=47","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=21D1DA0B7E28777D2301124B3D5E0D5CE2A00621&la=fr-FR#page=90","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=21D1DA0B7E28777D2301124B3D5E0D5CE2A00621&la=fr-FR#page=31"],"path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:n01347:Musica sinfonica e concertistica:Poema sinfonico"],"m057":["imslp:1129644"]},{"key":"wikidata:Q26709880","identifier":"W302","links":["https://museuvillalobos.acervos.museus.gov.br/partituras/papagaio-do-moleque-o-2/","https://museuvillalobos.acervos.museus.gov.br/partituras/papagaio-do-moleque-o/","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=21D1DA0B7E28777D2301124B3D5E0D5CE2A00621&la=fr-FR#page=29","https://www.wikidata.org/wiki/Q26709880"],"path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:n01347:Musica sinfonica e concertistica:Poema sinfonico"],"m057":["wikidata:Q26709880"]},{"key":"imslp:1373296","identifier":"W417 / W418","links":["https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=48","https://abmusica.org.br/edicoes-abm/obra/mandu-carara/","https://museuvillalobos.acervos.museus.gov.br/partituras/mandu-carara/","https://brasiliana.museus.gov.br/acervos/villa-lobos-regendo-mandu-carara-no-carnegie-hall-com-a-filarmonica-de-nova-york-new-york-philharmonic-e-o-coro-schola-cantorum-5/","https://anppom.org.br/anais/anaiscongresso_anppom_2016/4545/public/4545-14189-2-PB.pdf"],"path":["m46:historical-n01347:n01347:Musica vocale profana","m46:historical-n01347:n01347:Musica vocale profana:Coro e orchestra"],"m057":["imslp:1373296"]},{"key":"wikidata:Q9557263","identifier":"W551","links":["https://abmusica.org.br/edicoes-abm/obra/floresta-do-amazonas/","https://abmusica.org.br/edicoes-abm/obra/floresta-do-amazonas-suite/","https://abmusica.org.br/edicoes-abm/obra/floresta-do-amazonas-versao-orquestra-reduzida/","https://museuvillalobos.acervos.museus.gov.br/partituras/floresta-do-amazonas/","https://catalog.afi.com/Film/52902-GREEN-MANSIONS?cxt=filmography","https://www.wikidata.org/wiki/Q9557263"],"path":["m46:historical-n01347:n01347:Musica vocale profana","m46:historical-n01347:n01347:Musica vocale profana:Voce, coro e orchestra"],"m057":["wikidata:Q9557263"]},{"key":"imslp:1578728","identifier":"W551 — quattro estratti","links":["https://abmusica.org.br/edicoes-abm/obra/quatro-cancoes-da-floresta-do-amazonas/","https://abmusica.org.br/edicoes-abm/obra/floresta-do-amazonas/"],"path":["m46:historical-n01347:n01347:Musica vocale profana","m46:historical-n01347:n01347:Musica vocale profana:Voce e orchestra"],"m057":["imslp:1578728"]},{"key":"w-21f0ab1fb7404ba61cc3","identifier":"W118 / W119","links":["https://imslp.org/wiki/Amazonas%2C_W118%2C_119_%28Villa-Lobos%2C_Heitor%29","https://abmusica.org.br/edicoes-abm/obra/amazonas/","https://edicoes.abmusica.org.br/storage/pdf/55bumReUfKLg26P2US9mM5PoZ2pF3wvFokToPl5E.pdf","https://museuvillalobos.acervos.museus.gov.br/partituras/amazonas/"],"path":["m46:historical-n01347:n01347:Musiche di scena","m46:historical-n01347:n01347:Musiche di scena:Balletto"],"m057":["imslp:443620"]},{"key":"w-fa0cb7033eed3451919e","identifier":"W133","links":["https://imslp.org/wiki/Uirapuru%2C_W133_%28Villa-Lobos%2C_Heitor%29","https://abmusica.org.br/edicoes-abm/obra/uirapuru-bailado-brasileiro/","https://museuvillalobos.acervos.museus.gov.br/partituras/uirapuru/","https://museuvillalobos.acervos.museus.gov.br/partituras/uirapuru-3/","https://museuvillalobos.acervos.museus.gov.br/partituras/uirapuru-2/","https://www.wikidata.org/wiki/Q2525762"],"path":["m46:historical-n01347:n01347:Musiche di scena","m46:historical-n01347:n01347:Musiche di scena:Balletto"],"m057":["imslp:101012","wikidata:Q2525762"]}];
+                  const vTax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-historical-n01347.json','utf8')),vEntries=new Map();
+                  function vScan(n,p=[]){if(n.kind!=='branch'){assert.ok(!vEntries.has(n.key));vEntries.set(n.key,{n,p});}for(const c of n.children||[])vScan(c,[...p,n.key]);}
+                  vScan(vTax.tree);assert.equal(vEntries.size,144);
+                  const vmKeys=new Set();
+                  for(const r of v285){const a=vEntries.get(r.key);assert.ok(a);assert.deepEqual(a.p.slice(1).map(k=>'m46:historical-n01347:'+k),r.path);assert.equal(a.n.identifier,r.identifier);assert.deepEqual(a.n.links,r.links);for(const q of r.m057){assert.ok(!vmKeys.has(q));vmKeys.add(q);}}
+                  assert.equal(v285.filter(r=>r.key===r.m057[0]).length,5);
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui277',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
+                  await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill('Villa-Lobos');
+                  const v285Hit=page.locator('#m16Hits button[data-author-key="historical-n01347"]');
+                  await v285Hit.waitFor({state:'visible',timeout:30000});
+                  if(opts.hasTouch)await v285Hit.tap();else await v285Hit.click();
+                  await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='historical-n01347');
+                  const v285Root=await page.evaluate(()=>window.atlasShareAudit());
+                  for(const r of v285){
+                    const route=[v285Root.t[0],'m44:historical-n01347:forms',...r.path,'m46:historical-n01347:'+r.key];
+                    const view={...v285Root,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui277#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    await page.reload({waitUntil:'domcontentloaded'});
+                    await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                    assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,route);
+                    await page.locator('#m40Info').evaluate(el=>el.click());
+                    await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+                    const refs=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+                    for(const href of r.links)assert.ok(refs.includes(href),'Missing Villa-Lobos source '+href);
+                    assert.ok((await page.locator('#m33Details').innerText()).includes(r.identifier));
+                    console.log('PASS',label,'GUI277–285',r.key);
                   }
                   // GUI275–276: reuse existing graph collection and component IDs, never mint parallel works.
                   await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui275',{waitUntil:'domcontentloaded'});
