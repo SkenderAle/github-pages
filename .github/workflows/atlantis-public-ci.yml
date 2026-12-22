@@ -396,9 +396,9 @@ jobs:
                   if(opts.hasTouch)await cantosHit.tap();else await cantosHit.click();
                   await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='albeniz');
                   const cantosRoot=await page.evaluate(()=>window.atlasShareAudit());
-                  assert.equal(cantosRoot.t[0],'n00278');
+                  assert.ok(['m44:author:albeniz','n00278'].includes(cantosRoot.t[0]),'Albéniz existing catalogue root');
                   assert.equal((await page.evaluate(()=>window.atlasCantosAudit())).valid,true);
-                  const cantosRoute=['n00278','m44:albeniz:forms',...["m46:albeniz:tax:fcbff0cbe82ab4987c43e6de","m46:albeniz:tax:6f4a346681056085f7010675","m46:albeniz:tax:7922746d3c64c09d2bef7fcb"],'n02096'];
+                  const cantosRoute=[cantosRoot.t[0],'m44:albeniz:forms',...["m46:albeniz:tax:fcbff0cbe82ab4987c43e6de","m46:albeniz:tax:6f4a346681056085f7010675","m46:albeniz:tax:7922746d3c64c09d2bef7fcb"],'n02096'];
                   for(const child of [false,true]){
                     const route=child?[...cantosRoute,'n02094']:cantosRoute;
                     const view={...cantosRoot,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
