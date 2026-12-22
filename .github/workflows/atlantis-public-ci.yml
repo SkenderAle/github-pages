@@ -2,7 +2,7 @@ name: Atlantis public CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273]
+    branches: [main, atlantis-ci-beethoven-fix, atlantis-ci-smetana, atlantis-ci-gui028-066, atlantis-ci-gui067-106, atlantis-ci-gui107-166, atlantis-ci-gui167-226, atlantis-ci-gui227-232, atlantis-ci-gui233-251, atlantis-ci-gui252-273, atlantis-ci-gui274-quantz]
     paths:
       - '.github/workflows/atlantis-public-ci.yml'
       - 'musurgia-atlantis/experimental/**'
@@ -353,6 +353,47 @@ jobs:
                       for(const href of r.links)assert.ok(refs.includes(href),'Missing displayed source '+href);
                       console.log('PASS',label,'GUI252–273',r.label);
                     }
+                  }
+                  // GUI274 Quantz: existing treatise identity gains repertoire; no second search author.
+                  await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui274-quantz',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(()=>typeof window.atlasQuantzAudit==='function',null,{timeout:60000});
+                  await page.locator('#m16Search').press('Enter');
+                  await page.locator('#m16Query').fill('Quantz');
+                  const quantzHit=page.locator('#m16Hits button[data-tratt-person="tratt:person:T2"]');
+                  await quantzHit.waitFor({state:'visible',timeout:30000});
+                  assert.equal(await quantzHit.count(),1);
+                  assert.equal(await page.locator('#m16Hits button[data-author-key="quantz"]').count(),0);
+                  assert.match(await quantzHit.innerText(),/Compositore, flautista e teorico/);
+                  if(opts.hasTouch)await quantzHit.tap();else await quantzHit.click();
+                  await page.waitForFunction(()=>window.atlasShareAudit().r[1]==='tratt:person:T2');
+                  const quantzRoot=await page.evaluate(()=>window.atlasShareAudit());
+                  const qa=await page.evaluate(()=>window.atlasQuantzAudit());
+                  assert.deepEqual(quantzRoot.r,['theorist','tratt:person:T2']);
+                  assert.deepEqual(qa.people,[{id:'tratt:person:T2',role:'teorico e compositore'}]);
+                  assert.deepEqual(qa.docs.sort(),['tratt:opere:174','tratt:opere:175']);
+                  assert.equal(qa.relations.length,3);
+                  assert.ok(qa.geo);
+                  for(const id of ['m44:quantz:forms','tratt:branch:tratt:person:T2','tratt:rel:tratt:person:T2',qa.geo])assert.ok(qa.choices.includes(id),'Missing Quantz root choice '+id);
+                  const qtExpected=[{"key":"qv:1:152","identifier":"QV 1:152","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:152"]},{"key":"qv:1:153","identifier":"QV 1:153","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:153"]},{"key":"qv:1:16","identifier":"QV 1:16","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:16"]},{"key":"qv:1:48","identifier":"QV 1:48","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:48"]},{"key":"qv:1:77","identifier":"QV 1:77","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:77"]},{"key":"qv:1:101","identifier":"QV 1:101","links":["https://imslp.org/wiki/6_Flute_Sonatas%2C_RISM_Q.19_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:sonatas","qv:1:101"]},{"key":"qv:2:14","identifier":"QV 2:14","links":["https://imslp.org/wiki/Trio_Sonatas%2C_Dlb_Mus.2470_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:chamber","quantz:trios","qv:2:14"]},{"key":"qv:5:15","identifier":"QV 5:15","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:15"]},{"key":"qv:5:25","identifier":"QV 5:25","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:25"]},{"key":"qv:5:32","identifier":"QV 5:32","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:32"]},{"key":"qv:5:38","identifier":"QV 5:38","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:38"]},{"key":"qv:5:41","identifier":"QV 5:41","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/","https://imslp.org/wiki/Flute_Concerto_in_D_Major_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:concertos","qv:5:41"]},{"key":"qv:5:45","identifier":"QV 5:45","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/","https://imslp.org/wiki/Flute_Concerto_in_D_major%2C_QV_5%3A45_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:concertos","qv:5:45"]},{"key":"qv:5:46","identifier":"QV 5:46","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:46"]},{"key":"qv:5:51","identifier":"QV 5:51","links":["https://www.jjquantz.org/discography/overviews/overview-concertos/"],"path":["quantz:concertos","qv:5:51"]},{"key":"qv:5:189","identifier":"QV 5:189","links":["https://imslp.org/wiki/Flute_Concerto_in_G_major%2C_QV_5%3A189_%28Quantz%2C_Johann_Joachim%29"],"path":["quantz:concertos","qv:5:189"]}];
+                  const qKeys=new Set(),qEntries=[];
+                  function qtScan(n){assert.ok(!qKeys.has(n.key));qKeys.add(n.key);if(n.kind==='branch')for(const c of n.children)qtScan(c);else qEntries.push([n.key,n.identifier,n.links]);}
+                  qtScan(qa.tree);
+                  assert.deepEqual(qEntries,qtExpected.map(r=>[r.key,r.identifier,r.links]));
+                  // Three representative routes (sonata, trio, concerto) on both device profiles.
+                  for(const r of qtExpected.filter(r=>['qv:1:152','qv:2:14','qv:5:45'].includes(r.key))){
+                    const route=['tratt:person:T2','m44:quantz:forms',...r.path.map(k=>'m46:quantz:'+k)];
+                    const view={...quantzRoot,t:route,e:[],s:null,h:[],p:[],o:[],k:[]};
+                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+                    await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui274-quantz#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    await page.reload({waitUntil:'domcontentloaded'});
+                    await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+                    assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,route);
+                    await page.locator('#m40Info').evaluate(el=>el.click());
+                    await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+                    assert.ok((await page.locator('#m33Details').innerText()).includes(r.identifier));
+                    const refs=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+                    for(const href of r.links)assert.ok(refs.includes(href),'Missing Quantz source '+href);
+                    console.log('PASS',label,'GUI274 Quantz',r.identifier);
                   }
                   // Smetana: only public taxonomy fields, no private dossier or credentials.
                   const smOwner='historical-n00186';
