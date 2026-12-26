@@ -626,7 +626,7 @@
       return node._m44Pages;
     }
     const m46Trees=new Map(),m46Pending=new Map(),m47Authors=new Set(["albeniz", "albinoni", "alfano", "auber", "bach", "bachc", "bachfriedrich", "barber", "bartok", "beach", "beethoven", "bellini", "berg", "berlioz", "bizet", "bloch", "boccherini", "bononcini", "borodin", "bossi", "bottesini", "brahms", "britten", "bruch", "bruckner", "busoni", "buxtehude", "cajkovskij", "caldara", "carulli", "casella", "catalani", "chaminade", "charpentier", "chausson", "cherubini", "chopin", "cimarosa", "clara", "copland", "corelli", "dallapiccola", "debussy", "defalla", "donizetti", "dvorak", "elgar", "enescu", "franck", "frescobaldi", "geminiani", "glazunov", "glinka", "gluck", "gounod", "grieg", "guglielmi", "handel", "hasse", "haydn", "haydnm", "hensel", "hindemith", "holst", "honegger", "hummel", "indy", "janacek", "kodaly", "lalo", "leo", "liszt", "lully", "mahler", "malipiero", "marcello", "marenzio", "martinu", "massenet", "mayr", "mendelssohn", "mercadante", "messiaen", "meyerbeer", "molter", "monteverdi", "mozart", "nielsen", "pachelbel", "paganini", "paisiello", "palestrina", "pergolesi", "pilati", "pizzetti", "ponchielli", "poulenc", "prokofiev", "puccini", "purcell", "rachmaninov", "rameau", "ravel", "recli", "reger", "respighi", "rieti", "rimskij", "rossini", "saintsaens", "salieri", "sarasate", "satie", "scarlatti", "scarlattialessandro", "schoenberg", "schubert", "schumann", "sgambati", "shostakovich", "sibelius", "sinigaglia", "skrjabin", "smareglia", "spohr", "stradella", "strauss", "stravinskij", "szymanowski", "tartini", "telemann", "torelli", "tosatti", "trocchia", "verdi", "vinci", "vivaldi", "wagner", "weber", "webern", "zemlinsky"]);
-    const m59Index=await fetch(new URL('index-m059.json?v=gui307-324',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
+    const m59Index=await fetch(new URL('index-m059.json?v=gui325-334',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
     const m59New=new Set(),m59Superseded=new Map();
     for(const a of m59Index.authors){if(!N.has(a.id)||!personNode(a.id)||N.get(a.id).name!==a.label)throw Error('Identità M059 non conforme');if(m44GraphGroup.has(a.id)&&m47Authors.has(m44GraphGroup.get(a.id)))throw Error("Specialist identity conflict "+a.id);const prior=m44GraphGroup.get(a.id);if(prior){m59Superseded.set(prior,a.key);m44GroupGraph.delete(prior);}m44Groups.set(a.key,{key:a.key,label:a.label,parts:[],catalogue_count:0,authority_count:0});m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);m47Authors.add(a.key);m59New.add(a.key);}
     for(const a of m59Index.bindings){if(N.has(a.id)&&m44Groups.has(a.key)&&!m44GraphGroup.has(a.id)&&!m44GroupGraph.has(a.key)){m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);}}
@@ -638,7 +638,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='albeniz'?'?v=gui275-276':key==='historical-n01347'?'?v=gui307-324':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='albeniz'?'?v=gui275-276':key==='historical-n01347'?'?v=gui325-334':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00784','historical-n00785','historical-n00783','historical-n00299'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
@@ -3447,6 +3447,24 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
         d.t=route(d.t);d.e=both(d.e);d.h=both(d.h);
         if(d.s===old&&d.t?.includes(solo))d.s=solo;
         if(Array.isArray(d.k))d.k=d.k.map(row=>Array.isArray(row)&&row.length===2?[row[0],route(row[1])]:row);
+      }
+      // GUI325–334: one W231 identity, preserving legacy links and saved positions.
+      if(d.r?.[0]==='author'&&d.r[1]==='historical-n01347'){
+        const prefix='m46:historical-n01347:',old=prefix+'w-40304798bd516e66c856',canonical=prefix+'w-4121793982a7455f001e';
+        const alias=id=>id===old?canonical:id;
+        const oldV=['m44:historical-n01347:forms',prefix+'n01347:Musica vocale — destinazione da precisare',prefix+'n01347:Musica vocale — destinazione da precisare:Lied e canti',prefix+'w-e661187ba9ce3b3406cd'];
+        const newV=['m44:historical-n01347:forms',prefix+'n01347:Musica vocale profana',prefix+'n01347:Musica vocale profana:Voce e complesso da camera',prefix+'w-e661187ba9ce3b3406cd'];
+        const route=ids=>{
+          if(!Array.isArray(ids))return ids;
+          const start=ids.length-oldV.length;
+          if(start>=0&&oldV.every((id,i)=>ids[start+i]===id))return [...ids.slice(0,start),...newV];
+          return ids.map(alias);
+        };
+        const ids=v=>Array.isArray(v)?v.map(alias):v;
+        const pairs=(v,fix)=>Array.isArray(v)?v.filter(row=>!(Array.isArray(row)&&row.length===2&&row[0]===old&&v.some(x=>Array.isArray(x)&&x.length===2&&x[0]===canonical))).map(row=>Array.isArray(row)&&row.length===2?[alias(row[0]),fix(row[1])]:row):v;
+        d.t=route(d.t);d.e=ids(d.e);d.h=ids(d.h);d.s=alias(d.s);
+        if(d.f)d.f.hidden=ids(d.f.hidden);
+        d.p=pairs(d.p,x=>x);d.o=pairs(d.o,x=>x);d.k=pairs(d.k,route);
       }
       // GUI227–232: exact legacy paths of three works reclassified without changing their identities.
       if(d.r?.[0]==='author'){
