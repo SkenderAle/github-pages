@@ -626,7 +626,7 @@
       return node._m44Pages;
     }
     const m46Trees=new Map(),m46Pending=new Map(),m47Authors=new Set(["albeniz", "albinoni", "alfano", "auber", "bach", "bachc", "bachfriedrich", "barber", "bartok", "beach", "beethoven", "bellini", "berg", "berlioz", "bizet", "bloch", "boccherini", "bononcini", "borodin", "bossi", "bottesini", "brahms", "britten", "bruch", "bruckner", "busoni", "buxtehude", "cajkovskij", "caldara", "carulli", "casella", "catalani", "chaminade", "charpentier", "chausson", "cherubini", "chopin", "cimarosa", "clara", "copland", "corelli", "dallapiccola", "debussy", "defalla", "donizetti", "dvorak", "elgar", "enescu", "franck", "frescobaldi", "geminiani", "glazunov", "glinka", "gluck", "gounod", "grieg", "guglielmi", "handel", "hasse", "haydn", "haydnm", "hensel", "hindemith", "holst", "honegger", "hummel", "indy", "janacek", "kodaly", "lalo", "leo", "liszt", "lully", "mahler", "malipiero", "marcello", "marenzio", "martinu", "massenet", "mayr", "mendelssohn", "mercadante", "messiaen", "meyerbeer", "molter", "monteverdi", "mozart", "nielsen", "pachelbel", "paganini", "paisiello", "palestrina", "pergolesi", "pilati", "pizzetti", "ponchielli", "poulenc", "prokofiev", "puccini", "purcell", "rachmaninov", "rameau", "ravel", "recli", "reger", "respighi", "rieti", "rimskij", "rossini", "saintsaens", "salieri", "sarasate", "satie", "scarlatti", "scarlattialessandro", "schoenberg", "schubert", "schumann", "sgambati", "shostakovich", "sibelius", "sinigaglia", "skrjabin", "smareglia", "spohr", "stradella", "strauss", "stravinskij", "szymanowski", "tartini", "telemann", "torelli", "tosatti", "trocchia", "verdi", "vinci", "vivaldi", "wagner", "weber", "webern", "zemlinsky"]);
-    const m59Index=await fetch(new URL('index-m059.json?v=gui498-522',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
+    const m59Index=await fetch(new URL('index-m059.json?v=gui527-529',location.href)).then(r=>{if(!r.ok)throw Error('Indice M059 non disponibile');return r.json()});
     const m59New=new Set(),m59Superseded=new Map();
     for(const a of m59Index.authors){if(!N.has(a.id)||!personNode(a.id)||N.get(a.id).name!==a.label)throw Error('Identità M059 non conforme');if(m44GraphGroup.has(a.id)&&m47Authors.has(m44GraphGroup.get(a.id)))throw Error("Specialist identity conflict "+a.id);const prior=m44GraphGroup.get(a.id);if(prior){m59Superseded.set(prior,a.key);m44GroupGraph.delete(prior);}m44Groups.set(a.key,{key:a.key,label:a.label,parts:[],catalogue_count:0,authority_count:0});m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);m47Authors.add(a.key);m59New.add(a.key);}
     for(const a of m59Index.bindings){if(N.has(a.id)&&m44Groups.has(a.key)&&!m44GraphGroup.has(a.id)&&!m44GroupGraph.has(a.key)){m44GraphGroup.set(a.id,a.key);m44GroupGraph.set(a.key,a.id);}}
@@ -638,7 +638,7 @@
     function m46Load(key){
       if(!m47Authors.has(key)||m46Trees.has(key))return Promise.resolve();
       if(m46Pending.has(key))return m46Pending.get(key);
-      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='franck'?'?v=gui457-474':key==='sinigaglia'?'?v=gui451-456':key==='historical-n01367'?'?v=gui498-522':key==='catalani'?'?v=gui416-435':key==='rieti'?'?v=gui475-497':key==='albeniz'?'?v=gui275-276':key==='historical-n01347'?'?v=gui523-526':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00785','historical-n00299','historical-medieval-person-lorenzo-da-firenze'].includes(key)?'?v=gui395-401':['historical-n00784','historical-n00783'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
+      const p=fetch(new URL('taxonomy-m046-'+key+'.json'+(key==='franck'?'?v=gui457-474':key==='sinigaglia'?'?v=gui451-456':key==='historical-n01367'?'?v=gui498-522':key==='catalani'?'?v=gui416-435':key==='rieti'?'?v=gui475-497':key==='albeniz'?'?v=gui275-276':key==='historical-n01347'?'?v=gui527-529':['holst','elgar'].includes(key)?'?v=gui233-251':['honegger','chaminade','historical-n00977'].includes(key)?'?v=gui227-232':key==='historical-n00166'?'?v=gui167-226':['historical-n00785','historical-n00299','historical-medieval-person-lorenzo-da-firenze'].includes(key)?'?v=gui395-401':['historical-n00784','historical-n00783'].includes(key)?'?v=med006-c1c3e':key==='historical-n00213'?'?v=bulk024':key==='historical-n13120'?'?v=bulk023':['historical-n00213','historical-n13120','historical-n00186'].includes(key)?'?v=bulk022':["historical-n00779","historical-n00393","historical-n00307","historical-n00866","historical-n00869","hindemith","historical-n00876","historical-n00890","historical-n00902","historical-n00856","historical-n00200","historical-n00385","strauss","historical-n00794","historical-n00294"].includes(key)?'?v=bulk021':['historical-n00834','historical-n00333','salieri'].includes(key)?'?v=bulk020':key==='historical-n00186'?'?v=bulk019':['historical-n00843'].includes(key)?'?v=bulk017':['historical-n01348'].includes(key)?'?v=bulk016':['historical-n01352','historical-n00857','historical-n00333'].includes(key)?'?v=bulk015':['historical-n00834','historical-n00186','historical-n00213','historical-n13120'].includes(key)?'?v=bulk014':''),location.href)).then(r=>{if(!r.ok)throw Error('Tassonomia non disponibile');return r.json()}).then(d=>{if(d.schema!=='atlantis-m046-display-v1'||d.author!==key)throw Error('Tassonomia non conforme');m46Trees.set(key,d.tree);}).finally(()=>m46Pending.delete(key));
       m46Pending.set(key,p);return p;
     }
     const m144Alias={id:'n01063',original:'Walter Klein',preferred:'Wilhelm Walther Klein'};
@@ -1079,6 +1079,45 @@
       return m16Node(graphRef?graphRef.id:pair?pair.id:alias?alias.id:m144Shared.get(r.shared_identity)?.has(key)?'m46:shared:'+r.shared_identity:'m46:'+key+':'+r.key,label,r.kind==='branch'?'taxonomy':'catalogue_entry',{integratedGroupKey:key,m46Record:pair?.record||r,dup008Alias:alias,dup010Pair:pair,rep042GraphRef:graphRef,items:r.kind==='branch'?dup010Children(key,r.children):undefined,relation:pair?pair.record.state:(r.literary_source||r.derives_from||r.musical_source||(key==='historical-n01348'&&r.source_catalogue?.rows?.length===2)||(key==='historical-n00857'&&r.source_catalogue?.rows?.length&&/^S\.\s*\d+$/.test(r.identifier||''))||/^(?:dotint008[bc]|dotint009[123]|mega010[vi]|mega011):milhaud:|^mega010g:castelnuovo:/.test(r.key||''))?r.state||'':r.kind==='candidate'?'Identità e autonomia da verificare':r.state||''});
     }
     // MEGA009: reciprocal work-sheet navigation for explicitly identified source keys.
+    // GUI527–529: explicit, qualified cross-author transcriptions; no graph identity or coauthorship.
+    const m46CrossRelations=[{"original":{"owner":"bach","key":"bach-reference:BWV:537","label":"Fantasia e fuga in do minore","path":["m46:bach:bach-taxonomy:genre:e9abbee30c34688c7783e886","m46:bach:bach-taxonomy:genre:ab23093f8729191b1a4e8dca","m46:bach:bach-taxonomy:genre:2bf1b0d733e8b4613c2f2ce9"]},"derived":{"owner":"historical-n01347","key":"repcross2971:villa:BWV537","label":"Fantasia e fuga n. 6 — da Bach BWV 537","path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:repcross2971:villa:trascrizioni-orchestrali"]},"relation":"Orchestrazione di originale bachiano","source_part":"Fantasia e fuga","sources":["https://osesp.art.br/osesp/pt/concerto/1572","https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=146","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=2514016EDCDF33ECC83BB7EF10A052567E410A8E&la=en-GB#page=59"]},{"original":{"owner":"bach","key":"bach-reference:BWV:538","label":"Toccata e fuga in re minore \"Dorica\"","path":["m46:bach:bach-taxonomy:genre:e9abbee30c34688c7783e886","m46:bach:bach-taxonomy:genre:df7953b4bdc2b434ae62bdd1","m46:bach:bach-taxonomy:genre:fcd34eea100e4d32ccf79a65"]},"derived":{"owner":"historical-n01347","key":"repcross2971:villa:BWV538","label":"Toccata e fuga n. 3 Dorica — da Bach BWV 538","path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:repcross2971:villa:trascrizioni-orchestrali"]},"relation":"Orchestrazione di originale bachiano","source_part":"Toccata e fuga","sources":["https://ediss.sub.uni-hamburg.de/bitstream/ediss/9925/1/dissSwiechGes.pdf#page=128","https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=146","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=2514016EDCDF33ECC83BB7EF10A052567E410A8E&la=en-GB#page=59"]},{"original":{"owner":"bach","key":"bach-reference:BWV:546","label":"Preludio e fuga in do minore","path":["m46:bach:bach-taxonomy:genre:e9abbee30c34688c7783e886","m46:bach:bach-taxonomy:genre:a0c7fd647bd9fae486f4b92d","m46:bach:bach-taxonomy:genre:d5653fdd8f37c83ed8cea947"]},"derived":{"owner":"historical-n01347","key":"repcross2971:villa:BWV546","label":"Preludio e fuga n. 6 — da Bach BWV 546","path":["m46:historical-n01347:n01347:Musica sinfonica e concertistica","m46:historical-n01347:repcross2971:villa:trascrizioni-orchestrali"]},"relation":"Orchestrazione di originale bachiano","source_part":"Preludio e fuga","sources":["https://osesp.art.br/osesp/pt/concerto/1620","https://museuvillalobos.museus.gov.br/images/PDFs/Catlogo_Villa-Lobos_-_4_edio_-_Verso_final.pdf#page=146","https://www.durand-salabert-eschig.com/-/media/Images/DSE/PDFs/Brochures/V/villa-lobos_heitor.ashx?hash=2514016EDCDF33ECC83BB7EF10A052567E410A8E&la=en-GB#page=59"]}];
+    function m46CrossRows(owner,key){
+      const out=[];
+      for(const row of m46CrossRelations){
+        const original=row.original,derived=row.derived;
+        const isOriginal=original.owner===owner&&original.key===key,isDerived=derived.owner===owner&&derived.key===key;
+        if(!isOriginal&&!isDerived)continue;
+        const dst=isOriginal?derived:original;
+        out.push({key:dst.key,targetOwner:dst.owner,label:(isOriginal?'Trascrizione di Villa-Lobos — ':'Modello originale di Bach — ')+dst.label,expectedLabel:dst.label,expectedPath:dst.path,relation:row.relation,sourcePart:row.source_part,sources:row.sources});
+      }
+      return out;
+    }
+    function m46CrossPath(item){
+      const tree=m46Trees.get(item.targetOwner);if(!tree)return null;
+      const matches=[];const visit=(r,path)=>{if(r.key===item.key&&r.kind!=='branch')matches.push({r,path});for(const c of r.children||[])visit(c,[...path,c]);};visit(tree,[]);
+      if(matches.length!==1)return null;
+      const {r,path}=matches[0],ids=path.slice(0,-1).map(x=>'m46:'+item.targetOwner+':'+x.key);
+      if(r.label!==item.expectedLabel||JSON.stringify(ids)!==JSON.stringify(item.expectedPath))return null;
+      return path;
+    }
+    async function m46OpenCrossRelated(item,button){
+      // Stay at source until target has loaded and its pinned path is verified.
+      const sourceRoot=m16Trail[0],sourceEnd=m16Trail.at(-1),selected=m16Selected,owner=item.targetOwner;
+      if(!owner||!m44Groups.has(owner)||!m47Authors.has(owner)||button.disabled)return;
+      button.disabled=true;
+      try{
+        await Promise.all([m46Load(owner),...(m59New.has(owner)?[]:[m44Load(owner)])]);
+        const path=m46CrossPath(item);
+        if(!path)throw Error('Opera collegata non raggiungibile');
+        if(m16Trail[0]!==sourceRoot||m16Trail.at(-1)!==sourceEnd||m16Selected!==selected||!button.isConnected)return;
+        m44Start(owner);
+        const root=m16Trail[0],forms=m44Children(root)?.find(n=>n.integratedForms);
+        if(root?.integratedGroup!==owner||!forms)throw Error('Percorso collegato non disponibile');
+        m33Panel(null,false);m16Trail=[root,forms,...path.map(r=>m46Node(owner,r))];m16Selected=null;m16Draw();
+        $('m40Info').onclick();
+      }catch(e){if(button.isConnected){button.title=e.message||'Opera collegata non disponibile';button.textContent='Collegamento non disponibile — riprova';}}
+      finally{if(button.isConnected)button.disabled=false;}
+    }
     function m46Related(owner,key){
       const tree=m46Trees.get(owner);if(!tree||!key)return [];
       const rows=[];const visit=(r,path)=>{rows.push({r,path});for(const c of r.children||[])visit(c,[...path,c]);};visit(tree,[]);
@@ -1086,7 +1125,7 @@
       const out=[],d=entry.r.derives_from;
       if(d?.author===owner&&d.key!==key){const t=rows.find(x=>x.r.key===d.key);if(t)out.push({key:t.r.key,label:d.source_part?'Raccolta contenente '+d.source_part.title+' (n. '+d.source_part.number+') — '+t.r.label:(d.kind==='excerpts'?'Opera da cui sono tratti gli estratti — ':d.kind==='reworking'?'Ciclo pianistico antecedente — ':'Originale — ')+t.r.label,relation:d.relation,sources:d.sources||[],path:t.path});}
       for(const x of rows){const a=x.r.derives_from;if(a?.author===owner&&a.key===key&&x.r.key!==key)out.push({key:x.r.key,label:(a.source_part?'Versione del n. '+a.source_part.number+' ('+a.source_part.title+') — ':a.kind==='excerpts'?'Raccolta di estratti — ':a.kind==='reworking'?'Rielaborazione — ':'Versione — ')+x.r.label,relation:a.relation,sources:a.sources||[],path:x.path});}
-      return out;
+      return out.concat(m46CrossRows(owner,key));
     }
     function m46OpenRelated(owner,key,path){
       const root=m16Trail[0];if(root?.integratedGroup!==owner||!m46Trees.has(owner)||!path?.length||path.at(-1)?.key!==key)return;
@@ -1101,7 +1140,7 @@
       if(literary){const p=document.createElement('p');p.textContent='Fonte letteraria — '+literary.author+': '+literary.title+' · '+literary.relation;body.append(p);}
       if(!items.length)return;
       const heading=document.createElement('strong');heading.textContent='Opere e versioni collegate';body.append(heading);
-      for(const item of items){const b=document.createElement('button');b.type='button';b.dataset.relatedWork=item.key;b.textContent=item.label+' · '+item.relation;b.onclick=()=>m46OpenRelated(owner,item.key,item.path);body.append(b);}
+      for(const item of items){const b=document.createElement('button');b.type='button';b.dataset.relatedWork=item.key;b.textContent=item.label+' · '+item.relation;b.onclick=()=>item.targetOwner?m46OpenCrossRelated(item,b):m46OpenRelated(owner,item.key,item.path);body.append(b);if(item.targetOwner){const href=item.sources?.[0];if(href&&!Array.from(body.querySelectorAll('a')).some(a=>a.getAttribute('href')===href)){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent='Fonte della trascrizione';body.append(a);}}}
     }
     window.atlasRelatedWorksAudit=(owner,key)=>m46Related(owner,key).map(({path,...r})=>r);
     function m44Tree(key){
