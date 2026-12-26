@@ -394,6 +394,7 @@ jobs:
                     const view={...v334Root,t:oldRoute,e:[],s:oldRoute.at(-1),h:[],p:[],o:[],k:[[oldRoute.at(-1),oldRoute]]};
                     const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
                     await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui325-legacy#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    await page.reload({waitUntil:'domcontentloaded'});
                     await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
                     const restored=await page.evaluate(()=>window.atlasShareAudit());
                     assert.deepEqual(restored.t,route);
