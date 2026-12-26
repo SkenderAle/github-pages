@@ -337,7 +337,7 @@ jobs:
                     function scan(n,p=[]){const a=[...p,n];assert.ok(!entries.has(n.key),'Duplicate taxonomy key '+n.key);entries.set(n.key,a);for(const c of n.children||[])scan(c,a);}
                     scan(tax.tree);
                     if(owner==='albeniz'){assert.ok(!entries.has('repcross3041:albeniz:T101'),'Do not duplicate existing Cantos graph identity');assert.ok(!entries.has('repcross3041:albeniz:T113'),'Version must not become independent work');}
-                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?109:208);
+                    assert.equal([...entries.values()].filter(p=>p.at(-1).kind!=='branch').length,owner==='albeniz'?109:211);
                     await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui252-'+owner,{waitUntil:'domcontentloaded'});
                     await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
                     await page.locator('#m16Search').press('Enter');
