@@ -113,7 +113,11 @@ jobs:
           PY
   browser-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, "Android emulated"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -127,6 +131,8 @@ jobs:
           "$RUNNER_TEMP/atlantis-ci/node_modules/.bin/playwright" install --with-deps chromium
       - name: Desktop and touch smoke tests against public checkout
         shell: bash
+        env:
+          ATLANTIS_DEVICE: ${{ matrix.device }}
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/atlantis-http.log" 2>&1 &
           server=$!
@@ -141,10 +147,13 @@ jobs:
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
-              for (const [label, opts] of [
+              const deviceCases = [
                 ['desktop', {viewport:{width:1440,height:900}}],
                 ['Android emulated', {...devices['Pixel 7']}]
-              ]) {
+              ];
+              const selectedCases = deviceCases.filter(([label]) => label === process.env.ATLANTIS_DEVICE);
+              assert.equal(selectedCases.length, 1, 'Expected exactly one matrix device');
+              for (const [label, opts] of selectedCases) {
                 const context = await browser.newContext(opts);
                 try {
                   const page = await context.newPage();
