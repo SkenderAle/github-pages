@@ -376,7 +376,7 @@ jobs:
                   }
                   for(const move of v415Moves){
                     const from=[root415.t[0],...move.from],to=[root415.t[0],...move.to],view={...root415,t:from,e:[],s:null,h:[],p:[],o:[],k:[]};
-                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui402#atlantis='+token,{waitUntil:'domcontentloaded'});
+                    const token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui402#atlantis='+token,{waitUntil:'domcontentloaded'});await page.reload({waitUntil:'domcontentloaded'});
                     await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,to);console.log('PASS',label,'GUI402–415 legacy',move.to.at(-1));
                   }
                   // GUI395–401: six medieval accessions and one exact existing ballata note.
