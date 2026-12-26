@@ -43,12 +43,14 @@ jobs:
               a=page.evaluate('atlasM044Audit()')
               assert a['sourceGroups']==len(source_keys)==149 and set(a['sourceKeys'])==source_keys,a
               assert a['groups']==len(integrated_keys)==485 and set(a['integratedKeys'])==integrated_keys,a
+              print('PASS M044 raw and integrated key sets',flush=True)
               # Actual loaded source memberships: never conflate with the M049 repertoire hierarchy.
               d=page.evaluate("atlasM044SourceAudit('mozart','f000018')")
               s=d['symphonies']
               assert d['count']==3320 and d['authorityCount']==1734,d
               assert s=={'catalogue':190,'authority':105},s
               assert d['digest']=='27a2fdad1f5f6e012d0dd227459eb47bd736e01a8f9d1d8417ad64458d44bc44',d
+              print('PASS Mozart decoded counts and source digest',flush=True)
               page.locator('#m21Live').click()
               page.locator('#m16Search').click()
               page.locator('#m16Query').fill('Mozart')
@@ -66,6 +68,7 @@ jobs:
               assert 'non opere' in page.locator('#m44SourceCount').inner_text()
               page.locator('#m33Close').click()
               page.locator('#m33Panel').wait_for(state='hidden')
+              print('PASS Mozart separate source panel and unchanged route',flush=True)
               # M049: current scoped hierarchy, actual old share compatibility and single canvas.
               import base64
               v=page.evaluate('atlasShareAudit()')
@@ -76,11 +79,12 @@ jobs:
               page.reload(wait_until='domcontentloaded')
               page.locator('#m16Status[data-share-restored="true"]').wait_for(state='attached',timeout=30000)
               assert page.evaluate('atlasShareAudit().t')==path
-              assert page.evaluate('atlasM044Audit().trail[-1]').lower()=='musica strumentale'
-              assert any(x['label'].lower()=='sinfonia' for x in page.evaluate('atlasM044Audit().choices'))
+              assert page.evaluate('atlasM044Audit().trail.at(-1)').lower()=='musica strumentale'
+              assert any(x['id']=='m46:mozart:mozart-taxonomy:genre:bc4e898b784bf49c34e1c46f' and x['label'].lower()=='sinfonia' for x in page.evaluate('atlasM044Audit().choices'))
               assert page.locator('#m16Cloud').count()==1
               assert page.locator('#m16Choices').count()==0
               assert not errors,errors
+              print('PASS Mozart exact scoped share route, sinfonia, single canvas, no page errors',flush=True)
               print(json.dumps({'manifest':True,'source_groups':149,'integrated_groups':485,'Mozart_symphonies':s,'single_canvas':True,'page_errors':errors},ensure_ascii=False))
               browser.close()
           PY
