@@ -263,7 +263,7 @@ const assert = require('node:assert/strict');
           assert.equal(await page.locator('#m44SourcesButton').isVisible(),true);const raw=await page.evaluate(async r=>window.atlasM044SourceAudit(r.source),r);assert.equal(raw.owner,r.owner);assert.equal(raw.count,r.count);
           console.log('PASS',label,'GUI996–1021 mapped author',r.owner);
           const legacy={...root,r:['author',r.source,null],t:['m44:author:'+r.source],e:[],s:null,i:null,h:[],p:[],o:[],k:[]};const token='j.'+Buffer.from(JSON.stringify(legacy)).toString('base64url');
-          await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui996#atlantis='+token,{waitUntil:'domcontentloaded'});await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+          await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui996#atlantis='+token,{waitUntil:'domcontentloaded'});await page.reload({waitUntil:'domcontentloaded'});await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
           const restored=await page.evaluate(()=>window.atlasShareAudit());assert.deepEqual(restored.t,legacy.t);assert.equal(restored.r[1],r.source);assert.equal(await page.locator('#m44SourcesButton').isVisible(),true);
           console.log('PASS',label,'GUI996–1021 old source root',r.source);
         }
