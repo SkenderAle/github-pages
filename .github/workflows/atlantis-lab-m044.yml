@@ -36,27 +36,51 @@ jobs:
               page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/',timeout=120000)
               page.wait_for_function('typeof window.atlasM044Audit==="function"',timeout=120000)
               assert page.evaluate('atlasM044Audit().manifest'),page.evaluate('atlasM044Audit()')
-              assert page.evaluate('atlasM044Audit().groups')==149
+              # M059 introduces synthetic author groups; verify BOTH source and integrated perimeters exactly.
+              m59=json.loads((root.parent/'index-m059.json').read_text())
+              source_keys={x['key'] for x in m['groups']}
+              integrated_keys=source_keys|{x['key'] for x in m59['authors']}
+              a=page.evaluate('atlasM044Audit()')
+              assert a['sourceGroups']==len(source_keys)==149 and set(a['sourceKeys'])==source_keys,a
+              assert a['groups']==len(integrated_keys)==485 and set(a['integratedKeys'])==integrated_keys,a
+              # Actual loaded source memberships: never conflate with the M049 repertoire hierarchy.
+              d=page.evaluate("atlasM044SourceAudit('mozart','f000018')")
+              s=d['symphonies']
+              assert d['count']==3320 and d['authorityCount']==1734,d
+              assert s=={'catalogue':190,'authority':105},s
+              assert d['digest']=='27a2fdad1f5f6e012d0dd227459eb47bd736e01a8f9d1d8417ad64458d44bc44',d
               page.locator('#m21Live').click()
               page.locator('#m16Search').click()
               page.locator('#m16Query').fill('Mozart')
-              page.locator('#m16Hits button').filter(has_text='Indice catalografico').first.click()
-              page.wait_for_function('atlasM044Audit().loaded.includes("mozart")',timeout=120000)
-              a=page.evaluate('atlasM044Audit()')
-              assert a['group']=='mozart',a
-              s=next(x for x in a['genres'] if x['genre']=='sinfonia')
-              assert s['catalogue']==190 and s['authority']==105,s
-              def choose(prefix):
-                  a=page.evaluate('atlasM016Audit()')
-                  n=next(x for x in a['choices'] if x['label'].startswith(prefix))
-                  p=next(x for x in a['points'] if x['id']==n['id'])
-                  b=page.locator('#m16Cloud').bounding_box()
-                  page.mouse.dblclick(b['x']+p['x'],b['y']+p['y'])
-              choose('Generi e forme')
-              assert page.evaluate('atlasM044Audit().trail[-1]')=='Generi e forme'
-              assert any(x['label']=='Sinfonia' for x in page.evaluate('atlasM044Audit().choices'))
+              page.locator('#m16Hits button[data-author-key="mozart"]').click()
+              page.wait_for_function('atlasM044Audit().group==="mozart" && atlasM044Audit().loaded.includes("mozart")',timeout=120000)
+              route=page.evaluate('atlasShareAudit().t')
+              page.locator('#m44SourcesButton').click()
+              page.locator('#m33Panel[data-m44-source-mode="true"]').wait_for(state='visible')
+              page.locator('#m44SourceSearch').fill('f000018')
+              row=page.locator('[data-m44-source-id="f000018"]')
+              row.wait_for(state='visible')
+              assert d['sample'][1] in row.inner_text()
+              assert row.locator('a').get_attribute('href')==d['sample'][-1]
+              assert page.evaluate('atlasShareAudit().t')==route
+              assert 'non opere' in page.locator('#m44SourceCount').inner_text()
+              page.locator('#m33Close').click()
+              page.locator('#m33Panel').wait_for(state='hidden')
+              # M049: current scoped hierarchy, actual old share compatibility and single canvas.
+              import base64
+              v=page.evaluate('atlasShareAudit()')
+              path=[v['t'][0],'m44:mozart:forms','m46:mozart:mozart-taxonomy:genre:e9abbee30c34688c7783e886']
+              view=dict(v,t=path,e=[],s=None,i=None,h=[],p=[],o=[],k=[])
+              token='j.'+base64.urlsafe_b64encode(json.dumps(view,separators=(',',':'),ensure_ascii=False).encode()).decode().rstrip('=')
+              page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/#atlantis='+token,wait_until='domcontentloaded')
+              page.reload(wait_until='domcontentloaded')
+              page.locator('#m16Status[data-share-restored="true"]').wait_for(state='attached',timeout=30000)
+              assert page.evaluate('atlasShareAudit().t')==path
+              assert page.evaluate('atlasM044Audit().trail[-1]').lower()=='musica strumentale'
+              assert any(x['label'].lower()=='sinfonia' for x in page.evaluate('atlasM044Audit().choices'))
+              assert page.locator('#m16Cloud').count()==1
               assert page.locator('#m16Choices').count()==0
               assert not errors,errors
-              print(json.dumps({'manifest':True,'groups':149,'Mozart_symphonies':s,'single_canvas':True,'page_errors':errors},ensure_ascii=False))
+              print(json.dumps({'manifest':True,'source_groups':149,'integrated_groups':485,'Mozart_symphonies':s,'single_canvas':True,'page_errors':errors},ensure_ascii=False))
               browser.close()
           PY

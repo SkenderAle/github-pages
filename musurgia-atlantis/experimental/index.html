@@ -1383,7 +1383,7 @@
       const data=await m44Load(key),cols=data.catalogue.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(r=>[r.id,r.title,r.number,r.namespace,r.rubric,r.url]);
       const owner=m44SourceOwnerKey(key);
       const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(cols)))),b=>b.toString(16).padStart(2,'0')).join('');
-      return {owner,count:cols.length,digest,sample:cols.find(r=>r[0]===sampleId)||null};
+      return {owner,count:cols.length,digest,sample:cols.find(r=>r[0]===sampleId)||null,authorityCount:data.authority.length,symphonies:{catalogue:data.catalogue.filter(r=>r.facets.some(f=>f[0]==="genre_form"&&f[1]==="sinfonia")).length,authority:data.authority.filter(r=>r.memberships.some(f=>f[1]==="symphony")).length}};
     };
     function m44Info(n){
       const r=n.integratedRecord;if(!r)return false;
@@ -3437,7 +3437,7 @@ window.atlasGeoAudit=()=>({summary:geoData.summary,root:geoRoot,person:id=>tratt
       return {rows,controls};
     };
     window.atlasM045Audit=()=>({root:m16Trail[0]?.label||null,choices:m16Next().map(n=>({label:n.label,id:n.id})),history:m45History(m16Trail[0]||{}).map(n=>n.label),families:[...m22Relations(m16Trail[0]||{}).entries()].map(([key,v])=>({key,label:m22Families[key],nodes:[...v.values()].map(n=>({id:n.graphId,label:n.label,evidence:n.evidence}))})),satellites:m32Eligible().size});
-    window.atlasM044Audit=()=>({manifest:!!m44Manifest,error:m44Error,groups:m44Groups.size,group:m16Trail[0]?.integratedGroup||null,loaded:[...m44Data.keys()],counts:m44Manifest?.counts||null,genres:m16Trail[0]?.integratedGroup?m44Tree(m16Trail[0].integratedGroup).map(n=>({label:n.label,genre:n.integratedGenre,catalogue:n.catalogueCount,authority:n.authorityCount})):[],trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({id:n.id,label:n.label})),terminal:m40End(m16Trail.at(-1))});
+    window.atlasM044Audit=()=>({manifest:!!m44Manifest,error:m44Error,groups:m44Groups.size,sourceGroups:m44Manifest?.groups?.length||0,sourceKeys:(m44Manifest?.groups||[]).map(g=>g.key),integratedKeys:[...m44Groups.keys()],group:m16Trail[0]?.integratedGroup||null,loaded:[...m44Data.keys()],counts:m44Manifest?.counts||null,genres:m16Trail[0]?.integratedGroup?m44Tree(m16Trail[0].integratedGroup).map(n=>({label:n.label,genre:n.integratedGenre,catalogue:n.catalogueCount,authority:n.authorityCount})):[],trail:m16Trail.map(n=>n.label),choices:m16Next().map(n=>({id:n.id,label:n.label})),terminal:m40End(m16Trail.at(-1))});
     window.atlasM043Audit=()=>({tooltip:$('m33Tip').hidden?null:$('m33Tip').textContent,kind:$('m33Tip').dataset.kind||null,nodeId:$('m33Tip').dataset.nodeId||null});
     window.atlasM040Audit=()=>({trail:m16Trail.map(n=>n.label),author:m40Author(),terminal:m40End(m16Trail.at(-1)),choices:m16Next().map(n=>({id:n.id,label:n.label})),eligible:[...m32Eligible().keys()]});
     window.atlasM038Audit=()=>({auto:m38Auto,pins:[...m38Pins],branches:m38Branches.length,spread:Number($('m16Cloud').dataset.autoSpread||0),labels:Number($('m16Cloud').dataset.labels||0),omitted:Number($('m16Cloud').dataset.omittedLabels||0),spacing:Number($('m16Cloud').dataset.spacing||0),labelOverlaps:Number($('m16Cloud').dataset.labelOverlaps||0)});
