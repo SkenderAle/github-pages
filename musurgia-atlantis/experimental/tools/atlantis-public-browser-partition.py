@@ -1,0 +1,41 @@
+"""Experimental: split only the exact, pre-audited cumulative smoke JS.
+No rule or test payload modified; each shard includes exact browser setup,
+helper and page-error assertion. No remote execution in this study."""
+import sys,json,hashlib,re
+from pathlib import Path
+src,proof,device,shard,out=sys.argv[1:6]
+assert device in ('desktop','Android emulated')
+shard=int(shard)
+p=json.load(open(proof));b=Path(src).read_bytes()
+sha=lambda x:hashlib.sha256(x).hexdigest()
+assert sha(b)==p['sourceSha']==p['reconstructedSha']
+# fixed source anchors, no arbitrary skip option; all late payloads partitioned once
+markers=[b'1067',b'4197',b'11078',b'18656']
+def marker(k):
+ x=list(re.finditer(rb'^        // GUI'+k+rb'(?:-|'+chr(0x2013).encode()+rb')\d+.*$',b,re.M))
+ assert len(x)==1,k
+ return x[0].start()
+cuts=[marker(k) for k in markers]
+end=b.rindex(b"        assert.deepEqual(errors, [], label+' page exceptions');")
+scaffold=b[:b.index(b'        // GUI1181 fail-fast readiness probe')]
+h0=b.index(b'        async function open995Search(')
+h1=b.index(b'        // GUI13780 R2:',h0)
+helper=b[h0:h1]
+tail=b[end:]
+assert sha(scaffold)==p['commonSha'] and sha(helper)==p['helperSha'] and sha(tail)==p['tailSha']
+whole=[b[:cuts[0]]]+[b[a:z] for a,z in zip(cuts,cuts[1:]+[end])]
+assert b''.join(whole)+tail==b
+assert len(whole)==len(p['shards'])==5
+assert 0<=shard<len(whole)
+for i,x in enumerate(whole):assert sha(x)==p['shards'][i]['payloadSha256']
+result=whole[0]+tail if shard==0 else scaffold+helper+whole[shard]+tail
+assert sha(result)==p['shards'][shard]['sha256']
+Path(out).write_bytes(result)
+print('SHARD_PROOF',device,shard,sha(b),sha(result),'expected PASS',p['shards'][shard]['expectedPass'],'CHECK',p['shards'][shard]['expectedCheck'])
+
+if len(sys.argv)==7:
+ lines=Path(sys.argv[6]).read_text().splitlines(); expected=p['shards'][shard]
+ actual=sum(x.startswith('PASS '+device+' ') for x in lines);checks=sum(x.startswith('CHECK '+device+' ') for x in lines)
+ assert actual==expected['expectedPass'] and checks==expected['expectedCheck'],(device,shard,actual,checks,expected)
+ assert not any(x.startswith('##[error]') for x in lines)
+ print('SHARD_RECEIPTS_EXACT',device,shard,actual,checks)
