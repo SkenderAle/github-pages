@@ -7,5 +7,5 @@ for i in {1..20}; do
 done
 harness_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cat -- "$harness_dir/atlantis-public-browser-smoke-001.cjs.part" "$harness_dir/atlantis-public-browser-smoke-002.cjs.part" "$harness_dir/atlantis-public-browser-smoke-003.cjs.part" "$harness_dir/atlantis-public-browser-smoke-004.cjs.part" "$harness_dir/atlantis-public-browser-smoke-005.cjs.part" "$harness_dir/atlantis-public-browser-smoke-006.cjs.part" "$harness_dir/atlantis-public-browser-smoke-007.cjs.part" > "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
-printf "%s  %s\n" "f5d97f301f4e35494bf80082df1c5667b4fd8c4bc1d9bab12848aeb54601e101" "$RUNNER_TEMP/atlantis-ci/smoke.cjs" | sha256sum --check --status
+printf "%s  %s\n" "87c88f350f2e063b6c2dc86906f0ced7a71d98ebe69788ac9a3a3c6a20fcd800" "$RUNNER_TEMP/atlantis-ci/smoke.cjs" | sha256sum --check --status
 node "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
