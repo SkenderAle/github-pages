@@ -6,8 +6,8 @@ for i in {1..20}; do
   sleep 1
 done
 harness_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cat -- "$harness_dir/atlantis-public-browser-smoke-001.cjs.part" "$harness_dir/atlantis-public-browser-smoke-002.cjs.part" "$harness_dir/atlantis-public-browser-smoke-003.cjs.part" "$harness_dir/atlantis-public-browser-smoke-004.cjs.part" "$harness_dir/atlantis-public-browser-smoke-005.cjs.part" "$harness_dir/atlantis-public-browser-smoke-006.cjs.part" "$harness_dir/atlantis-public-browser-smoke-007.cjs.part" > "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
-printf "%s  %s\n" "57356c8b2fcb7188317d8ebe72596a985277216a43b6c244650558176966e690" "$RUNNER_TEMP/atlantis-ci/smoke.cjs" | sha256sum --check --status
+cat -- "$harness_dir/atlantis-public-browser-smoke-001.cjs.part" "$harness_dir/atlantis-public-browser-smoke-002.cjs.part" "$harness_dir/atlantis-public-browser-smoke-003.cjs.part" "$harness_dir/atlantis-public-browser-smoke-004.cjs.part" "$harness_dir/atlantis-public-browser-smoke-005.cjs.part" "$harness_dir/atlantis-public-browser-smoke-006.cjs.part" "$harness_dir/atlantis-public-browser-smoke-007.cjs.part" "$harness_dir/atlantis-public-browser-smoke-008.cjs.part" > "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
+printf "%s  %s\n" "4e851977ddd3564e3c99a9933594f8377944a7effc11dad76609836cdcfa9734" "$RUNNER_TEMP/atlantis-ci/smoke.cjs" | sha256sum --check --status
 if [[ -z "${ATLANTIS_SHARD:-}" ]]; then
   node "$RUNNER_TEMP/atlantis-ci/smoke.cjs"
 else
