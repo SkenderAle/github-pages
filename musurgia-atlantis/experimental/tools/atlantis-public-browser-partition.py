@@ -10,7 +10,7 @@ p=json.load(open(proof));b=Path(src).read_bytes()
 sha=lambda x:hashlib.sha256(x).hexdigest()
 assert sha(b)==p['sourceSha']==p['reconstructedSha']
 # fixed source anchors, no arbitrary skip option; all late payloads partitioned once
-markers=[b'1067',b'4197',b'11078',b'18656',b'20254',b'22231',b'25032',b'27770']
+markers=[b'1067',b'4197',b'11078',b'18656',b'20254',b'22231',b'23152',b'25032',b'27038',b'27770',b'30514',b'33711',b'36701']
 def marker(k):
  x=list(re.finditer(rb'^        // GUI'+k+rb'(?:-|'+chr(0x2013).encode()+rb')\d+.*$',b,re.M))
  assert len(x)==1,k
@@ -25,7 +25,7 @@ tail=b[end:]
 assert sha(scaffold)==p['commonSha'] and sha(helper)==p['helperSha'] and sha(tail)==p['tailSha']
 whole=[b[:cuts[0]]]+[b[a:z] for a,z in zip(cuts,cuts[1:]+[end])]
 assert b''.join(whole)+tail==b
-assert len(whole)==len(p['shards'])==9
+assert len(whole)==len(p['shards'])==14
 assert 0<=shard<len(whole)
 for i,x in enumerate(whole):assert sha(x)==p['shards'][i]['payloadSha256']
 result=whole[0]+tail if shard==0 else scaffold+helper+whole[shard]+tail
