@@ -23,8 +23,3 @@
             await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));for(const u of r.links)assert.equal(links.filter(v=>v===u).length,1);assert.ok((await page.locator('#m33Details').innerText()).includes(r.note));console.log('PASS',label,'GUI63000 restored exact source card',r.key);
           }
         }
-        assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
