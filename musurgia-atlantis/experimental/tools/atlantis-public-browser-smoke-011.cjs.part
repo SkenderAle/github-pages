@@ -4583,7 +4583,7 @@
         }
         // GUI33710 lossless authority data transport; positive and fail-closed browser tests.
         {
-          const expected={"records":37095,"chunks":[2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,1095]};
+          const expected={"records":41127,"chunks":[2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,327]};
           const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui33710-transport';
           await page.goto(url,{waitUntil:'domcontentloaded'});
           await page.waitForFunction(()=>typeof window.atlasAuthorityTransportAudit==='function',null,{timeout:60000});
@@ -4599,7 +4599,7 @@
               let injected=0;const uncaught=[];blocked.on('pageerror',e=>uncaught.push(e.message));
               await blocked.route('**/*',route=>{
                 const u=new URL(route.request().url());
-                if(u.pathname.endsWith('/authority-docs/271306f8614f9d3413c6b080b4bd74a96508684619c3e91a1a720628fb9350dc.js')){
+                if(u.pathname.endsWith('/authority-docs/474d1249e2334813f8ec7bc450bfd8a659485a5d4e745dce5e07159b13a58c74.js')){
                   injected++;
                   return mode==='missing'?route.abort():route.fulfill({contentType:'application/javascript',body:'window.__atlasAuthorityDocChunks.push([0,[]]);'});
                 }
