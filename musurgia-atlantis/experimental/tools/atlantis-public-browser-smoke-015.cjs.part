@@ -3356,8 +3356,3 @@
             }
           }
         }
-        assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
