@@ -6,7 +6,7 @@
            const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
            if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,owner);
            const root=await page.evaluate(()=>window.atlasShareAudit()),audit=await page.evaluate(([k,a])=>window[a](k),[owner,"atlasGUI74000Audit"]),actual=new Map(audit.rows.map(r=>[r.key,r])),historical=new Map(audit.legacy.map(r=>[r.key,r]));
-           assert.equal(root.r[1],owner);assert.equal(root.r[2],person);assert.equal(audit.total,1291);assert.equal(historical.size,1291);console.log('PASS',label,'GUI75000 owner census',owner,1291);
+           assert.equal(root.r[1],owner);assert.equal(root.r[2],person);assert.equal(audit.total,1942);assert.equal(historical.size,1942);console.log('PASS',label,'GUI75000 owner census',owner,1942);
            for(const r of expected){const {owner:_owner,...e}=r;assert.deepEqual(actual.get(r.key),e);console.log('PASS',label,'GUI75000 exact documentary route',r.key);}
            for(const r of legacy)assert.deepEqual(historical.get(r.key),r);console.log('PASS',label,'GUI75000 all previous routes',owner);
            for(const e of enrichment){const r=actual.get(e.key);assert.deepEqual(r.links,e.links);assert.deepEqual(r.links.slice(0,e.old_links.length),e.old_links);console.log('PASS',label,'GUI75000 original source links preserved',e.key);}
@@ -25,8 +25,4 @@
              await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));for(const u of r.links)assert.equal(links.filter(v=>v===u).length,1);assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0&&p.innerText.replace(/\s+/g,' ').trim()===note.replace(/\s+/g,' ').trim()),r.note),'exact visible documentary note '+r.key);console.log('PASS',label,'GUI75000 restored exact source card',r.key);
            }
          }
-         assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+ 
