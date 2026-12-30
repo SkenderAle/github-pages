@@ -30,10 +30,13 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
   }
   for(const row of rel){
     for(const c of row.claims||[]){
-      const source=c.source,target=c.target;
+      if(c.public_relation_hold)continue;
+      const orientation=c.display_orientation;
+      const valid=c.display_direction_qualified&&orientation&&orientation.source!==orientation.target&&[c.source,c.target].includes(orientation.source)&&[c.source,c.target].includes(orientation.target);
+      const source=valid?orientation.source:c.source,target=valid?orientation.target:c.target;
       if(![row.a,row.b].includes(source)||![row.a,row.b].includes(target)||source===target)continue;
       // Original direction is preserved separately from optional display orientation.
-      add({id:"rel:"+c.id,originalId:c.id,source,target,kind:"relations",uncertain:!/^Alta$/i.test(c.confidence||""),label:c.type||c.category,description:c.description,period:c.period,status:"Attendibilità redazionale: "+(c.confidence||"non precisata"),sources:c.references||[],originalDirection:c.original_order||null,displayOrientation:c.display_orientation||null,overlap:c.overlap||[],origin:"REL013"});
+      add({id:"rel:"+c.id,originalId:c.id,source,target,kind:"relations",uncertain:!/^Alta$/i.test(c.confidence||""),label:c.display_type||c.type||c.category,...(/^Maestro→alliev[oa]$/.test(c.type||"")||c.display_direction_qualified?{rawLabel:c.type||c.category,rawEndpoints:[c.source,c.target]}:{}),description:c.display_type?String(c.description||"").replace(/^Maestro→alliev[oa](?:\s*[:—–-]\s*|$)/i,"").trim():c.description,...(c.display_type?{rawDescription:c.description}:{}),period:c.period,status:"Attendibilità redazionale: "+(c.confidence||"non precisata"),sources:c.references||[],originalDirection:c.original_order||null,displayOrientation:c.display_orientation||null,overlap:c.overlap||[],origin:"REL013"});
     }
   }
   for(const a of geo.areas)addNode({id:a.id,name:a.label,category:"area geografica",layer:"geo"});
@@ -70,7 +73,29 @@ export function normalizeGraph({D,geo,epo,historical,mundi,rel,extra=[]}){
     aliases[n.id]=canonical;
   }
   const mapId=id=>aliases[id]||id;
-  return {nodes:[...nodes.values()].filter(n=>eligible(n.id)&&!aliases[n.id]),edges:[...edges.values()].map(e=>({...e,source:mapId(e.source),target:mapId(e.target),...(aliases[e.source]||aliases[e.target]?{originalEndpoints:[e.source,e.target]}:{})})).filter(e=>e.source!==e.target),geoAliases:aliases};
+  const teacher=e=>e.kind==="relations"&&(
+    e.origin==="grafo"&&/^maestro-allievo(?:$|-)/.test(e.originalPredicate||"")||
+    e.origin==="REL013"&&/^Maestro→alliev[oa]$/.test(e.rawLabel||"")&&(!e.label||e.label===e.rawLabel||e.label==="Docente → frequentante dei corsi")
+  );
+  const teacherGroups=new Map(),projected=[];
+  for(const e of edges.values()){
+    if(!teacher(e)){projected.push(e);continue;}
+    const key=e.source+"|"+e.target;
+    if(!teacherGroups.has(key))teacherGroups.set(key,[]);
+    teacherGroups.get(key).push(e);
+  }
+  for(const group of teacherGroups.values()){
+    const preferred=group.find(e=>e.origin==="grafo")||group[0];
+    if(group.length===1){projected.push(preferred);continue;}
+    const descriptions=[...new Set(group.map(e=>e.description).filter(Boolean))];
+    const periods=[...new Set(group.map(e=>e.period).filter(Boolean))];
+    const sourceLinks=[...new Set(group.flatMap(e=>e.sources||[]))];
+    projected.push({...preferred,description:descriptions.join(" · ")||preferred.description,period:periods.join(" · ")||preferred.period,
+      sources:sourceLinks,originalIds:[...new Set(group.map(e=>e.originalId))],
+      relationAttestations:group.map(e=>({...e})),uncertain:group.every(e=>e.uncertain)});
+  }
+
+  return {nodes:[...nodes.values()].filter(n=>eligible(n.id)&&!aliases[n.id]),edges:projected.map(e=>({...e,source:mapId(e.source),target:mapId(e.target),...(aliases[e.source]||aliases[e.target]?{originalEndpoints:[e.source,e.target]}:{})})).filter(e=>e.source!==e.target),geoAliases:aliases};
 }
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=()=>reject(Error("Risorsa non caricata: "+url));document.head.append(s);});}
 import {addWorkProjection} from "./work-projection-r7.mjs";
