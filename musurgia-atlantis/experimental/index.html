@@ -1591,7 +1591,15 @@
       if(r.kind!=='candidate'||r.guiAuthorityRecord!==true||r.graph_ref||r.shared_identity||r.source_catalogue||r.scope!==x.scope||r.label!==x.label||r.identifier!==x.identifier||JSON.stringify(r.links)!==JSON.stringify(x.links))return null;
       return x;
     }
+    // GUI92000 R2: a structural Sibelius branch is not an authority leaf. Keep the leaf guard strict.
+    function guiSibeliusStructuralBranch(owner,r){
+      if(owner!=='sibelius'||!r||r.kind!=='branch'||!/^authority:sibelius:branch:(?:[0-9a-f]{16}|members:[0-9a-f]{20})$/.test(r.key||'')||typeof r.label!=='string'||!r.label||!Array.isArray(r.children)||!r.children.length||Object.keys(r).some(k=>!['kind','key','label','children'].includes(k))||guiAuthorityDocs.has(owner+'|'+r.key)||!m47Authors.has(owner)||!m44Groups.has(owner)||m44GraphGroup.get('n00379')!==owner||m44GroupGraph.get(owner)!=='n00379')return false;
+      const tree=m46Trees.get(owner);if(!tree)return false;
+      let hits=0,exact=false;function visit(n){if(n.key===r.key){hits++;if(n===r)exact=true;}for(const c of n.children||[])visit(c);}visit(tree);
+      return hits===1&&exact;
+    }
     function guiAuthorityRequire(owner,r){
+      if(owner==='sibelius'&&/^authority:sibelius:branch:/.test(r.key||''))return !guiSibeliusStructuralBranch(owner,r);
       if(owner==='vivaldi'&&guiVivaldiHistorical.has(r.key))return !guiVivaldiHistoricalRef(owner,r);
       if(owner==='berlioz'&&guiBerliozHistorical.has(r.key))return !guiBerliozHistoricalRef(owner,r);
       if(owner==='bellini'&&guiBelliniHistorical.has(r.key))return !guiBelliniHistoricalRef(owner,r);
