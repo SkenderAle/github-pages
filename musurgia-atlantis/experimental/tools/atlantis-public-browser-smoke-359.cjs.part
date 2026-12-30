@@ -16,6 +16,22 @@
             console.log('PASS',label,'GUI134000 migrated historical route',r.key);
           }
         }
+        // GUI134000 R2 explicit structural branch visibility regression (all eight owners, every static key).
+        {
+          const cases=[["nielsen","Carl Nielsen",792],["busoni","Ferruccio Busoni",826],["martinu","Bohuslav Martinů",1309],["casella","Alfredo Casella",276],["malipiero","Gian Francesco Malipiero",528],["shostakovich","Dmitrij Šostakovič",221],["dallapiccola","Luigi Dallapiccola",141],["prokofiev","Sergej Prokof'ev",219]];
+          for(const [owner,name,count] of cases){
+            const t=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8')),keys=new Set();
+            function scanR2(n){if(n.kind!=='branch'){assert.ok(!keys.has(n.key));keys.add(n.key);}for(const c of n.children||[])scanR2(c);}scanR2(t.tree);assert.equal(keys.size,count);
+            await page.goto('http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui134000-r2',{waitUntil:'domcontentloaded'});
+            await open995Search(owner,'atlasGUI1886Audit');const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');
+            if(!(await hit.isVisible()))await page.locator('#m16Query').fill(name);
+            await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+            if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,owner);
+            const audit=await page.evaluate(k=>window.atlasGUI1886Audit(k),owner),actual=audit.legacy.map(r=>r.key);
+            assert.equal(audit.total,count);assert.equal(actual.length,count);assert.deepEqual([...new Set(actual)].sort(),[...keys].sort());
+            console.log('PASS',label,'GUI134000 R2 all structural branches and exact visible keys',owner,count);
+          }
+        }
         assert.deepEqual(errors, [], label+' page exceptions');
       } finally { await context.close(); }
     }
