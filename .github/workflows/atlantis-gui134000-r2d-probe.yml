@@ -1,0 +1,42 @@
+name: Atlantis GUI134000 R2D targeted browser probe
+on:
+  push:
+    branches: [atlantis-probe-gui134000-r2d]
+    paths: ['.github/workflows/atlantis-gui134000-r2d-probe.yml']
+permissions:
+  contents: read
+jobs:
+  exact-targeted-browser:
+    name: probe (${{ matrix.device }}, ${{ matrix.batch }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, "Android emulated"]
+        batch: [135, 155]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0c85e29012c02fcbe22cec925ebcf7569d56228b
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Confirm exact candidate, not helper
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "0c85e29012c02fcbe22cec925ebcf7569d56228b"
+          echo "PROBE_CANDIDATE $(git rev-parse HEAD) TREE $(git rev-parse HEAD^{tree})"
+          test "$(git rev-parse HEAD^{tree})" = "be468fa0da281cd44a4fcfc37be82eec80d4f794"
+      - name: Install Chromium test environment
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlantis-ci" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/atlantis-ci/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual targeted browser regressions
+        shell: bash
+        env:
+          ATLANTIS_DEVICE: ${{ matrix.device }}
+          ATLANTIS_BATCH: ${{ matrix.batch }}
+        run: |
+          bash --noprofile --norc -e -o pipefail musurgia-atlantis/experimental/tools/atlantis-public-browser-smoke.sh
