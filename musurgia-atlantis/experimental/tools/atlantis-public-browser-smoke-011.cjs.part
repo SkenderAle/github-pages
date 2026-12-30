@@ -4583,7 +4583,7 @@
         }
         // GUI33710 lossless authority data transport; positive and fail-closed browser tests.
         {
-          const expected={"records":45179,"chunks":[2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,1979]};
+          const expected={"records":46216,"chunks":[2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,2400,616]};
           const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui33710-transport';
           await page.goto(url,{waitUntil:'domcontentloaded'});
           await page.waitForFunction(()=>typeof window.atlasAuthorityTransportAudit==='function',null,{timeout:60000});

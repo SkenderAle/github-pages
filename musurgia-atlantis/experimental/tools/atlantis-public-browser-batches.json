@@ -1,8 +1,8 @@
 {
   "schema": "atlantis-batch-plan-v1",
-  "sourceSha": "e767dac113c648393196097389802b8ab960988d21d39d1444c6e0aeecce6136",
-  "partitionSha256": "0fb957c9fd874a9c940de06090b6eb1fb159a45a49bd12261f3ed9553a7ccb54",
-  "allShards": 193,
+  "sourceSha": "7720fc9fe941390a447e573a006bd85b21a1cec30254324cc5ed051233c97474",
+  "partitionSha256": "3b9043b6f7a8d9fdbfcef207452bf4c744fe482385006e9209943b6ea46aff50",
+  "allShards": 213,
   "batches": [
     {
       "id": 0,
@@ -836,13 +836,75 @@
     {
       "id": 91,
       "shards": [
-        192
+        192,
+        193,
+        194
       ],
-      "expectedPass": 7,
+      "expectedPass": 237,
+      "expectedCheck": 0
+    },
+    {
+      "id": 92,
+      "shards": [
+        195,
+        196,
+        197
+      ],
+      "expectedPass": 354,
+      "expectedCheck": 0
+    },
+    {
+      "id": 93,
+      "shards": [
+        198,
+        199,
+        200
+      ],
+      "expectedPass": 309,
+      "expectedCheck": 0
+    },
+    {
+      "id": 94,
+      "shards": [
+        201,
+        202,
+        203
+      ],
+      "expectedPass": 394,
+      "expectedCheck": 0
+    },
+    {
+      "id": 95,
+      "shards": [
+        204,
+        205,
+        206
+      ],
+      "expectedPass": 309,
+      "expectedCheck": 0
+    },
+    {
+      "id": 96,
+      "shards": [
+        207,
+        208,
+        209
+      ],
+      "expectedPass": 399,
+      "expectedCheck": 0
+    },
+    {
+      "id": 97,
+      "shards": [
+        210,
+        211,
+        212
+      ],
+      "expectedPass": 413,
       "expectedCheck": 0
     }
   ],
-  "totalPassPerDevice": 144323,
+  "totalPassPerDevice": 146731,
   "totalCheckPerDevice": 1,
   "note": "Runner setup reused; each logical shard still launches separate browser/context, exact preexisting source, helper, tail, partition/receipt verification. No omitted or merged test payloads."
 }
