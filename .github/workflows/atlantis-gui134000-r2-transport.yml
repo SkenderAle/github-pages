@@ -1,0 +1,117 @@
+name: Atlantis GUI134000 R2 exact candidate blob transport and superseded-run cleanup
+on:
+  push:
+    branches:
+      - atlantis-transport-gui134000-r2
+    paths:
+      - 'atlantis-transport/gui134000-r2/**'
+      - '.github/workflows/atlantis-gui134000-r2-transport.yml'
+permissions: {}
+jobs:
+  materialize-exact-blobs:
+    permissions:
+      contents: write
+    if: github.repository == 'SkenderAle/github-pages' && github.ref == 'refs/heads/atlantis-transport-gui134000-r2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Validate exact purely public candidate delta and materialize blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess,tarfile
+          def git(*args, data=None):
+              return subprocess.check_output(['git',*args],input=data).decode().strip()
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def blob(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          anchor='23e8e03bc46876924be1cc63836f4e51d42b0620'
+          ref='refs/heads/atlantis-transport-gui134000-r2'
+          current=os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_REF']==ref
+          assert git('rev-parse','HEAD')==current and git('rev-parse','HEAD^')==anchor
+          assert git('rev-parse',anchor+'^{tree}')=='f1fde86956d115d397906678d8f7cd602c48daa4'
+          payload=pathlib.Path('atlantis-transport/gui134000-r2/payload.tar.gz')
+          manifest=pathlib.Path('atlantis-transport/gui134000-r2/manifest.json')
+          assert sha(payload.read_bytes())=='13a0f14aab079485bc135ca0d24341e81c24af12deb4a729f303b4c8e790702c'
+          assert sha(manifest.read_bytes())=='b6ecdc0a1c1a162234d1e30ad6a2c3aaa36af865e186e24f782f9bb753980192'
+          m=json.loads(manifest.read_bytes())
+          assert m['helper_ref']==ref and m['base_commit']==anchor and len(m['files'])==6
+          expected={x['path']:x for x in m['files']}
+          assert len(expected)==6 and sum(x['size'] for x in expected.values())==21789058
+          with tarfile.open(payload,'r:gz') as t:
+              entries=t.getmembers()
+              assert len(entries)==6 and set(x.name for x in entries)==set(expected)
+              for entry in entries:
+                  path=entry.name
+                  parts=pathlib.PurePosixPath(path).parts
+                  assert parts[:2]==('musurgia-atlantis','experimental') and '..' not in parts and entry.isfile()
+                  x=expected[path]
+                  b=t.extractfile(entry).read()
+                  assert len(b)==x['size'] and sha(b)==x['sha256'] and blob(b)==x['blob']
+                  before=git('ls-tree',anchor,'--',path)
+                  prior=before.split()[2] if before else None
+                  assert prior==x['base_blob'], (path,prior,x['base_blob'])
+                  result=git('hash-object','-w','--stdin',data=b)
+                  assert result==x['blob']
+                  git('update-index','--add','--cacheinfo','100644,'+result+','+path)
+                  print('EXACT',result,x['sha256'],x['size'],path)
+          changed=set(git('diff','--cached','--name-only','--no-renames').splitlines())
+          assert changed==set(expected), (len(changed),len(expected))
+          tree=git('write-tree')
+          for path,x in expected.items():
+              assert git('ls-tree',tree,'--',path).split()[2]==x['blob']
+          assert git('ls-remote','origin',ref).split()[0]==current
+          commit=git('-c','user.name=Atlantis transport','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',tree,'-p',current,'-m','Materialize GUI134000 R2 exact public candidate blobs on transport branch only')
+          assert re.fullmatch('[0-9a-f]{40}',commit)
+          print('TRANSPORT_TREE',tree,'TRANSPORT_COMMIT',commit,flush=True)
+          subprocess.run(['git','push','--porcelain','origin',commit+':'+ref],check=True)
+          assert git('ls-remote','origin',ref).split()[0]==commit
+          print('TRANSPORT_SUCCESS',len(expected),flush=True)
+          PY
+
+  retire-superseded-r1:
+    if: github.repository == 'SkenderAle/github-pages' && github.ref == 'refs/heads/atlantis-transport-gui134000-r2'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retire only the exact R1 run with three verified deterministic failures
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo='SkenderAle/github-pages'
+          run='52754260449'
+          head='23e8e03bc46876924be1cc63836f4e51d42b0620'
+          test "$GITHUB_REPOSITORY" = "$repo"
+          test "$GITHUB_REF" = 'refs/heads/atlantis-transport-gui134000-r2'
+          run_json=$(gh api "repos/$repo/actions/runs/$run")
+          jq -e --arg head "$head" --arg repo "$repo" --arg run "$run" '
+            (.id|tostring)==$run and .repository.full_name==$repo and
+            .head_sha==$head and .head_branch=="atlantis-ci-gui92001-134000-r1" and .run_attempt==1
+          ' <<<"$run_json" >/dev/null
+          for job in 163278682757 163278683343 163278682673; do
+            gh api "repos/$repo/actions/jobs/$job" | jq -e --arg job "$job" --arg run "$run" --arg head "$head" '
+              (.id|tostring)==$job and (.run_id|tostring)==$run and
+              .head_sha==$head and .status=="completed" and .conclusion=="failure"
+            ' >/dev/null
+            echo "FAILED_R1_EXACT $job"
+          done
+          status=$(jq -r '.status' <<<"$run_json")
+          if [ "$status" = completed ]; then
+            conclusion=$(jq -r '.conclusion' <<<"$run_json")
+            test "$conclusion" != success
+            echo "R1_ALREADY_TERMINAL $conclusion"
+          else
+            case "$status" in queued|in_progress|requested|waiting|pending) ;; *) echo "Unexpected status $status"; exit 1 ;; esac
+            gh api --method POST "repos/$repo/actions/runs/$run/cancel" --silent
+            echo "R1_CANCEL_REQUESTED $run $head"
+          fi
