@@ -4912,6 +4912,12 @@
     function m44ScarlattiASearchAlias(g,q){
       return g.key==='scarlattialessandro'&&m47Authors.has(g.key)&&m44GraphGroup.get('n00170')===g.key&&m44GroupGraph.get(g.key)==='n00170'&&norm(N.get('n00170')?.name||'')==='alessandro scarlatti'&&['alessandro scarlatti','scarlatti alessandro','scarlatti, alessandro'].includes(q);
     }
+    // GUI134000 R2-search: exact transliterations of two reciprocally bound composer identities.
+    function m44RussianSearchAlias(g,q){
+      const a=g.key==='shostakovich'?{id:'n00845',name:'Dmitrij Šostakovič',label:'Shostakovich',spellings:['Šostakovič','Shostakovich','Dmitrij Šostakovič','Dmitri Shostakovich','Dmitry Shostakovich','Dmitrij Shostakovich','Šostakovič Dmitrij','Šostakovič, Dmitrij','Shostakovich Dmitri','Shostakovich, Dmitri']}:
+        g.key==='prokofiev'?{id:'n00361',name:'Sergej Prokof’ev',label:'Prokofiev',spellings:['Prokof’ev','Prokofiev','Sergej Prokof’ev','Sergei Prokofiev','Sergey Prokofiev','Sergej Prokofiev','Prokof’ev Sergej','Prokof’ev, Sergej','Prokofiev Sergei','Prokofiev, Sergej']}:null;
+      return !!a&&m44Groups.get(g.key)===g&&g.label===a.label&&m47Authors.has(g.key)&&m44GraphGroup.get(a.id)===g.key&&m44GroupGraph.get(g.key)===a.id&&personNode(a.id)&&N.get(a.id).name===a.name&&a.spellings.map(norm).includes(q);
+    }
     function m44Search(q,f,out){
       const suppressed=new Set();if(f!=='all'&&f!=='people')return suppressed;
       const musorgRoute=m47Authors.has(m44MusorgSearchKey)&&m44GraphGroup.get('n00333')===m44MusorgSearchKey&&m44GroupGraph.get(m44MusorgSearchKey)==='n00333';
@@ -4919,7 +4925,7 @@
       const martucciRoute=m59New.has(martucciKey)&&m44GroupGraph.get(martucciKey)==='n13120'&&N.get('n13120')?.name==='MARTUCCI, Giuseppe';
       const matches=[...m44Groups.values()].filter(g=>{
         if(m44SourceOwnerKey(g.key)!==g.key||m59Superseded.has(g.key)||musorgRoute&&g.key==='musorgskij'||martucciRoute&&g.key==='martucci')return false;
-        return norm(g.label).includes(q)||m44SchoenbergSearchAlias(g,q)||m44BachFriedrichSearchAlias(g,q)||m44BachCSearchAlias(g,q)||m44ScarlattiASearchAlias(g,q)||m44SourceOwnerAliases.some(([old,key])=>key===g.key&&m44SourceOwnerKey(old)===key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||[...m59Superseded].some(([old,key])=>key===g.key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
+        return norm(g.label).includes(q)||m44SchoenbergSearchAlias(g,q)||m44BachFriedrichSearchAlias(g,q)||m44BachCSearchAlias(g,q)||m44ScarlattiASearchAlias(g,q)||m44RussianSearchAlias(g,q)||m44SourceOwnerAliases.some(([old,key])=>key===g.key&&m44SourceOwnerKey(old)===key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||[...m59Superseded].some(([old,key])=>key===g.key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
       }).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
       for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?m144Name(id,N.get(id).name):g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
       return suppressed;
