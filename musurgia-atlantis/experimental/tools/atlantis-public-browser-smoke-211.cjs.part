@@ -6,7 +6,7 @@
            const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
            if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,owner);
            const root=await page.evaluate(()=>window.atlasShareAudit()),audit=await page.evaluate(k=>window.atlasGUI92000Audit(k),owner),actual=new Map(audit.rows.map(r=>[r.key,r])),historical=new Map(audit.legacy.map(r=>[r.key,r]));
-           assert.equal(root.r[1],owner);assert.equal(root.r[2],person);assert.equal(audit.total,383);assert.equal(historical.size,383);assert.equal(actual.size,342);console.log('PASS',label,'GUI92000 exact census',owner);
+           assert.equal(root.r[1],owner);assert.equal(root.r[2],person);assert.equal(audit.total,880);assert.equal(historical.size,880);assert.equal(actual.size,839);console.log('PASS',label,'GUI92000 exact census',owner);
            for(const r of legacy)assert.deepEqual(historical.get(r.key),r);console.log('PASS',label,'GUI92000 all 184 predecessor routes preserved');
            for(const n of withheld)assert(!historical.has('authority:sibelius:'+n));for(const k of hold){assert(historical.has(k));assert(!actual.has(k));}console.log('PASS',label,'GUI92000 old HOLD not automatically promoted');
            const tax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-sibelius.json','utf8')),nodes=new Map();function visit92000(n){nodes.set(n.key,n);for(const q of n.children||[])visit92000(q);}visit92000(tax.tree);
