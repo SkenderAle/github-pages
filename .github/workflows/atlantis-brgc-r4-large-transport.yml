@@ -1,0 +1,56 @@
+name: Atlantis BRGC R4 exact large blob transport
+on:
+  push:
+    branches:
+      - atlantis-transport-brgc-r4-large
+    paths:
+      - '.github/workflows/atlantis-brgc-r4-large-transport.yml'
+permissions:
+  contents: write
+jobs:
+  materialize-exact-blobs:
+    if: github.repository == 'SkenderAle/github-pages' && github.ref == 'refs/heads/atlantis-transport-brgc-r4-large'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Validate exact two public candidate blob edits and materialize
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,os,re,subprocess
+          def git(*args,data=None):
+              return subprocess.check_output(['git',*args],input=data).decode().strip()
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          anchor='1c16aa2addf04d44417a9d2bd8b840cafea1c767'
+          ref='refs/heads/atlantis-transport-brgc-r4-large'
+          current=os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_REF']==ref and git('rev-parse','HEAD')==current and git('rev-parse','HEAD^')==anchor
+          assert git('rev-parse',anchor+'^{tree}')=='d7e92cc5ecc743a3f2ad186496b3c4ceaafa60bb'
+          rows=[{'path': 'musurgia-atlantis/experimental/index.html', 'base': '6b366fa34d84297ff2766195bed9c139ea294843', 'blob': 'a44680aebd00a1ae10f172de747501f7b06838a8', 'sha': '1bc4796da228b1ae590b5a449393fe15d92545c1a047b2508e3bdffd4ac08f12', 'size': 23532775, 'edits': [(b'    function m44Search(q,f,out){', b"    // BRGC R3: exact existing Falla identity, preserve the original source group and its rows.\n    function m44FallaSearchAlias(g,q){\n      return g.key==='defalla'&&m44Groups.get(g.key)===g&&g.label==='Defalla'&&m47Authors.has(g.key)&&m44GraphGroup.get('n01313')===g.key&&m44GroupGraph.get(g.key)==='n01313'&&personNode('n01313')&&N.get('n01313')?.name==='Manuel de Falla'&&['Manuel de Falla','de Falla Manuel','de Falla, Manuel','Falla Manuel de','Falla, Manuel de','de Falla','Manuel Defalla'].map(norm).includes(q);\n    }\n    function m44Search(q,f,out){"), (b'||m44RussianSearchAlias(g,q)||', b'||m44RussianSearchAlias(g,q)||m44FallaSearchAlias(g,q)||'), (b'    window.atlasGUI108000Audit=async owner=>{', b'    window.atlasGUI161000Audit=async owner=>{\n      if(!["bellini","rossini","gluck","cherubini"].includes(owner)||m16Trail[0]?.integratedGroup!==owner)throw Error(\'Aprire prima il repertorio richiesto\');\n      await Promise.all([m44Load(owner),m46Load(owner)]);\n      const forms=m44Children(m16Trail[0]).find(n=>n.integratedForms);if(!forms)throw Error(\'Repertorio assente\');\n      const rows=[],legacy=[],aliases=[];\n      function visit(n,path){const route=[...path,n.id];if(n.m46Record&&n.m46Record.kind!==\'branch\'){\n        const r=n.m46Record,g=n.rep042GraphRef,a=n.guiAuthorityRef;\n        legacy.push({key:r.key,label:r.label,path:route});if(n.dup010Pair)aliases.push({id:n.id,key:r.key,identifiers:r.aliases,links:r.links,path:route,title:n.label});\n        if((a&&!a.historicalCorrection)||g?.documentaryExisting?.inactiveDocumentary||g?.gui2346Access)rows.push({key:r.key,label:r.label,identifier:r.identifier,scope:r.scope,path:route,graphRef:(g?.documentaryExisting?.inactiveDocumentary||g?.gui2346Access)?g.id:null,links:g?.gui2346Access?[...r.links,g.evidenceUrl]:r.links,note:a?.note||g.evidenceNote});return;\n      }for(const c of m16Children(n).filter(m40NodeAllowed))visit(c,route);}\n      visit(forms,[]);return {total:legacy.length,rows,legacy,aliases};\n    };\n    window.atlasGUI108000Audit=async owner=>{')]}, {'path': 'musurgia-atlantis/experimental/tools/atlantis-public-browser-smoke-001.cjs.part', 'base': '6bcce02dca0a8f31ac446305e7f3a0044801cbe8', 'blob': '3cdec7ddfc4ee2db35ea861e833e69c99a0ab289', 'sha': '6a92b679d36533baa7185c322711fa51278a3ea39ec48734ac68c23ac9364094', 'size': 3724211, 'edits': [(b'scan474(t474.tree);assert.equal(v474Entries.size,92);assert.equal(v474.length,18);', b'scan474(t474.tree);assert.equal(v474Entries.size,188);assert.equal(v474.length,18);')]}]
+          expected={r['path'] for r in rows}
+          assert len(expected)==2
+          for r in rows:
+              p=r['path'];assert git('ls-tree',anchor,'--',p).split()[2]==r['base']
+              raw=subprocess.check_output(['git','show',anchor+':'+p]);assert blob(raw)==r['base']
+              for old,new in r['edits']:
+                  assert raw.count(old)==1;raw=raw.replace(old,new,1)
+              assert len(raw)==r['size'] and sha(raw)==r['sha'] and blob(raw)==r['blob']
+              assert git('hash-object','-w','--stdin',data=raw)==r['blob']
+              git('update-index','--cacheinfo','100644,'+r['blob']+','+p)
+              print('EXACT',r['blob'],r['sha'],r['size'],p,flush=True)
+          changed=set(git('diff','--cached','--name-only','--no-renames').splitlines());assert changed==expected
+          tree=git('write-tree')
+          for r in rows:assert git('ls-tree',tree,'--',r['path']).split()[2]==r['blob']
+          assert git('ls-remote','origin',ref).split()[0]==current
+          commit=git('-c','user.name=Atlantis transport','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',tree,'-p',current,'-m','Materialize two exact BRGC R4 large blobs on transport branch only')
+          assert re.fullmatch('[0-9a-f]{40}',commit)
+          print('TRANSPORT_TREE',tree,'TRANSPORT_COMMIT',commit,flush=True)
+          subprocess.run(['git','push','--porcelain','origin',commit+':'+ref],check=True)
+          assert git('ls-remote','origin',ref).split()[0]==commit
+          print('TRANSPORT_SUCCESS',len(expected),flush=True)
+          PY
