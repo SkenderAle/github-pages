@@ -1,0 +1,30 @@
+        // GUI160801–161000 extra authority testimony, 1 existing card, no extra repertoire access.
+        {
+          const groups=[{"owner":"rossini","person":"n00373","name":"Gioachino Rossini","rows":[{"key":"authority:rossini:n00373:468be60b3b6bca04ee71","label":"Robert Bruce","historical_links":["https://www.flaminioonline.it/Biografie/Rossini-catalogo.html"],"path":["m44:rossini:forms","m46:rossini:tax:564194d916928b85edccda80","m46:rossini:taxonomy:rossini:fcde85b7286fff19","m46:rossini:authority:rossini:n00373:468be60b3b6bca04ee71"],"source":["https://rism.online/sources/410001436","https://rism.online/sources/410001443","https://rism.online/sources/410001454","https://rism.online/sources/410001992"],"note":"Ulteriori riscontri documentari: Robert Bruce: due annotazioni rinviano a La donna del lago, un’altra a Bianca e Falliero. La stampa accredita a Niedermeyer l’arrangiamento per piano e canto e a Royer e Vaëz le parole. Registrare la direzione del riuso e il credito specifico, non trattare tutti i pezzi come nuovi originali né dedurre un lavoro congiunto da ogni testimone. Identità già navigabile; nessun nuovo nodo."}]}];
+          for(const g of groups){
+            const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui161000-'+g.owner;
+            await page.goto(url,{waitUntil:'domcontentloaded'});await open995Search(g.name,'atlasGUI1353Audit');
+            const hit=page.locator('#m16Hits button[data-author-key="'+g.owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+            if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,g.owner);
+            const root=await page.evaluate(()=>window.atlasShareAudit());assert.equal(root.r[1],g.owner);assert.equal(root.r[2],g.person);console.log('PASS',label,'GUI161000 exact owner supplementary evidence',g.owner);
+            const clean={...root,e:[],s:null,i:null,h:[],p:[],o:[],k:[]};
+            for(const r of g.rows){
+              const view={...clean,t:[root.t[0],...r.path]},token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+              await page.goto(url+'&evidence='+encodeURIComponent(r.key)+'#atlantis='+token,{waitUntil:'domcontentloaded'});
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+              await page.waitForFunction(t=>JSON.stringify(window.atlasShareAudit().t)===JSON.stringify(t),view.t,{timeout:30000});
+              assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,view.t);
+              await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+              const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+              for(const u of [...r.historical_links,...r.source])assert.equal(links.filter(v=>v===u).length,1,'dedup exact '+u);
+              assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0&&p.innerText.replace(/\s+/g,' ').trim()===note.replace(/\s+/g,' ').trim()),r.note),'exact visible evidence '+r.key);
+              console.log('PASS',label,'GUI161000 preserved route and supplementary sources',r.key);
+            }
+          }
+        }
+        assert.deepEqual(errors, [], label+' page exceptions');
+      } finally { await context.close(); }
+    }
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

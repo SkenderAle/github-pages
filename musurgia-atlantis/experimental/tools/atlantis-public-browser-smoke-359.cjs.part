@@ -34,8 +34,4 @@
             console.log('PASS',label,'GUI134000 R2 all structural branches and exact visible keys',owner,count);
           }
         }
-        assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+
