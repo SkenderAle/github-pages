@@ -1,0 +1,26 @@
+        // GUI150801–151000 extra authority testimony, 1 existing card, no extra repertoire access.
+        {
+          const groups=[{"owner":"historical-n00682","person":"n00682","name":"Ferdinand David","rows":[{"key":"authority:historical-n00682:n00682:71792d5194a6b39c9591","label":"8. Marsch","historical_links":["https://hofmeister-os.kdl.kcl.ac.uk/2008/content/monatshefte/1849_12.html","https://hofmeister-os.kdl.kcl.ac.uk/2008/content/monatshefte/1850_03.html"],"path":["m44:historical-n00682:forms","m46:historical-n00682:taxonomy:historical-n00682:efb3f9f9880cd106","m46:historical-n00682:taxonomy:historical-n00682:35f43e2b4ddc84aa","m46:historical-n00682:taxonomy:historical-n00682:parts:f9dd02466f2081d4","m46:historical-n00682:authority:historical-n00682:n00682:71792d5194a6b39c9591"],"source":["https://rism.online/sources/1001043099"],"note":"Ulteriori riscontri documentari: Manoscritto datato 5 novembre 1849 per violino e piano, n.8 Marsch; concordanza titolo, numero, organico e cronologia con annuncio op.24 n.8. Nessun numero d’opus sulla fonte, non una seconda Marcia."}]}];
+          for(const g of groups){
+            const url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui151000-'+g.owner;
+            await page.goto(url,{waitUntil:'domcontentloaded'});await open995Search(g.name,'atlasGUI1353Audit');
+            const hit=page.locator('#m16Hits button[data-author-key="'+g.owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+            if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,g.owner);
+            const root=await page.evaluate(()=>window.atlasShareAudit());assert.equal(root.r[1],g.owner);assert.equal(root.r[2],g.person);console.log('PASS',label,'GUI151000 exact owner supplementary evidence',g.owner);
+            const clean={...root,e:[],s:null,i:null,h:[],p:[],o:[],k:[]};
+            for(const r of g.rows){
+              const view={...clean,t:[root.t[0],...r.path]},token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+              await page.goto(url+'&evidence='+encodeURIComponent(r.key)+'#atlantis='+token,{waitUntil:'domcontentloaded'});
+              await page.reload({waitUntil:'domcontentloaded'});
+              await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+              await page.waitForFunction(t=>JSON.stringify(window.atlasShareAudit().t)===JSON.stringify(t),view.t,{timeout:30000});
+              assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,view.t);
+              await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+              const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+              for(const u of [...r.historical_links,...r.source])assert.equal(links.filter(v=>v===u).length,1,'dedup exact '+u);
+              assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0&&p.innerText.replace(/\s+/g,' ').trim()===note.replace(/\s+/g,' ').trim()),r.note),'exact visible evidence '+r.key);
+              console.log('PASS',label,'GUI151000 preserved route and supplementary sources',r.key);
+            }
+          }
+        }
+
