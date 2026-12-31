@@ -4088,6 +4088,18 @@
       }for(const c of m16Children(n).filter(m40NodeAllowed))visit(c,route);}
       visit(forms,[]);return {total:legacy.length,rows,legacy,aliases};
     };
+    window.atlasGUI161000Audit=async owner=>{
+      if(!["bellini","rossini","gluck","cherubini"].includes(owner)||m16Trail[0]?.integratedGroup!==owner)throw Error('Aprire prima il repertorio richiesto');
+      await Promise.all([m44Load(owner),m46Load(owner)]);
+      const forms=m44Children(m16Trail[0]).find(n=>n.integratedForms);if(!forms)throw Error('Repertorio assente');
+      const rows=[],legacy=[],aliases=[];
+      function visit(n,path){const route=[...path,n.id];if(n.m46Record&&n.m46Record.kind!=='branch'){
+        const r=n.m46Record,g=n.rep042GraphRef,a=n.guiAuthorityRef;
+        legacy.push({key:r.key,label:r.label,path:route});if(n.dup010Pair)aliases.push({id:n.id,key:r.key,identifiers:r.aliases,links:r.links,path:route,title:n.label});
+        if((a&&!a.historicalCorrection)||g?.documentaryExisting?.inactiveDocumentary||g?.gui2346Access)rows.push({key:r.key,label:r.label,identifier:r.identifier,scope:r.scope,path:route,graphRef:(g?.documentaryExisting?.inactiveDocumentary||g?.gui2346Access)?g.id:null,links:g?.gui2346Access?[...r.links,g.evidenceUrl]:r.links,note:a?.note||g.evidenceNote});return;
+      }for(const c of m16Children(n).filter(m40NodeAllowed))visit(c,route);}
+      visit(forms,[]);return {total:legacy.length,rows,legacy,aliases};
+    };
     window.atlasGUI108000Audit=async owner=>{
       if(!["martinu"].includes(owner)||m16Trail[0]?.integratedGroup!==owner)throw Error('Aprire prima il repertorio richiesto');
       await Promise.all([m44Load(owner),m46Load(owner)]);
@@ -5224,6 +5236,10 @@
         g.key==='prokofiev'?{id:'n00361',name:'Sergej Prokof’ev',label:'Prokofiev',spellings:['Prokof’ev','Prokofiev','Sergej Prokof’ev','Sergei Prokofiev','Sergey Prokofiev','Sergej Prokofiev','Prokof’ev Sergej','Prokof’ev, Sergej','Prokofiev Sergei','Prokofiev, Sergej']}:null;
       return !!a&&m44Groups.get(g.key)===g&&g.label===a.label&&m47Authors.has(g.key)&&m44GraphGroup.get(a.id)===g.key&&m44GroupGraph.get(g.key)===a.id&&personNode(a.id)&&N.get(a.id).name===a.name&&a.spellings.map(norm).includes(q);
     }
+    // BRGC R3: exact existing Falla identity, preserve the original source group and its rows.
+    function m44FallaSearchAlias(g,q){
+      return g.key==='defalla'&&m44Groups.get(g.key)===g&&g.label==='Defalla'&&m47Authors.has(g.key)&&m44GraphGroup.get('n01313')===g.key&&m44GroupGraph.get(g.key)==='n01313'&&personNode('n01313')&&N.get('n01313')?.name==='Manuel de Falla'&&['Manuel de Falla','de Falla Manuel','de Falla, Manuel','Falla Manuel de','Falla, Manuel de','de Falla','Manuel Defalla'].map(norm).includes(q);
+    }
     function m44Search(q,f,out){
       const suppressed=new Set();if(f!=='all'&&f!=='people')return suppressed;
       const musorgRoute=m47Authors.has(m44MusorgSearchKey)&&m44GraphGroup.get('n00333')===m44MusorgSearchKey&&m44GroupGraph.get(m44MusorgSearchKey)==='n00333';
@@ -5231,7 +5247,7 @@
       const martucciRoute=m59New.has(martucciKey)&&m44GroupGraph.get(martucciKey)==='n13120'&&N.get('n13120')?.name==='MARTUCCI, Giuseppe';
       const matches=[...m44Groups.values()].filter(g=>{
         if(m44SourceOwnerKey(g.key)!==g.key||m59Superseded.has(g.key)||musorgRoute&&g.key==='musorgskij'||martucciRoute&&g.key==='martucci')return false;
-        return norm(g.label).includes(q)||m44SchoenbergSearchAlias(g,q)||m44BachFriedrichSearchAlias(g,q)||m44BachCSearchAlias(g,q)||m44ScarlattiASearchAlias(g,q)||m44RussianSearchAlias(g,q)||m44SourceOwnerAliases.some(([old,key])=>key===g.key&&m44SourceOwnerKey(old)===key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||[...m59Superseded].some(([old,key])=>key===g.key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
+        return norm(g.label).includes(q)||m44SchoenbergSearchAlias(g,q)||m44BachFriedrichSearchAlias(g,q)||m44BachCSearchAlias(g,q)||m44ScarlattiASearchAlias(g,q)||m44RussianSearchAlias(g,q)||m44FallaSearchAlias(g,q)||m44SourceOwnerAliases.some(([old,key])=>key===g.key&&m44SourceOwnerKey(old)===key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||[...m59Superseded].some(([old,key])=>key===g.key&&(norm(m44Groups.get(old)?.label||'').includes(q)||norm(old).includes(q)))||(martucciRoute&&g.key===martucciKey&&(norm('Giuseppe Martucci').includes(q)||norm('Martucci Giuseppe').includes(q)))||(musorgRoute&&g.key===m44MusorgSearchKey&&m44MusorgSpellings.some(alias=>alias.includes(q)))||(m44GroupGraph.get(g.key)===m144Alias.id&&norm(m144Alias.preferred).includes(q))||q.includes(norm(g.key))&&g.key.length>3||norm(g.key).includes(q);
       }).sort((a,b)=>Number(norm(b.key)===q)-Number(norm(a.key)===q)||a.label.localeCompare(b.label,'it')).slice(0,35);
       for(const g of matches){const id=m44GroupGraph.get(g.key);if(id)suppressed.add(id);const b=el('button',(id?m144Name(id,N.get(id).name):g.label)+(m47Authors.has(g.key)?' · Repertorio':' · Repertorio in revisione'));b.dataset.authorKey=g.key;b.onclick=()=>m44Start(g.key,id);out.append(b);}
       return suppressed;
