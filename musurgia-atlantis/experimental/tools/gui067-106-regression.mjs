@@ -5,6 +5,15 @@ import {gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {buildArtistRegistry} from '../convergenze/artist-registry.mjs';
 import {projectReceptionPair} from '../convergenze/reception-pair.mjs';
+// GUI161000 BRGC: the historical GUI105 card is enriched by exactly three documentary references.
+function exactCardRecord(c,actual){
+ const legacy=JSON.stringify(c.record)===JSON.stringify(actual);
+ if(c.owner!=="historical-n01309"||c.record.key!=="repcross1597:galilei:ultimi")return legacy;
+ const original={"key":"repcross1597:galilei:ultimi","kind":"candidate","label":"Ultimi miei sospiri — intavolatura per liuto (1568, 1584)","identifier":"Fronimo 1568, pp.158–159 · 1584, pp.164–165","links":["https://www.examenapium.it/cs/biblio/Galilei1568.pdf#page=80","https://storage.googleapis.com/lsa-files/wp-content/uploads/tree-files/Galilei-Vicenzo_Fronimo-Part-II.pdf#page=94","https://catalogue.bnf.fr/ark:/12148/cb43317570v","https://imslp.eu/files/imglnks/euimg/2/25/IMSLP597776-PMLP820717-lassoSWNR1720.ultimimielsospiri%28zumagnificat58%29verdelot.pdf#page=1"],"state":"Intavolatura per liuto del madrigale a sei di Philippe Verdelot. Due testimoni della stessa elaborazione, non due opere. La monodia Kapsperger 1612 con lo stesso testo non è una derivazione dimostrata."};
+ const expected={...original,links:[...original.links,"https://rism.online/sources/990019410","https://rism.online/sources/990019411","https://www2.museogalileo.it/en/library-and-research-institute/projects/scienza-e-musica-en/2156-omaggio-a-vincenzo-galilei-en.html"],scope:"documentary_catalogue_entry",guiAuthorityRecord:true};
+ // Frozen legacy manifest, full exact canonical record; don't accept lost enrichment or changes in prior fields.
+ return JSON.stringify(c.record)===JSON.stringify(original)&&JSON.stringify(actual)===JSON.stringify(expected);
+}
 function integrate(taxonomies,index,registry,manifest){
  const before=JSON.stringify({taxonomies,index,registry});
  const join=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
@@ -13,7 +22,7 @@ function integrate(taxonomies,index,registry,manifest){
   const t=taxonomies[c.owner];if(!t||t.author!==c.owner||t.schema!=="atlantis-m046-display-v1")throw Error("Taxonomy owner");
   const map=new Map();function walk(n,p=[]){map.set(n.key,{n,p});for(const child of n.children||[])walk(child,[...p,n.label]);}walk(t.tree);
   let parent=t.tree;for(const label of c.path){let b=parent.children.find(n=>n.kind==="branch"&&n.label===label);if(!b){b={key:parent.key.replace(/:genres$/,"")+":"+label,kind:"branch",label,children:[]};parent.children.push(b)}parent=b}
-  const prior=map.get(c.record.key);if(prior){if(JSON.stringify(prior.n)!==JSON.stringify(c.record)||prior.p.at(-1)!==c.path.at(-1))throw Error("Card conflict "+c.record.key);}
+  const prior=map.get(c.record.key);if(prior){if(!exactCardRecord(c,prior.n)||prior.p.at(-1)!==c.path.at(-1))throw Error("Card conflict "+c.record.key);}
   else{if([...map.values()].some(x=>x.n.kind!=="branch"&&x.n.label===c.record.label))throw Error("Duplicate title "+c.record.label);parent.children.push(c.record);}
  }
  function insert(list,obj,key="id"){
@@ -38,6 +47,13 @@ const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const manifest=read('tools/gui067-106-manifest.json');
 assert.equal(manifest.operations.length,40);
 assert.deepEqual(manifest.operations.map(x=>x.id),Array.from({length:40},(_,i)=>'GUI'+String(i+67).padStart(3,'0')));
+const gui105=manifest.operations.find(x=>x.id==="GUI105").card;
+assert.equal(gui105.owner,"historical-n01309");assert.deepEqual(gui105.path,["Musica strumentale","Intavolature per liuto"]);
+const canonical={"key":"repcross1597:galilei:ultimi","kind":"candidate","label":"Ultimi miei sospiri — intavolatura per liuto (1568, 1584)","identifier":"Fronimo 1568, pp.158–159 · 1584, pp.164–165","links":["https://www.examenapium.it/cs/biblio/Galilei1568.pdf#page=80","https://storage.googleapis.com/lsa-files/wp-content/uploads/tree-files/Galilei-Vicenzo_Fronimo-Part-II.pdf#page=94","https://catalogue.bnf.fr/ark:/12148/cb43317570v","https://imslp.eu/files/imglnks/euimg/2/25/IMSLP597776-PMLP820717-lassoSWNR1720.ultimimielsospiri%28zumagnificat58%29verdelot.pdf#page=1","https://rism.online/sources/990019410","https://rism.online/sources/990019411","https://www2.museogalileo.it/en/library-and-research-institute/projects/scienza-e-musica-en/2156-omaggio-a-vincenzo-galilei-en.html"],"state":"Intavolatura per liuto del madrigale a sei di Philippe Verdelot. Due testimoni della stessa elaborazione, non due opere. La monodia Kapsperger 1612 con lo stesso testo non è una derivazione dimostrata.","scope":"documentary_catalogue_entry","guiAuthorityRecord":true};
+assert(exactCardRecord(gui105,canonical));assert(!exactCardRecord(gui105,gui105.record));
+for(const bad of [{...canonical,label:canonical.label+"!"},{...canonical,links:canonical.links.slice(0,-1)},{...canonical,links:[...canonical.links,"https://example.invalid/"]},{...canonical,scope:"work"},{...canonical,guiAuthorityRecord:false},{...canonical,state:"different"},{...canonical,identifier:"different"}])assert(!exactCardRecord(gui105,bad));
+assert(!exactCardRecord({...gui105,record:{...gui105.record,kind:"work"}},canonical));
+console.log("PASS GUI161000 exact GUI105 enrichment and 9 negative guards");
 const owners=['historical-n00166','historical-n00344','historical-n01309'];
 const taxonomies=Object.fromEntries(owners.map(k=>[k,read('taxonomy-m046-'+k+'.json')]));
 const index=read('index-m059.json'),reg=read('convergenze/artist-registry.json');
