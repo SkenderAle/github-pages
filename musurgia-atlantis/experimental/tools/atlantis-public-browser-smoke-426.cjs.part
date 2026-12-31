@@ -17,7 +17,7 @@
               assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,view.t);
               await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
               const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
-              for(const u of [...r.historical_links,...r.source])assert.equal(links.filter(v=>v===u).length,1,'dedup exact '+u);
+              const fixRicordi={"authority:petrassi:n00855:petrassi:cemat-41":["https://www.ricordi.com/it-IT/Composers/P/Petrassi-Goffredo.aspx",null],"authority:petrassi:n00855:petrassi:introduzione-ensemble":["https://www.ricordi.com/it-IT/Composers/P/Petrassi-Goffredo.aspx",null]}[r.key],rawRicordiLinks=[...r.historical_links,...r.source];if(fixRicordi){assert(rawRicordiLinks.includes(fixRicordi[0]));assert.equal(links.filter(v=>v===fixRicordi[0]).length,0,'obsolete source '+r.key);}const expectedRicordiLinks=fixRicordi?[...new Set(rawRicordiLinks.flatMap(u=>u===fixRicordi[0]?(fixRicordi[1]?[fixRicordi[1]]:[]):[u]))]:rawRicordiLinks;for(const u of expectedRicordiLinks)assert.equal(links.filter(v=>v===u).length,1,'exact displayed source '+u);
               assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0&&p.innerText.replace(/\s+/g,' ').trim()===note.replace(/\s+/g,' ').trim()),r.note),'exact visible evidence '+r.key);
               console.log('PASS',label,'GUI160000 preserved route and supplementary sources',r.key);
             }

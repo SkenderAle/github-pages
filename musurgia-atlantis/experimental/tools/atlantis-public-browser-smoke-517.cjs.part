@@ -1,0 +1,12 @@
+        // GUI170801–170900 RELSOURCEV14 contradicted Rossini-Beethoven attribution is private, raw intact.
+        {
+          const base="http://127.0.0.1:8765/musurgia-atlantis/experimental/";
+          await page.goto(base+'?ci=relsourcev14-hold',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasCtxInstAudit?.().sourceHygieneV2?.claims.length===938,null,{timeout:60000});
+          const a=await page.evaluate(()=>{const audit=window.atlasCtxInstAudit(),r=window.atlasRel013.flatMap(x=>x.claims).find(x=>x.id==='R887');
+            return {raw:r,rows:[[r.source,r.target],[r.target,r.source]].map(([x,y])=>Object.values(audit.relations(x)).flat().filter(n=>n.graphId===y).flatMap(n=>n.evidence))};});
+          assert(a.raw&&a.raw.id==='R887'&&a.raw.type==='Visita');for(const rows of a.rows)assert(!rows.some(x=>(x.originalIds||[x.edge]).includes('R887')));console.log('PASS',label,'RELSOURCEV14 Esplora exact private Rossini-Beethoven hold');
+          await page.goto(base+'convergenze/?a='+a.raw.source+'&b='+a.raw.target+'&ci=relsourcev14-hold',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().sourceHygieneV2,null,{timeout:60000});
+          const cv=await page.evaluate(()=>window.atlasConvergenzeAudit().sourceHygieneV2);assert(!cv.visibleOriginalIds.includes('R887'));assert(!cv.edges.some(x=>x.ids.includes('R887')));console.log('PASS',label,'RELSOURCEV14 Convergenze exact private Rossini-Beethoven hold');
+        }

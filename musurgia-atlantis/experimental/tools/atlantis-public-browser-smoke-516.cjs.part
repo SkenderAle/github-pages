@@ -1,0 +1,12 @@
+        // GUI170701–170800 RELSOURCEV14 R816 reuse: independent F031 and F028 preserved.
+        {
+          const base="http://127.0.0.1:8765/musurgia-atlantis/experimental/";
+          await page.goto(base+'?ci=relsourcev14-reuse',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasCtxInstAudit?.().sourceHygieneV2?.claims.length===938,null,{timeout:60000});
+          const a=await page.evaluate(()=>{const audit=window.atlasCtxInstAudit(),r=window.atlasRel013.flatMap(x=>x.claims).find(x=>x.id==='R816');
+            return {raw:r,rows:[[r.source,r.target],[r.target,r.source]].map(([x,y])=>Object.values(audit.relations(x)).flat().filter(n=>n.graphId===y).flatMap(n=>n.evidence))};});
+          assert(a.raw&&a.raw.id==='R816'&&a.raw.type==='Edizione');for(const rows of a.rows){const ids=x=>x.originalIds||[x.edge];assert(!rows.some(x=>ids(x).includes('R816')));const ed=rows.filter(x=>ids(x).includes('F031')),lt=rows.filter(x=>ids(x).includes('F028'));assert.equal(ed.length,1);assert.equal(lt.length,1);assert.notEqual(ed[0],lt[0]);assert(!ids(ed[0]).includes('F028'));}console.log('PASS',label,'RELSOURCEV14 Esplora exact reuse R816');
+          await page.goto(base+'convergenze/?a='+a.raw.source+'&b='+a.raw.target+'&ci=relsourcev14-reuse',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().sourceHygieneV2,null,{timeout:60000});
+          const cv=await page.evaluate(()=>window.atlasConvergenzeAudit().sourceHygieneV2);assert(!cv.visibleOriginalIds.includes('R816'));assert(!cv.edges.some(x=>x.ids.includes('R816')));const ed=cv.edges.filter(x=>x.ids.includes('F031')),lt=cv.edges.filter(x=>x.ids.includes('F028'));assert.equal(ed.length,1);assert.equal(lt.length,1);assert(!ed[0].ids.includes('F028'));console.log('PASS',label,'RELSOURCEV14 Convergenze exact reuse R816');
+        }

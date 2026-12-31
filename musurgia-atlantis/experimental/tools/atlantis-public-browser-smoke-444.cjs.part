@@ -1,0 +1,26 @@
+        // GUI162201–162300 Ricordi display repair: historical-n01124 exact work cards.
+        {
+          const owner="historical-n01124",person="n01124",name="Iannis Xenakis",url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=ricordi-'+owner;
+          const rows=[{"key":"authority:xenakis:n01124:polla-ta-dhina","raw_leaf":{"guiAuthorityRecord":true,"identifier":"","key":"authority:xenakis:n01124:polla-ta-dhina","kind":"candidate","label":"Polla ta Dhina","links":["https://ressources.ircam.fr/fr/work/polla-ta-dhina","https://www.iannis-xenakis.org/en/polla-ta-dhina/","https://ressources.ircam.fr/fr/work/a-colone","https://www.ricordi.com/it-IT/Composers/X/Xenakis-Iannis.aspx"],"scope":"catalogue_position","state":"Voce catalografica documentata"},"share_path":["m44:historical-n01124:forms","m46:historical-n01124:authority:n01124:30ac8734a570805fa9","m46:historical-n01124:authority:n01124:f7a13fd9767510aee8","m46:historical-n01124:authority:xenakis:n01124:polla-ta-dhina"],"old_url":"https://www.ricordi.com/it-IT/Composers/X/Xenakis-Iannis.aspx","expected_display_links":["https://ressources.ircam.fr/fr/work/polla-ta-dhina","https://www.iannis-xenakis.org/en/polla-ta-dhina/","https://ressources.ircam.fr/fr/work/a-colone"],"verified_source":"https://ressources.ircam.fr/fr/work/polla-ta-dhina","note":"Il est bien des merveilles en ce monde è sottotitolo, non seconda opera. Antigone di Sofocle come fonte; non unirla a À Colone. Organico/descrizione di catalogo: Il est bien des merveilles en ce monde, pour chœur d'enfants et orchestre, Modern, 6 min."}];
+          const tree=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8')).tree,leaves=new Map();
+          function collect(n){assert(!leaves.has(n.key));leaves.set(n.key,n);for(const x of n.children||[])collect(x)}collect(tree);
+          await page.goto(url,{waitUntil:'domcontentloaded'});await open995Search(name,'atlasGUI1353Audit');
+          const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+          if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,owner);
+          const root=await page.evaluate(()=>window.atlasShareAudit());assert.equal(root.r[1],owner);assert.equal(root.r[2],person);
+          const clean={...root,e:[],s:null,i:null,h:[],p:[],o:[],k:[]};
+          for(const r of rows){
+            assert.deepEqual(leaves.get(r.key),r.raw_leaf);assert(r.raw_leaf.links.includes(r.old_url));
+            const view={...clean,t:[root.t[0],...r.share_path]},token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+            await page.goto(url+'&card='+encodeURIComponent(r.key)+'#atlantis='+token,{waitUntil:'domcontentloaded'});await page.reload({waitUntil:'domcontentloaded'});
+            await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+            await page.waitForFunction(t=>JSON.stringify(window.atlasShareAudit().t)===JSON.stringify(t),view.t,{timeout:30000});
+            assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,view.t);
+            await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+            const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+            assert.equal(links.filter(u=>u===r.old_url).length,0);for(const u of r.expected_display_links)assert.equal(links.filter(v=>v===u).length,1,'displayed source '+u);
+            assert.equal(links.filter(u=>u===r.verified_source).length,1);
+            if(r.note)assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0),r.note),'raw displayed historic note '+r.key);
+            console.log('PASS',label,'Ricordi exact source overlay and restored raw route',r.key);
+          }
+        }

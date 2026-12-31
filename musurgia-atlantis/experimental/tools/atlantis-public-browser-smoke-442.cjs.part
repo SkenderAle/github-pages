@@ -1,0 +1,26 @@
+        // GUI162001–162100 Ricordi display repair: historical-n00853 exact work cards.
+        {
+          const owner="historical-n00853",person="n00853",name="Luigi Nono",url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=ricordi-'+owner;
+          const rows=[{"key":"w-7cd797e1db2deadd682d","raw_leaf":{"guiAuthorityRecord":true,"identifier":"","key":"w-7cd797e1db2deadd682d","kind":"candidate","label":"Prometeo. Tragedia dell'ascolto","links":["https://www.wikidata.org/wiki/Q7249714","https://www.luiginono.it/opere/prometeo-tragedia-dellascolto/","https://ressources.ircam.fr/en/work/prometeo","https://www.ricordi.com/it-IT/News/2021/09/Nono-Prometeo.aspx"],"scope":"catalogue_position","state":"Voce catalografica documentata"},"share_path":["m44:historical-n00853:forms","m46:historical-n00853:n00853:Opera lirica","m46:historical-n00853:n00853:Opera lirica:Opera","m46:historical-n00853:w-7cd797e1db2deadd682d"],"old_url":"https://www.ricordi.com/it-IT/News/2021/09/Nono-Prometeo.aspx","expected_display_links":["https://www.wikidata.org/wiki/Q7249714","https://www.luiginono.it/opere/prometeo-tragedia-dellascolto/","https://ressources.ircam.fr/en/work/prometeo"],"verified_source":"https://www.luiginono.it/opere/prometeo-tragedia-dellascolto/","note":"La Fondazione documenta un’unica opera con redazioni 1981–84 e 1985. Le due foglie statiche vanno confrontate con DUP002 prima di modificare gli accessi; mantenere distinte le redazioni e curatela dei testi Cacciari. IRCAM titola 1981–84; la Fondazione documenta anche redazione definitiva 1985. Riusare la verifica di 2795/DUP002 e non forzare un secondo oggetto musicale per due accessi statici; verificare percorsi e fonti. Preservare entrambe le foglie pubbliche Prometeo come accessi storici alla stessa famiglia; non creare una terza identità."}];
+          const tree=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-'+owner+'.json','utf8')).tree,leaves=new Map();
+          function collect(n){assert(!leaves.has(n.key));leaves.set(n.key,n);for(const x of n.children||[])collect(x)}collect(tree);
+          await page.goto(url,{waitUntil:'domcontentloaded'});await open995Search(name,'atlasGUI1353Audit');
+          const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
+          if(opts.hasTouch)await hit.tap();else await hit.click();await page.waitForFunction(k=>window.atlasShareAudit().r[1]===k,owner);
+          const root=await page.evaluate(()=>window.atlasShareAudit());assert.equal(root.r[1],owner);assert.equal(root.r[2],person);
+          const clean={...root,e:[],s:null,i:null,h:[],p:[],o:[],k:[]};
+          for(const r of rows){
+            assert.deepEqual(leaves.get(r.key),r.raw_leaf);assert(r.raw_leaf.links.includes(r.old_url));
+            const view={...clean,t:[root.t[0],...r.share_path]},token='j.'+Buffer.from(JSON.stringify(view)).toString('base64url');
+            await page.goto(url+'&card='+encodeURIComponent(r.key)+'#atlantis='+token,{waitUntil:'domcontentloaded'});await page.reload({waitUntil:'domcontentloaded'});
+            await page.locator('#m16Status[data-share-restored="true"]').waitFor({state:'attached',timeout:30000});
+            await page.waitForFunction(t=>JSON.stringify(window.atlasShareAudit().t)===JSON.stringify(t),view.t,{timeout:30000});
+            assert.deepEqual((await page.evaluate(()=>window.atlasShareAudit())).t,view.t);
+            await page.locator('#m40Info').evaluate(el=>el.click());await page.locator('#m33Panel:not([hidden])').waitFor({state:'visible',timeout:10000});
+            const links=await page.locator('#m33Details a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+            assert.equal(links.filter(u=>u===r.old_url).length,0);for(const u of r.expected_display_links)assert.equal(links.filter(v=>v===u).length,1,'displayed source '+u);
+            assert.equal(links.filter(u=>u===r.verified_source).length,1);
+            if(r.note)assert.ok(await page.locator('#m33Details p').evaluateAll((ps,note)=>ps.some(p=>p.textContent===note&&p.getClientRects().length>0),r.note),'raw displayed historic note '+r.key);
+            console.log('PASS',label,'Ricordi exact source overlay and restored raw route',r.key);
+          }
+        }
