@@ -8,5 +8,5 @@
           await page.goto(base+'convergenze/?a='+tests[0].source+'&b='+tests[0].target+'&ci=relsourcev7-distinct',{waitUntil:'domcontentloaded'});
           await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().sourceHygieneV2,null,{timeout:60000});
           const v=await page.evaluate(()=>window.atlasConvergenzeAudit().sourceHygieneV2);
-          for(const t of tests){const hit=v.edges.filter(x=>x.ids.includes(t.id));assert.equal(hit.length,1);for(const q of t.boundary){assert(!hit[0].ids.includes(q));assert(v.visibleOriginalIds.includes(q));assert(v.edges.some(x=>x.ids.includes(q)));}console.log('PASS',label,'RELSOURCEV7 Convergenze distinct production',t.id);}
+          for(const t of tests){const hit=v.edges.filter(x=>x.ids.includes(t.id));assert.equal(hit.length,1);for(const q of t.boundary){assert(!hit[0].ids.includes(q));assert(v.visibleOriginalIds.includes(q));const boundary=v.boundaryEdges.filter(x=>x.ids.includes(q));assert.equal(boundary.length,1,t.id+" boundary "+q);assert.notEqual(boundary[0].id,hit[0].id);assert.deepEqual([boundary[0].source,boundary[0].target].sort(),[t.source,t.target].sort());}console.log('PASS',label,'RELSOURCEV7 Convergenze distinct production',t.id);}
         }
