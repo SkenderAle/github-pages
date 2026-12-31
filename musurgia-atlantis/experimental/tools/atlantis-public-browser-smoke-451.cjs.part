@@ -1,0 +1,17 @@
+        // GUI163501–163600 RELSOURCEV2 actual Convergenze detail dialog: verified source, chronology and direction.
+        {
+          const base="http://127.0.0.1:8765/musurgia-atlantis/experimental/",tests=[{"id":"R693","source":"n00369","target":"n00196","period":"Düsseldorf / Lipsia, 1853","refs":["https://musiclib-exhibits.library.yale.edu/exhibits/schumann/neue_zeitschrift.html"],"description":"Robert Schumann sostenne pubblicamente il giovane Brahms con l’articolo Neue Bahnen, pubblicato il 28 ottobre 1853."},{"id":"R730","source":"n01027","target":"n01320","period":"Parigi / Prima guerra mondiale","refs":["https://guides.loc.gov/feminism-french-women-history/famous/lili-boulanger"],"description":"Nadia e Lili Boulanger erano sorelle; Nadia sostenne la carriera della più giovane e insieme promossero un comitato di assistenza per musicisti durante la Grande guerra."},{"id":"R746","source":"n00334","target":"n00849","period":"San Pietroburgo, 1900–1901","refs":["https://www.treccani.it/enciclopedia/ottorino-respighi_%28Dizionario-Biografico%29/","https://www.ricordi.com/en-us/composers/r/respighi-ottorino"],"description":"Respighi ricevette lezioni di composizione e orchestrazione da Rimskij-Korsakov durante il primo soggiorno russo, prima del diploma di Bologna del 1901."},{"id":"R650","source":"n01048","target":"n00825","period":"Italia, dopo il 1755","refs":["https://www.bacharchivleipzig.de/en/bach-archive/johann-christian-bach"],"description":"Johann Christian Bach studiò con Padre Giovanni Battista Martini, anche durante viaggi a Bologna a partire dal periodo italiano."}];
+          for(const ex of tests){
+            await page.goto(base+'convergenze/?a='+ex.target+'&b='+ex.source+'&ci=relsourcev2-dom-'+ex.id,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>typeof window.atlasConvergenzeAudit==='function'&&window.atlasConvergenzeAudit().result?.direct?.length>0,null,{timeout:60000});
+            const data=await page.evaluate(()=>window.atlasConvergenzeAudit());assert.equal(data.selected.A,ex.target);assert.equal(data.selected.B,ex.source);
+            const direct=data.result.direct,idx=direct.findIndex(e=>e.source===ex.source&&e.target===ex.target&&(e.originalIds||[e.originalId]).includes(ex.id));assert(idx>=0);assert.equal(direct.filter(e=>(e.originalIds||[e.originalId]).includes(ex.id)).length,1);
+            await page.locator('#direct button').nth(idx).click();
+            await page.locator('#details[open] .edge').first().waitFor({state:'visible',timeout:30000});
+            const detail=await page.locator('#detail').innerText();assert(detail.includes(ex.period));assert(detail.includes(ex.description));
+            const hrefs=await page.locator('#detail a').evaluateAll(a=>a.map(x=>x.href));for(const url of ex.refs)assert.equal(hrefs.filter(h=>h===new URL(url).href).length,1);
+            if(ex.id==='R650')assert(!hrefs.some(u=>u.includes('bachmuseumleipzig.de')));
+            console.log('PASS',label,'RELSOURCEV2 actual direct dialog',ex.id);
+            await page.locator('#closeDetails').click();
+          }
+        }

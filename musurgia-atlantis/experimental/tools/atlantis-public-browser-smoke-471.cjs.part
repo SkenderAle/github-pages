@@ -1,0 +1,12 @@
+        // GUI165601–165700 RELSOURCEV7 independent productions remain visible, never merged.
+        {
+          const base="http://127.0.0.1:8765/musurgia-atlantis/experimental/",tests=[{"id":"R364","source":"n01051","target":"n00365","boundary":["e04671"]},{"id":"R288","source":"n00286","target":"n00191","boundary":["e04878"]},{"id":"R228","source":"n00198","target":"n00366","boundary":["e05129"]}];
+          await page.goto(base+'?ci=relsourcev7-distinct',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasCtxInstAudit?.().sourceHygieneV2?.claims.length===938,null,{timeout:60000});
+          const rows=await page.evaluate(tests=>{const a=window.atlasCtxInstAudit();return tests.map(q=>[[q.source,q.target],[q.target,q.source]].map(([x,y])=>Object.values(a.relations(x)).flat().filter(n=>n.graphId===y).flatMap(n=>n.evidence)))},tests);
+          for(let i=0;i<tests.length;i++){const t=tests[i];for(const e of rows[i]){const matching=e.filter(x=>(x.originalIds||[x.edge]).includes(t.id));assert.equal(matching.length,1);const ids=matching[0].originalIds||[matching[0].edge];for(const q of t.boundary){assert(!ids.includes(q));assert(e.some(x=>(x.originalIds||[x.edge]).includes(q)),t.id+' separate '+q);}}console.log('PASS',label,'RELSOURCEV7 Esplora distinct production',t.id);}
+          await page.goto(base+'convergenze/?a='+tests[0].source+'&b='+tests[0].target+'&ci=relsourcev7-distinct',{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>window.atlasConvergenzeAudit?.().sourceHygieneV2,null,{timeout:60000});
+          const v=await page.evaluate(()=>window.atlasConvergenzeAudit().sourceHygieneV2);
+          for(const t of tests){const hit=v.edges.filter(x=>x.ids.includes(t.id));assert.equal(hit.length,1);for(const q of t.boundary){assert(!hit[0].ids.includes(q));assert(v.visibleOriginalIds.includes(q));assert(v.edges.some(x=>x.ids.includes(q)));}console.log('PASS',label,'RELSOURCEV7 Convergenze distinct production',t.id);}
+        }

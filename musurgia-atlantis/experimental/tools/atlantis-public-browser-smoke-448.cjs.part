@@ -1,0 +1,17 @@
+        // GUI163201–163300 RELSOURCEAB direct evidence DOM, exact sources and chronology.
+        {
+          const base="http://127.0.0.1:8765/musurgia-atlantis/experimental/",tests=[{"a":"n00835","b":"n01023","source":"n01023","target":"n00835","id":"R570","refs":["https://popups.uliege.be/1371-6735/index.php?file=1&id=964&pid=962#page=8","https://www.deutsche-biographie.de/gnd118931482.html","https://www.treccani.it/enciclopedia/cesar-auguste-franck_%28Enciclopedia-Italiana%29/"],"period":"Parigi, 1835–1836","type":null},{"a":"n00977","b":"n00229","source":"n00977","target":"n00229","id":"R771","refs":["https://www.cambridge.org/core/books/abs/debussys-resonance/debussys-concept-of-orchestration/6AE1B8ABDCA30BAE95DA45EF7EC03369","https://www.wesleyan.edu/cfa/featured-programs/mozarts-chair.html"],"period":"Parigi, Schola Cantorum, 1909","type":null},{"a":"n00324","b":"n01124","source":"n00324","target":"n01124","id":"R740","refs":["https://brahms.ircam.fr/fr/iannis-xenakis","https://www.iannis-xenakis.org/biographie/"],"period":"Parigi, anni accademici 1951–52/1953–54","type":"Docente → frequentante dei corsi"}];
+          for(const ex of tests){
+            await page.goto(base+'convergenze/?a='+ex.a+'&b='+ex.b+'&ci=relsourceab-dom-'+ex.id,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>typeof window.atlasConvergenzeAudit==='function'&&window.atlasConvergenzeAudit().result?.direct?.length>0,null,{timeout:60000});
+            const data=await page.evaluate(()=>window.atlasConvergenzeAudit());assert.equal(data.selected.A,ex.a);assert.equal(data.selected.B,ex.b);
+            const direct=data.result.direct,idx=direct.findIndex(e=>e.source===ex.source&&e.target===ex.target&&(e.originalIds||[e.originalId]).includes(ex.id));
+            assert(idx>=0);assert.equal(direct.filter(e=>e.source===ex.source&&e.target===ex.target&&(e.originalIds||[e.originalId]).includes(ex.id)).length,1);
+            await page.locator('#direct button').nth(idx).click();
+            await page.locator('#details[open] .edge').first().waitFor({state:'visible',timeout:30000});
+            const detail=await page.locator('#detail').innerText();assert(detail.includes(ex.period));if(ex.type)assert(detail.includes(ex.type));if(ex.id==='R570')assert(!detail.includes('1837'));
+            const hrefs=await page.locator('#detail a').evaluateAll(a=>a.map(x=>x.href));for(const url of ex.refs)assert.equal(hrefs.filter(h=>h===new URL(url).href).length,1);
+            console.log('PASS',label,'RELSOURCEAB actual direct source dialog',ex.id);
+            await page.locator('#closeDetails').click();
+          }
+        }
