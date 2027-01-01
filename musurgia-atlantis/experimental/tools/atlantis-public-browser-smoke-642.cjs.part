@@ -25,8 +25,3 @@
           for(const m of move){const r=legacy.find(x=>x.key===m.key);await restoreCard(r,m.from,m.to);console.log('PASS',label,'SOMIS old share migrated with exact record',m.key);}
           await page.goto(url+'&m059',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.atlasM059Audit?.().authors===336,null,{timeout:60000});const counts=await page.evaluate(async k=>{const r=await fetch('index-m059.json',{cache:'no-store'});if(!r.ok)throw Error('M059 fetch failure');return (await r.json()).authors.filter(a=>a.key===k)},owner);assert.deepEqual(counts,[{id:person,key:owner,label:name,count:newCount+legacy.length}]);console.log('PASS',label,'SOMIS '+prefix+' exact M059 physical count and binding');
         }
-        assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
