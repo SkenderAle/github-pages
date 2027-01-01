@@ -1,0 +1,107 @@
+name: Atlantis CATALOGUE-MEGABLOCK23 R2 raw/display Strozzi repair and targeted browser gate
+on:
+  push:
+    branches:
+      - atlantis-transport-catalogue-megablock23-r2
+    paths:
+      - '.github/workflows/atlantis-catalogue-megablock23-r2-repair.yml'
+permissions:
+  contents: read
+jobs:
+  materialize-repair:
+    if: github.repository == 'SkenderAle/github-pages' && github.ref == 'refs/heads/atlantis-transport-catalogue-megablock23-r2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      head: ${{ steps.patch.outputs.head }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Materialize exact correction on helper branch only
+        id: patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,os,pathlib,re,subprocess
+          def git(*args,data=None):
+              return subprocess.check_output(['git',*args],input=data).decode().strip()
+          def h(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          old_head='b56e0d0bc8437def0621ab42232a3b935b475ed2'
+          ref='refs/heads/atlantis-transport-catalogue-megablock23-r2'
+          current=os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_REF']==ref and git('rev-parse','HEAD')==current and git('rev-parse','HEAD^')==old_head
+          assert git('rev-parse',old_head+'^{tree}')=='722e9619a2965cba3b548febb4e4d824b5567f26'
+          assert git('ls-remote','origin','refs/heads/main').split()[0]=='ab1abb624bcce56e5368c37b69e4fa60a2522a22'
+          p=pathlib.Path('musurgia-atlantis/experimental/index.html')
+          b=p.read_bytes()
+          assert blob(b)=='1905697ec7ae8196461c67822a7010e0aaa19d42'
+          before=b"    D.links=D.links.filter(e=>e.id!=='e01769');"
+          after=b"    const guiSTRawSuppressedEdges=D.links.filter(e=>e.id==='e01769').map(e=>({...e}));\n    D.links=D.links.filter(e=>e.id!=='e01769');"
+          assert b.count(before)==1
+          v=b.replace(before,after)
+          before=b'p.edges.every(e=>exact(guiSTEdgeById.get(e.id),e));'
+          after=b"p.edges.every(e=>e.id==='e01769'?guiSTRawSuppressedEdges.length===1&&!guiSTEdgeById.has(e.id)&&exact(guiSTRawSuppressedEdges[0],e):exact(guiSTEdgeById.get(e.id),e));"
+          assert v.count(before)==1
+          v=v.replace(before,after)
+          assert len(v)==26830482 and h(v)=='ef2820f3153d3540349f103c3128e6ebb152ea3897e9e1e0d96f9321a5bf23c0'
+          p.write_bytes(v)
+          # Exercise the actual m46Node function against all attribution routing branches.
+          result=subprocess.run(['node','musurgia-atlantis/experimental/tools/verify-attribution-routing.cjs',str(p)],check=True)
+          new=git('hash-object','-w','--stdin',data=v);assert new==blob(v)
+          git('update-index','--cacheinfo','100644,'+new+','+str(p))
+          assert git('diff','--cached','--name-only','--no-renames')==str(p)
+          tree=git('write-tree')
+          assert git('ls-tree',tree,'--',str(p)).split()[2]==new
+          assert git('ls-remote','origin',ref).split()[0]==current
+          commit=git('-c','user.name=Atlantis transport','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',tree,'-p',current,'-m','Materialize exact R2 Strozzi raw/display repair on helper only')
+          assert re.fullmatch('[a-f0-9]{40}',commit)
+          print('REPAIR_EXACT',new,h(v),len(v),str(p))
+          print('REPAIR_TREE',tree,'REPAIR_COMMIT',commit,flush=True)
+          subprocess.run(['git','push','--porcelain','origin',commit+':'+ref],check=True)
+          assert git('ls-remote','origin',ref).split()[0]==commit
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('head='+commit+'\n')
+          print('REPAIR_SUCCESS',flush=True)
+          PY
+  targeted-browser:
+    needs: materialize-repair
+    name: repair-browser (${{ matrix.device }}, ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, "Android emulated"]
+        shard: [650,652]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.materialize-repair.outputs.head }}
+          persist-credentials: false
+          sparse-checkout: |
+            musurgia-atlantis/experimental
+            musurgia-atlantis/preview
+      - name: Bind exact repaired HTML and original shard proof
+        shell: bash
+        env:
+          HEAD: ${{ needs.materialize-repair.outputs.head }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$HEAD"
+          printf '%s  %s\n' ef2820f3153d3540349f103c3128e6ebb152ea3897e9e1e0d96f9321a5bf23c0 musurgia-atlantis/experimental/index.html | sha256sum --check
+          printf '%s  %s\n' 070f95116f555f06d89cc309b01e0ccf23d2d4b02ccc4fa4856528ee6025ab4e musurgia-atlantis/experimental/tools/atlantis-public-browser-partition-proof.json | sha256sum --check
+          echo "REPAIRED_HEAD $HEAD"
+      - name: Install Chromium test environment
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlantis-ci" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/atlantis-ci/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exact original shard on repaired checkout
+        shell: bash
+        env:
+          ATLANTIS_DEVICE: ${{ matrix.device }}
+          ATLANTIS_SHARD: ${{ matrix.shard }}
+        run: |
+          bash --noprofile --norc -e -o pipefail musurgia-atlantis/experimental/tools/atlantis-public-browser-smoke.sh
