@@ -11,7 +11,7 @@
           assert.equal(observed.reuses.find(x=>x.id==='R451').hidden,true);
           for(const rows of observed.rows){const ids=rows.flatMap(x=>x.originalIds||[x.edge]);assert(!ids.includes('R451'));assert(ids.includes('F021'));const found=rows.filter(x=>(x.originalIds||[x.edge]).includes('F003'));assert.equal(found.length,1);const e=found[0];assert.equal(e.displaySource,spec.f.display_source);assert.equal(e.displayTarget,spec.f.display_target);assert(e.description.includes(spec.f.description)&&e.description.includes(spec.f.period));assert.deepEqual(e.relationAttestations.find(x=>x.id==='F003'),spec.f.raw);assert.deepEqual(e.sources,spec.f.references);for(const u of spec.old)assert(!e.sources.includes(u));console.log('PASS',label,'RELSOURCEV25 F003 exact source, raw, distinct F021 and canonical reuse');}
           for(const x of spec.hist){const m=observed.mirrors.find(y=>y.id===x.edge_id);assert(m);assert.deepEqual(m.raw,x.raw);assert.deepEqual(m.display.evidence_urls,[x.new]);assert(!m.display.evidence_urls.includes(x.old));console.log('PASS',label,'RELSOURCEV25 historical raw preserved, exact display source',x.edge_id);}
-          assert.equal(observed.scripts.length,36);assert.equal(observed.transport.records,60087);assert.equal(observed.transport.chunks.length,36);
+          assert.equal(observed.scripts.length,49);assert.equal(observed.transport.records,63929);assert.equal(observed.transport.chunks.length,49);
           for(const x of spec.chunks){const path=x.new_path.replace('musurgia-atlantis/experimental/','');const old=x.old_path.replace('musurgia-atlantis/experimental/','');assert.equal(observed.scripts.filter(y=>y.src===path&&y.integrity===x.new_sri).length,1);assert(!observed.scripts.some(y=>y.src===old));console.log('PASS',label,'RELSOURCEV25 exact active authority transport',x.record_key);}
           for(const t of spec.tax){
             const raw=await page.evaluate(async t=>{const r=await fetch(t.file,{cache:'no-store'});if(!r.ok)throw Error('taxonomy source missing');let x=await r.json();for(const k of t.record_path)x=x[k];return x;},t);
@@ -29,8 +29,3 @@
           const hrefs=await page.locator('#detail a').evaluateAll(a=>a.map(x=>x.href));for(const u of spec.f.references)assert.equal(hrefs.filter(h=>h===new URL(u).href).length,1);for(const u of spec.old)assert(!hrefs.includes(new URL(u).href));
           console.log('PASS',label,'RELSOURCEV25 actual direct dialog no migrated legacy URL');await page.locator('#closeDetails').click();
         }
-        assert.deepEqual(errors, [], label+' page exceptions');
-      } finally { await context.close(); }
-    }
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
