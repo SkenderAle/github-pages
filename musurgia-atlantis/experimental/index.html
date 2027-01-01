@@ -119,6 +119,7 @@
     {const canon=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[\p{L}\p{N}]+/gu)?.sort().join("|");
       for(const p of med006F2F5){const aliases=new Set(p.aliases.map(canon));const collisions=D.nodes.filter(n=>n.id===p.id||['persone','persona','compositori'].includes(n.category)&&aliases.has(canon(n.name)));if(collisions.length)throw Error("MED006 F2-F5 identity collision "+p.name+" "+collisions.map(n=>n.id).join(","));D.nodes.push({id:p.id,name:p.name,category:"persone",layer:"medieval_editorial_supplement",hold:false,canonical_approved:false,role:"Compositore",sources:p.sources});}}
     // EPOCHCOVER001: suppress contradicted Strozzi/Renaissance legacy assertion in display only.
+    const guiSTRawSuppressedEdges=D.links.filter(e=>e.id==='e01769').map(e=>({...e}));
     D.links=D.links.filter(e=>e.id!=='e01769');
     let qFamily=null,receptionIndex=null,receptionAlabama=null;
     const N=new Map(D.nodes.map(n=>[n.id,n])), R=new Map(D.records.map(r=>[r.id,r])), A=new Map();
@@ -3054,7 +3055,7 @@ function createRelSourceProjection(plan,rawClaims,rawLinks,rawHistory,rawMundi){
     function guiSTOwnerExact(owner){
       const p=guiSTPins[owner];if(!p)return false;
       const id=p.owner.id,exact=(a,b)=>a&&b&&Object.keys(b).every(k=>a[k]===b[k]);
-      return m59New.has(owner)&&m47Authors.has(owner)&&m44Groups.has(owner)&&m44GraphGroup.get(id)===owner&&m44GroupGraph.get(owner)===id&&exact(N.get(id),p.owner)&&p.nodes.every(n=>exact(N.get(n.id),n))&&p.edges.every(e=>exact(guiSTEdgeById.get(e.id),e));
+      return m59New.has(owner)&&m47Authors.has(owner)&&m44Groups.has(owner)&&m44GraphGroup.get(id)===owner&&m44GroupGraph.get(owner)===id&&exact(N.get(id),p.owner)&&p.nodes.every(n=>exact(N.get(n.id),n))&&p.edges.every(e=>e.id==='e01769'?guiSTRawSuppressedEdges.length===1&&!guiSTEdgeById.has(e.id)&&exact(guiSTRawSuppressedEdges[0],e):exact(guiSTEdgeById.get(e.id),e));
     }
     function guiSTDeriveExact(owner,r){
       if(!guiSTPins[owner])return true;
