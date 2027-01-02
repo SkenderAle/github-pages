@@ -31,3 +31,18 @@ for(const owner of Object.keys(owners)){
 assert.equal(result.postRepairPass,159);assert.equal(result.preRepairFail,150);assert.equal(result.negative,159*8);assert.equal(result.edgeMutationNegative,159*4);
 console.log('PASS GUI47000 actual bootstrap exact documentary graph paths: 159/159, old displaced positions 150, 1272 leaf negatives, 636 edge negatives');
 console.log(JSON.stringify(result,null,2));
+
+// RELEASE024–43: exercise the exact early bridge bootstrap before late Elgar/Sullivan pin declarations.
+const early=ctx(h),bridgeRows=early.rows.filter(x=>x.bridge);
+assert(bridgeRows.length>0);
+assert.doesNotThrow(()=>bridgeRows.filter(x=>early.ref(x.owner,{kind:'candidate',key:x.key,identifier:x.identifier,graph_ref:{id:x.id,row:x.row}})));
+const calls=[];early.guiELGGraphRef=(owner,r)=>{calls.push(['ELG',owner,r.key]);return null};
+early.guiSULGraphRef=(owner,r)=>{calls.push(['SUL',owner,r.key]);return null};
+for(const [kind,key,tag] of [['candidate','elgar-graph:n11612','ELG'],['candidate','elgar-graph:wrong','ELG'],['candidate','sullivan:route:existing-graph:n00112','SUL'],['candidate','sullivan:route:existing-graph:wrong','SUL']]){
+ assert.equal(early.ref('wrong',{kind,key}),null);
+ assert.deepEqual(calls.pop(),[tag,'wrong',key]);
+}
+for(const [kind,key] of [['branch','elgar-graph:n11612'],['branch','sullivan:route:existing-graph:n00112'],['candidate','other:elgar-graph:n11612'],['candidate','other:sullivan:route:existing-graph:n00112']]){
+ assert.equal(early.ref('wrong',{kind,key}),null);assert.equal(calls.length,0);
+}
+console.log('PASS RELEASE024–43 early bridge bootstrap and 8 exact namespace dispatch probes; strict target validation unchanged');
