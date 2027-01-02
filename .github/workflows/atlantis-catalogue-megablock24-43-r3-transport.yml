@@ -1,0 +1,75 @@
+name: Atlantis CATALOGUE-MEGABLOCK24-43-R3 exact candidate blob transport
+on:
+  push:
+    branches:
+      - atlantis-transport-catalogue-megablock24-43-r3
+    paths:
+      - 'atlantis-transport/catalogue-megablock24-43-r3/**'
+      - '.github/workflows/atlantis-catalogue-megablock24-43-r3-transport.yml'
+permissions:
+  contents: write
+jobs:
+  materialize-exact-blobs:
+    if: github.repository == 'SkenderAle/github-pages' && github.ref == 'refs/heads/atlantis-transport-catalogue-megablock24-43-r3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Validate exact purely public candidate delta and materialize blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess,tarfile
+          def git(*args, data=None):
+              return subprocess.check_output(['git',*args],input=data).decode().strip()
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def blob(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          anchor='14cdbb2f543285daeb1f273827b211359ca52ac5'
+          ref='refs/heads/atlantis-transport-catalogue-megablock24-43-r3'
+          current=os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_REF']==ref
+          assert git('rev-parse','HEAD')==current and git('rev-parse','HEAD^')==anchor
+          assert git('rev-parse',anchor+'^{tree}')=='ed0ca574786c30d2ce99c2d632831cfc65dfe13c'
+          payload=pathlib.Path('atlantis-transport/catalogue-megablock24-43-r3/payload.tar.gz')
+          manifest=pathlib.Path('atlantis-transport/catalogue-megablock24-43-r3/manifest.json')
+          assert sha(payload.read_bytes())=='cce3e4a0c210bd8c6d5af70c1ee35caba9e63b009a12c816399d3b662f5ef718'
+          assert sha(manifest.read_bytes())=='8e7e70056d0c8603aa936a7c983173b80fe626ea3642eed10fc15b13b37aa5f7'
+          m=json.loads(manifest.read_bytes())
+          assert m['helper_ref']==ref and m['base_commit']==anchor and len(m['files'])==6
+          expected={x['path']:x for x in m['files']}
+          assert len(expected)==6 and sum(x['size'] for x in expected.values())==36081776
+          with tarfile.open(payload,'r:gz') as t:
+              entries=t.getmembers()
+              assert len(entries)==6 and set(x.name for x in entries)==set(expected)
+              for entry in entries:
+                  path=entry.name
+                  parts=pathlib.PurePosixPath(path).parts
+                  assert parts[:2]==('musurgia-atlantis','experimental') and '..' not in parts and entry.isfile()
+                  x=expected[path]
+                  b=t.extractfile(entry).read()
+                  assert len(b)==x['size'] and sha(b)==x['sha256'] and blob(b)==x['blob']
+                  before=git('ls-tree',anchor,'--',path)
+                  prior=before.split()[2] if before else None
+                  assert prior==x['base_blob'], (path,prior,x['base_blob'])
+                  result=git('hash-object','-w','--stdin',data=b)
+                  assert result==x['blob']
+                  git('update-index','--add','--cacheinfo','100644,'+result+','+path)
+                  print('EXACT',result,x['sha256'],x['size'],path)
+          changed=set(git('diff','--cached','--name-only','--no-renames').splitlines())
+          assert changed==set(expected), (len(changed),len(expected))
+          tree=git('write-tree')
+          for path,x in expected.items():
+              assert git('ls-tree',tree,'--',path).split()[2]==x['blob']
+          assert git('ls-remote','origin',ref).split()[0]==current
+          commit=git('-c','user.name=Atlantis transport','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',tree,'-p',current,'-m','Materialize CATALOGUE-MEGABLOCK24-43-R3 exact public candidate blobs on transport branch only')
+          assert re.fullmatch('[0-9a-f]{40}',commit)
+          print('TRANSPORT_TREE',tree,'TRANSPORT_COMMIT',commit,flush=True)
+          subprocess.run(['git','push','--porcelain','origin',commit+':'+ref],check=True)
+          assert git('ls-remote','origin',ref).split()[0]==commit
+          print('TRANSPORT_SUCCESS',len(expected),flush=True)
+          PY
