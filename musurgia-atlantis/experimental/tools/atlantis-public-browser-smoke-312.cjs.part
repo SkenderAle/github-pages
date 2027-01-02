@@ -2,7 +2,7 @@
         {
           const owner='historical-n01347',name='Villa-Lobos',url='http://127.0.0.1:8765/musurgia-atlantis/experimental/?ci=gui112001-113000';
           const tax=JSON.parse(require('node:fs').readFileSync('musurgia-atlantis/experimental/taxonomy-m046-historical-n01347.json','utf8')),entries=new Map();
-          function scan(n){if(n.kind!=='branch'){assert.ok(!entries.has(n.key));entries.set(n.key,n);}for(const c of n.children||[])scan(c);}scan(tax.tree);assert.equal(entries.size,218);
+          function scan(n){if(n.kind!=='branch'){assert.ok(!entries.has(n.key));entries.set(n.key,n);}for(const c of n.children||[])scan(c);}scan(tax.tree);assert.equal(entries.size,665);
           await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof window.atlasShareAudit==='function',null,{timeout:60000});
           await page.locator('#m16Search').press('Enter');await page.locator('#m16Query').fill(name);
           const hit=page.locator('#m16Hits button[data-author-key="'+owner+'"]');await hit.waitFor({state:'visible',timeout:30000});assert.equal(await hit.count(),1);
